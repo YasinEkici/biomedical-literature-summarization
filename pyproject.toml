@@ -1,0 +1,13 @@
+[project]
+name = "biomedical-literature-summarization"
+version = "0.1.0"
+description = "Biomedical article summarization and citation-grounded literature synthesis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.project-bootstrap]
+uv-version = "0.11.8"

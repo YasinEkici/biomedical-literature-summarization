@@ -1,0 +1,8 @@
+# Used publications only; raw DR reports are leads, not verified papers.
+# Each paper: paper_id, citation, doi (nullable), url, role,
+# verification_status (lead | metadata_verified | claim_verified),
+# verified_at (nullable), note_path.
+# A quantitative claim needs its own verified result/table/page in the note.
+# Notes: question; data/split/model/metric; exact checked result/table/page;
+# adaptation; project differences; caveats; verification date and license.
+papers: []

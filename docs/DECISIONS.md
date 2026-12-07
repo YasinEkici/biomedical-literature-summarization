@@ -1,0 +1,74 @@
+# Decisions
+
+Önemli kararlar tek yerde tutulur. Alanlar: ID, tarih, durum, bağlam/seçenekler, karar, gerekçe, etkiler, ilgili plan/run ve onaylayan. Yeni kararla eski kayıt silinmez; superseded durumu ve yeni ID kullanılır. Rutin ayarlar config'e aittir.
+
+## D-001 — Bilimsel kapsam
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı.
+- **Bağlam:** Araştırmacı projenin kapsamını kesinleştirdi.
+- **Karar:** Tek hastalık, en az 200 geçerli kayıt. A için en az 200 lisansa uygun, işlenebilir PMC gövdesi–yazar abstract'ı çifti; B için aynı hastalıkta en az 200 geçerli özgün PubMed abstract'ı. Uygunluk ve tekrar kontrolleri sonrası sayı kullanılır.
+- **Gerekçe / etki:** Bütün yeni plan ve belgeler bu kapsamı esas alır; ek kapsam teyidi beklenmez. Hastalık seçimi sonraki fizibilite planındadır.
+- **İlgili:** Plan 000 §1; bilimsel veri/run henüz yok.
+- **Onaylayan:** Araştırmacı, bu oturumdaki açık talimat.
+- **Netleştirme:** 200 kayıt zorunlu alt sınırdır; nihai korpus hedefi ve seçim kapısı D-006'dadır.
+
+## D-002 — Tek bağımlılık yönetimi: uv
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı.
+- **Bağlam / seçenekler:** Plan 000'da uv ve alternatif kilitleme yaklaşımları değerlendirildi; araştırmacı uv'yi kesinleştirdi.
+- **Karar:** Yerel geliştirme ve Colab, `pyproject.toml` + tek `uv.lock` kullanır. Ayrı, elle yönetilen `requirements.txt` veya ikinci lock yoktur. Bootstrap uv sürümü manifestte kayıtlıdır.
+- **Gerekçe / etki:** İki ortam aynı bağımlılık çözümünü kullanır. Colab'a özgü hazırlık adımları olabilir; ortam uyumsuzluğu başka yöneticiyi sessizce devreye sokma gerekçesi değildir. Python/ileride GPU paketlerinin uygunluğu gerçek kontrollerle doğrulanır.
+- **İlgili:** Plan 000 S3–S4; `pyproject.toml`, `uv.lock`.
+- **Onaylayan:** Araştırmacı, Plan 000 onayı madde 5.
+
+## D-003 — Git kapsamı ve giriş dosyaları
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı.
+- **Bağlam / seçenekler:** Yerel referans girdileriyle gelişen proje dokümantasyonunun saklanma düzeni.
+- **Karar:** AGENTS/CLAUDE, karar/iddia/borç kayıtları, execution plan'lar, protokoller, bilimsel rehber ve doğrulanmış literatür notları Git'e uygundur. Orijinal ders yönergesi DOCX'i, ham DR raporları ve indirilen makale PDF'leri ignore edilir; yerel dosyalar silinmez.
+- **Karar:** Workflow → `docs/AGENT_WORKFLOW.md`; Training Protocol → `docs/MODEL_TRAINING_PROTOCOL.md`. İçerik korunur. CLAUDE yalnız AGENTS'a yönlendirir.
+- **Gerekçe / etki:** Repo gelişen çalışma bilgisini taşır; yerel ham kaynakları yayımlamaz. Yeni checkout'ta yerel girdiler bulunmayabilir; kaynak haritası bunu açıklar. Plan başına güncel main'den dal ve araştırmacı onaylı merge politikası korunur; commit/push araştırmacıdadır.
+- **İlgili:** Plan 000 S1–S2; `.gitignore`.
+- **Onaylayan:** Araştırmacı, Plan 000 onayı maddeler 1–4.
+- **Kısmen superseded:** İlk commit/push yetkisi sınırlaması D-007 ile değişti; dosya paylaşım ve koruma kararları geçerlidir.
+
+## D-004 — Görev B'de Görev A modelinin kullanım koşulu
+
+- **Tarih / durum:** 8 Aralık 2026 / Açık araştırma kararı; altyapı için bloker değil.
+- **Bağlam:** Görev B'de A'da eğitilen modelin kullanılması gerekip gerekmediği öğretim üyesiyle netleşmedi.
+- **Seçenekler:** A'da eğitilen modelin B üreticisi olması; ayrı bir üreticinin kullanılabilmesi. Henüz seçim yapılmadı.
+- **Karar bekleyen konu:** Araştırmacı öğretim üyesinden kullanım koşulunu netleştirecek; B model seçimi ve uygulamasından önce kayıt güncellenecek.
+- **Gerekçe / etki:** Mevcut altyapı ilerler. B'nin bilimsel kanıtı her iki durumda da özgün abstract'lardır; A'nın üretilmiş özetleri kaynak kanıt yerine geçmez. A modelinin B'de kullanılması ile A özetlerinin B girdisi olması farklı kararlardır. Mevcut rehberlerdeki ayrı üretici önerileri bu gerekliliği kapatmış sayılmaz.
+- **İlgili:** Plan 000 §11; ileride Görev B planı.
+- **Karar sahibi:** Araştırmacı / öğretim üyesi.
+
+## D-005 — Ana deneyde validation optimizasyonu, early stopping ve üç training seed
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı.
+- **Bağlam / seçenekler:** Öğretim üyesinin validation tabanlı hyperparameter optimization, early stopping ve randomness kontrolüne verdiği önem doğrultusunda bunlar ana deney kapsamına alındı; opsiyonel genişletme değildir.
+- **Karar:** Başlangıç tasarımı 5 dış grup fold'u × 3 training seed: **23, 42, 7**. G1/G2/R1'in her biri aynı fold'larda bu üç seed ile orijinal checkpoint'ten eğitilir. Validation tabanlı hiperparametre optimizasyonu ve early stopping zorunludur. Optuna veya ayrı bir HPO aracı zorunlu değildir.
+- **Açık uygulama ayrıntıları:** Kesin arama alanları, optimizasyon yöntemi, deneme/eğitim bütçesi, early-stopping metriği/patience/değerlendirme sıklığı ve seed'ler arasında seçim ayarlarının paylaşımı pilot ve ölçülen Colab maliyeti sonrasında, ana deneylerden önce belirlenir. Bunların henüz seçilmemiş olması ana kapsamı opsiyonel yapmaz.
+- **Gerekçe / etki:** Split seed ile training seed ayrılır; dış ve iç split'ler training seed boyunca sabit kalır. Fit yalnız ilgili train'de; HPO, early stopping, checkpoint ve decoding seçimi yalnız ilgili validation'da yapılır. Bütün fold/seed seçimleri tamamlanmadan test skorları incelenmez. En iyi test seed'i seçilmez; seed etkisi fold etkisinden ayrı raporlanır. Kontrol edilemeyen nondeterminism kaydedilir.
+- **İş yükü:** G1/G2/R1 için 3 sistem × 5 fold × 3 seed = **45 ana eğitim koşusu**; HPO aday eğitimleri, pilotlar, baseline/inference ve tekrar başlatmalar ayrıca bütçelenir. Adaptasyonsuz sistemler için sahte training-seed tekrarları sayılmaz.
+- **İlgili:** Ultimate Guide §4.3; Training Protocol §2–6/9/11; Plan 000. Bu karar Plan 000'da HPO veya eğitim yürütme izni vermez.
+- **Onaylayan:** Araştırmacı, bu oturumdaki açık talimat.
+
+## D-006 — Korpus alt sınırı, tercih edilen hedef ve fizibilite kapısı
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı; nihai veri seti büyüklüğü açık.
+- **Bağlam / seçenekler:** D-001'deki 200 uygun makale zorunlu alt sınırdır. Hastalık fizibilitesinde **200, 250, 300 ve zorlama olmadan 500** uygun A çiftine ulaşma potansiyeli incelenecek; ham PubMed hit sayısı yeterli kabul edilmeyecek.
+- **Karar:** Tercih edilen hedef **250–300**; yeterli kalitede veri varsa araştırmacının tercihi **300**. 300 veya 500 zorunlu kota değildir. Sayıyı artırmak için düşük kaliteli, konu dışı veya lisans/işlenebilirlik koşullarını karşılamayan makale dahil edilmez. B için en az 200 geçerli özgün abstract koşulu korunur.
+- **Seçim kapısı:** Plan 001 hastalık adaylarının uygunluk/lisans/erişim potansiyelini karşılaştırır; büyüklük önerisi geçicidir. Nihai N, veri kalitesi ve QC, lisans uygunluğu, temsil pilotu ve 5-fold × 3-seed düzeninin ölçülen Colab eğitim maliyeti birlikte değerlendirilerek ana deneylerden önce araştırmacı tarafından belirlenir; test skorlarıyla seçilmez.
+- **Pilot:** Ana korpustan PMID, yakın kopya ve çalışma ailesi düzeyinde bağımsız **10 pilot makale** hedefi korunur; bu 10 kayıt ana N'ye eklenerek alt sınır sağlanmış sayılmaz.
+- **Gerekçe / etki:** Daha büyük uygun korpusun eğitim/validation kapasitesiyle maliyet dengesi fizibilitede incelenir; daha yüksek sayının otomatik kalite veya performans artışı sağladığı iddia edilmez. Yalnız 200–249 uygun kayıt mümkünse gerekçeli seçenek olarak raporlanır; kalite ölçütleri gevşetilmez.
+- **İlgili:** D-001 ve D-005; sonraki Plan 001 / Guide P0–P3. Plan 001 henüz başlatılmadı; Plan 000'da veri toplama yapılmaz.
+- **Karar sahibi / onaylayan:** Nihai N için araştırmacı; çerçeve bu oturumdaki açık talimatla onaylı.
+
+## D-007 — Rutin Git yetkisi, dal yönetimi ve yazarlık
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı; önceki araştırmacıya bırakılan rutin commit/push politikasının yerine geçer.
+- **Bağlam / seçenekler:** Araştırmacı rutin Git operasyonlarını agent'a devretti; GitHub Desktop takip, inceleme ve manuel müdahale arayüzü olarak kalıyor.
+- **Karar:** Ayrıntılı kuralların tek sahibi [AGENT_WORKFLOW §7](AGENT_WORKFLOW.md#git-and-branch-policy) ve aynı dosyadaki Git authorship and collaborator policy bölümüdür. AGENTS kısa zorunlu hatırlatmaları taşır; CLAUDE bunları AGENTS üzerinden devralır. Rutin plan dalı işlemleri için ayrı onay gerekmez; main'e merge açık araştırmacı onayına bağlıdır.
+- **Gerekçe / etki:** Kontrol noktaları incelenmiş seçili dosyalarla, mevcut araştırmacı kimliği korunarak yayımlanabilir. Önceki commit/push için ek onay veya araştırmacının bizzat yayımlaması koşulları geçersizdir; paylaşım, veri koruma ve merge onayı sınırları korunur. Tam politika başka dosyalarda çoğaltılmaz; repository belgeleri kalıcı ve yetkili kaynaktır.
+- **İlgili:** Plan 000; AGENTS.md; CLAUDE.md; önceki D-003'ün yalnız Git yetkisi kısmı.
+- **Onaylayan:** Araştırmacı, bu oturumdaki açık uygulama talimatı. Bu onay main'e merge onayı değildir.

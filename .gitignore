@@ -1,0 +1,39 @@
+# Local environments, caches and temporary work
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+scratch/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Original course brief and raw research inputs: preserve locally
+/docs/NLP_Donem_Projesi_Biyomedikal_Metin_Ozetleme*.docx
+/docs/literature/current/
+/docs/literature/legacy/
+
+# Downloaded papers are local inputs, including openly licensed PDFs
+*.[pP][dD][fF]
+
+# Local data/artifact copies; canonical large artifacts belong in Drive
+/data/
+/splits/
+/outputs/
+/runs/
+/models/
+/checkpoints/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# Keep docs, verified literature notes, configs, manifests and uv.lock eligible
