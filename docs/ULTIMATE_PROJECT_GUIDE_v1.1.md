@@ -39,6 +39,16 @@ Eski PLABA, BioLaySumm, SciTLDR ve MixSub ana eğitim seti değildir. MS² Göre
 - JATS body ve iç içe sec yapısını koru; abstract, author summary, highlights, keywords, referans listesi ve hedef tekrarlarını girdi dışı tut. Introduction/Methods/Results/Discussion/Conclusion ve eşleşmeyen bölümler için deterministik harita oluştur. Tablo başlığı, satır/sütun başlıkları, hücre, birim, dipnot ve caption bağlantısını sakla. Figürden okunamayan kanıtı işaretle; sayı uydurma. Ham kaynak ve temiz gövdeyi ayrı tut.
 - QC: benzersiz PMID, eşleşen PMCID, boş gövde/hedef, lisans, hedef sızıntısı, bölüm dağılımı, token uzunluğu yüzdelikleri, tablo kaybı, yakın kopya grupları. 200 uygun çift yoksa ana deney başlamaz. OA seçilim yanlılığı raporlanır.
 
+### 3.1 NCBI API erişimi ve toplama güvenliği
+
+Bu bölüm NCBI erişim politikasının tek sahibidir (D-010). Resmi [E-utilities kullanım kuralları](https://eutilities.github.io/site/API_Key/usageandkey/) ve [PMC geliştirici kuralları](https://pmc.ncbi.nlm.nih.gov/tools/developers/) 8 Aralık 2026'da kontrol edildi; yeni büyük toplama öncesinde tekrar doğrulanır. NCBI anahtarsız IP başına en fazla 3 istek/saniye, anahtarla varsayılan 10 istek/saniye bildirir; proje toplam **2 istek/saniye** sınırını anahtarla da artırmaz. Büyük işler için önerilen hafta sonu veya hafta içi 21:00–05:00 ABD Eastern penceresi sonraki toplama bütçesinde değerlendirilir; Plan 001 kontrollü metadata fizibilitesidir.
+
+- Bütün proje istemcileri aynı ortak hız bütçesi ve durdurma kaydını kullanır. `src/ncbi_policy.py` aynı checkout'taki thread/süreçleri OS dosya kilidiyle eşgüdümler; ayrı runtime/checkout/IP kullanan bağımsız işler eşzamanlı başlatılmaz. Başka uygulamaların veya paylaşımlı IP kullanıcılarının trafiği bu yerel kodla kontrol edilmiş sayılmaz.
+- Önce küçük ESearch + tek kayıt EFetch/parse smoke testi; ardından yalnız onaylı planın kayıt/batch sınırları. Cache, batch, sorgu/UTC zaman/hash/PMID provenance'ı kullanılır; gereksiz tekrar indirme yapılmaz. S2'de yalnız PubMed metadata EFetch'ine ve izinli PubMed/PMC indeks sorgularına izin verilir; tam metin indirilmez.
+- 429 ve 5xx için en fazla üç tekrar, exponential backoff ve Retry-After uygulanır. İkinci 429 veya erişim reddinde (401/403 için ilk yanıtta) tüm proje istemcileri durur; araştırmacıya bildirilir. HTTP 200 içinde rate-limit/engelleme hata bildirimi de durdurulur. Durdurma kaydı otomatik silinmez; sebep incelenmeden yeniden denenmez. Kısmi/belirsiz veri sıfıra çevrilmez.
+- IP değiştirme, proxy, kimlik döndürme veya limit aşma yöntemi kullanılmaz. HTTP istemcisi ortam proxy'lerini devralmaz. Erişim engelinde NCBI'nin resmi destek/kayıt süreci izlenir; agent araştırmacının talimatı olmadan NCBI'ye e-posta göndermez.
+- Tool ve geçerli araştırmacı/geliştirici iletişim adresi istek gövdesinde iletilir; API anahtarı isteğe bağlıdır. Adres yalnız yerel izinli ayar/ortamda tutulur; Git, log, sonuç veya rapora yazılmaz. Paylaşılabilir provenance iletişim/anahtar alanlarını reddeder, hata URL/body'si basılmaz; yanıt iletişim bilgisini yansıtırsa cache öncesi redakte edilir. Payload hash'i saklanan redakte edilmiş baytlara aittir. E-posta API anahtarı veya parola değildir; bildirilmesi NCBI tool kaydının tamamlandığı anlamına gelmez.
+
 ## 4. Görev A — model ve temsil
 
 ### 4.1 Pilot

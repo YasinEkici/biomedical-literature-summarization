@@ -25,6 +25,8 @@
 - Kullanıcı dosyalarını koru; izlenmeyen veya ignore edilen dosyaları silme.
 - Bağımlılıklar yerelde ve Colab'da uv + pyproject.toml + tek uv.lock ile yönetilir.
 - Elle yönetilen requirements dosyası veya ikinci bağımlılık kilidi oluşturma.
+- NCBI erişiminde ortak hız/durdurma bütçesi ve smoke/cache kuralları zorunlu;
+  kalıcı politika Ultimate Guide §3.1 (D-010). İletişim adresini hiçbir çıktıda gösterme.
 - Plan 001 yalnız sınırlı API/metadata sorgusu ve küçük makale örneklemi incelemesine izin verir.
 - Nihai hastalık seçimi araştırmacınındır; geniş ölçekli veri toplama, model indirme/eğitim ve deney yok.
 - Alan bilgisi/insan değerlendirmesi hastalık seçiminde ikincildir; değerlendirme kapsamı D-009'dadır.

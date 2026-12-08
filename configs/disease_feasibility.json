@@ -232,7 +232,7 @@
       "Editorial",
       "Comment",
       "Published Erratum",
-      "Retraction of Publication",
+      "Retraction Notice",
       "Retracted Publication",
       "Clinical Trial Protocol",
       "Preprint"
@@ -252,6 +252,11 @@
       "languages"
     ],
     "license_evidence": "PMC search index only; article license URI and full text not verified",
-    "unknown_counts": null
+    "unknown_counts": null,
+    "hypothetical_qc_loss_rates": [
+      0.1,
+      0.2,
+      0.3
+    ]
   }
 }

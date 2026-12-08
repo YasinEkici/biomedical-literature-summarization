@@ -93,3 +93,12 @@
 - **Gerekçe / etki:** Ders gerekliliklerini korurken insan değerlendirmesi organizasyonunun hastalık seçimini yönlendirmesini ve gereksiz kapsam genişlemesini önler. D-005'in kontrollü deney ve randomness gereklilikleri değişmez.
 - **İlgili:** [Plan 001](exec-plans/active/001-disease-selection-feasibility.md); Ultimate Guide §5/9; Model Training Protocol §9/11.
 - **Onaylayan:** Araştırmacının Plan 001 ek kapsam düzeltmesi ve açık uygulama onayı.
+
+## D-010 — NCBI erişim güvenliği ve özel iletişim bilgisi
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı.
+- **Bağlam:** Araştırmacı NCBI iletişim adresini özel kullanım için sağladı; erişim, rate limit ve gizlilik kontrollerinin kalıcı/kodla uygulanmasını istedi.
+- **Karar:** Kanonik toplama erişim politikası Ultimate Guide §3.1'dir; ortak süreçler arası bütçe, sınırlı retry/cache/smoke, erişim uyarısında durma ve proxy/IP değişimi yasağı burada tanımlıdır. İletişim adresi karar kaydına veya diğer paylaşılan artifact'lere eklenmez.
+- **Gerekçe / etki:** S2 yetkili kapsamda devam eder; gerçek API başarısı ayrı kanıtlanır. Yerel hız koordinasyonu dış uygulama/paylaşımlı IP trafiğini kontrol etmez; kusursuz erişim garantisi verilmez. Durdurulan erişim sessizce tekrar başlatılmaz.
+- **İlgili:** Plan 001 S2; `src/ncbi_policy.py`, `src/feasibility.py`; D-003/D-007.
+- **Onaylayan:** Araştırmacının özel iletişim adresi ve kalıcı API kuralları talimatı.

@@ -52,6 +52,8 @@ Pilot temsil kararı, zero-shot ROUGE'a tek başına dayanmaz. Ana bilgi kapsam�
 
 ## 4. Veri ve split sözleşmesi
 
+Veri erişiminde kalıcı [NCBI toplama güvenliği politikası](ULTIMATE_PROJECT_GUIDE_v1.1.md) §3.1 / D-010 uygulanır; ortak hız/durdurma bütçesi, küçük smoke, cache/batch ve özel iletişim bilgisi kuralları burada yeniden çoğaltılmaz.
+
 Pipeline:
 
 1. Ham PMID–PMCID/DOI, lisans, yayın türü, study_group_id ve sorgu manifestini doğrula.
