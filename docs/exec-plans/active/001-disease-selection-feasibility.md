@@ -1,6 +1,6 @@
 # Plan 001 — Disease Selection and Data Feasibility
 
-**Durum / tarih:** Onaylı; S0 tamamlandı, S1–S5 başlamadı / 8 Aralık 2026.
+**Durum / tarih:** Onaylı; S0 ve S1 tamamlandı, S2–S5 başlamadı / 8 Aralık 2026.
 
 **Araştırmacı onayı:** Araştırmacı genel tasarımı; alan çeşitliliği, dışlama rezervi, çeşitliliği koruyan örnekleme, belirsizlik ayrımı ve ikincil insan değerlendirmesi düzeltmeleriyle onayladı. Aktif planı kaydetme, güncel main'den dal açma ve S0 uygulaması açıkça yetkilendirildi. S0 sonunda sonuç ve S1'e geçiş önerisi raporlanacak; bu checkpoint S1'i yürütmez.
 
@@ -58,7 +58,7 @@ Sayım zinciri: PubMed toplamı → İngilizce/abstract/tür adayları → PMID�
 
 ### Aday ve örneklem çeşitliliği
 
-Sekiz aday mümkün olduğunca farklı biyomedikal araştırma alanlarını temsil eder; tek hastalık ailesine yoğunlaşma gerekçesiz kabul edilmez. Çeşitlilik için konu dışı veya makul veri potansiyeli olmayan aday eklenmez. Alanlar ve seçim gerekçeleri S1 çıktısıdır; S0'da hastalık listesi üretilmez.
+Sekiz aday farklı biyomedikal araştırma alanlarını temsil eder; alanlar ve seçim gerekçeleri aşağıdaki S1 kaydındadır. Çeşitlilik için konu dışı aday eklenmez.
 
 Metadata incelemesi config limitine tabidir; havuz limiti aşarsa yıllara dağıtılmış deterministik örnekleme yapılır. Örnekleme seed'i yalnız fizibilite içindir; training veya split seed değildir. S3'te güçlü üç adayın metadata havuzundan yıl/araştırma türü/makale yapısını mümkün olduğunca koruyan çeşitlilik örneklemi seçilir. Tablo, farklı abstract/section yapısı ve uzunluk çeşitliliği gözetilir; kolay XML koşuluyla seçim yapılmaz. Kullanılan çerçeve, kategoriler, seçim sırası, seed ve varsa ikameler manifestte kaydedilir. Bilinmeyen yapı ayrı kategori olarak korunur; başarısız erişim/parse görünür kalır ve sessiz ikame yapılmaz. Tam metin inceleme limiti, başarısız denemeler dahil benzersiz makale sayısına uygulanır; limit dolduğunda eksiklik raporlanır.
 
@@ -148,12 +148,35 @@ D-009 uyarınca biyomedikal alan bilgisi ve insan değerlendirmesinin uygulanabi
 - Config SHA-256: `2dcfe774d1ba543e578aea55064dec63c9978fc2b78bfeedad92ecbdb8566526`. `git -c core.excludesFile= diff --check` → geçti. Stage edilen yeni dosyalar dahil son içerik/paylaşım incelemesi commit öncesi ayrıca yapılır; rutin commit/push sonucu Git geçmişi/remote referansları ve teslim raporunda doğrulanır.
 - `git diff --cached --name-status` → yalnız onaylanan **8 dosya** (6 belge güncellemesi + aktif plan ve config); `git diff --cached --check` → geçti. Stage edilen plan ve belge/config diff'leri okundu; ham veri/kısıtlı dosya/credential veya plan dışı değişiklik yok. Son kanıt satırları eklendikten sonra plan tekrar stage edilip commit öncesi son kontrol yapılır.
 - Yeni test veya denetim framework'ü eklenmedi. Runtime kodu, bağımlılık veya notebook değişmediği için bootstrap regresyon/GPU testleri tekrar çalıştırılmadı; bu kabul belge/config kontrolüdür, bilimsel başarı kanıtı değildir.
-- Hastalık adayı/API sorgusu, bilimsel veri indirme, model/optimizasyon/eğitim veya GPU koşusu yapılmadı. Registry boş kalır; bilimsel iddia eklenmedi.
+- S0 sırasında hastalık adayı/API sorgusu, bilimsel veri indirme, model/optimizasyon/eğitim veya GPU koşusu yapılmadı. Registry boş kaldı; bilimsel iddia eklenmedi.
+
+### S1 — Tamamlandı / 8 Aralık 2026
+
+Araştırmacı 491b9d7 üzerinden S1'i onayladı. Sekiz aday farklı alanları kapsar; Parkinson ve multipl skleroz nöroloji içinde farklı nörodejeneratif/nöroimmün alanları temsil eder. A/B avantaj ve riskleri **ön hipotezdir**, uygun makale sayısı veya gözlenmiş korpus özelliği değildir.
+
+| Aday | Alan | Resmi MeSH | Kapsam / yakın hastalık sınırı | Seçilme gerekçesi, A/B potansiyeli ve risk |
+|---|---|---|---|---|
+| Tip 2 diyabet | Endokrinoloji | [Diabetes Mellitus, Type 2](https://meshb.nlm.nih.gov/record/ui?ui=D003924) | Tip 2; tip 1, gebelik ve monogenik diyabet ayrı. | A: metabolik araştırma çeşitliliği olabilir; komorbidite gürültüsü. B: mekanizma ve tedavi temaları olabilir; geniş kapsam riski. |
+| Romatoid artrit | Romatoloji | [Arthritis, Rheumatoid](https://meshb.nlm.nih.gov/record/ui?ui=D001172) | Romatoid artrit; juvenil, osteoartrit ve psöriyatik artrit ayrı. | A: inflamasyon ve tedavi tasarımları olabilir; komorbidite riski. B: otoimmünite ve tedavi temaları olabilir; alt gruplar heterojen olabilir. |
+| Parkinson hastalığı | Nörodejenerasyon | [Parkinson Disease](https://meshb.nlm.nih.gov/record/ui?ui=D010300) | Primer Parkinson; sekonder parkinsonizm ve Lewy cisimcikli demans ayrı. | A: görüntüleme ve deneysel çalışmalar olabilir; modeller heterojen olabilir. B: mekanizma ve biyobelirteç temaları olabilir; nedensellik riski. |
+| Endometriozis | Jinekoloji | [Endometriosis](https://meshb.nlm.nih.gov/record/ui?ui=D004715) | Endometriozis/endometrioma; endometriyal kanser ve yalnız adenomyozis ayrı. | A: cerrahi ve moleküler yöntemler olabilir; seçilim yanlılığı riski. B: tanı ve tedavi temaları olabilir; fenotipler karışabilir. |
+| Astım | Solunum | [Asthma](https://meshb.nlm.nih.gov/record/ui?ui=D001249) | Bronşiyal astım; kardiyak astım ve yalnız KOAH ayrı. | A: fenotip çeşitliliği olabilir; komorbidite riski. B: inflamasyon ve tedavi temaları olabilir; fenotipler ayrılmalı. |
+| Crohn hastalığı | Gastroenteroloji | [Crohn Disease](https://meshb.nlm.nih.gov/record/ui?ui=D003424) | Crohn; yalnız ülseratif kolit veya belirsiz IBD ayrı. | A: endoskopi ve klinik çalışmalar olabilir; karma IBD kohortları riski. B: immün mekanizma ve tedavi temaları olabilir; alt gruplar ayrılmalı. |
+| Psöriyazis | Dermatoloji | [Psoriasis](https://meshb.nlm.nih.gov/record/ui?ui=D011565) | Deri psöriyazisi; yalnız psöriyatik artrit ve egzama ayrı. | A: biyopsi ve tedavi çalışmaları olabilir; alt tip heterojenliği. B: inflamasyon ve tedavi temaları olabilir; yalnız eklem araştırmaları ayrılmalı. |
+| Multipl skleroz | Nöroimmünoloji | [Multiple Sclerosis](https://meshb.nlm.nih.gov/record/ui?ui=D009103) | Multipl skleroz alt tipleri dahil; nöromiyelitis optika ve diğerleri ayrı. | A: görüntüleme ve kohortlar olabilir; alt tip heterojenliği. B: immün mekanizma ve tedavi temaları olabilir; alt tipler ayrılmalı. |
+
+MeSH descriptor ve seçilen eş anlamlılar resmi NLM kayıtlarının scope note ve entry term alanlarından kontrol edildi; eş anlamlıların tamamı sorguya alınmadı. Çok anlamlı kısaltmalar (MS, RA, PD), geniş IBD ve tarihsel/özgül olmayan adlar gürültü riskinden ötürü eklenmedi. NLM kayıtları bazı sayfalarda 2027 descriptor sürümü, bazılarında 2026 göstermektedir; görüntülenen sürüm S1 kontrolüdür, S2 sorgu çalıştırmasındaki geçerli indeks/çeviri ayrıca kaydedilir. MeSH patlaması, indeksleme eksikliği, ifade çevirisi ve karma hastalık kayıtları S2/S3'te doğrulanmalıdır. MeSH aday tanımı tek başına klinik uygunluk doğrulaması değildir.
+
+Sorgu bileşenleri config'te tek kaynak olarak tutulur: her adayda MeSH OR eş anlamlı Title/Abstract; aynı yayın tarihi, İngilizce ve hasabstract koşulları. Yayın türü dışlama ve özgün araştırma kontrolleri S2'de ortak uygulanır; sorguların canlı çalışması/çevirisi henüz doğrulanmadı. Endometrioma gibi MeSH entry term'ler spesifik alt tip olarak kapsama alınır. Yakın hastalık sınırları otomatik NOT filtresi değildir; ortak çalışmaların hatalı silinmesini önlemek için eligibility aşamasında kontrol edilir.
+
+S1 çıktıları config ve aday CSV'sidir. Resmi MeSH web kayıtları bu plan/config'te bağlantılıdır; kullanılan bağımsız araştırma yayını olmadığı için bilimsel yayın registry'sine sahte paper kaydı eklenmedi. Hiçbir PubMed/PMC sayım sorgusu, makale indirme veya nihai hastalık seçimi yapılmadı.
+
+Doğrulama: `python -X utf8 -` ile JSON/CSV ayrıştırma, sekiz benzersiz MeSH kimliği, sekiz alan, config/CSV aday kimliği ve her sorguda bir MeSH ile bütün Title/Abstract alanlarının bulunması kontrolü **PASS**. `git diff --check` **PASS**. Resmi descriptor kayıtları insan gözüyle incelendi; PubMed sorgu çevirisinin ve sonuçlarının doğrulanması S2'ye aittir. Kod/model değişmediği için eğitim veya bootstrap testi çalıştırılmadı.
 
 ## Kapanış
 
 **S0 sonucu:** Kabul kriterleri sağlandı; aktif plan/config ve D-008/D-009 kaydedildi, mevcut giriş/rehber/protokol ifadeleri uyumlandı. CLAUDE, Workflow, arşiv, bootstrap, bağımlılık dosyaları, iddia/borç/literatür kayıtları ve kullanıcı girdileri korundu. S0 için açık bloker yok; D-004, D-006 ve TD-001 kendi sonraki aşamalarında açık kalır.
 
-**Geçiş önerisi:** S1'e geçilerek farklı araştırma alanlarından sekiz aday ve resmi MeSH/sorgu gerekçeleri hazırlanabilir. Bu checkpoint'te S1 yürütülmedi; henüz hastalık adayı veya nihai seçim yok.
+**Geçiş önerisi:** S2'de ortak sorguların resmi API üzerinde çevirisi ve sayımları doğrulanarak PMC/lisans fizibilitesi incelenebilir. S2 başlatılmadı; nihai hastalık seçimi yapılmadı.
 
-Plan açık; S1–S5 başlamadı. Planın kapanışı S5 ve araştırmacı onayı gerektirir; bu S0 teslimi main merge yetkisi değildir. Commit/push öncesi seçili stage incelemesi yapılır; main güncellenmez.
+Plan açık; S2–S5 başlamadı. Planın kapanışı S5 ve araştırmacı onayı gerektirir; S1 onayı main merge yetkisi değildir. Commit/push öncesi seçili stage incelemesi yapılır; main güncellenmez.

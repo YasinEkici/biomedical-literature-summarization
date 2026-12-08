@@ -71,5 +71,130 @@
     "raw_cache_directory": "data/raw/plan001",
     "html_scraping": false,
     "failure_count_value": null
-  }
+  },
+  "candidate_query_template": "({disease_query}) AND (\"2023/01/01\"[Date - Publication] : \"2026/11/08\"[Date - Publication]) AND english[Language] AND hasabstract",
+  "candidates": [
+    {
+      "id": "type2_diabetes",
+      "name_tr": "Tip 2 diyabet",
+      "domain": "Endokrinoloji",
+      "mesh_heading": "Diabetes Mellitus, Type 2",
+      "mesh_id": "D003924",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D003924",
+      "title_abstract_terms": [
+        "type 2 diabetes",
+        "type 2 diabetes mellitus",
+        "type ii diabetes"
+      ],
+      "disease_query": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[Title/Abstract] OR \"type 2 diabetes mellitus\"[Title/Abstract] OR \"type ii diabetes\"[Title/Abstract])",
+      "scope_tr": "Tip 2; tip 1, gebelik ve monogenik diyabet ayrı.",
+      "hypothesis_tr": "A: metabolik araştırma çeşitliliği olabilir; komorbidite gürültüsü. B: mekanizma ve tedavi temaları olabilir; geniş kapsam riski."
+    },
+    {
+      "id": "rheumatoid_arthritis",
+      "name_tr": "Romatoid artrit",
+      "domain": "Romatoloji",
+      "mesh_heading": "Arthritis, Rheumatoid",
+      "mesh_id": "D001172",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D001172",
+      "title_abstract_terms": [
+        "rheumatoid arthritis"
+      ],
+      "disease_query": "(\"Arthritis, Rheumatoid\"[MeSH Terms] OR \"rheumatoid arthritis\"[Title/Abstract])",
+      "scope_tr": "Romatoid artrit; juvenil, osteoartrit ve psöriyatik artrit ayrı.",
+      "hypothesis_tr": "A: inflamasyon ve tedavi tasarımları olabilir; komorbidite riski. B: otoimmünite ve tedavi temaları olabilir; alt gruplar heterojen olabilir."
+    },
+    {
+      "id": "parkinson_disease",
+      "name_tr": "Parkinson hastalığı",
+      "domain": "Nörodejenerasyon",
+      "mesh_heading": "Parkinson Disease",
+      "mesh_id": "D010300",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D010300",
+      "title_abstract_terms": [
+        "Parkinson disease",
+        "Parkinson's disease",
+        "idiopathic Parkinson disease"
+      ],
+      "disease_query": "(\"Parkinson Disease\"[MeSH Terms] OR \"Parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract])",
+      "scope_tr": "Primer Parkinson; sekonder parkinsonizm ve Lewy cisimcikli demans ayrı.",
+      "hypothesis_tr": "A: görüntüleme ve deneysel çalışmalar olabilir; modeller heterojen olabilir. B: mekanizma ve biyobelirteç temaları olabilir; nedensellik riski."
+    },
+    {
+      "id": "endometriosis",
+      "name_tr": "Endometriozis",
+      "domain": "Jinekoloji",
+      "mesh_heading": "Endometriosis",
+      "mesh_id": "D004715",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D004715",
+      "title_abstract_terms": [
+        "endometriosis",
+        "endometrioma"
+      ],
+      "disease_query": "(\"Endometriosis\"[MeSH Terms] OR \"endometriosis\"[Title/Abstract] OR \"endometrioma\"[Title/Abstract])",
+      "scope_tr": "Endometriozis/endometrioma; endometriyal kanser ve yalnız adenomyozis ayrı.",
+      "hypothesis_tr": "A: cerrahi ve moleküler yöntemler olabilir; seçilim yanlılığı riski. B: tanı ve tedavi temaları olabilir; fenotipler karışabilir."
+    },
+    {
+      "id": "asthma",
+      "name_tr": "Astım",
+      "domain": "Solunum",
+      "mesh_heading": "Asthma",
+      "mesh_id": "D001249",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D001249",
+      "title_abstract_terms": [
+        "asthma",
+        "bronchial asthma"
+      ],
+      "disease_query": "(\"Asthma\"[MeSH Terms] OR \"asthma\"[Title/Abstract] OR \"bronchial asthma\"[Title/Abstract])",
+      "scope_tr": "Bronşiyal astım; kardiyak astım ve yalnız KOAH ayrı.",
+      "hypothesis_tr": "A: fenotip çeşitliliği olabilir; komorbidite riski. B: inflamasyon ve tedavi temaları olabilir; fenotipler ayrılmalı."
+    },
+    {
+      "id": "crohn_disease",
+      "name_tr": "Crohn hastalığı",
+      "domain": "Gastroenteroloji",
+      "mesh_heading": "Crohn Disease",
+      "mesh_id": "D003424",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D003424",
+      "title_abstract_terms": [
+        "Crohn disease",
+        "Crohn's disease",
+        "Crohn's enteritis"
+      ],
+      "disease_query": "(\"Crohn Disease\"[MeSH Terms] OR \"Crohn disease\"[Title/Abstract] OR \"Crohn's disease\"[Title/Abstract] OR \"Crohn's enteritis\"[Title/Abstract])",
+      "scope_tr": "Crohn; yalnız ülseratif kolit veya belirsiz IBD ayrı.",
+      "hypothesis_tr": "A: endoskopi ve klinik çalışmalar olabilir; karma IBD kohortları riski. B: immün mekanizma ve tedavi temaları olabilir; alt gruplar ayrılmalı."
+    },
+    {
+      "id": "psoriasis",
+      "name_tr": "Psöriyazis",
+      "domain": "Dermatoloji",
+      "mesh_heading": "Psoriasis",
+      "mesh_id": "D011565",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D011565",
+      "title_abstract_terms": [
+        "psoriasis",
+        "pustular psoriasis"
+      ],
+      "disease_query": "(\"Psoriasis\"[MeSH Terms] OR \"psoriasis\"[Title/Abstract] OR \"pustular psoriasis\"[Title/Abstract])",
+      "scope_tr": "Deri psöriyazisi; yalnız psöriyatik artrit ve egzama ayrı.",
+      "hypothesis_tr": "A: biyopsi ve tedavi çalışmaları olabilir; alt tip heterojenliği. B: inflamasyon ve tedavi temaları olabilir; yalnız eklem araştırmaları ayrılmalı."
+    },
+    {
+      "id": "multiple_sclerosis",
+      "name_tr": "Multipl skleroz",
+      "domain": "Nöroimmünoloji",
+      "mesh_heading": "Multiple Sclerosis",
+      "mesh_id": "D009103",
+      "mesh_url": "https://meshb.nlm.nih.gov/record/ui?ui=D009103",
+      "title_abstract_terms": [
+        "multiple sclerosis",
+        "disseminated sclerosis"
+      ],
+      "disease_query": "(\"Multiple Sclerosis\"[MeSH Terms] OR \"multiple sclerosis\"[Title/Abstract] OR \"disseminated sclerosis\"[Title/Abstract])",
+      "scope_tr": "Multipl skleroz alt tipleri dahil; nöromiyelitis optika ve diğerleri ayrı.",
+      "hypothesis_tr": "A: görüntüleme ve kohortlar olabilir; alt tip heterojenliği. B: immün mekanizma ve tedavi temaları olabilir; alt tipler ayrılmalı."
+    }
+  ]
 }
