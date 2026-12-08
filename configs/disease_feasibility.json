@@ -13,13 +13,28 @@
     "require_original_research_results": true,
     "human_only": false,
     "exclude_content_types": [
-      "review", "editorial", "commentary", "correction",
-      "retraction_notice", "retracted_article", "protocol", "preprint"
+      "review",
+      "editorial",
+      "commentary",
+      "correction",
+      "retraction_notice",
+      "retracted_article",
+      "protocol",
+      "preprint"
     ],
     "unresolved_publication_type": "manual_review_required",
-    "task_a_requirements": ["pmid_pmcid_match", "pmc_oa_membership", "article_license_checked", "processable_jats_body", "matching_author_abstract"],
+    "task_a_requirements": [
+      "pmid_pmcid_match",
+      "pmc_oa_membership",
+      "article_license_checked",
+      "processable_jats_body",
+      "matching_author_abstract"
+    ],
     "license": {
-      "core_families": ["CC0", "CC BY"],
+      "core_families": [
+        "CC0",
+        "CC BY"
+      ],
       "family_match": "exact_not_prefix",
       "other_families": "conditional_separate_researcher_approval_required",
       "missing_or_ambiguous": "unknown_not_eligible",
@@ -29,8 +44,17 @@
   "corpus_scenarios": {
     "task_a_minimum": 200,
     "task_b_original_abstract_minimum": 200,
-    "preferred_main_range": [250, 300],
-    "feasibility_main_sizes": [200, 250, 300, 400, 500],
+    "preferred_main_range": [
+      250,
+      300
+    ],
+    "feasibility_main_sizes": [
+      200,
+      250,
+      300,
+      400,
+      500
+    ],
     "independent_pilot_target": 10,
     "final_main_size_fixed": false,
     "reserve": {
@@ -59,7 +83,10 @@
   },
   "comparison": {
     "arbitrary_total_score": false,
-    "finalist_target_range": [2, 3],
+    "finalist_target_range": [
+      2,
+      3
+    ],
     "human_evaluation_feasibility": "secondary_not_primary_exclusion_gate"
   },
   "api": {
@@ -196,5 +223,35 @@
       "scope_tr": "Multipl skleroz alt tipleri dahil; nöromiyelitis optika ve diğerleri ayrı.",
       "hypothesis_tr": "A: görüntüleme ve kohortlar olabilir; alt tip heterojenliği. B: immün mekanizma ve tedavi temaları olabilir; alt tipler ayrılmalı."
     }
-  ]
+  ],
+  "s2": {
+    "publication_type_exclusions": [
+      "Review",
+      "Systematic Review",
+      "Meta-Analysis",
+      "Editorial",
+      "Comment",
+      "Published Erratum",
+      "Retraction of Publication",
+      "Retracted Publication",
+      "Clinical Trial Protocol",
+      "Preprint"
+    ],
+    "metadata_fields": [
+      "pmid",
+      "title",
+      "abstract",
+      "authors",
+      "journal",
+      "dates",
+      "doi",
+      "publication_types",
+      "source_url",
+      "pmcid",
+      "mesh",
+      "languages"
+    ],
+    "license_evidence": "PMC search index only; article license URI and full text not verified",
+    "unknown_counts": null
+  }
 }

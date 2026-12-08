@@ -1,6 +1,6 @@
 # Plan 001 — Disease Selection and Data Feasibility
 
-**Durum / tarih:** Onaylı; S0 ve S1 tamamlandı, S2–S5 başlamadı / 8 Aralık 2026.
+**Durum / tarih:** Onaylı; S0/S1 tamamlandı, S2 sürüyor; S3–S5 başlamadı / 8 Aralık 2026.
 
 **Araştırmacı onayı:** Araştırmacı genel tasarımı; alan çeşitliliği, dışlama rezervi, çeşitliliği koruyan örnekleme, belirsizlik ayrımı ve ikincil insan değerlendirmesi düzeltmeleriyle onayladı. Aktif planı kaydetme, güncel main'den dal açma ve S0 uygulaması açıkça yetkilendirildi. S0 sonunda sonuç ve S1'e geçiş önerisi raporlanacak; bu checkpoint S1'i yürütmez.
 
@@ -100,6 +100,7 @@ D-009 uyarınca biyomedikal alan bilgisi ve insan değerlendirmesinin uygulanabi
 - **Dosyalar/çıktı:** İhtiyaç kadar `src/`, `scripts/`, `tests/`; üç sonuç artifact'i ve config aday sorguları. Ham cache Git dışındadır.
 - **Bağımlılık:** S1 sorguları.
 - **Kabul:** Sekiz adayın ortak sorgusu/UTC zamanı/çevirisi/uyarısı ve sayım kapsamı kayıtlı; PMID–PMCID/OA/lisans/XML ayrılmış; N senaryoları ve rezerv dayanağı görünür; eksik/kısmi sonuç unknown kalır; örneklem popülasyon sayısı değildir; API anahtarı zorunlu değil, secret/metin Git'te yok.
+- **Metadata kabulü (v4 §3.1/3.3/4/5/7/8):** PMID, başlık, etiketli abstract, bireysel/kurumsal yazarlar, dergi, yayın tarihi (MedlineDate dahil), DOI varsa, yayın türü ve kaynak URL'si ayrıştırılır. PMCID/MeSH/dil, sorgu ve EFetch hash/indirme zamanı korunur. Eksiklikler alan bazında ve paydalı raporlanır; DOI yokluğu zorunlu alan eksikliği değildir. Ham metinler Git dışındadır. PMC lisans arama indeksi üyeliği, makaleye özgü lisans URI doğrulaması ve tam metin uygunluğu ayrı kanıtlardır; son ikisi S2 metadata sonucu diye sunulmaz.
 - **Kontrol:** Çevrimdışı fixture testleri ve küçük gerçek API smoke ayrı raporlanır. Batch, cache, zaman aşımı, 429/5xx için sınırlı retry/backoff, Retry-After ve kısmi başarısızlık uygulanır; config hız sınırı kullanılır. NCBI_EMAIL ortamdan alınır, iletişim bilgileri/anahtarlar URL/log/artifact'e sızdırılmaz. ID Converter batch sınırı korunur; HTML scraping yok.
 
 ### S3 — Güçlü adaylarda yapısal ve bilimsel örneklem analizi
@@ -109,6 +110,7 @@ D-009 uyarınca biyomedikal alan bilgisi ve insan değerlendirmesinin uygulanabi
 - **Bağımlılık:** S2 ve görünür ön eleme gerekçesi.
 - **Kabul:** Aday başına 10 kayıt denetlenmiş veya limit/erişim nedeniyle eksik kalma açık; yöntem ve yıl/tür/yapı çeşitliliği kayıtlı; başarısızlar gizlenmemiş; her kaydın uygunluk/dışlama/belirsizliği var; yapı oranları paydalı, uzunluk dağılımı görünür; B temaları örnek PMID'li. İnsan değerlendirmesi zorluğu ikincil gözlem; gerçek süre yoksa tahmin diye etiketli. Geliştirme maruziyeti işaretli.
 - **Kontrol:** Ham kaynakla denetim satırı eşleştirmesi; kaynak/abstract ayrımı ve XML hash; örnekleme limitleri. Tokenizer/model indirilmez; sayısal bulgu varlığı bilimsel doğrulukla eşitlenmez.
+- **Bölüm koruma kabulü:** İç içe JATS body/sec sırası ve başlıkları korunabilir mi; Methods/Results/Discussion veya eşdeğerleri mevcut mu; front abstract, gövde içindeki author summary ve keywords/hedef tekrarları güvenli biçimde ayrılabiliyor mu kaynak XML üzerinden kontrol edilir. Başarısızlıklar kaydedilir; nihai veri şeması ve tam parser pipeline'ı Plan 002'de tamamlanır.
 
 ### S4 — Karşılaştırma, riskler ve öneriler
 
@@ -175,8 +177,18 @@ Doğrulama: `python -X utf8 -` ile JSON/CSV ayrıştırma, sekiz benzersiz MeSH 
 
 ## Kapanış
 
+### S2 hazırlık checkpoint'i — 8 Aralık 2026
+
+Araştırmacı S1'i kabul ederek S2'yi ve v4 metadata/izlenebilirlik eklerini onayladı; S3 öncesi karşılaştırma teslimi isteniyor. v4 §3.1/3.3/4/5/7/8 yeniden okundu. Rubrikte veri toplama/sorgu kalitesi 15, ön işleme/veri yönetimi 10 puan; zorunlu metadata ve kaynak/hedef ayrımı S2/S3 kabulüne işlendi. Kaynak girdiler değiştirilmedi; nihai veri şeması oluşturulmadı.
+
+`src/feasibility.py` standart kütüphane ile yeniden kullanılabilir EFetch ayrıştırma, önbellek/hash/zaman, sınırlı retry ve hata provenance'ı; ortak sayım katmanları; yıl tabakalı seed'li örnekleme (250/yıl üst sınırı), 10k ESearch sınırında aylık bölme ve eksik/tekrar denetimi; örneklenen PMCID'lerde OA/CC indeks katmanlarını destekler. İlk N sonuç örneklemesi yapılmaz. Araç `uv run --locked --offline python -m src.feasibility` ile çalıştırılır; NCBI_EMAIL yalnız yerel ortamda gereklidir, NCBI_API_KEY isteğe bağlıdır. İletişim bilgisi config/log/commit'e eklenmez. Ham yanıtlara `data/raw/plan001/` ignore alanı ayrılmıştır.
+
+`uv run --locked --offline python -m unittest discover -s tests -p test_feasibility.py -v` → **7/7 PASS**: mixed XML text, kurumsal yazar/MedlineDate, eksik optional alanlar, bozuk XML, sayısız/hatalı sorgu yanıtı, 429 retry/cache timestamp, iletişim/log redaksiyonu, terminal HTTP hatası ve sıra bağımsız/tekrarlanabilir ilk-N olmayan örnekleme. Birim testleri gerçek NCBI metadata sonucu değildir.
+
+İlk ağ erişimi sandbox'ta WinError 10013 ile engellendi; yetkili yükseltilmiş ağ kontrolünde resmi ESearch HTTP 200 verdi. Bu yalnız bağlantı kontrolüdür, hastalık karşılaştırması değildir; genel astım sorgusunun filtresiz bağlantı sayısı fizibilite çıktısına alınmadı. Ortamda **NCBI_EMAIL yok**; v4 §3.3 ve planın tool/email koşuluna göre toplu sorgu öncesi araştırmacıdan iletişim adresi istendi. Adres beklenirken sekiz aday için gerçek sayım/metadata çalışması başlamadı; S2 tamamlanmış sayılmaz, sonuç tablosu veya öncelikli üç aday uydurulmaz. S1 aday CSV'si bu checkpoint'te korunur. PMC OA web servisinin eski adresi erişilemedi; resmi güncel PMC User Guide lisans filtreleri kontrol edildi, uygulama desteklenen E-utilities PMC indeks sorgularını kullanır: https://pmc.ncbi.nlm.nih.gov/about/userguide/#by-license .
+
 **S0 sonucu:** Kabul kriterleri sağlandı; aktif plan/config ve D-008/D-009 kaydedildi, mevcut giriş/rehber/protokol ifadeleri uyumlandı. CLAUDE, Workflow, arşiv, bootstrap, bağımlılık dosyaları, iddia/borç/literatür kayıtları ve kullanıcı girdileri korundu. S0 için açık bloker yok; D-004, D-006 ve TD-001 kendi sonraki aşamalarında açık kalır.
 
-**Geçiş önerisi:** S2'de ortak sorguların resmi API üzerinde çevirisi ve sayımları doğrulanarak PMC/lisans fizibilitesi incelenebilir. S2 başlatılmadı; nihai hastalık seçimi yapılmadı.
+**Sonraki adım:** S2'nin gerçek sorgu çalışması NCBI_EMAIL sağlandıktan sonra yürütülecek; sekizli tablo ve öncelikli üç aday ancak gerçek kanıtla raporlanacak. S3 başlatılmadı; nihai hastalık seçimi yapılmadı.
 
-Plan açık; S2–S5 başlamadı. Planın kapanışı S5 ve araştırmacı onayı gerektirir; S1 onayı main merge yetkisi değildir. Commit/push öncesi seçili stage incelemesi yapılır; main güncellenmez.
+Plan açık; S2 sürüyor, S3–S5 başlamadı. Planın kapanışı S5 ve araştırmacı onayı gerektirir; S2 onayı main merge yetkisi değildir. Commit/push öncesi seçili stage incelemesi yapılır; main güncellenmez.
