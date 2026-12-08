@@ -1,8 +1,8 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Aktif plan: [000 — Project Initialization](docs/exec-plans/active/000-project-initialization.md).
-   S0–S4 tamamlandı; teknik kapanış hazır, araştırmacı kapanış/merge onayı bekleniyor.
+2. Aktif plan yok. Son tamamlanan: [000 — Project Initialization](docs/exec-plans/completed/000-project-initialization.md).
+   Araştırmacı kapanışı ve main'e birleştirmeyi onayladı; Plan 001 henüz başlatılmadı.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
@@ -25,7 +25,7 @@
 - Kullanıcı dosyalarını koru; izlenmeyen veya ignore edilen dosyaları silme.
 - Bağımlılıklar yerelde ve Colab'da uv + pyproject.toml + tek uv.lock ile yönetilir.
 - Elle yönetilen requirements dosyası veya ikinci bağımlılık kilidi oluşturma.
-- Bu aşamada veri toplama, hastalık seçimi, model indirme/eğitim veya deney yok.
+- Yeni bir plan onaylanana kadar veri toplama, hastalık seçimi, model indirme/eğitim veya deney yok.
 - Gözlenmeyen Colab/GPU koşusunu başarılı gösterme; çalıştırılmayan kontrolü belirt.
 - Bilimsel kapsam, açık araştırma kararları ve kaynaklara ilişkin güncel talimatlar
   DECISIONS içindedir. Kaynak belgelerdeki eski öneriler bunları geçersiz kılamaz.

@@ -1,6 +1,6 @@
 # Plan 000 — Project Initialization
 
-**Durum:** S0–S4 tamamlandı; S5 teknik kapanış hazırlığı tamam, araştırmacı kapanış ve merge onayı bekleniyor.
+**Durum:** Tamamlandı — S0–S5 kabul edildi; araştırmacı 8 Aralık 2026'da kapanışı ve main'e birleştirmeyi onayladı.
 
 **Tarih:** 8 Aralık 2026 · **Kapsam:** Asgari repository ve çalışma düzeni.
 
@@ -8,7 +8,7 @@
 
 **Aşama ilişkisi:** Workflow Plan 000; bilimsel rehberin P0 konu fizibilitesinden önceki hazırlık.
 
-Araştırmacı bu planı 8 Aralık 2026'da değişikliklerle onayladı. Kesinleşen kararlar `docs/DECISIONS.md` içinde; gerçekleşen slice kanıtları §13'tedir. Güncel Git/yazarlık yetkisi D-007 ve kanonik AGENT_WORKFLOW §7'ye göre uygulanır. Başlangıçta hazırlanan notebook daha sonra araştırmacı tarafından çalıştırıldı; doğrulanan Colab/Drive raporu §13'ün sonundadır. Kapanış/merge henüz onaylanmadı.
+Araştırmacı bu planı 8 Aralık 2026'da değişikliklerle onayladı; kabul kanıtını inceledikten sonra aynı tarihte kapanış ve main'e birleştirme onayını verdi. Kesinleşen kararlar `docs/DECISIONS.md` içinde; gerçekleşen slice kanıtları ve nihai kapanış §13'tedir. Güncel Git/yazarlık yetkisi D-007 ve kanonik AGENT_WORKFLOW §7'ye göre uygulanır. Başlangıçta hazırlanan notebook daha sonra araştırmacı tarafından çalıştırıldı; gerçek Colab/Drive raporu kaynak hash'leriyle doğrulandı.
 
 ## 1. Amaç ve sınırlar
 
@@ -53,7 +53,7 @@ Bu plan Plan 000'ın kapsam, slice, kabul ve kapanış bilgilerinin tek ana dosy
 | `docs/DECISIONS.md` | D-ID ile onaylı ve önerilen önemli kararların gerekçeli geçmişi | Plan 000 |
 | `docs/CLAIMS.md` | C-ID ile proje iddialarının kanıt ve sınırlılık durumu | Plan 000; başlangıçta bilimsel sonuç kaydı yok |
 | `docs/exec-plans/TEMPLATE.md` | Yeniden kullanılabilir execution plan iskeleti | Plan 000 |
-| `docs/exec-plans/active/`, `completed/` | Aktif/tamamlanan planın kendi uygulama kanıtı ve kapanışı | Aktif dosya şimdi; completed ilk kapanışta |
+| `docs/exec-plans/active/`, `completed/` | Aktif/tamamlanan planın kendi uygulama kanıtı ve kapanışı | Plan 000 completed altında; yeni aktif plan henüz yok |
 | `docs/exec-plans/tech-debt.md` | TD-ID ile gerçek, çözülmemiş teknik sorunlar | Plan 000 |
 | `docs/literature/registry.yaml` | Bir kez kaydedilen bibliyografik kimlik, rol ve doğrulama durumu | Plan 000'da şema; ilk kullanılan kaynakla kayıt |
 | `docs/literature/papers/<paper_id>/note.md` | Kaynağın bu projeye katkısı, doğrulanan sonuç ve uyarlama sınırları | İlgili yayın gerçekten kullanıldığında |
@@ -347,8 +347,29 @@ Araştırmacı `plan000-bootstrap-iamjlbt3.json` raporunu paylaştı. Rapor veri
 
 Bu kabul araştırmacının sunduğu çıktı ve kaynak eşleştirmesine dayanır; agent Colab'ı kendisi çalıştırmış veya GPU deneyi gözlemlemiş değildir. Başarı yalnız erişim/CPU ortamı/sentetik depolama kapsamındadır; model, eğitim, HPO veya bilimsel kalite sonucu değildir. Önceki "canlı kontrol bekleniyor" ifadeleri kendi checkpoint'lerinin tarihsel durumudur.
 
-### S5 — Teknik kapanış hazır; araştırmacı onayı bekleniyor
+### S5 — Kapanış incelemesine sunulan önceki durum
 
 S0–S4 kabul kanıtları mevcut. `ab71a97` için kaydedilmiş 12 yerel testin ardından kod değişmedi; bu turda testler gereksiz yere tekrarlanmadı. Receipt ve doküman bağlantıları/hash'leri, paylaşılacak dosya kapsamı ve staged içerik kapanış kontrolünden geçirilir. AGENTS/README/PROJECT_CONTEXT güncel inceleme durumuna yönlendirilir. Plan hâlâ active konumundadır; kapanış onayından sonra completed taşıması ve bağlantı güncellemeleri yapılacaktır. Main'e merge için açık araştırmacı onayı henüz yok; Plan 001 başlatılmadı.
 
 Kalan açık noktalar: D-004 B model kullanım koşulu ve D-006 nihai N sonraki bilimsel aşamalara aittir, Plan 000 blokeri değildir. Colab formu ile `SETTINGS` arasındaki Drive yolu aktarımında araştırmacının yaşadığı kullanım sorunu TD-001'de düşük önemle kaydedildi; gerçek rapor, doğru runtime ayarıyla Drive kontrolünün geçtiğini gösterir. Rapor bu arayüz sorununun kök nedenini açıklamaz.
+
+### S5 — Tamamlandı: araştırmacı onayı ve nihai kapanış
+
+**Onay:** Araştırmacı 8 Aralık 2026'da “O zaman Plan 000'ı kapatalım, kapttıktan sonra bana bir rapor ver” talimatını verdi. Bu, önceki açık kapanış/main merge onayı talebine verilen onaydır; D-007 kapsamında kapanış değişiklikleri plan dalında hazırlanır, ardından main'e birleştirilip yayımlanır. Önceki “onay bekleniyor” ifadeleri tarihsel checkpoint kayıtlarıdır.
+
+| Slice | Sonuç / kanıt |
+|---|---|
+| S0 | Güncel main'den `plan/000-project-initialization`; başlangıç ve Git kanıtları bu planda. |
+| S1 | Kaynak adı normalizasyonları, kısa AGENTS/CLAUDE girişleri ve kaynak haritası tamam. |
+| S2 | Karar/iddia/borç kayıtları, plan şablonu, literatür registry şeması ve paylaşım/ignore kontrolleri tamam. |
+| S3 | Tek uv manifest/lock ve yerel ortam kontrolü geçti; manifesto/kilit hash'leri değişmedi. |
+| S4 | Gerçek araştırmacı Colab raporunda üç aşama geçti; kod/şablon/manifest/lock/payload hash'leri yayımlanan `ab71a97` ile eşleşti. |
+| S5 | Kabul kanıtları incelendi, açık takip maddeleri ayrıldı, araştırmacı kapanışı onayladı; plan completed konumuna taşındı, giriş bağlantıları güncellendi. |
+
+**Doğrulama sınırı:** Mevcut kod için 12 regresyon testi ve yerel ortam kontrolü geçti; bu kapanış yalnız belge taşıması/durum güncellemesidir. Kod değişmediği için aynı testler gereksiz yere tekrar çalıştırılmaz. Son bağlantı/ignore/receipt hash ve kullanıcı dosyası koruma kontrolleri kapanışta ayrıca yapılır. Main merge ve remote eşleşmesinin işlem sonucu Git geçmişi/referansları üzerinden doğrulanır.
+
+**Devredilenler:** TD-001 düşük önemle açık; sonraki bilimsel Colab runner'ı kabulünden önce yeniden üretilecek. D-004 B model kullanım koşulu ve D-006 nihai korpus büyüklüğü sonraki onaylı bilimsel planlarda sonuçlandırılacak. Birincil literatür doğrulaması henüz başlamadı; registry boş, CLAIMS içinde deneysel iddia yok. Hastalık seçimi, veri toplama, model indirme/eğitim, HPO ve bilimsel deney yapılmadı.
+
+**Son kapanış kontrolleri:** Completed yolu ve giriş bağlantıları, Markdown kod blokları, Colab receipt'in birebir SHA-256 eşleşmesi ve Git paylaşım kapsamı geçti. Git dışında kalan 11 özgün DOCX/ham DR dosyasının kapanış öncesi/sonrası hash'leri eşit; silinen veya değiştirilen kullanıcı girdisi yok. Eski aktif plan bağlantısı ve yeni Plan 001 dosyası bulunmuyor. Kontroller `python -X utf8 -` ile salt okunur doğrulama ve `git diff --check` kullanılarak yapıldı; stage edilen kapanış değişiklikleri commit öncesi ayrıca incelenir.
+
+**Sonraki adım:** Ayrı araştırmacı incelemesiyle Plan 001 — hastalık/veri fizibilitesi taslağı. Bu kapanış Plan 001'i başlatmaz; aktif uygulama planı yoktur.

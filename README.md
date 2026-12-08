@@ -2,9 +2,9 @@
 
 Tek hastalık için en az 200 geçerli kayıtla makale özetleme ve PMID bağlantılı literatür sentezi projesi. Bilimsel kapsam ve kesinleşmiş kararlar [DECISIONS](docs/DECISIONS.md), kaynak haritası [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) içindedir.
 
-Aktif çalışma: [Plan 000 — Project Initialization](docs/exec-plans/active/000-project-initialization.md). Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
+Son tamamlanan: [Plan 000 — Project Initialization](docs/exec-plans/completed/000-project-initialization.md). Aktif plan yok; Plan 001 henüz başlatılmadı. Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
 
-Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; kapanış ve `main` merge onayı bekleniyor. Kanıt ve kalan takip maddeleri aktif plandadır.
+Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; araştırmacı kapanışı onayladı. Kanıt ve sonraki aşamalara devredilen takip maddeleri tamamlanan plandadır.
 
 ## Yerel kurulum
 
@@ -26,7 +26,7 @@ uv pip check --python .venv/Scripts/python.exe
 
 [Minimal bootstrap notebook'u](notebooks/000_colab_bootstrap.ipynb) CPU runtime içindir. Araştırmacı plan dalında yayımlanan belirli commit'i seçer; erişim private repo için yetkili credential helper üzerinden sağlanır. Token URL'ye veya hücreye yazılmaz. Notebook uv sürümünü manifestten okur, `uv sync --locked` çalıştırır ve ortam raporunu gösterir. İsteğe bağlı Drive kontrolü yalnız araştırmacının belirlediği geçici alanda sentetik dosya yazıp okur.
 
-Notebook'un hazırlanması Colab'da çalıştırıldığı anlamına gelmez. GPU eğitimi, model indirme veya bilimsel deney içermez. Gerçek Colab doğrulaması ve kanıtı aktif planda takip edilir.
+Notebook GPU eğitimi, model indirme veya bilimsel deney içermez. Araştırmacının sunduğu gerçek Colab/Drive raporu ve doğrulaması tamamlanan Plan 000 içinde kayıtlıdır.
 
 ## Dosyalar ve Git
 
