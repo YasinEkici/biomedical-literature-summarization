@@ -1,0 +1,43 @@
+{
+  "stage": "plan000-bootstrap",
+  "reported_at_utc": "2026-12-08T16:46:10.103228+00:00",
+  "s4_technical_checks_complete": true,
+  "researcher_closure_review_required": true,
+  "stages": {
+    "preflight": {
+      "status": "passed",
+      "kernel_python": "3.13.18",
+      "platform": "Linux",
+      "git_version": "git version 2.43.0",
+      "github_auth": "existing-or-public",
+      "elapsed_seconds": 0.003
+    },
+    "setup": {
+      "status": "passed",
+      "elapsed_seconds": 5.563
+    },
+    "drive": {
+      "status": "passed",
+      "synthetic_payload_sha256": "4c47f73e6b23c876ee869a9913220fdd4f2f63885ec139127a338b7ade3c97a8",
+      "elapsed_seconds": 19.173
+    }
+  },
+  "started_at_utc": "2026-12-08T16:44:00.120751+00:00",
+  "provenance": {
+    "code_commit": "ab71a975e88df7cdc844c851bab6baf2e5812691",
+    "bootstrap_version": "2",
+    "template_fingerprint": "d0a877abad41364a0a67db25cfd0e8df208f0d9950d4c0749d6e508c1631dce6",
+    "notebook_sha256": "7958f2e7ab767a2bceb294618e8075a7d503eae2fa591128b54f5406a2c887d7",
+    "uv_version": "uv 0.11.8 (x86_64-unknown-linux-gnu)",
+    "project_environment": {
+      "probe": "environment-only",
+      "status": "passed",
+      "python": "3.13.18",
+      "platform": "Linux",
+      "project_environment": true,
+      "bootstrap_uv": "0.11.8",
+      "manifest_sha256": "83cb30255c602ac7a06b3d4cd8067e8b083d5108f86573eceae29f4827a13f99",
+      "lock_sha256": "ed77ab3894671d0c999034ca0ca90e5433ddeaf912efed6467fd157c2353f2b7"
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir; aktif iş [Plan 000](exec-plans/active/000-project-initialization.md) ile yürür. Tek hastalık/en az 200 geçerli kayıt kararı D-001'dir. Hastalık henüz seçilmedi; bilimsel veri ve sonuç yoktur.
 
+Plan 000'ın ortam/Colab/Drive kabul kanıtı hazırdır; araştırmacı kapanış/merge onayı beklenir. Bu doğrulama bilimsel deney sonucu değildir; ayrıntılar aktif planda tutulur.
+
 ## Kaynak haritası ve otorite
 
 | Kaynak | Rol |

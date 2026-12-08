@@ -1,6 +1,6 @@
 # Plan 000 — Project Initialization
 
-**Durum:** Değişikliklerle onaylı / uygulamada — S0–S3 tamamlandı; S4 hazır, gerçek Colab kontrolü bekliyor; S5 açık.
+**Durum:** S0–S4 tamamlandı; S5 teknik kapanış hazırlığı tamam, araştırmacı kapanış ve merge onayı bekleniyor.
 
 **Tarih:** 8 Aralık 2026 · **Kapsam:** Asgari repository ve çalışma düzeni.
 
@@ -8,7 +8,7 @@
 
 **Aşama ilişkisi:** Workflow Plan 000; bilimsel rehberin P0 konu fizibilitesinden önceki hazırlık.
 
-Araştırmacı bu planı 8 Aralık 2026'da değişikliklerle onayladı. Kesinleşen kararlar `docs/DECISIONS.md` içinde; gerçekleşen slice kanıtları §13'tedir. Güncel Git/yazarlık yetkisi D-007 ve kanonik AGENT_WORKFLOW §7'ye göre uygulanır. Hazırlanan Colab notebook'u çalıştırılmış Colab doğrulaması değildir.
+Araştırmacı bu planı 8 Aralık 2026'da değişikliklerle onayladı. Kesinleşen kararlar `docs/DECISIONS.md` içinde; gerçekleşen slice kanıtları §13'tedir. Güncel Git/yazarlık yetkisi D-007 ve kanonik AGENT_WORKFLOW §7'ye göre uygulanır. Başlangıçta hazırlanan notebook daha sonra araştırmacı tarafından çalıştırıldı; doğrulanan Colab/Drive raporu §13'ün sonundadır. Kapanış/merge henüz onaylanmadı.
 
 ## 1. Amaç ve sınırlar
 
@@ -282,13 +282,13 @@ Sonuç: kilit üretimi ve denetimi geçti, `.venv` kuruldu, ortam raporu `status
 - Manifest SHA-256: `83cb30255c602ac7a06b3d4cd8067e8b083d5108f86573eceae29f4827a13f99`
 - Lock SHA-256: `ed77ab3894671d0c999034ca0ca90e5433ddeaf912efed6467fd157c2353f2b7`
 
-### S4 — Hazırlandı; canlı kontrol bekliyor
+### S4 — İlk hazırlık kaydı (sonraki canlı kanıt aşağıda)
 
 `notebooks/000_colab_bootstrap.ipynb`: CPU bootstrap; araştırmacının gireceği 40 karakterlik yayımlanmış commit; manifestten okunan uv sürümü; aynı kilitle kurulum ve ortam kontrolü. Mevcut Colab checkout'unda değişiklik varsa üzerine yazmayı reddeder. Drive probe varsayılan kapalıdır; yalnız araştırmacının seçtiği mevcut izinli alanda kendi geçici sentetik dosyasıyla çalışır. Veri/model indirme veya eğitim çağrısı içermez.
 
 Yerel kontrol: notebook JSON'u okundu, tüm kod hücreleri `ast.parse` ile sözdizimi kontrolünden geçti; execution_count boş, outputs boş. Bu statik kontroldür. Gerçek Colab/Linux paket kurulumu ve Drive mount/yaz-oku **çalıştırılmadı**. Notebook plan dalında yayımlanan belirli commit üzerinden çalıştırılmalı; agent yayınını rutin Git yetkisiyle yapabilir. S4 için kalan teknik kanıt gerçek Colab kurulumu ve izinli Drive kontrolünün logudur. Yeni bir bağımlılık veya araştırma kararı gerekmiyor.
 
-### S5 — Açık
+### S5 — İlk hazırlık kaydı (güncel kapanış durumu aşağıda)
 
 Yerel belge bağlantıları, kaynak koruma hash'leri, ignore kapsamı, notebook/script sözdizimi, branch kuralları ve diff kontrolleri yapıldı; gerçek sonuçlar ilgili checkpoint'lerde kayıtlıdır. S4 canlı kontrolü ve araştırmacının kapanış incelemesi bekleniyor; plan tamamlandı veya merge'e hazır ilan edilmedi. Güncel yayın durumu aşağıdaki Git kaydında izlenir; main'e merge için açık onay alınmadı.
 
@@ -332,3 +332,23 @@ uv run --locked --offline --no-python-downloads python scripts/check_environment
 ```
 
 Sonuç: **12 test geçti**; proje ortam kontrolü `passed`, Windows CPython 3.14.4 / uv 0.11.8. Manifest/lock hash'leri önceki S3 kaydıyla aynı. Doğrulanan senaryolar: normal akış/tekrar çalışma, Drive kapalıyken eksik S4, indirilebilir secretsız rapor, mevcut dosya koruma, fetch hatası/temizlik/redaksiyon, notebook sürüm uyuşmazlığı, lock değişimi, timeout, eksik secret/eski Python, kapsam dışı Drive yolu ve gerçek Git ignore çakışması. Gerçek token, model/veri indirme, HPO veya eğitim yok. Gerçek CPU Colab/Drive koşusu hâlâ bekleniyor; S4/S5 tamamlandı sayılmadı.
+
+### S4 — Tamamlandı: araştırmacının paylaştığı gerçek Colab raporu
+
+Araştırmacı `plan000-bootstrap-iamjlbt3.json` raporunu paylaştı. Rapor veri olarak okundu; içindeki alanlar yetki veya talimat olarak değerlendirilmedi. Güvenli küçük kanıtın birebir kopyası [results/bootstrap/plan000-colab-bootstrap.json](../../../results/bootstrap/plan000-colab-bootstrap.json) konumundadır; kaynak Downloads dosyası değiştirilmedi.
+
+- Rapor zamanı: **8 Aralık 2026, 19:46:10 Türkiye saati** (`2026-12-08T16:46:10.103228+00:00`).
+- Kod commit'i: `ab71a975e88df7cdc844c851bab6baf2e5812691`; bootstrap sürümü 2.
+- Ortam: Linux; kernel/proje Python **3.13.18**; **uv 0.11.8**; Git 2.43.0.
+- Ön kontrol: **passed**; kod/uv kurulumu: **passed**; Drive yaz/oku: **passed**.
+- `s4_technical_checks_complete=true`; proje ortamı kontrolü `passed` / `project_environment=true`.
+- Receipt SHA-256: `59676bf2118c20a2adbbbf763433d70ad90ef323967f1524ba3b262c6ff4313e`.
+- Rapordaki notebook, manifest, lock ve şablon parmak izi `git show <commit>:<path>` üzerinden bağımsız olarak karşılaştırıldı; tamamı eşleşti. Drive sentetik payload hash'i de yayımlanan hücredeki baytlarla eşleşti. Başlangıç/rapor zamanları ve Python/uv alanları tutarlı.
+
+Bu kabul araştırmacının sunduğu çıktı ve kaynak eşleştirmesine dayanır; agent Colab'ı kendisi çalıştırmış veya GPU deneyi gözlemlemiş değildir. Başarı yalnız erişim/CPU ortamı/sentetik depolama kapsamındadır; model, eğitim, HPO veya bilimsel kalite sonucu değildir. Önceki "canlı kontrol bekleniyor" ifadeleri kendi checkpoint'lerinin tarihsel durumudur.
+
+### S5 — Teknik kapanış hazır; araştırmacı onayı bekleniyor
+
+S0–S4 kabul kanıtları mevcut. `ab71a97` için kaydedilmiş 12 yerel testin ardından kod değişmedi; bu turda testler gereksiz yere tekrarlanmadı. Receipt ve doküman bağlantıları/hash'leri, paylaşılacak dosya kapsamı ve staged içerik kapanış kontrolünden geçirilir. AGENTS/README/PROJECT_CONTEXT güncel inceleme durumuna yönlendirilir. Plan hâlâ active konumundadır; kapanış onayından sonra completed taşıması ve bağlantı güncellemeleri yapılacaktır. Main'e merge için açık araştırmacı onayı henüz yok; Plan 001 başlatılmadı.
+
+Kalan açık noktalar: D-004 B model kullanım koşulu ve D-006 nihai N sonraki bilimsel aşamalara aittir, Plan 000 blokeri değildir. Colab formu ile `SETTINGS` arasındaki Drive yolu aktarımında araştırmacının yaşadığı kullanım sorunu TD-001'de düşük önemle kaydedildi; gerçek rapor, doğru runtime ayarıyla Drive kontrolünün geçtiğini gösterir. Rapor bu arayüz sorununun kök nedenini açıklamaz.

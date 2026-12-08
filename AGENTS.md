@@ -2,6 +2,7 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif plan: [000 — Project Initialization](docs/exec-plans/active/000-project-initialization.md).
+   S0–S4 tamamlandı; teknik kapanış hazır, araştırmacı kapanış/merge onayı bekleniyor.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);

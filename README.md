@@ -4,6 +4,8 @@ Tek hastalık için en az 200 geçerli kayıtla makale özetleme ve PMID bağlan
 
 Aktif çalışma: [Plan 000 — Project Initialization](docs/exec-plans/active/000-project-initialization.md). Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
 
+Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; kapanış ve `main` merge onayı bekleniyor. Kanıt ve kalan takip maddeleri aktif plandadır.
+
 ## Yerel kurulum
 
 Python 3.11+ ve uv gerekir. Bootstrap için kullanılan uv sürümü `pyproject.toml` içindeki `[tool.project-bootstrap]` alanında kayıtlıdır. Yerel ve Colab bağımlılıkları aynı `pyproject.toml` ve `uv.lock` ile yönetilir.
