@@ -1,6 +1,6 @@
 # Plan 001 — Disease Selection and Data Feasibility
 
-**Durum / tarih:** Onaylı; S0–S2 tamamlandı, S3–S5 başlamadı; S3 öncesi araştırmacı incelemesi / 8 Aralık 2026.
+**Durum / tarih:** S0–S3 teknik çalışması tamamlandı; S4–S5 başlamadı, S3 araştırmacı incelemesinde / 9 Aralık 2026.
 
 **Araştırmacı onayı:** Araştırmacı genel tasarımı; alan çeşitliliği, dışlama rezervi, çeşitliliği koruyan örnekleme, belirsizlik ayrımı ve ikincil insan değerlendirmesi düzeltmeleriyle onayladı. Aktif planı kaydetme, güncel main'den dal açma ve S0 uygulaması açıkça yetkilendirildi. S0 sonunda sonuç ve S1'e geçiş önerisi raporlanacak; bu checkpoint S1'i yürütmez.
 
@@ -36,6 +36,9 @@ Planlama sırasında kontrol edilen resmi dayanaklar (8 Aralık 2026): [PubMed H
 | Gerçekleşen sorgu ve çalıştırma provenance'ı | `results/feasibility/query_runs.json` — sorgu/config snapshot'ı, hash, UTC zaman, çeviri/uyarı, kapsam/hata; S2'de oluşturulur |
 | Kararlar, sınırlı iddialar, somut eksikler | Mevcut D/C/TD kayıtları; yalnız gerekli değişiklikler |
 | Kullanılan önemli bilimsel kaynaklar | Mevcut registry ve `docs/literature/papers/<paper_id>/note.md` |
+| S3 kilitli seçim ve development exposure | `results/feasibility/s3_sample.json`; tamamı ana test/OOF dışında |
+| S3 yapısal/bilimsel gözlemler ve türetilmiş üçlü karşılaştırma | `s3_structural_audit.csv`, `s3_scientific_audit.csv`, `s3_candidate_summary.csv`; S2 artifact'leri değişmez |
+| S3 indirme ve ağsız ayrıştırma kanıtı | `results/feasibility/s3_query_runs.json`; ham XML/yerel tanı metinleri Git dışında |
 
 CSV/JSON'larda aday/query kimliği, doğrulama düzeyi, incelenen payda ve bilinmeyenler bulunur. Aday özetinde her N senaryosu için potansiyel, rezerv dayanağı ve riski; makale denetiminde PMID/PMCID, lisans URI/kanıt kaynağı, erişim, yapı/uzunluk, tema, uygunluk/dışlama ve geliştirme maruziyeti bulunur. Aynı gözlem elle ikinci tabloda tutulmaz; plan gerektiğinde artifact'e bağlanır.
 
@@ -223,4 +226,50 @@ Salt okunur artifact denetimi → **PASS**: sekiz aday ve 8.000 son örnek kayd�
 
 **Güncel sonraki adım:** S2 karşılaştırması ve üçlü öneri araştırmacı incelemesine sunulur; S3 için bu checkpoint'te durulur. Yukarıdaki e-posta bekleme/hazırlık notları tarihsel checkpoint'lerdir, mevcut engel değildir.
 
-Plan açık; S3–S5 başlamadı. Planın kapanışı S5 ve araştırmacı onayı gerektirir; S2 onayı main merge yetkisi değildir. Commit/push öncesi seçili stage incelemesi yapılır; main güncellenmez.
+### S3 — Yapısal ve bilimsel inceleme / 9 Aralık 2026
+
+**Onay:** Araştırmacı S2 sonuçlarını ve kümülatif örneklem sapmasını kabul etti; S2 yeniden çalıştırılmadı. Parkinson, tip 2 diyabet ve endometriozis için S3 onaylandı; S4 öncesi durulması istendi. Önceki "inceleme/e-posta bekleniyor" checkpoint'leri tarihsel kayıttır. D-004 ve nihai N açık kalır.
+
+**Seçim / bütçe:** S2'nin kabul edilen son metadata örneğindeki çekirdek indeks havuzları kullanıldı. Yıl kotaları 2023/2024 için üçer, 2025/2026 için ikişer; seed 1729. Yayın türünden araştırma tasarımı işareti, etiketli abstract, abstract uzunluk üçte birlikleri ve dergi yeniliği üzerinden greedy çeşitlilik; eşitliklerde seed/candidate/PMID SHA-256. Bu temsilî rastgele prevalans örneği veya yalnız kolay XML seçimi değildir. Gövde yapısı indirme öncesi bilinmiyordu; abstract/tür işaretleri yalnız proxy'dir. Yıllar S2 PubMed tabakalarıdır, basılı/çevrimiçi yıl farklılıkları olabilir. Yöntem ve seçilen özellikler [manifestte](../../../results/feasibility/s3_sample.json), ayarlar config'in s3 alanındadır.
+
+İlk HTTP çağrısından önce 30 PMID/PMCID kilitlendi; Git dışındaki ortak bütçe kaydı ve manifest aynı listeyi zorunlu kılar. Aday başına **kümülatif 10 farklı makale**, toplam **30 farklı makale** korundu; yeni kimlikle ikame yok. İlk makale smoke testine dahildi. İlk smoke'ta license bağlantısının iç düğümde olması algılanmadı; aynı XML cache'ten yeniden incelendi. Sonraki kontroller license_ref, paragraf/italik abstract başlıkları ve body dışındaki tabloları kapsayacak şekilde yalnız ağsız cache üzerinde geliştirildi. S3 provenance'ta 61 istek kaydı, 30 gerçek ağ yanıtı ve 31 cache erişimi var; 30 benzersiz PMCID, HTTP erişim/429/5xx hatası yok. Önceki ayrıştırma denemesi de saklanıyor. Bu erişim sonucu ileride garanti değildir.
+
+**Çalıştırma:** `uv --cache-dir .cache/uv run --locked --offline python -X utf8 -m src.structural_audit` (iletişim ortamda, değer yazdırılmaz); sonraki analizler `... -m src.structural_audit --offline`. S3 istemcisi yalnız kilitli PMCID'ler için tek makale PMC XML EFetch kabul eder; yeni PubMed sorgusu çalıştırmaz. D-010'un ortak hız/durdurma/cache/redaksiyon/proxy kuralları kullanıldı; NCBI kuralları 9 Aralık'ta resmi sayfalardan tekrar kontrol edildi.
+
+**Ortak teknik sonuç:** 30/30 JATS ayrıştırıldı; makaleye özgü CC BY 3.0/4.0 URI'si, PMID/PMCID/DOI eşleşmesi ve başlık/abstract/yazar/dergi/tarih mevcut. 10 makalede standart üçüncü taraf içerik istisnası ifadesi var; bu URI kontrolü bütün görsel/tablo kredilerini sınırsız yeniden kullanım izni saymaz. Lisans metinleri ham XML ve yerel diagnostic'te korundu. Şekil dosyaları indirilmedi ve görüntü kanıtı okunmuş sayılmadı.
+
+| Gözlem (n=10/aday) | Parkinson | Tip 2 diyabet | Endometriozis |
+|---|---:|---:|---:|
+| Gövde kelimesi min / medyan / maks | 1.960 / 6.460,5 / 10.906 | 1.301 / 4.578 / 12.978 | 2.473 / 4.171 / 8.872 |
+| Gövde + body dışı tablo medyanı | 6.460,5 | 4.951,5 | 4.410,5 |
+| Ana abstract kelimesi min / medyan / maks | 143 / 251,5 / 389 | 163 / 260 / 367 | 183 / 289,5 / 455 |
+| Structured abstract (sec/paragraf/biçim işaretleri) | 5 | 5 | 8 |
+| Methods + Results + Discussion eşdeğerleri birlikte | 8 | 8 | 10 |
+| Tablo içeren makale / toplam tablo | 6 / 21 | 7 / 19 | 8 / 36 |
+| Body dışındaki tablo sayısı | 0 | 7 (2 makale) | 9 (3 makale) |
+
+Kelime sayımı regex temellidir, tokenizer/token ölçümü değildir. Gövde yalnız JATS body'dir; body dışı tablolar ayrıca sayılır. İç içe bölüm ağacı, başlıklar, XML tablo hücreleri/dipnotları ve gövde referansları yerel diagnostic/raw'da korunur; nihai model girdi pipeline'ı oluşturulmadı. 30 makalede de sayısal işaretler var; otomatik sayısal paragraf sayımı önemli sonuç veya bilimsel doğruluk ölçüsü değildir.
+
+**Hedef ayrımı:** Front abstract/keywords model gövdesi dışında tutuldu. Parkinson XML'lerinde üç ek abstract türü (web-summary, teaser, graphical) ana referanstan ayrıldı. Bir Parkinson ve üç diyabet kaydındaki Supplementary Information abstract alt bölümü referans tanısında ayrıldı. Author summary/keywords/abstract gövde içinde bulunursa çıkarma sentetik testle doğrulandı; bu gerçek örneklerin body'sinde bu adlarla çıkarılacak düğüm yoktu. Temiz gövdede tam ana abstract'ın normalize birebir kopyası saptanmadı; bu, kısmi/parafraz hedef sızıntısının bütünüyle dışlandığı iddiası değildir. PubMed ve JATS referansları yayıncı ek metinleri/başlık biçimleri nedeniyle otomatik eşit kabul edilmez; nihai hedef temizleme kuralı Plan 002'de tamamlanacak.
+
+**Bilimsel uygunluk:** Abstract'ların tamamı ve seçilmiş Results/tablo pasajları agent tarafından incelendi; kapsamlı klinik yöntem/risk-of-bias değerlendirmesi yapılmış sayılmaz. Her PMID için tür, tema, kapsam ve kanıt yeri [bilimsel denetim CSV'sinde](../../../results/feasibility/s3_scientific_audit.csv). Yapı başarısı konu/özgün araştırma uygunluğu değildir:
+
+- **Parkinson:** Yedi hastalık odaklı ampirik kayıt (karma PD alt grubu/preklinik model dahil), iki sınır vaka ve MSA odaklı bir kayıt. PMID 39254698'de PD, asıl MSA çalışmasının karşılaştırma grubudur; PMID 40329825 karma bakımveren örneği ve 37954829 Parkinson sendromu/multisistem olgusu doğrudan PD kanıtı gibi genellenmez. Bu 3/10 etiket literatür dışlama oranı değildir.
+- **Tip 2 diyabet:** Yedi odaklı ampirik kayıt, sayım politikası açık bir olgu ve iki konu dışı kayıt. PMID 36597023 bilişsel sonuçlara odaklanır, diyabet kovaryattır; PMID 40303645 GCK-MODY'dir. PMID 37378199 T2D komplikasyonu olgusudur; tek olgu özgün araştırma kotasına otomatik dahil edilmiş sayılmaz.
+- **Endometriozis:** Beş odaklı ampirik kayıt, bir olgu, bir sınırdaki karma ES/EM hayvan modeli ve üç dışlama. PMID 38226089 genel histerektomi histopatolojisi; PMID 42724071 asıl erken gebelik kanaması GWAS'ıdır. PMID 41362084 derleme protokolüdür: Journal Article türü ve Results başlığı gerçek özgün sonuç bulunduğunu kanıtlamaz. Olgu (36768508) ve karma endosalpingiosis/endometriozis modeli (38728307) ayrıca etiketlendi. Olgu raporlarının ana kotada kullanımı sonraki eligibility kararıdır; burada sessizce kesinleştirilmez.
+
+**Görev B gözlemleri / karşılaştırma:** Parkinson'da α-syn/lysosome/mitokondri mekanizmaları (37710341, 37981650, 38928416, 41893476), genetik/görüntüleme tanısı (39074992, 42851505) ve rehabilitasyon (40679690) görüldü. Diyabette hücresel/metabolik mekanizma (36747238, 39926598, 42696562), metabolomik öngörü (38791370) ve beslenme/tedavi uygulaması/komplikasyonlar (39064619, 40119283, 41697544) var. Endometrioziste ağrı ve hasta deneyimi (38037049, 39459464, 42995486), cerrahi/fertilite/over rezervi (38512463, 41635542) ve koşullu mekanistik örnekler (36768508, 38728307) var; tanı/biyobelirteç kapsamı bu onlu örnekte daha sınırlı. Bu gözlemler 200 abstract'taki tema dağılımı veya yıllara göre araştırma eğilimi tahmini değildir.
+
+Benzer temalar karşılaştırılabilir; aynı etki büyüklüğüne havuzlanamaz. Endometriozis ağrı çalışmaları 44 kişilik randomize müdahale ve altı kişilik karma yöntem fizibilitesiyle farklı kanıt düzeyleridir. Parkinson α-syn çalışmaları farklı preklinik mekanizmaları ele alır. Birbirini dışlayan sonuç iddiası gözlenmedi; farklı uç noktalar, alt gruplar ve çalışma tasarımları "çelişki" diye etiketlenmedi. Çelişki olmadığı tüm literatür için iddia edilmez.
+
+**DR4–DR6 ile temsil/factuality potansiyeli:** Üç adayda da uzun gövde ve kısa hedef ile bölüm çeşitliliği, baştan kırpma / section-based selection / chunking karşılaştırmasını anlamlı kılıyor; hangi temsilin kazanacağı ölçülmedi. Parkinson'ın daha uzun medyanı, diyabetin 12.978 kelimelik üst örneği ve endometriozisin tablo/semptom çeşitliliği farklı stres durumları sağlar. 512 token pilot bütçesiyle kelime sayıları eşitlenmez; model/tokenizer indirilmedi, Colab süresi/VRAM ölçülmedi. Bölüm kotaları başlık eş anlamlılarını ve olgu/protokol gibi farklı yapıları ele almalı; chunking örnekleri makale ve aile düzeyinde aynı grupta tutulmalı. Body dışı 16 tablo atılırsa hedef kanıtı kaybolabilir; sadece paragraf metni factuality değerlendirmesine yeterli varsayılmaz.
+
+Kaynakla doğrulanan factuality stres örnekleri: PD GENEration'da kayıtlı ve sonucu açıklanmış hasta paydaları ayrılır (P-001); diyabet pilotunda doz, koşula göre N ve güven aralıkları farklıdır (P-002); HAMMAM'da ağrı sonucu bütün QoL boyutlarına genişletilmez (P-003); protokol gelecek planı olmuş sonuç gibi yazılmaz (P-004); over rezervi çalışmasında 3.517 taranan kayıt, 339 endometriozis katılımcısı ve 494 kontrol karıştırılmaz (P-005); rehabilitasyonda 90 toplam kişi ile 30 PD kişisi ayrılır (P-006). Registry ve kısa paper note'lar bu dar kontrolleri kaydeder; DR raporlarının bütün sayısal iddiaları yeniden doğrulanmış sayılmaz. Model çıktısı ve otomatik factuality metriği çalıştırılmadı.
+
+**Ön değerlendirme:** Parkinson ve tip 2 diyabet ana seçenekler olarak güçlü kalıyor; Parkinson kaynak çeşitliliği/izlenebilir alt grup örnekleriyle, diyabet geniş metadata rezervi ve en az benzer düzeyde odaklı ampirik örnekleriyle destekleniyor. Endometriozis daha kısa gövde medyanı ve semptom/cerrahi çeşitliliği sunuyor, fakat bu onlu örnekte protokol ve konu sınırı denetimi daha belirgin. Bu kolaylık puanı veya nüfus genellemesi değildir; nihai seçim ve S4 karşılaştırması yapılmadı. Daha büyük korpus, model başarısı veya eğitim maliyeti için garanti yok.
+
+**Development exposure:** Başarısız smoke ayrıştırması dahil aynı 30 PMID/PMCID/DOI manifestte development_exposure ve exclude_main_test olarak işaretli. Tüm ana örneklerin OOF testte görüneceği tasarımda bu kayıtlar ana OOF korpusuna alınmamalı; yakın kopya/çalışma aileleri Plan 002'de çözülerek aynı koruma uygulanmalı. Bu onlu örneklerin tamamı uygun bağımsız pilot olmuş sayılmaz; araştırmacı sonraki planda kaliteye uygun 10 pilotu ayrıca kesinleştirir. Yeni pilot makale seçimi S3'e ikame yapılması anlamına gelmez ve bu turda yapılmadı.
+
+**Teslim / kontroller:** S2 veri artifact'leri korunur; S3 manifest, ham XML hash/provenance, yapısal ve bilimsel CSV'ler ve türetilmiş üçlü özet kaydedildi. `uv --cache-dir .cache/uv run --locked --offline python -X utf8 -m unittest discover -s tests -p test_feasibility.py -v` **16/16 PASS**, aynı komutla `test_structural_audit.py` **4/4 PASS**. Kümülatif sınır/ikame reddi, hedef alanlarını çıkarma, alt düğüm license_ref, body dışı tablo ve izinsiz EFetch engeli test edildi. Ek salt okunur artifact kontrolü **PASS**: 30 farklı PMID/PMCID, aday başına 10 ve 3/3/2/2 yıl dağılımı, 30 gerçek ağ yanıtı, exposure işaretleri, kimlik/lisans/DOI alanları, tüm raw/çıktı/kod hash'leri, S2'nin üç veri dosyası ile uv manifest/lock değişmezliği, altı registry/paper note bağlantısı ve özel iletişim taraması doğrulandı. `git diff --check` geçti. S3 audit SHA-256: `b17ffbfa5a4be6f53371956393d86b4f711e404190b27906a7b4c1c25b1c2de7`. Testler ve XML göstergeleri klinik/model başarısı kanıtı değildir. S3 araştırmacı incelemesine sunulur; S4 başlamaz. Commit öncesi seçili stage içeriği ayrıca incelenir; commit/push sonucu Git referansları ve teslim raporunda doğrulanır.
+
+Plan açık; S4–S5 başlamadı. Kapanış ve main merge için ayrı araştırmacı onayı gerekir. Bu tur yalnız mevcut plan dalına rutin commit/push içerir.

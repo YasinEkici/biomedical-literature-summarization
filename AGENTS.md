@@ -29,6 +29,8 @@
   kalıcı politika Ultimate Guide §3.1 (D-010). İletişim adresini hiçbir çıktıda gösterme.
 - Plan 001 yalnız sınırlı API/metadata sorgusu ve küçük makale örneklemi incelemesine izin verir.
 - Nihai hastalık seçimi araştırmacınındır; geniş ölçekli veri toplama, model indirme/eğitim ve deney yok.
+- S3 development exposure kaydı results/feasibility/s3_sample.json'dadır; bu PMID/PMCID/DOI'leri
+  ve çözümlenecek çalışma ailelerini ana test/OOF korpusundan koru; başarısızları da unutma.
 - Alan bilgisi/insan değerlendirmesi hastalık seçiminde ikincildir; değerlendirme kapsamı D-009'dadır.
 - Gözlenmeyen Colab/GPU koşusunu başarılı gösterme; çalıştırılmayan kontrolü belirt.
 - Bilimsel kapsam, açık araştırma kararları ve kaynaklara ilişkin güncel talimatlar

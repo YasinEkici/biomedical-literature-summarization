@@ -258,5 +258,23 @@
       0.2,
       0.3
     ]
+  },
+  "s3": {
+    "candidate_ids": [
+      "parkinson_disease",
+      "type2_diabetes",
+      "endometriosis"
+    ],
+    "year_quotas": {
+      "2023": 3,
+      "2024": 3,
+      "2025": 2,
+      "2026": 2
+    },
+    "max_unique_articles_per_candidate_cumulative": 10,
+    "replacements_allowed": false,
+    "selection_design": "diversity coverage; not prevalence estimation",
+    "manifest": "results/feasibility/s3_sample.json",
+    "exclude_from_main_test": true
   }
 }

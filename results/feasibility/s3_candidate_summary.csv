@@ -1,0 +1,4 @@
+candidate_id,n,mapping_verified,core_license_uri_verified,body_words_min,body_words_median,body_words_max,body_plus_tables_median,abstract_words_min,abstract_words_median,abstract_words_max,structured_abstracts,methods_results_discussion,papers_with_tables,tables,tables_outside_body,empirical_disease_focused,case_policy_open,boundary,excluded
+parkinson_disease,10,10,10,1960,6460.5,10906,6460.5,143,251.5,389,5,8,6,21,0,7,0,2,1
+type2_diabetes,10,10,10,1301,4578.0,12978,4951.5,163,260.0,367,5,8,7,19,7,7,1,0,2
+endometriosis,10,10,10,2473,4171.0,8872,4410.5,183,289.5,455,8,10,8,36,9,5,1,1,3

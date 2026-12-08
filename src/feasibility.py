@@ -66,13 +66,16 @@ class Client:
         # Do not inherit proxy settings or change network identity on failures.
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
-    def get(self, endpoint, params):
+    def validate_request(self, endpoint, params):
         if endpoint not in ('esearch','efetch') or params.get('db') not in ('pubmed','pmc'):
             raise ValueError('Endpoint/database outside approved feasibility scope')
         if any(k in params for k in ('email','api_key','tool')):
             raise ValueError('Contact/auth parameters must not enter shared provenance')
         if endpoint=='efetch' and (params.get('db')!='pubmed' or len(params.get('id','').split(','))>200):
             raise ValueError('Only bounded PubMed metadata batches allowed in S2')
+
+    def get(self, endpoint, params):
+        self.validate_request(endpoint,params)
         # Secrets/contact never enter cache keys, shared provenance or exception text.
         key = hashlib.sha256(json.dumps([endpoint, params], sort_keys=True).encode()).hexdigest()
         path = self.cache / (key + '.response')

@@ -1,0 +1,877 @@
+{
+  "selection_seed": 1729,
+  "method": "fixed year quotas 3/3/2/2, greedy coverage of research proxy / abstract structure / abstract-length tertile / journal; SHA256 seed tie-break, no body pre-screen",
+  "s2_audit_sha256": "a8b3089d4b24cf53ffc124caa82ce3b9f6031a61b9f09ecf37f9e05a0c959cbd",
+  "articles": [
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "37710341",
+      "pmcid": "PMC10500827",
+      "doi": "10.1186/s13578-023-01105-4",
+      "s2_year_stratum": "2023",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Cell & bioscience"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "37954829",
+      "pmcid": "PMC10634419",
+      "doi": "10.7759/cureus.46793",
+      "s2_year_stratum": "2023",
+      "research_proxy": "case_report",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Cureus"
+        ],
+        [
+          "research_proxy",
+          "case_report"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "37981650",
+      "pmcid": "PMC10658151",
+      "doi": "10.1038/s41467-023-43224-z",
+      "s2_year_stratum": "2023",
+      "research_proxy": "preclinical",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Nature communications"
+        ],
+        [
+          "research_proxy",
+          "preclinical"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "39074992",
+      "pmcid": "PMC11292896",
+      "doi": "10.1093/brain/awae142",
+      "s2_year_stratum": "2024",
+      "research_proxy": "observational",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Brain : a journal of neurology"
+        ],
+        [
+          "research_proxy",
+          "observational"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "38928416",
+      "pmcid": "PMC11204255",
+      "doi": "10.3390/ijms25126711",
+      "s2_year_stratum": "2024",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "International journal of molecular sciences"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "39254698",
+      "pmcid": "PMC11447157",
+      "doi": "10.1007/s00415-024-12647-z",
+      "s2_year_stratum": "2024",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Journal of neurology"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "40679690",
+      "pmcid": "PMC12488755",
+      "doi": "10.1007/s10072-025-08367-5",
+      "s2_year_stratum": "2025",
+      "research_proxy": "interventional",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology"
+        ],
+        [
+          "research_proxy",
+          "interventional"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "40329825",
+      "pmcid": "PMC12056365",
+      "doi": "10.1002/brb3.70527",
+      "s2_year_stratum": "2025",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Brain and behavior"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "41893476",
+      "pmcid": "PMC13030830",
+      "doi": "10.3390/toxics14030208",
+      "s2_year_stratum": "2026",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Toxics"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "parkinson_disease",
+      "pmid": "42851505",
+      "pmcid": "PMC13645758",
+      "doi": "10.3389/frai.2026.1849408",
+      "s2_year_stratum": "2026",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Frontiers in artificial intelligence"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "36597023",
+      "pmcid": "PMC9808972",
+      "doi": "10.1186/s12877-022-03700-5",
+      "s2_year_stratum": "2023",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "BMC geriatrics"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "37378199",
+      "pmcid": "PMC10291903",
+      "doi": "10.7759/cureus.39012",
+      "s2_year_stratum": "2023",
+      "research_proxy": "case_report",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Cureus"
+        ],
+        [
+          "research_proxy",
+          "case_report"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "36747238",
+      "pmcid": "PMC9903539",
+      "doi": "10.1186/s12967-023-03957-3",
+      "s2_year_stratum": "2023",
+      "research_proxy": "preclinical",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Journal of translational medicine"
+        ],
+        [
+          "research_proxy",
+          "preclinical"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "39064619",
+      "pmcid": "PMC11280168",
+      "doi": "10.3390/nu16142177",
+      "s2_year_stratum": "2024",
+      "research_proxy": "interventional",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Nutrients"
+        ],
+        [
+          "research_proxy",
+          "interventional"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "38791370",
+      "pmcid": "PMC11120685",
+      "doi": "10.3390/ijms25105331",
+      "s2_year_stratum": "2024",
+      "research_proxy": "observational",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "International journal of molecular sciences"
+        ],
+        [
+          "research_proxy",
+          "observational"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "39926598",
+      "pmcid": "PMC11802808",
+      "doi": "10.3389/fimmu.2024.1479166",
+      "s2_year_stratum": "2024",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Frontiers in immunology"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "40119283",
+      "pmcid": "PMC11927310",
+      "doi": "10.1186/s12875-025-02709-0",
+      "s2_year_stratum": "2025",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "BMC primary care"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "40303645",
+      "pmcid": "PMC12037322",
+      "doi": "10.3389/fendo.2025.1549279",
+      "s2_year_stratum": "2025",
+      "research_proxy": "case_report",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Frontiers in endocrinology"
+        ],
+        [
+          "research_proxy",
+          "case_report"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "42696562",
+      "pmcid": "PMC13544220",
+      "doi": "10.1126/sciadv.aec3372",
+      "s2_year_stratum": "2026",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Science advances"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "type2_diabetes",
+      "pmid": "41697544",
+      "pmcid": "PMC12909314",
+      "doi": "10.1007/s11657-026-01667-z",
+      "s2_year_stratum": "2026",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Archives of osteoporosis"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "38037049",
+      "pmcid": "PMC10688096",
+      "doi": "10.1186/s12905-023-02794-2",
+      "s2_year_stratum": "2023",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "BMC women's health"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "36768508",
+      "pmcid": "PMC9916952",
+      "doi": "10.3390/ijms24032184",
+      "s2_year_stratum": "2023",
+      "research_proxy": "case_report",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "International journal of molecular sciences"
+        ],
+        [
+          "research_proxy",
+          "case_report"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "38226089",
+      "pmcid": "PMC10788238",
+      "doi": "10.7759/cureus.50497",
+      "s2_year_stratum": "2023",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Cureus"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "39459464",
+      "pmcid": "PMC11509651",
+      "doi": "10.3390/medicina60101677",
+      "s2_year_stratum": "2024",
+      "research_proxy": "interventional",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "Medicina (Kaunas, Lithuania)"
+        ],
+        [
+          "research_proxy",
+          "interventional"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "38512463",
+      "pmcid": "PMC11147928",
+      "doi": "10.1007/s00404-024-07412-6",
+      "s2_year_stratum": "2024",
+      "research_proxy": "observational",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Archives of gynecology and obstetrics"
+        ],
+        [
+          "research_proxy",
+          "observational"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "38728307",
+      "pmcid": "PMC11086859",
+      "doi": "10.1371/journal.pone.0292978",
+      "s2_year_stratum": "2024",
+      "research_proxy": "preclinical",
+      "selection_features": [
+        [
+          "abstract_length",
+          "short"
+        ],
+        [
+          "abstract_structure",
+          "False"
+        ],
+        [
+          "journal",
+          "PloS one"
+        ],
+        [
+          "research_proxy",
+          "preclinical"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "41362084",
+      "pmcid": "PMC12685229",
+      "doi": "10.2196/75981",
+      "s2_year_stratum": "2025",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "JMIR research protocols"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "41635542",
+      "pmcid": "PMC12861879",
+      "doi": "10.3389/fendo.2025.1687765",
+      "s2_year_stratum": "2025",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Frontiers in endocrinology"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "42724071",
+      "pmcid": "PMC13558399",
+      "doi": "10.3389/fpsyt.2026.1911755",
+      "s2_year_stratum": "2026",
+      "research_proxy": "other_or_unindexed",
+      "selection_features": [
+        [
+          "abstract_length",
+          "long"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Frontiers in psychiatry"
+        ],
+        [
+          "research_proxy",
+          "other_or_unindexed"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    },
+    {
+      "candidate_id": "endometriosis",
+      "pmid": "42995486",
+      "pmcid": "PMC13743858",
+      "doi": "10.1155/prm/6150844",
+      "s2_year_stratum": "2026",
+      "research_proxy": "observational",
+      "selection_features": [
+        [
+          "abstract_length",
+          "medium"
+        ],
+        [
+          "abstract_structure",
+          "True"
+        ],
+        [
+          "journal",
+          "Pain research & management"
+        ],
+        [
+          "research_proxy",
+          "observational"
+        ]
+      ],
+      "development_exposure": true,
+      "exclude_main_test": true,
+      "study_family_status": "not_yet_resolved"
+    }
+  ]
+}
