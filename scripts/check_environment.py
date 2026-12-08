@@ -1,10 +1,14 @@
 """Report a minimal CPU bootstrap; never downloads data or models."""
 
+import sys
+
+if sys.version_info < (3, 11):
+    raise RuntimeError("Python 3.11+ is required")
+
 import hashlib
 import json
 import platform
 from pathlib import Path
-import sys
 import tomllib
 
 
@@ -14,8 +18,6 @@ def main() -> None:
     lock = root / "uv.lock"
     project = tomllib.loads(manifest.read_text(encoding="utf-8"))
     locked = tomllib.loads(lock.read_text(encoding="utf-8"))
-    if sys.version_info < (3, 11):
-        raise RuntimeError("Python 3.11+ is required")
     if Path(sys.prefix).resolve() != (root / ".venv").resolve():
         raise RuntimeError("Run with the uv project interpreter: uv run --locked python scripts/check_environment.py")
     if locked["requires-python"] != project["project"]["requires-python"]:

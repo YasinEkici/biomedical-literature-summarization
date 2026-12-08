@@ -311,3 +311,24 @@ Araştırmacı `0fc3dace1c04a181ad86c31bc9366858f78f0b02` notebook'unun ilk hüc
 Mevcut notebook'a isteğe bağlı `USE_GITHUB_SECRET` / `GITHUB_SECRET_NAME` ayarları eklendi. Colab Secrets değeri yalnız Git alt süreçlerinin ortamında, GitHub'a özgü ve kayıt yapmayan credential helper ile kullanılır; token hücreye/URL'ye/config dosyasına yazılmaz. Git hataları yakalanıp ayrıntısıyla gösterilir; token varsa hata metninden çıkarılır. Yeni checkout geçici runtime dizininde doğrulandıktan sonra hedefe taşınır; başarısız işlem kendi geçici alanını temizler, mevcut kullanıcı dizinlerini silmez. Ek rehber/README değişikliği yapılmadı.
 
 Yerel doğrulama (`python -X utf8 -` ile geçici kontrol betiği): notebook JSON/sözdizimi ve boş çıktılar; sahte Git ile başarılı secret erişimi; eksik secret; mevcut kullanıcı dizinini koruma; başarısız fetch sonrası geçici alan temizliği ve token redaksiyonu geçti. Gerçek Git credential helper'ı yalnız sahte değerle GitHub bağlamında çalıştı, farklı host'a credential vermedi ve store işlemi yapmadı. Gerçek token kullanılmadı; test sırasında GitHub ağına veya Colab'a bağlanılmadı. Önceki anonim erişim kontrolü ayrı salt okunur tanı adımıydı. Model/veri indirme veya eğitim yok. S4 yeniden canlı Colab kurulumu ve Drive logunu bekliyor; S5 açık.
+
+### S4 — Beş adımlı bootstrap iyileştirmesi
+
+Araştırmacının değerlendirme sonrası uygulama talimatıyla mevcut notebook beş kod hücresine ayrıldı: Colab form ayarları → ön kontroller/secret erişimi → kod ve uv kurulumu → sentetik Drive testi → JSON sonuç özeti. Yeni rehber/README veya protokol dondurma belgesi oluşturulmadı; pyproject.toml ve uv.lock değişmedi.
+
+Mevcut checkout'ta `--no-overwrite-ignore` kullanılır; ignore edilmiş kullanıcı dosyasıyla yeni tracked dosya çakışırsa checkout durur. Ağ komutları süre sınırına bağlı ve aşama mesajları görünürdür. Git credential ortamı başarı/hata sonunda temizlenir; Secrets yalnız Git erişimine aktarılır. Python sürüm kontrolü `tomllib` importundan önce yapılır.
+
+Bootstrap sürümü 2: ayarlar hücresi hariç yayımlanan notebook şablonunun parmak izi indirilen commit'teki şablonla eşleştirilir. Bu kontrol desteklenen ayar değişikliklerine izin verir; kullanıcının diğer hücrelerde elle yaptığı değişikliklerin adli attestation'ı olarak sunulmaz. Commit, şablon/notebook hash'leri, gerçek uv/Python sürümleri, UTC zaman ve aşama süreleri küçük rapora girer. Rapor checkout dışında oluşturulup indirilebilir; secret veya Drive kişisel yolu içermez. Yalnız preflight/setup/Drive birlikte geçtiğinde `s4_technical_checks_complete=true` olur; araştırmacı kapanış incelemesi ayrı kalır. Önceki adım tekrar çalıştırıldığında sonraki eski başarı durumları sıfırlanır.
+
+Regresyonlar standart kütüphane `unittest` ile `tests/test_colab_bootstrap.py` içinde; ek test bağımlılığı yok. Gerçek Colab/Drive ve ağ işlemleri yerel testlerde taklit edilir; ignore edilen dosya koruması ise yalnız geçici, yerel Git fixture'ında gerçek checkout ile doğrulandı. Test fixture'ları proje Git geçmişine, yazar kimliğine veya erişim ayarlarına dokunmaz.
+
+Gerçek doğrulama komutları (yerel Git PATH'te olmadığı için test yürütücüsü açıkça belirtildi):
+
+```powershell
+$env:BIOMED_TEST_GIT = 'C:/Users/yasin/AppData/Local/GitHubDesktop/app-3.7.1/resources/app/git/cmd/git.exe'
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
+uv run --locked --offline --no-python-downloads python -X utf8 -m unittest discover -s tests -v
+uv run --locked --offline --no-python-downloads python scripts/check_environment.py
+```
+
+Sonuç: **12 test geçti**; proje ortam kontrolü `passed`, Windows CPython 3.14.4 / uv 0.11.8. Manifest/lock hash'leri önceki S3 kaydıyla aynı. Doğrulanan senaryolar: normal akış/tekrar çalışma, Drive kapalıyken eksik S4, indirilebilir secretsız rapor, mevcut dosya koruma, fetch hatası/temizlik/redaksiyon, notebook sürüm uyuşmazlığı, lock değişimi, timeout, eksik secret/eski Python, kapsam dışı Drive yolu ve gerçek Git ignore çakışması. Gerçek token, model/veri indirme, HPO veya eğitim yok. Gerçek CPU Colab/Drive koşusu hâlâ bekleniyor; S4/S5 tamamlandı sayılmadı.
