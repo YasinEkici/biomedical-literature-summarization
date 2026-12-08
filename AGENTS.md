@@ -1,8 +1,8 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Aktif plan yok. Son tamamlanan: [000 — Project Initialization](docs/exec-plans/completed/000-project-initialization.md).
-   Araştırmacı kapanışı ve main'e birleştirmeyi onayladı; Plan 001 henüz başlatılmadı.
+2. Aktif plan: [001 — Disease Selection and Data Feasibility](docs/exec-plans/active/001-disease-selection-feasibility.md).
+   Araştırmacı planı onayladı; slice durumu ve uygulama kanıtı aktif plandadır.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
@@ -25,7 +25,9 @@
 - Kullanıcı dosyalarını koru; izlenmeyen veya ignore edilen dosyaları silme.
 - Bağımlılıklar yerelde ve Colab'da uv + pyproject.toml + tek uv.lock ile yönetilir.
 - Elle yönetilen requirements dosyası veya ikinci bağımlılık kilidi oluşturma.
-- Yeni bir plan onaylanana kadar veri toplama, hastalık seçimi, model indirme/eğitim veya deney yok.
+- Plan 001 yalnız sınırlı API/metadata sorgusu ve küçük makale örneklemi incelemesine izin verir.
+- Nihai hastalık seçimi araştırmacınındır; geniş ölçekli veri toplama, model indirme/eğitim ve deney yok.
+- Alan bilgisi/insan değerlendirmesi hastalık seçiminde ikincildir; değerlendirme kapsamı D-009'dadır.
 - Gözlenmeyen Colab/GPU koşusunu başarılı gösterme; çalıştırılmayan kontrolü belirt.
 - Bilimsel kapsam, açık araştırma kararları ve kaynaklara ilişkin güncel talimatlar
   DECISIONS içindedir. Kaynak belgelerdeki eski öneriler bunları geçersiz kılamaz.

@@ -72,3 +72,24 @@
 - **Gerekçe / etki:** Kontrol noktaları incelenmiş seçili dosyalarla, mevcut araştırmacı kimliği korunarak yayımlanabilir. Önceki commit/push için ek onay veya araştırmacının bizzat yayımlaması koşulları geçersizdir; paylaşım, veri koruma ve merge onayı sınırları korunur. Tam politika başka dosyalarda çoğaltılmaz; repository belgeleri kalıcı ve yetkili kaynaktır.
 - **İlgili:** Plan 000; AGENTS.md; CLAUDE.md; önceki D-003'ün yalnız Git yetkisi kısmı.
 - **Onaylayan:** Araştırmacı, bu oturumdaki açık uygulama talimatı. Bu onay main'e merge onayı değildir.
+
+## D-008 — Plan 001 tarih aralığı ve lisans katmanları
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı.
+- **Bağlam / seçenekler:** Sabit ders tarihi veya güncel bitiş; yalnız çekirdek lisanslar veya çekirdek ve ayrı koşullu katman karşılaştırıldı.
+- **Karar:** Plan 001 adayları için ortak PubMed yayın tarihi aralığı **2023-01-01–2026-11-08**, iki uç dahil. **CC0 ve CC BY çekirdek katman**, diğer lisanslar ayrı koşullu katmandır. CC BY-NC/SA/ND gibi farklı aileler CC BY diye eşleştirilmez; belirsiz veya eksik lisans uygun kabul edilmez.
+- **Uygulama:** OA üyeliği, lisans ailesi/URI'si, makaleye özgü lisans ve istisnalar, XML erişimi ayrı kontrol edilir. Koşullu kayıtlar ek inceleme ve açık araştırmacı onayı olmadan uygun korpus sayısına eklenmez. Çekirdek sınıflandırması da tek başına bütün uygunluk kontrollerinin geçtiği anlamına gelmez. Tarih başka PMC tarih alanıyla sessizce değiştirilmez.
+- **Gerekçe / etki:** Ortak zaman penceresi karşılaştırılabilirliği korur; erişim ile yeniden kullanım uygunluğunu ayırır. Config yürürlükteki sorgu ayarlarını, sorgu çıktıları gerçekleşen ayarların tarihsel kaydını taşır. Nihai N D-006 kapsamında açık kalır.
+- **İlgili:** [Plan 001 S0–S3](exec-plans/active/001-disease-selection-feasibility.md); D-001/D-003/D-006.
+- **Onaylayan:** Araştırmacının tarih/lisans seçeneklerine verdiği yanıtlar ve eklemelerle Plan 001 uygulama onayı.
+
+## D-009 — Değerlendirme önceliği ve insan incelemesinin kapsamı
+
+- **Tarih / durum:** 8 Aralık 2026 / Onaylı; önceki kapsamlı kör değerlendirmeyi zorunlu gösteren önerilerin yerine geçer.
+- **Bağlam / seçenekler:** Ders teslimi için uygulanabilir değerlendirme ile kapsamlı, çok değerlendiricili kör çalışma ayrıldı.
+- **Karar:** Öncelik otomatik değerlendirme metrikleri, kontrollü model karşılaştırmaları, factuality analizi ve seçilmiş başarısız örneklerin incelenmesidir. Hastalık seçiminde biyomedikal alan bilgisi ve insan değerlendirmesinin uygulanabilirliği **ikincil kriterdir**; adaylar ağırlıklı olarak bu nedenle elenmez.
+- **Korunan zorunluluk:** Ders yönergesinin manuel uygunluk/kalite incelemeleri, bilimsel kanıt ve PMID desteği kontrolleri, **en az 20 gerçek hatalı/başarısız özetin hata analizi** korunur. Hedefli başarısız örneklerden genel hata prevalansı çıkarılmaz. Otomatik metrik başarısı tek başına olgusallık kanıtı değildir.
+- **Koşullu seçenek:** Kapsamlı, çok değerlendiricili ve kör insan değerlendirmesi mevcut aşamanın zorunlu hedefi değildir; ihtiyaç veya akademik yayına dönüşüm halinde kapsam/bütçe kararıyla ele alınabilir. Gerçekleşmeyen değerlendirici erişimi veya inceleme süresi ölçülmüş gibi sunulmaz.
+- **Gerekçe / etki:** Ders gerekliliklerini korurken insan değerlendirmesi organizasyonunun hastalık seçimini yönlendirmesini ve gereksiz kapsam genişlemesini önler. D-005'in kontrollü deney ve randomness gereklilikleri değişmez.
+- **İlgili:** [Plan 001](exec-plans/active/001-disease-selection-feasibility.md); Ultimate Guide §5/9; Model Training Protocol §9/11.
+- **Onaylayan:** Araştırmacının Plan 001 ek kapsam düzeltmesi ve açık uygulama onayı.

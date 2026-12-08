@@ -1,6 +1,6 @@
 # Project Context
 
-Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir. [Plan 000](exec-plans/completed/000-project-initialization.md) tamamlandı; aktif plan yok, Plan 001 başlatılmadı. Tek hastalık/en az 200 geçerli kayıt kararı D-001'dir. Hastalık henüz seçilmedi; bilimsel veri ve sonuç yoktur.
+Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir. [Plan 000](exec-plans/completed/000-project-initialization.md) tamamlandı; aktif [Plan 001](exec-plans/active/001-disease-selection-feasibility.md) araştırmacı tarafından onaylandı. Tek hastalık/en az 200 geçerli kayıt kararı D-001'dir. Hastalık henüz seçilmedi; gerçekleşen bilimsel sorgu ve sonuçların durumu aktif planda tutulur.
 
 Plan 000'ın ortam/Colab/Drive kabul kanıtı doğrulandı ve araştırmacı kapanışı onayladı. Bu doğrulama bilimsel deney sonucu değildir; ayrıntılar tamamlanan planda tutulur.
 

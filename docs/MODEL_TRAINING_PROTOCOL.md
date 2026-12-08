@@ -2,7 +2,7 @@
 
 **Sürüm:** 0.2 · 7 Aralık 2026 · **DURUM: Taslak / deney öncesi**
 
-**Güncelleme:** 8 Aralık 2026 · DECISIONS D-005/D-006; ana deney kapsamı ve korpus hedefi.
+**Güncelleme:** 8 Aralık 2026 · DECISIONS D-005/D-006; ana deney kapsamı ve korpus hedefi. D-008/D-009; tarih/lisans çerçevesi ve değerlendirme öncelikleri.
 
 **Repo hedefi:** `docs/MODEL_TRAINING_PROTOCOL.md`
 
@@ -116,7 +116,7 @@ L0, küçük sistemlerin gerçek kaynak pasaj metinlerini aynı sırada alır; t
 - **Colab:** çalıştırıcı; notebook yalnız ortam hazırlığı, commit checkout, veri erişimi, komutların çağrılması ve rapor gösterimi yapar. Eğitim/parse/metric mantığı test edilebilir Python modüllerindedir. Önceden onaylanmış plan dışında otomatik deney başlatmaz.
 - **Drive:** lisans koşuluna uygun veriler, manifestler, checkpoint'ler ve büyük çıktılar. Runtime geçicidir. Repository, Drive'daki artifact'leri mantıksal yolları/hash/versiyon ile referanslar.
 
-Genel agent rehberi uv/uv.lock öneriyor, v1.1 ise requirements.lock kullanmıştı. P0'da sandbox ve Colab bootstrap ile uygun tek bağımlılık yönetimi seçilir. Birini elle ikincisine kopyalama; gerektiğinde notebook için aynı kaynaktan otomatik export üret. Python, PyTorch/GPU kombinasyonu ve diğer kütüphane sürümleri smoke testte kaydedilir. Burada Colab planı veya GPU tipi garanti edilmez.
+D-002 ile bağımlılık yaklaşımı kesinleşmiştir: yerel ve Colab ortamı uv, pyproject.toml ve tek uv.lock kullanır; elle yönetilen requirements veya ikinci lock oluşturulmaz. Plan 000'ın mevcut bootstrap'ı korunur; bilimsel/GPU paketleri ilgili onaylı aşamada eklenir. Python, PyTorch/GPU kombinasyonu ve diğer kütüphane sürümleri smoke testte kaydedilir. Burada Colab planı veya GPU tipi garanti edilmez.
 
 ### 8.2 Run dizini (öneri)
 
@@ -157,7 +157,7 @@ OOF doğrulaması:
 - Kaynak girdi sızıntısı, eşleşen sistemlerin gerçek pasajları, token bütçesi ve fold izolasyonu kontrol edildi.
 - ROUGE/BERTScore/diğer metrikler tahminlerden yeniden hesaplandı; sonuç tablosu manifestle eşleşti.
 - Seed başına fold/OOF skorları; üç seed OOF skorlarının mean±SD'si; eşleştirilmiş sistem farkları ve group bootstrap CI. Fold ve seed değişkenliği ayrı; en iyi seed seçilmez. Aynı makalenin sistem/seed çıktıları bootstrap'ta birlikte kalır; 15 fold/seed hücresi veya 3N tahmin bağımsız veri gibi sayılmaz. CI tüm yeniden eğitim belirsizliğini ölçmez; üç seed sınırlılığı açıklanır.
-- Olgusallık/tamlık ve insan değerlendirmesi Ultimate Guide §5 ve EVALUATION_PROTOCOL'de belirtildiği gibi ayrıca yürütülür. Testte hata çıkması, ana protokolü değiştirmek için kullanılmaz.
+- Olgusallık/tamlık, seçilmiş başarısız örnekler ve zorunlu manuel kontroller Ultimate Guide §5 ve D-009'a göre ele alınır; ayrıntılar ilgili değerlendirme aşamasında belirlenir. Kapsamlı çok değerlendiricili kör insan değerlendirmesi zorunlu değildir. Ders yönergesinin en az 20 gerçek hatalı/başarısız özetin hata analizi şartı korunur; hedefli örneklemden hata prevalansı çıkarılmaz. Testte hata çıkması, ana protokolü değiştirmek için kullanılmaz.
 
 Agent kullanıcıdan yalnız küçük loglar, manifest, registry, gerektiğinde doğrulanmasına izinli ve sınırlı tahmin örnekleri isteyebilir. Drive erişimi varsayılmaz. GPU koşusunu gerçekten gözlemlemeden "eğitim tamamlandı" demez; kod, smoke test ve bilimsel sonuç durumları farklıdır.
 
@@ -167,11 +167,11 @@ Agent kullanıcıdan yalnız küçük loglar, manifest, registry, gerektiğinde 
 
 ## 11. Ana deney öncesi açık kararlar
 
-- Hastalık, data_version, lisans politikası ve nihai N: 200 zorunlu alt sınır, tercih 250–300/kalite varsa 300; 500 yalnız zorlama olmadan fizibilite seçeneği. Nihai N kalite/lisans/temsil pilotu ve ölçülen Colab maliyetiyle ana deney öncesi belirlenir.
+- Hastalık, data_version, koşullu lisansların tekil kullanım onayı ve nihai N: Plan 001 tarih/lisans çerçevesi D-008'de kesinleşti. 200 zorunlu alt sınır, tercih 250–300/kalite varsa 300; daha büyük sayılar yalnız zorlama olmadan fizibilite seçeneği. Nihai N kalite/lisans/temsil pilotu ve ölçülen Colab maliyetiyle ana deney öncesi belirlenir.
 - Final küçük model/büyük model/tokenizer revision; 7–8B fizibilitesi ve fallback.
 - R-main, R-alt, E0, R1 adaptasyonu ve final input/target limitleri.
 - Full FT/LoRA optimizer, HPO alanı/yöntemi ve aday/eğitim bütçesi, rank/alpha/dropout/target modules, batch, steps/epochs, early-stopping metriği/patience/min_delta/eval sıklığı; pilot sonrasında kesinleştirilir. Optuna zorunlu değildir.
-- EVALUATION_PROTOCOL sürümü, split ID/split seed, HPO/decoding ayarlarının training seed'ler arasında paylaşımı ve insan değerlendirme bütçesi. Training seed listesi kesin: 23, 42, 7; 5 fold ile ana kapsamdır.
-- Repo dependency yaklaşımı, Drive path, run registry şeması ve notebook runner sürümü.
+- EVALUATION_PROTOCOL sürümü, split ID/split seed, HPO/decoding ayarlarının training seed'ler arasında paylaşımı ve D-009'a uygun zorunlu manuel incelemelerin kapsam/bütçesi. Training seed listesi kesin: 23, 42, 7; 5 fold ile ana kapsamdır.
+- Drive path, run registry şeması ve bilimsel notebook runner sürümü; bağımlılık yaklaşımı D-002 ile kesinleşmiştir.
 
 Bu maddeler test sonuçları görülmeden uygun pilot/validation aşamasında kapatılır; mevcut plan/config ve karar kayıtları yeterlidir, ek protokol dondurma belgeleri gerekmez. Ürün/kütüphane sürümleri uygulama gününde resmi dokümantasyon ve smoke test ile kontrol edilir. D-005/D-006 güncellemesi Ultimate Guide ile aynı ana kapsamı operasyonel olarak tanımlar; bu belgede deney yapılmış sayılmaz. Plan 000'da optimizasyon veya eğitim yoktur. Git işlemleri ve yazarlık için kanonik AGENT_WORKFLOW §7 (D-007) geçerlidir.

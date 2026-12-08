@@ -2,13 +2,13 @@
 
 **Sürüm 1.1 · 7 Aralık 2026 · Araştırma ve uygulama protokolü (deney öncesi)**
 
-**Güncelleme · 8 Aralık 2026:** DECISIONS D-005/D-006 ile ana deney ve korpus hedefi güncellendi; aynı belge içinde tutulur. Bu güncelleme deney yürütüldüğü anlamına gelmez.
+**Güncelleme · 8 Aralık 2026:** DECISIONS D-005/D-006 ile ana deney ve korpus hedefi, D-008/D-009 ile tarih/lisans ve değerlendirme kapsamı güncellendi; aynı belge içinde tutulur. Bu güncelleme deney yürütüldüğü anlamına gelmez.
 
 ## 1. Karar özeti ve kapsam
 
 Bu belge güncel v4 yönergesi, DR4–6 birleşik raporları ve Legacy DR1–3'ün iki araştırma kolunu birleştirir. Yönerge üstündür; literatür önerileri deney sonucu değildir. Görev A: İngilizce özgün araştırma makalesinin PMC gövdesinden İngilizce yazar abstract'ı üretmek. Görev B: aynı hastalık hakkında en az 200 özgün PubMed abstract'ından PMID bağlantılı, 500–1.000 kelimelik literatür sentezi. B, A'nın üretilmiş özetlerine bağımlı değildir. Araştırma soruları: sabit küçük üreticide kanıt seçimi ve adaptasyon ana bilimsel bilgilerin aktarımını nasıl etkiler? Aynı kaynak pasajları verildiğinde küçük ve daha büyük üretici sistemleri nasıl karşılaştırılır, büyük üreticide bağlamı genişletmek ne kazandırır ve bunun maliyeti nedir?
 
-**Kesinleşmiş kapsam (D-001/D-006):** Tek hastalık; 200 uygun A çifti zorunlu alt sınırdır, kesin veri seti büyüklüğü değildir. Tercih edilen ana korpus 250–300, yeterli kalite varsa 300'dür. Fizibilitede 200/250/300 ve zorlama olmadan 500 uygun çifte erişim potansiyeli incelenir. Nihai N; veri kalitesi, lisans, temsil pilotu ve ölçülen Colab eğitim maliyetiyle ana deneylerden önce belirlenir. Sayı için kalite veya konu uygunluğu gevşetilmez. Ana korpustan bağımsız 10 pilot makale hedeflenir. Tarih 2023-01-01–2026-11-08; güncel bitiş kullanılırsa sorgu kaydında belirtilir. Hastalık henüz seçilmedi.
+**Kesinleşmiş kapsam (D-001/D-006):** Tek hastalık; 200 uygun A çifti zorunlu alt sınırdır, kesin veri seti büyüklüğü değildir. Tercih edilen ana korpus 250–300, yeterli kalite varsa 300'dür. Fizibilitede 200/250/300 ve zorlama olmadan 500 uygun çifte erişim potansiyeli incelenir; Plan 001'de 400 de alternatif karşılaştırma noktasıdır, yeni kota değildir. Nihai N; veri kalitesi, lisans, temsil pilotu ve ölçülen Colab eğitim maliyetiyle ana deneylerden önce belirlenir. Sayı için kalite veya konu uygunluğu gevşetilmez. Ana korpustan bağımsız 10 pilot makale hedeflenir. Plan 001 ortak tarih aralığı ve çekirdek/koşullu lisans yaklaşımı D-008'de kararlaştırılmıştır; yürürlükteki ayarlar config'tedir. Hastalık henüz seçilmedi.
 
 **Ana deney kapsamı (D-005):** Validation tabanlı hyperparameter optimization, early stopping ve randomness kontrolü ana tasarımın parçasıdır. Başlangıç hedefi 5-fold × 3 training seed (23, 42, 7). Arama alanları, eğitim bütçesi ve optimizasyon yöntemi pilot sonrasında belirlenir; Optuna zorunlu değildir. Plan 000'da optimizasyon veya eğitim yapılmaz.
 
@@ -30,8 +30,9 @@ Eski PLABA, BioLaySumm, SciTLDR ve MixSub ana eğitim seti değildir. MS² Göre
 
 ## 3. Veri toplama ve kalite kapısı
 
-- Hastalık adaylarında MeSH, eş anlamlılar, Title/Abstract sorgusu, yayın tarihi, İngilizce ve abstract varlığı; ham hit sayısı değil uygun lisanslı, işlenebilir özgün araştırma sayısı belirleyici. Klinik, gözlemsel ve temel araştırma çeşitliliği ile B tematik kapsamını kontrol et.
+- Hastalık adaylarında MeSH, eş anlamlılar, Title/Abstract sorgusu, yayın tarihi, İngilizce ve abstract varlığı; ham hit sayısı değil uygun lisanslı, işlenebilir özgün araştırma sayısı belirleyici. Aday havuzu farklı biyomedikal araştırma alanlarını mümkün olduğunca temsil eder; tek hastalık ailesiyle sınırlandırılmaz. Klinik, gözlemsel ve temel araştırma çeşitliliği ile B tematik kapsamını kontrol et. Alan bilgisi ve insan değerlendirmesi uygulanabilirliği ikincil kriterdir (D-009).
 - Plan 001 fizibilitesi her aday için 200/250/300 ve zorlama olmadan 500 uygun A çiftine erişim potansiyelini, dışlama/lisans/parse riskleri ve bağımsız 10 pilotun bulunabilirliğiyle karşılaştırır. İlk büyüklük önerisi geçicidir; nihai N temsil pilotu ve 5-fold × 3-seed eğitim maliyeti ölçüldükten sonra belirlenir. Tercih 250–300, kalite yeterliyse 300; sayı için düşük kaliteli veya konu dışı makale ekleme.
+- Hedeflere ek olarak sonraki QC dışlamalarına dayanacak veri rezervini değerlendir; metadata havuzu fazlalığını doğrulanmış uygun rezerv sayma. API sayısı, metadata incelemesi, içerikle doğrulanan kayıt ve bilinmeyenler ayrılır; örneklem uygunluk oranı bütün korpusun kesin oranı değildir. Küçük tam metin örneklemi kolay işlenenlerle sınırlandırılmaz; yıl/araştırma türü/yapı çeşitliliği ve seçim/ikame yöntemi kaydedilir. Ayrıntıların tek sahibi aktif Plan 001 ve config'tir.
 - ESearch → PMID manifesti → EFetch PubMed XML → PMCID eşleme → izinli PMC XML erişimi. NCBI resmi OA sayfası [1] lisansın makale bazında değiştiğini ve izinli otomatik erişim kanallarını belirtir. HTML scraping yapma; Cloud, OAI-PMH, E-utilities veya BioC kullan. API anahtarını ortam değişkeninde tut; tool/email, rate limit, retry/backoff, batch ve cache kaydet.
 - Her kayıt: PMID, PMCID, DOI, başlık, yazarlar, dergi, tarih, publication type, dil, URL, abstract, lisans URI/metni, ham XML hash, sorgu, indirme zamanı, eligibility, dışlama nedeni, study_group_id.
 - Retraction, correction, editorial ve yakın kopyaları kontrol et. A için özgün araştırma tercih et; B'de derleme/meta-analiz varsa ayrı tür olarak etiketle. PMID/DOI/normalize başlık/abstract benzerliği ve çalışma ailesi üzerinden grupla; aynı grubun parçaları aynı fold'da kalır.
@@ -110,9 +111,11 @@ Her seçilmiş PMID için 1–3 önemli bilgi birimi (ana sonuç, temel yöntem,
 
 Sıfır payda NA; ham sayılar ve değerlendirilebilir örnek sayısı. Makale başına macro ortalama ana; micro ek. Girdide görünmeden gövdeye uygun çıkan bilgi koşullu aktarım sayılmaz. Çıktı iddiası: destekli, kısmi, çelişkili, arandı-bulunamadı, değerlendirilemedi. Ana birim: tam/kısmi/yok/çelişkili. Belirsiz vakaları ayrı raporla; yokluk çelişki değildir.
 
-### 5.2 Kör değerlendirme ve kontrollü hata testi
+### 5.2 Zorunlu manuel inceleme ve kontrollü hata testi
 
-Ortak rastgele PMID alt kümesi (örnek 20, fold'lara yayılmış; pilot süresine göre sabitlenir). Sistem kimliği gizli, çıktı sırası rastgele. Önce okunabilirlik 1–5, sonra kaynak desteği ve tamlık; puanlar kilitlenince gerçek model girdisi açılır. Kritik hata: sayı, yön, grup, zaman, nedensellik, çalışma atfı veya belirsizlik bozma. İki değerlendirici mümkünse bağımsız; ham uyum ve uygun nominal katsayı uzlaşı öncesi; tek kişi varsa uzmanlık ve sınırlılık. 20 PMID × 3 sistem × 2 kişi × 10 dk = 20 kişi-saat yalnız bütçe örneği; ana kontrastların tümünü kapsayacak kör değerlendirme bütçesi gerçek sistem sayısına göre planlanır ve kısıt varsa alt küme test sonuçları görülmeden seçilir. Ayrı olarak en az 20 gerçek başarısız çıktı hedefli incelenir; bu örneklemden hata prevalansı çıkarılmaz.
+D-009 uyarınca öncelik otomatik metrikler, kontrollü model karşılaştırmaları, factuality analizi ve seçilmiş başarısız örneklerin incelenmesidir. Ders yönergesinin zorunlu manuel kontrolleri korunur: en az 20 gerçek hatalı/başarısız özet üzerinde kritik bilgi atlama, yanlış ilişki, sayı/yön/grup/zaman, nedensellik, çalışma atfı, çelişki ve belirsizlik hataları kaynakla denetlenir. Hedefli başarısız örneklerden genel hata prevalansı çıkarılmaz; 10 pilot makalede 20 çıktı üretilmesi bu şartın sağlandığı anlamına gelmez. §5.1 kanıt zinciri ve §6 PMID/iddia desteği kontrolleri korunur; uygulanacak manuel alt küme ve sınırlar değerlendirme aşamasında kaydedilir.
+
+Kapsamlı, çok değerlendiricili ve kör insan değerlendirmesi zorunlu değildir; ihtiyaç veya akademik yayına dönüşüm halinde ayrı kapsam/bütçe kararıyla ele alınabilir. Yapılırsa ortak örnekler, sistem kimliğinin gizlenmesi, rastgele çıktı sırası ve bağımsız puanlama planlanır; değerlendirici uzmanlığı, uyum, süre ve sınırlılıklar gerçek gözlemlerle raporlanır. Bu seçeneğe değerlendirici bulmak hastalık fizibilitesinin zorunlu kapısı değildir.
 
 Kontrollü test: doğru iddia, anlamı koruyan paraphrase, tek hata varyantı. Sayı/yön/grup/zaman/negasyon/atıf değişiklikleri; doğru>bozuk çift sayısı, eşitlik, paraphrase farkı. LongDocFACTScore [3] ilk uzun belge adayı; getirilen pasajlar elle kontrol edilir. Legacy AlignScore/MiniCheck ancak aynı tanıdan geçerse eklenir. LLM judge zorunlu değil; kullanılırsa model ailesi/self-preference, sıra ve uzunluk yanlılığı kontrolü, insan alt kümesiyle kalibrasyon. Tek birleşik kalite skoru oluşturma.
 
@@ -159,11 +162,11 @@ Tüm oranlarda ham pay/payda ve sıfır paydada NA. Tematik denetim ve çelişki
 | P2 | 10 makale A/B pilot, kanıt zinciri, süre/VRAM; gerekiyorsa eşit ayarlı kısa adaptasyon kontrolü ve geçici temsil kararı |
 | P3 | Nihai N ve ölçülen maliyet; sabit grup fold'ları, üç training seed, HPO/early-stopping bütçesi ve seçim kuralları; test izolasyonu; Colab eğitim/inference/resume smoke test |
 | P4 | G1/G2/R1 için 5 fold × 3 seed; validation HPO, early stopping ve decoding; E0/G0/L0/L1 kontrolleri, seed-bazlı OOF ve maliyet |
-| P5 | Kör form, kontrollü hata testi, 20 gerçek başarısız özet, eşleştirilmiş istatistik |
+| P5 | Otomatik metrikler, factuality/kontrollü hata testi, zorunlu manuel inceleme ve en az 20 gerçek başarısız özet, eşleştirilmiş istatistik; kapsamlı kör çalışma yalnız D-009'a göre koşullu |
 | P6 | B0/B1 pilot, seçilen sistemle 200+ özgün kayıt (B1 ise kanıt kartları), PMID sentezi, tema/kapsam ve çelişki denetimi |
 | P7 | 20–25 sayfa rapor, 10 dk sunum/demo, kod ve yeniden çalıştırma talimatı |
 
-Önerilen repo (mevcut repo yapısı doğrulanmadı): `notebooks/`, `configs/`, `requirements.lock`, `data/raw/`, `data/processed/`, `data/manifests/`, `splits/`, `src/collect/`, `src/parse/`, `src/task_a/`, `src/task_b/`, `src/eval/`, `tests/`, `outputs/pilot/`, `outputs/oof/`, `outputs/synthesis/`, `docs/decisions/`, `literature/legacy/`, `literature/current/`. Lisans kısıtlı ham metinleri ve API anahtarlarını git'e koyma. Her aşamada config/hash/commit, komut, log ve QC çıktısı; karar günlüğü önceki sürümü korur. Agent'a tek aşama ve kabul kriteri ver; sonraki aşamaya otomatik geçmesin. Testler: XML hedef sızıntısı, tablo birimi, grup izolasyonu, token üst sınırı, deterministik seçim, PMID whitelist, null alanlar, metric ölçeği.
+Repository düzeni ve kayıt sahipliği için [PROJECT_CONTEXT](PROJECT_CONTEXT.md) ve AGENT_WORKFLOW kullanılır; Plan 000'da oluşturulan altyapı yeniden üretilmez. Bağımlılıklar D-002 uyarınca uv + pyproject.toml + tek uv.lock ile yönetilir. Lisans kısıtlı ham metinleri ve API anahtarlarını git'e koyma. Her aşamada config/hash/commit, komut, log ve QC çıktısı; karar günlüğü önceki sürümü korur. Agent'a tek aşama ve kabul kriteri ver; sonraki aşamaya otomatik geçmesin. Testler: XML hedef sızıntısı, tablo birimi, grup izolasyonu, token üst sınırı, deterministik seçim, PMID whitelist, null alanlar, metric ölçeği.
 
 ### 7.1 GitHub–Colab–Drive çalışma protokolü
 
@@ -211,7 +214,7 @@ DR4–6 birleşik raporlarındaki ek kaynaklar (PEGASUS, DANCER, SUSIE, Summ^N, 
 
 ## 9. Açık kararlar ve riskler
 
-Açık kararlar: hastalık, nihai N, kesin tarih/lisans politikası, Colab GPU kapasitesi ve bütçesi, B dili, dış API izni, insan değerlendirici erişimi, checkpoint/decoding, R1 adaptasyonu ve D-004 B model kullanım koşulu. D-005 ile HPO/early stopping ve 5-fold × 3 seed ana kapsamdır; kesin arama alanı/yöntemi, eğitim bütçesi ve seed'ler arasında ayar paylaşımı pilot sonrasında belirlenir. D-006 ile 200 alt sınır, tercih 250–300/kalite varsa 300 ve bağımsız 10 pilot hedefi geçerlidir; kalite sayı için gevşetilmez. L0/L1 ana kapsamda kalır. Hiçbir veri/optimizasyon/eğitim sonucu tamamlanmış sayılmaz. Sonraki bilimsel adım onaylı konu fizibilitesi planıdır; Plan 000 deney yürütmez.
+Açık kararlar: hastalık, nihai N, koşullu lisansların tekil kullanım onayı, Colab GPU kapasitesi ve bütçesi, B dili, gerekiyorsa model hizmetlerine dış API izni, zorunlu manuel incelemelerin ayrıntıları, checkpoint/decoding, R1 adaptasyonu ve D-004 B model kullanım koşulu. Plan 001 tarih/lisans çerçevesi D-008 ile kararlaştırıldı; D-009 kapsamlı insan değerlendirmesini koşullu seçenek olarak ayırır. D-005 ile HPO/early stopping ve 5-fold × 3 seed ana kapsamdır; kesin arama alanı/yöntemi, eğitim bütçesi ve seed'ler arasında ayar paylaşımı pilot sonrasında belirlenir. D-006 ile 200 alt sınır, tercih 250–300/kalite varsa 300 ve bağımsız 10 pilot hedefi geçerlidir; kalite sayı için gevşetilmez. L0/L1 ana kapsamda kalır. Plan 001 onaylıdır; gerçek sorgu ve kabul durumu aktif plandadır, bu belge bir deneyin yürütüldüğünü göstermez.
 
 ## 10. Girdi belgeleri ve sürüm geçmişi
 
@@ -223,5 +226,6 @@ NLP_Donem_Projesi_Biyomedikal_Metin_Ozetleme_duzeltilmis_v4(2).docx; DR4_DR5_DR6
 | 1.0 | 6 Aralık 2026 | Yönerge ve DR1–6 sentezi; deney öncesi ilk bütünleşik rehber. |
 | 1.1 | 7 Aralık 2026 | L0/L1 ana deney kapsamına alındı; kontrollü sistem/bağlam karşılaştırmaları ve validation tabanlı decoding tanımlandı; pilot temsil kararının sınırları ve R1 kontrolü netleştirildi; Görev B kapsam/çelişki metrikleri ölçülebilir hale getirildi; GitHub–Colab–Drive ve kesintiden sürdürme protokolü eklendi; yol haritası ve açık kararlar güncellendi. |
 | 1.1 güncellemesi | 8 Aralık 2026 | D-005/D-006: validation HPO, early stopping ve 5-fold × 3 seed ana kapsam; 200 alt sınır, tercih 250–300/kalite varsa 300 ve bağımsız 10 pilot. Yeni deney veya literatür taraması yok. |
+| 1.1 Plan 001 uyumu | 8 Aralık 2026 | D-008/D-009: tarih/lisans çerçevesi, değerlendirme öncelikleri ve zorunlu manuel inceleme ayrımı; aday çeşitliliği, veri rezervi ve örnekleme sınırları. Veri veya eğitim sonucu yok. |
 
 V1.1, v1.0'ın kaynak denetimi ve Legacy DR1–3 / DR4–6 sentezini korur. Bu revizyonda yeni literatür taraması veya deney yapılmamıştır; önerilen uygulama protokolü geliştirilmiştir.

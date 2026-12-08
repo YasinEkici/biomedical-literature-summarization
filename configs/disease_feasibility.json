@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "plan_id": "001",
+  "publication_window": {
+    "start": "2023-01-01",
+    "end": "2026-11-08",
+    "inclusive": true,
+    "field": "PubMed publication date [dp]"
+  },
+  "eligibility": {
+    "language": "english",
+    "require_abstract": true,
+    "require_original_research_results": true,
+    "human_only": false,
+    "exclude_content_types": [
+      "review", "editorial", "commentary", "correction",
+      "retraction_notice", "retracted_article", "protocol", "preprint"
+    ],
+    "unresolved_publication_type": "manual_review_required",
+    "task_a_requirements": ["pmid_pmcid_match", "pmc_oa_membership", "article_license_checked", "processable_jats_body", "matching_author_abstract"],
+    "license": {
+      "core_families": ["CC0", "CC BY"],
+      "family_match": "exact_not_prefix",
+      "other_families": "conditional_separate_researcher_approval_required",
+      "missing_or_ambiguous": "unknown_not_eligible",
+      "check_article_specific_terms_and_exceptions": true
+    }
+  },
+  "corpus_scenarios": {
+    "task_a_minimum": 200,
+    "task_b_original_abstract_minimum": 200,
+    "preferred_main_range": [250, 300],
+    "feasibility_main_sizes": [200, 250, 300, 400, 500],
+    "independent_pilot_target": 10,
+    "final_main_size_fixed": false,
+    "reserve": {
+      "assess_later_qc_exclusions": true,
+      "include_independent_pilot_requirement": true,
+      "mandatory_percentage": null,
+      "metadata_surplus_is_verified_reserve": false
+    }
+  },
+  "sampling": {
+    "candidate_target": 8,
+    "candidate_domains": "diverse_not_one_disease_family",
+    "metadata_limit_per_candidate": 1000,
+    "metadata_design": "year_stratified_when_pool_exceeds_limit",
+    "sampling_seed": 1729,
+    "sampling_seed_role": "feasibility_only_not_training_or_split_seed",
+    "fulltext_candidates": 3,
+    "fulltexts_per_candidate": 10,
+    "fulltext_total_limit": 30,
+    "fulltext_design": "diversity_across_year_research_type_article_structure",
+    "record_selection_and_replacement_reasons": true,
+    "record_access_and_parse_failures": true,
+    "easy_to_parse_only": false,
+    "sample_rate_is_population_rate": false,
+    "inspected_article_role": "development_exposure_not_silent_main_test_reuse"
+  },
+  "comparison": {
+    "arbitrary_total_score": false,
+    "finalist_target_range": [2, 3],
+    "human_evaluation_feasibility": "secondary_not_primary_exclusion_gate"
+  },
+  "api": {
+    "max_requests_per_second": 2,
+    "id_converter_batch_limit": 200,
+    "api_key_required": false,
+    "email_environment_variable": "NCBI_EMAIL",
+    "api_key_environment_variable": "NCBI_API_KEY",
+    "raw_cache_directory": "data/raw/plan001",
+    "html_scraping": false,
+    "failure_count_value": null
+  }
+}

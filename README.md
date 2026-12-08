@@ -2,7 +2,7 @@
 
 Tek hastalık için en az 200 geçerli kayıtla makale özetleme ve PMID bağlantılı literatür sentezi projesi. Bilimsel kapsam ve kesinleşmiş kararlar [DECISIONS](docs/DECISIONS.md), kaynak haritası [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) içindedir.
 
-Son tamamlanan: [Plan 000 — Project Initialization](docs/exec-plans/completed/000-project-initialization.md). Aktif plan yok; Plan 001 henüz başlatılmadı. Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
+Aktif: [Plan 001 — Disease Selection and Data Feasibility](docs/exec-plans/active/001-disease-selection-feasibility.md); araştırmacı tarafından onaylandı. Son tamamlanan: [Plan 000 — Project Initialization](docs/exec-plans/completed/000-project-initialization.md). Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
 
 Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; araştırmacı kapanışı onayladı. Kanıt ve sonraki aşamalara devredilen takip maddeleri tamamlanan plandadır.
 
