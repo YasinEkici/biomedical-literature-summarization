@@ -1,8 +1,8 @@
 # Plan 002 — Methodological Literature Verification and Reference Archive
 
-**Durum / tarih:** S0–S1 onaylandı; S2 arşiv teslimi, eksikler ve izin/sürüm sınırlılıklarıyla araştırmacı incelemesinde; S3–S5 başlamadı / 9 Aralık 2026.
+**Durum / tarih:** S0–S2 araştırmacı tarafından kabul edildi; D-014 kapsam değişikliği uygulandı, kapanış değerlendirmesine hazır. Geniş S3/S4 incelemeleri ertelendi, bilimsel olarak tamamlanmadı / 9 Aralık 2026.
 
-**Araştırmacı onayı:** D-012 kapsamı ve S2 arşivleme onaylı. Tüm P1/P2 için erişim denenecek; P1 ve MiniCheck sonraki S3'te öncelikli, diğer P2 inceleme derinliği karar katkısına göre belirlenecek. S3 öncesinde durulur. Model/tokenizer/korpus indirme, eğitim/inference/HPO ve main merge yok.
+**Araştırmacı onayı:** S2 kabul edildi; ihtiyaç odaklı plan öncesi literatür doğrulaması D-014 ile onaylı. Bu teslimde yalnız P-048/P-049 yerel arşiv kontrolü, korpus/parser için kritik claim triyajı, kalıcı çalışma kuralı ve kapsam/kapanış hazırlığı var. Geniş S3/S4 gelecek planların hazırlığına devredildi. Yeni plan, model/temsil/eğitim kararı, indirme, deney veya main merge yok.
 
 **Uygulama dalı:** `plan/002-methodological-literature-verification`; güncel main `c2b99bf` tabanlı dal zaten mevcut, başlangıç HEAD/origin plan `f07a3cc`. Bu tur `fetch origin` ile uzak main ve merge-base doğrulandı; dal yeniden oluşturulmadı. Mevcut 34 yerel belge/not değişikliği korunarak kapsam güncellendi. Plan active konumunda tek dosyadır.
 
@@ -12,7 +12,7 @@
 
 DR4–DR6 öncelikli olmak üzere önceki araştırmalardaki güncel projeyle uyumlu NLP yöntemlerinin birincil kaynaklarını belirle; bibliyografik kimlik/sürüm ve kararları etkileyen iddialarını doğrula; izinli PDF/tam metinlerini uygulama sırasında mevcut literatür düzenine kazandır. Çıktı, ilgili kaynağa ve deney koşullarına geri dönülebilen bir referans arşivi ile gerekçeli yöntem seçenekleridir. Bu çalışma sistematik derleme veya bütün NLP literatürünü kapsama iddiası taşımaz. Ders teslimi öncelikli, yayın hazırlığı ikincildir.
 
-İlk taslaktaki 25 aday korunarak S1 envanteri 51 yöntemsel kayda genişletildi: 23 P1 ve 28 P2; bunlardan biri birincil teknik model card kaydıdır. Mevcut altı biyomedikal denetim kaydı ayrı tutulur. Sayı kota değildir; gerekçe ve güncel önceliğin tek sahibi registry'dir. P3 yalnız koşullu backlog. Kaynak incelemek o yöntemi veya yeni deneyi uygulama kararı değildir. Ayrıntılı S2/S3 iş yükü bu teslim sonrası araştırmacıyla öncelik/tranche bazında değerlendirilir.
+İlk taslaktaki 25 aday korunarak S1 envanteri 51 yöntemsel kayda genişletildi: 23 P1 ve 28 P2; bunlardan biri birincil teknik model card kaydıdır. Mevcut altı biyomedikal denetim kaydı ayrı tutulur. Sayı kota değildir; gerekçe ve güncel önceliğin tek sahibi registry'dir. P3 yalnız koşullu backlog. Kaynak incelemek o yöntemi veya yeni deneyi uygulama kararı değildir. S0–S2 kabul edildi. D-014 ile ayrıntılı bilimsel inceleme ilgili geliştirme planından önce karar ihtiyacı derinliğinde yapılır; tüm envanteri önceden ayrıntılı okuma kapanış koşulu değildir.
 
 **Kapsam dışı:** Parkinson eğitim/abstract korpusunun toplanması, Plan 001 sorgularının yeniden çalıştırılması, yeni hastalık seçimi, veri şeması/parser pipeline'ının uygulanması, pilot makale seçimi, model/tokenizer/veri seti ağırlık veya paketlerinin indirilmesi, inference, HPO araması, eğitim, GPU deneyi ve nihai N kararı. Resmi kod/checkpoint/veri setlerinin bağlantı ve lisans bilgisi kaydedilebilir; içerikleri indirilmez ve kodları çalıştırılmaz. Korpus/parser çalışmaları sonraki ayrı planın konusudur (önerilen Plan 003); Plan 001 S4 devir tablosu korunur.
 
@@ -99,7 +99,7 @@ Hedef abstract inference seçicisine verilmez. Supervised selector için target-
 5. **Claim denetimi:** Her karar etkileyen DR iddiası için aynı notta küçük satır: `claim_id`, DR dosyası+bölümü/tablosu, iddianın kısa özeti, okunan sürüm, PDF sayfası + basılı sayfa veya bölüm/tablo/şekil, gerçek koşullar/payda/ölçek, sonuç (`supported / qualified / contradicted / unverifiable`), projeye aktarım sınırı. Gerekirse kısa alıntı; uzun telifli pasaj kopyalama yok. Notlar arası aynı kaynak tekrarlanmaz; plan çapraz bağlantı verir.
 6. **Uygulama kaynakları:** Makale/yazar sayfasından resmi implementasyon, checkpoint/model card ve veri seti sayfaları doğrulanır; URL ve gerekiyorsa commit/revision kaydedilir. Bulunamazsa `not_found`, resmi aidiyet belirsizse `unverified` denir. Fork, resmi implementasyon gibi gösterilmez. Repo lisansı makale/veri/model lisansına aktarılmaz; hiçbir kod veya model çalıştırılmaz.
 
-### Öncelikle denetlenecek iddialar ve ayrışmalar
+### Gelecek planlarda gerektiğinde denetlenecek iddialar ve ayrışmalar
 
 | DR'deki sorun / iddia grubu | Birincil kontrol ve beklenen kayıt |
 |---|---|
@@ -157,26 +157,25 @@ Registry'nin `lead / metadata_verified / claim_verified` durumları korunur. Eri
 - **Bağımlılık:** S1 kimliği, resmi servis kuralları ve dosya bazlı erişim/izin kontrolü.
 - **Kabul/kontrol:** Her işleme alınan kaynakta ya gerçek dosya + hash/URL/sürüm/tarih/izin dayanağı ya açık erişim sonucu var. İndirildi denilen dosyaların %100'ü format/hash kontrolünü geçiyor; tekrar indirme/eski dosyanın üzerine yazma yok. Ham içerikler Git ignore kontrolünü geçiyor; credential/iletişim bilgisi yok. Sınırlı retry sonucu başarısızlık başarı diye yazılmamış.
 
-### S3 — Yöntem ve DR claim'lerini birincil kaynaktan denetleme
+### S3 — Geniş bilimsel claim denetimi: ertelendi, tamamlanmadı
 
-- **Amaç/yöntem:** P1'in karar etkileyen bölümlerini, sonra seçilmiş P2'yi oku. Araştırma sorusu, gerçek görev/veri/split/model/bütçe/metrik ve kısıtları not et; önemli DR iddialarını yukarıdaki kayıt yöntemiyle kontrol et.
-- **Dosyalar/çıktı:** Paper note'lar; registry doğrulama durumları; yalnız projeye ait claim etkileniyorsa CLAIMS. Kanıtlı kaynak düzeltmesi gerekiyorsa Guide/Training Protocol'de hedefli düzeltme ve plan kanıtı; yeni bilimsel kapsam kararı otomatik uygulanmaz.
-- **Bağımlılık:** Kimlik doğrulaması ve erişilebilir tam metin; erişilemeyende claim `unverifiable` kalır.
-- **Kabul/kontrol:** Kararı etkileyen P1 claim'lerinin %100'ü durum/kanıt konumuyla hesap verilmiş; P2'de kullandığımız claim'ler de aynı standardı karşılıyor. Her kullanılan sayıda tablo/sayfa/bölüm, doğru karşılaştırılan koşullar, ölçüt/ölçek/payda ve sürüm mevcut. Raporlanan bulgu ile proje çıkarımı ayrı; not-reported koşullar uydurulmamış. Domain model notlarında mimari/toplam-aktif parametre, ilan edilen ve deneysel input length, pretraining/cutoff, altı görev, genel/domain kontrolleri, full FT/LoRA/QLoRA, model-kod-veri izinleri ve contamination ayrı hesap verilir. Xia'nın görev/veri/model tabloları ve MiniCheck P2 alternatifi ayrıntılı incelenir; aynı generator ve token bütçeli temsil karşılaştırması için gerçek destek ile değiştirilmiş eğitim/model karıştırıcıları ayrılır. Birkaç spot check bütün makale doğrulandı anlamına gelmiyor. Çözülemeyen gerekli iddialar açık bilimsel engel olarak raporlanır.
+- **Yeni kapsam:** D-014 ile önceki bütün-P1 ve seçili-P2 ayrıntılı denetim yükü ilgili geliştirme planlarının hazırlığına devredildi. Kaynak öncelikleri korunur; pending_S3 bilimsel olarak açık incelemeyi belirtir, geçilmiş slice değildir.
+- **Bu teslimde amaç/yöntem:** Yalnız Plan 003 korpus/parser veya geri dönüşü maliyetli bir karar için kritik yeni claim gerekip gerekmediğini mevcut kararlar, Plan 001 S4 devri, C-001/C-002 ve P-001–P-006 ile karşılaştır. Gerek varsa yalnız ilgili birincil kanıtı denetle, mevcut not/registry'ye kaydet.
+- **Çıktı/dosyalar:** Bu planın aşağıdaki triyaj/devir kaydı; gerçekten yeni kanıt varsa ilgili not/registry. Yeni rapor veya kanıt yokken claim_verified yok.
+- **Kabul:** Her kritik yakın karar mevcut kanıta veya açık inceleme ihtiyacına bağlı; maliyet/kalite/model üstünlüğü varsayımı yok. Ertelenmişler ve eksik P-049 görünür. Bu triyajın tamamlanması geniş S3'ün tamamlanması değildir.
 
-### S4 — Kanıta dayalı yöntem seçenekleri ve sonraki planlara devir
+### S4 — Ayrıntılı yöntem değerlendirmesi: ertelendi, tamamlanmadı
 
-- **Amaç/yöntem:** Bu planda kısa karar matrisi: temsil, modeller, full FT–LoRA adaleti, HPO/early stopping/seed, metrikler ve B sentezi için destek, sınır, uygulanabilir seçenek ve pilotta ölçülecek soruyu birlikte göster.
-- **Dosyalar/çıktı:** Bu planın sentez/devir bölümü; gerekiyorsa mevcut Guide/Training Protocol'de kanıtlı düzeltme ve mevcut D/C/TD kayıtları. Ayrı rapor/protokol dondurma belgesi yok.
-- **Bağımlılık:** S3 ve açık erişim/doğrulama sınırları.
-- **Kabul/kontrol:** Altı karar alanının her biri en az bir paper ID + kanıt konumu veya gerekçeli açık boşluğa bağlı. R-main/R-alt, küçük/büyük model ve ek metrikler için öneri ile kesin karar ayrılmış. 45+ koşu yükü, quantization/selector/çağrı maliyeti ve eşit kanıt/bütçe karşılaştırması görünür. Parkinson korpus devir koşulları, bağımsız pilot ve exposure/aile koruması kaybolmamış; deney/veri toplamaya başlanmamış.
+- **Yeni kapsam/yöntem:** Model, temsil, adaptasyon, HPO/evaluator/B sentezi değerlendirmeleri aşağıdaki kısa eşleştirmeyle ilgili gelecek planların hazırlığına devredilir. Literatür önceden doğrulanmadan uygulama kararı yapılmaz; pilotla çözülecek konular zorla kapatılmaz.
+- **Çıktı/dosyalar:** Yalnız bu plandaki devir matrisi; kanonik kural Workflow §4, kısa hatırlatmalar AGENTS/TEMPLATE ve D-014.
+- **Kabul:** Her inceleme grubunun somut gelecek karar alanı, ilgili kaynakları ve açık bilimsel sorusu var. Aynı envanter/claim başka raporda çoğaltılmaz; ayrıntılı değerlendirme yapılmış sayılmaz.
 
-### S5 — Arşiv, kayıt tutarlılığı ve kapanış
+### S5 — Kapanış hazırlığı; araştırmacı kabulü bekleniyor
 
-- **Amaç/yöntem:** P1 erişim/doğrulama sonuçları, dahil edilen P2 ve gerekçeli P3 ertelemeleriyle araştırmacıya teslim; kabul edilirse tamamlanan planı arşivle ve onaylı Git kapanışını yap.
-- **Dosyalar/çıktı:** Registry/notlar, bu plan, gerekli giriş bağlantıları; D/C/TD yalnız ihtiyaç oldukça.
-- **Bağımlılık:** S4 incelemesi ve araştırmacı kapanış onayı; main merge ayrıca açık yetki ister.
-- **Kabul/kontrol:** Tüm P1'in sonucu kayıtlı; kullanılan bilimsel/numerik iddialar birincil kanıtlı, çözülemeyenler açık. Arşivlendi denilen dosyaların hash/format/ignore durumları, DOI/ID tekilliği, not/yerel bağlantılar, D/C/TD tutarlılığı ve stage gizlilik denetimi geçmiş. Gerekli erişilemeyen kaynak varsa karar etkisi ve sonraki eylem araştırmacıya sunulmuş; tam doğrulama bitmiş gibi kapatılmaz. İndirilen kaynak ve doğrulanan claim sayıları ayrı raporlanır. P3'ün tamamı kapanış şartı değildir; sonraki plan kendiliğinden başlamaz.
+- **Amaç/yöntem:** Kabul edilmiş S0–S2'yi, yerel ek manuel doğrulamayı ve daralan kapsamı tutarlı teslim et; ertelenmiş bilimsel denetimi açık bırak.
+- **Çıktı/dosyalar:** Mevcut plan, kaynak eklenmişse registry/not, kalıcı Workflow/AGENTS/TEMPLATE ve gerekli durum bağlantıları/DECISIONS. CLAIMS/Tech Debt yalnız yeni gerçek bulgu/engel varsa değişir.
+- **Kabul:** 57 kimlik/not ve 23 P1/28 P2 korunmuş; mevcut arşiv hash/provenance aynı, yeni manuel kaynak doğru kimlikli/ignore edilmiş. Bekleyen incelemeler ve P-049 açık; P-048 bibliyografik kontrolü bilimsel bulgu diye sunulmamış. Korpus/parser devri kaybolmamış, yerel bağlantılar/gizlilik/stage kontrolleri geçmiş.
+- **Durma:** Plan active konumunda kapanış değerlendirmesi bekler. Completed taşıması, main merge ve Plan 003 başlatma yapılmaz. Yeni kapanış onayından sonra ilgili işlemler uygulanır.
 
 ## Proje kararlarına katkı ve pilotta açık kalacaklar
 
@@ -255,3 +254,36 @@ Araştırmacının son talimatıyla her kaynak tek ana kullanım kategorisine ta
 **Boyut/konum:** 67,760,880 bayt; gerçek yerel kök `D:/Python Projects/biomedical-literature-summarization/docs/literature/papers/`. Kategoriler/kaynak sayıları registry category alanından türetilir; ayrı indeks yok.
 
 **Son yerel doğrulama:** `python -X utf8 .cache/s2_verify.py` PASS: 57 not/ID/ana kategori, 23 P1/28 P2 öncelik ve claim durumları; 43 önceki arşivin hash/özgün metadata alanları; 49 dosya hash/uzunluk/format/PDF okunabilirliği/ignore; 83 note-local bağlantı ve proje belge bağlantıları. İlk altı notta yalnız göreli bağlantı düzeltmeleri; kod/config/results/notebook/pyproject/uv.lock hash değerleri değişmedi. Yerel kurulu PDF aracı PyMuPDF salt bibliyografik/bütünlük incelemesinde kullanıldı; proje bağımlılığı değişmedi. Gizli iletişim değeri yazdırılmadan kontrol edildi. `git diff --check` PASS. Kontrol scriptleri yalnız ignore edilmiş scratch; yeni arşiv sistemi değildir. Main aynı; commit öncesi stage ayrıca incelenir.
+
+
+## D-014 kapsam değişikliği ve kapanış hazırlığı
+
+**Tamamlanan ve kabul edilen:** S0 kapsam/harita, S1 kimlik/öncelik/tekilleştirme, S2 izin/edinim sınırlarıyla yerel arşiv ve konu düzeni. Bunlar ayrıntılı bilimsel claim doğrulaması değildir. Tarihsel slice kayıtları yukarıda korunur; güncel kapsamı bu bölüm ve D-014 belirler. Geniş S3 ve S4 ertelendi; S5 yalnız kapanış hazırlığıdır. Plan active kalır, henüz completed/merge yoktur.
+
+**Ek yerel arşiv:** P-048 BioWordVec sonradan sağlanan 9 sayfalık PDF'ten başlık, beş yazar, DOI ve yayıncı düzeniyle eşleştirildi; CC BY4.0 bildirimi görüldü. Dosya adı anlamlandırıldı, hash kopya öncesi/sonrası eşleşti, özgün bilinmeyen edinim URL/tarihi null kaldı. P-049 klasörü ve eski arşiv konumu kontrol edildi; yerel PDF bulunmadı, otomatik erişim tekrarlanmadı. Güncel arşiv **50 dosya: 49 PDF + 1 model kartı HTML; P1 22/23, P2 28/28**, toplam **69.190.106 bayt**. Önceki 49 dosya ve tüm 57 not/ID, kategori, 23 P1/28 P2 korunur. P-048 yalnız metadata_verified; bilimsel sorusu açık. P-049 eksikliği ilerideki domain extractive incelemesine bağlı, korpus/parser için bloker değildir.
+
+### Yakın karar / kritik claim triyajı
+
+Plan 001 S4 kanonik korpus/parser devri, D-001/D-005/D-006/D-008/D-010/D-011 ve C-001/C-002/P-001–P-006 gözden geçirildi. Metadata potansiyeli kesin uygun çift/N değildir; JATS ayrıştırma başarısı scientific eligibility değildir. Bu mevcut nitelikli kanıtlar yeniden bilimsel olarak doğrulanmış sayılmadı ve durumları değiştirilmedi. Sayım veya corpus hazırlama yeniden yapılmadı.
+
+Bir sonraki korpus/parser planı model/selector/metric üstünlüğünü, kesin context veya ölçülmemiş Colab maliyetini varsaymadan hazırlanabilir. Korpus gövdesini/bölüm ve tablo kanıtını kayıpsız saklamak, hedef alanlarını ayırmak ve aile/exposure izolasyonunu korumak mevcut yönerge/karar ve kabul edilmiş veri gözlemlerine dayanan tasarım gereksinimleridir. Bu teslimde yeni geri dönüşü maliyetli bilimsel yöntem kararı alınmadığından yeni birincil deney tablosu/claim doğrulaması gerektiren kritik açık saptanmadı. Bu, bütün literatürün doğrulandığı veya Plan 003'ün hazırlık doğrulamasından muaf olduğu anlamına gelmez. Plan 003 hazırlanırken özel parser/eligibility tercihi ek kanıt gerektirirse D-014 o aşamada uygulanacaktır.
+
+### Ertelenen incelemelerin tek devir eşleştirmesi
+
+| Gelecek planın hazırlık girdisi / karar | Mevcut kaynak grubu | Açık inceleme ve sınır |
+|---|---|---|
+| Korpus/parser (önerilen Plan 003) | Plan 001 S4, P-001–P-006; ihtiyaç olursa P-007/P-054 ve mevcut resmi kaynak bağlantıları | Metadata/lisans/eligibility, kaynak-hedef ayrımı ve corpus kökeni. Hazır PubMed benchmark kendi Parkinson korpusumuz değildir; yeni gereksinim doğarsa yalnız ilgili pasaj incelenir. |
+| Temsil/pilot ve model adayları | P-007–P-012, P-015–P-018, P-031–P-032, P-035–P-048, P-050–P-055, P-057; eksik P-049 | Gerçek görev/input/token bütçesi, bölüm/chunk/hedef eşleme, domain selector kıyası, eşit generator/bütçe ve contamination. Xia dosyası gerekli olduğunda temin edilip incelenir; eksik kaynaktan üstünlük çıkarılmaz. |
+| Eğitim/runtime/adaptasyon | P-009–P-014, P-024–P-027, P-031, P-034–P-042 | Full FT–LoRA/QLoRA kontrolleri; HPO/early stopping/seed/CV/model-selection bias; gerçek veri/bütçe/VRAM. D-005 ana kapsam korunur, kesin ayarlar/pilot gereksinimleri açık. |
+| Değerlendirme/factuality | P-019–P-023, P-033, P-053 | ROUGE/BERTScore ölçüm koşulları, kaynak sadakati ve metric geçerliliği. MiniCheck öncelikli alternatif; bütün factuality araçlarını uygulama zorunluluğu yok. |
+| Görev B sentezi/kanıtlandırma | P-028–P-030, P-055–P-056 | Abstract kanıtı, retrieval/korpus kapsamı, citation attribution ve görev aktarımı. D-004 açık; QA/MDS başarısı kendiliğinden hedef sentezi doğrulamaz. |
+
+Bu gruplar yeni plan numarası/deney matrisi veya yeni indeks değildir; kaynaklar aynı registry/notlarda kalır. Öncelikler hangi kaynaklara önce bakılacağını belirtir, aynı derinlikte bütün makaleyi okuma yükü getirmez. Yeni kaynak yalnız somut geliştirme kararının mevcut kanıtla desteklenememesi halinde eklenir. Notlardaki pending_S3 etiketi gelecek plan öncesi bekleyen bilimsel incelemeyi belirtir; hiçbir yöntem kaydı claim_verified yapılmadı. C-001/C-002 ve TD-001 aynı; D-004/D-006/D-011 ve pilot sonrası ayrıntılar açık.
+
+### Plan 003'e korpus/parser devri
+
+Tek ayrıntılı gereksinim sahibi [Plan 001 S4 devir tablosu](../completed/001-disease-selection-feasibility.md#sonraki-korpusparser-planına-devir) olarak kalır; tablo burada çoğaltılmaz. Kısa hazırlık kontrolü: zorunlu metadata + sorgu/indirme/hash/parser provenance; makaleye özgü lisans/üçüncü taraf istisnaları; özgün araştırma ve Parkinson merkeziliği; body dışı tablo/xref/birim/dipnot ve bölüm konumları; abstract/author-summary/keywords ve kısmi hedef sızıntısı; PMID/PMCID/DOI, yakın kopya ve study-family; tüm 30 development-exposure kaydı/ailelerinin ana OOF korpusundan dışlanması; ana N dışında 10 bağımsız uygun pilot. Minimum 200, tercih 250–300, koşullu 400–500; N ancak kalite/lisans ve sonraki ölçülen pilot maliyetiyle kararlaştırılır. Mevcut parser/API cache ve ortak limit/smoke/durdurma kuralları yeniden kullanılır. Tam korpus/nihai şema/Plan 003 bu teslimde başlamadı.
+
+**Kalıcı kural:** Workflow §4 kanonik; AGENTS ve execution TEMPLATE kısa hatırlatmalar içerir. D-014 onaylı kapsam değişikliğini kaydeder. Bilimsel kanıt plan yazımının girdisidir; uygulama sonrasına bırakılan formalite değildir. Ayrı protokol, rapor veya literatür indeksi oluşturulmadı.
+
+**Kapanış hazırlığı doğrulaması:** `python -X utf8 .cache/plan002_close_check.py` → PASS. 57 registry kimliği/ana kategori ve 23 P1/28 P2; tüm bilimsel claim durumları aynı. 50 arşiv dosyası/69.190.106 bayt, eski 49 dosyanın hash'leri/provenance'ı ve manuel P-048 hedef hash/format/ignore/kimlik kontrolü geçti; P-049 eksik. 12 yetkili dosyanın 55 yerel bağlantısı, code fence ve whitespace kontrolleri geçti; AGENTS 80 satırın altında. Başlangıç snapshot'ına göre CLAIMS, Tech Debt, diğer paper note'lar, kod/veri/config/notebook/uv/önceki planlar ve ham DR girdileri değişmedi. Özel iletişim değeri yazdırılmadan kontrol edildi. API/ağ, deney veya birim test koşusu yapılmadı; değişiklik bilimsel runner kodunu etkilemiyor. Mevcut plan dalı/main tabanı doğrulandı; Plan 003 ve completed taşıması yok. Rutin seçili stage incelemesi, İngilizce commit ve plan dalına push teslimde raporlanır.

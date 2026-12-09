@@ -35,3 +35,5 @@ Mevcut current/legacy Markdown raporlarında bu kaynağın ad/kimlik anahtarlar�
 ## S2 yerel dosya durumu
 
 Araştırmacının belirttiği konumlarda bu kaynak için manuel tam metin bulunmadı. Registry unavailable yalnız yerel dosya yokluğunu belirtir. İndirme tekrarlanmadı; dosya temininde kimlik/sürüm/hash/izin kontrolü gerekir. S3 bilimsel claim denetimi pending kalır.
+
+**Kapanış hazırlığı / D-014:** Yerel kontrol tekrarlandı; PDF hâlâ yok. Geniş Plan 002 S3/S4 incelemeleri ilgili gelecek plan hazırlığına devredildi. P-049-C01 açık kalır; genel/domain seçici karşılaştırması için gerektiğinde dosya temini ve ilgili birincil deney tablolarının denetimi gerekir. Kaynağın eksikliği mevcut korpus/parser gereksinimlerini engellemez; bilimsel kıyas bulgusu doğrulanmış sayılmaz.

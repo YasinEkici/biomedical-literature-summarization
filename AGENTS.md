@@ -2,7 +2,8 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif: [002 — Methodological Literature Verification and Reference Archive](docs/exec-plans/active/002-methodological-literature-verification-reference-archive.md).
-   S0–S1 onaylandı; S2 konu bazlı arşiv teslimi incelemede. S3 öncesinde dur. Kapsam D-012, arşiv düzeni D-013'tedir.
+   S0–S2 kabul edildi; Plan 002 kapsamı D-014 ile daraltıldı, kapanış incelemesinde.
+   S3/S4 geniş incelemeleri gelecek planlara devredildi; Plan 003 ve main merge başlamaz.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
@@ -11,6 +12,9 @@
 ## Uygulama sınırları
 
 - Yalnız aktif planın onaylanan kapsam ve slice'larını uygula; kanıtı plana yaz.
+- Bilimsel planı yazmadan önce registry/DR/notlardan ilgili claim'leri belirle; gerektiğinde birincil
+  kanıtı karar derinliğinde doğrula ve mevcut not/registry'yi güncelle (Workflow §4, D-014).
+- Doğrulanmış claim'i gereksiz tekrarlama; bulgu/çıkarım/hipotezi ayır. Yeni kaynak yalnız somut kanıt açığı için.
 - Use a dedicated branch from updated main for every execution plan.
 - Merge completed plans only after researcher approval.
 - Follow the branch policy in docs/AGENT_WORKFLOW.md.
@@ -29,8 +33,8 @@
   kalıcı politika Ultimate Guide §3.1 (D-010). İletişim adresini hiçbir çıktıda gösterme.
 - Plan 001'in erişim yetkisi yeni toplama izni değildir; yeni sorgu/indirme ve model/deney çalışması
   yalnız yeni planın onaylı kapsamıyla yapılır. Hastalık seçimi ve ders sorumlusu onayı takibi D-011'dedir.
-- Plan 002 S2 kapsamında izinli yöntemsel tam metinler Git dışına arşivlenebilir;
-  S3 bilimsel sonuç denetimi, model/tokenizer/korpus indirme ve deney başlatma yetkili değildir.
+- Plan 002 kapanış hazırlığında yalnız eksik manuel arşiv ve kritik korpus/parser claim kontrolü yetkili;
+  geniş S3/S4 denetimi ertelendi, model/tokenizer/korpus indirme ve deney başlatma yok (D-014).
 - Literatür: papers/<category>/<P-xxx>/ içinde izlenen note.md ve ignore edilen tam metin/ekler;
   tek indeks registry.yaml; ID/öncelikler korunur, kaynak farklı kategorilerde çoğaltılmaz (D-013).
 - S3 development exposure kaydı results/feasibility/s3_sample.json'dadır; bu PMID/PMCID/DOI'leri

@@ -936,15 +936,14 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.nature.com/articles/s41597-019-0055-0", "https://github.com/ncbi-nlp/BioSentVec"]
     note_path: "docs/literature/papers/05-biomedical-text-representation/P-048/note.md"
-    access_status: "unavailable"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-048/Zhang-2019-BioWordVec-published-manual.pdf", "sha256": "5b6a6a364b00902cce860ce073a39a6a833efd974682529b4df8c05e69147a86", "bytes": 1429226, "source_url": null, "accessed_utc": null, "verified_at": "2026-12-09T17:24:01.003022+00:00", "version": "Scientific Data 6:52 (2019), published layout; DOI on first page", "verified_version": "Published PDF; 9 pages; title, five authors and DOI checked in front matter", "page_count": 9, "arxiv_revision": null, "acquisition": "researcher_manual", "bibliographic_url": "https://doi.org/10.1038/s41597-019-0055-0", "permission_basis": "CC BY 4.0 notice in PDF; third-party exceptions apply", "license_review": "CC BY 4.0; original acquisition URL/date unknown, not inferred from filesystem timestamps", "identity_check": "Title/authors/DOI and license checked; no experimental results or scientific claims audited", "training_reuse_permission": "Not decided by this bibliographic archival check"}
     access_precheck: "Yayıncı metadata'sında CC BY4.0; model/embedding koşulları ayrıca incelenecek."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "MeSH bilgi temsili için yeni primary source."
     category: "05-biomedical-text-representation"
-    archive_review: {"checked_at": "2026-12-09T16:53:39.526948+00:00", "result": "not found in local archive or paper folders; no automatic download attempted", "permissions": "unknown"}
   - paper_id: "P-049"
     citation: "Tian Cheng Xia, Flavio Bertini, Danilo Montesi. 2025 institutional / 2026 issue. Large Language Models Evaluation for PubMed Extractive Summarisation."
     doi: "10.1145/3766905"

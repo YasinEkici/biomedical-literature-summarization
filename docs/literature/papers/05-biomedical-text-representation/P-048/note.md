@@ -32,6 +32,8 @@ MeSH/subword bilgisi, kaynak gövdesinden çıkarılan kavramlarla kompakt seçi
 
 Mevcut current/legacy Markdown raporlarında bu kaynağın ad/kimlik anahtarlarıyla doğrudan eşleşme saptanmadı. Bu sınırlı tarama literatürde yokluk iddiası değildir. Araştırmacının D-012 kapsam boşluğu için hedefli keşif; konu düzeyindeki DR4–DR6 örtüşmesi aktif planın kapsam tablosunda tutulur.
 
-## S2 yerel dosya durumu
+## S2 ek manuel arşiv doğrulaması
 
-Araştırmacının belirttiği konumlarda bu kaynak için manuel tam metin bulunmadı. Registry unavailable yalnız yerel dosya yokluğunu belirtir. İndirme tekrarlanmadı; dosya temininde kimlik/sürüm/hash/izin kontrolü gerekir. S3 bilimsel claim denetimi pending kalır.
+Araştırmacının sonradan eklediği PDF başlık, beş yazar, DOI 10.1038/s41597-019-0055-0 ve yayıncı sayfa düzeniyle eşleşti. Dokuz sayfa açıldı/metni çıkarıldı; CC BY 4.0 bildirimi görüldü. Deney/sonuç tabloları denetlenmedi; bilimsel claim pending_S3 kalır ve D-014 uyarınca ilgili gelecek plan hazırlanırken ihtiyaç derinliğinde ele alınır.
+
+[Yerel tam metin](Zhang-2019-BioWordVec-published-manual.pdf). Kaynak manuel edinimdir; gerçek indirme URL'si/tarihi bilinmiyor, registry'de null. Hash korunarak anlamlı adla yeniden yerleştirildi; bibliyografik DOI adresi gerçek indirme URL'si sayılmadı. Eğitimde yeniden kullanım kararı verilmedi.
