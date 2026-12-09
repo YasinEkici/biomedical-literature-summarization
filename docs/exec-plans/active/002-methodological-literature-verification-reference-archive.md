@@ -1,8 +1,8 @@
 # Plan 002 — Methodological Literature Verification and Reference Archive
 
-**Durum / tarih:** S0–S1 teknik teslimi tamamlandı; araştırmacı incelemesinde. S2–S5 başlamadı / 9 Aralık 2026.
+**Durum / tarih:** S0–S1 onaylandı; S2 kısmi arşivleme sürüyor, S3–S5 başlamadı / 9 Aralık 2026.
 
-**Araştırmacı onayı:** Genel tasarım ve D-012 kapsamı onaylı: P1 uzun metin kaynakları, en az bir ayrıntılı P2 factuality alternatifi, uzun bağlamlı domain modelleri ve biyomedikal kompakt temsiller. Bu tur yalnız S0–S1 yetkili. S2 arşiv/S3 bilimsel sonuç denetimi öncesinde durulur. Model/tokenizer/korpus indirme, eğitim/inference/HPO ve main merge yok.
+**Araştırmacı onayı:** D-012 kapsamı ve S2 arşivleme onaylı. Tüm P1/P2 için erişim denenecek; P1 ve MiniCheck sonraki S3'te öncelikli, diğer P2 inceleme derinliği karar katkısına göre belirlenecek. S3 öncesinde durulur. Model/tokenizer/korpus indirme, eğitim/inference/HPO ve main merge yok.
 
 **Uygulama dalı:** `plan/002-methodological-literature-verification`; güncel main `c2b99bf` tabanlı dal zaten mevcut, başlangıç HEAD/origin plan `f07a3cc`. Bu tur `fetch origin` ile uzak main ve merge-base doğrulandı; dal yeniden oluşturulmadı. Mevcut 34 yerel belge/not değişikliği korunarak kapsam güncellendi. Plan active konumunda tek dosyadır.
 
@@ -231,4 +231,10 @@ Taslak dışında mevcut proje belgeleri/config/kod/sonuç/registry değişmez. 
 
 ## Bu teslimin kabulü ve durma noktası
 
-S0–S1 çıktıları araştırmacı incelemesine sunulur. S2 arşiv/S3 bilimsel claim denetimi ve sonraki slice'lar başlamaz. Plan aktif konumunda açık, main'e merge yoktur; yalnız mevcut plan dalında incelenmiş seçili dosyalarla rutin commit/push yapılır. Model, temsil veya metric kesinleştirilmedi; daha geniş literatür envanteri daha geniş deney kapsamı değildir.
+S0–S1 onaylandı; S2 ilerlemesi aşağıdadır. S3 bilimsel claim denetimi ve sonraki slice'lar başlamaz. Plan aktif konumunda açık, main'e merge yoktur.
+
+### S2 — kısmi arşiv kontrol noktası
+
+P-007 açık ACL PDF'iyle smoke: PDF başlık/EOF, SHA-256, Git ignore ve cache kontrolü geçti. Ardından resmi ACL, arXiv, JMLR ve PMLR kaynaklarından 42 PDF ve resmi MedGemma 2 model kartı HTML'i kaydedildi: 21 P1 ve 22 P2, toplam 59.515.826 bayt. Registry her dosyanın kaynak URL'sini, tür/sürüm durumunu, UTC erişim zamanını, hash'ini, yerel yolunu ve izin dayanağı/henüz doğrulanmayan kullanım koşulunu içerir. arXiv dosyalarında yayın sürümüyle eşdeğerlik ve açıkça sürüm numarası içermeyen URL'lerin kesin revision'ı doğrulanmadı. Lisans/yeniden dağıtım hakları makale bazında netleştirilmeye devam edilecek.
+
+P-023, P-034, P-048, P-049, P-050, P-052, P-056 ve P-057 için bu geçişte tam metin arşivlenmedi; erişilemez veya sıfır varsayılmadılar. P-057 için kurum sayfası açık CC BY yayın PDF'i gösterir; resmi PDF isteği HTTP 403 döndürdü, erişim engeli aşılmadı. Bu sekiz kaynağın erişim/izin kontrolü ve tüm kayıtların doğru sürüm denetimi tamamlanmadan S2 tamamlanmış sayılmaz. 43 kaydın mevcut dosya hash/uzunluk ve PDF magic/EOF kontrolleri ile Git ignore doğrulaması geçti. S3 başlamadı.

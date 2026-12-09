@@ -67,8 +67,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/N18-2097/"]
     note_path: "docs/literature/papers/P-007/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-007/acl-published.pdf", "sha256": "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748", "source_url": "https://aclanthology.org/N18-2097.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:09.958737+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 306952}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -87,8 +87,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/W04-3252/"]
     note_path: "docs/literature/papers/P-008/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-008/official.pdf", "sha256": "9ff1db582adeef6698a165825bdacaaa43fb47fd7319550218ed113bdf0ba42d", "source_url": "https://aclanthology.org/W04-3252.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:14.079281+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 117248}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -107,8 +107,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v21/20-074.html"]
     note_path: "docs/literature/papers/P-009/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-009/official.pdf", "sha256": "66cf9f77e46691853703eb6982dea337a53361d509fb99be719b5410c5467e41", "source_url": "https://www.jmlr.org/papers/volume21/20-074/20-074.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:50:54.728915+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 873534}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -127,8 +127,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v25/23-0870.html"]
     note_path: "docs/literature/papers/P-010/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-010/official.pdf", "sha256": "478ed0385e58b5967bcf5c3bb27d7e1b20d2b70753bb73b5fa5e79a365faf78a", "source_url": "https://www.jmlr.org/papers/volume25/23-0870/23-0870.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:50:58.097314+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 1416412}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -147,8 +147,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.findings-naacl.55/"]
     note_path: "docs/literature/papers/P-011/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-011/official.pdf", "sha256": "59e364e50dc716dc12468acdb85d1625d2bd5eb046c313a73f85960e36de738e", "source_url": "https://aclanthology.org/2022.findings-naacl.55.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:18.327347+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 384932}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -167,8 +167,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2004.05150"]
     note_path: "docs/literature/papers/P-012/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-012/official.pdf", "sha256": "053756b54e2d3462d4690b3aed489c962f17df7c3531865e47374c4a651f526c", "source_url": "https://arxiv.org/pdf/2004.05150", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:21.693044+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 539211}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -187,8 +187,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2106.09685", "https://openreview.net/forum?id=nZeVKeeFYf9"]
     note_path: "docs/literature/papers/P-013/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-013/official.pdf", "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a", "source_url": "https://arxiv.org/pdf/2106.09685", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:25.084322+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1609513}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -207,8 +207,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2603.21970"]
     note_path: "docs/literature/papers/P-014/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-014/official.pdf", "sha256": "f03f1d67aee2faff88bd80e9806c06b72555cc1696e0e5f84dafcfe2ff29347c", "source_url": "https://arxiv.org/pdf/2603.21970", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:28.440932+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 345694}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -227,8 +227,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2021.acl-long.470/"]
     note_path: "docs/literature/papers/P-015/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-015/official.pdf", "sha256": "ac675cc151a261594742d3798670db6924b9ecb676394be5f4168a0485b42d61", "source_url": "https://aclanthology.org/2021.acl-long.470.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:32.978744+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1082806}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -247,8 +247,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2020.emnlp-main.748/"]
     note_path: "docs/literature/papers/P-016/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-016/official.pdf", "sha256": "9446f2516a0865f89f207861a55f311dba6130b23bda6381ab18fa3b1ad60d34", "source_url": "https://aclanthology.org/2020.emnlp-main.748.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:37.771245+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 4132270}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -267,8 +267,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.acl-long.112/"]
     note_path: "docs/literature/papers/P-017/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-017/official.pdf", "sha256": "fc971f3361374daa8b9c0172479d8441a2c50383a4943060346d982a8e751705", "source_url": "https://aclanthology.org/2022.acl-long.112.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:41.914565+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 434393}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -287,8 +287,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://proceedings.mlr.press/v119/zhang20ae.html"]
     note_path: "docs/literature/papers/P-018/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-018/official.pdf", "sha256": "61280361630c3c60e54197d54db0d3bf79c7573dea9204488fac6c3738bcb1c7", "source_url": "https://proceedings.mlr.press/v119/zhang20ae/zhang20ae.pdf", "version": "PMLR published PDF", "accessed_utc": "2026-12-09T14:51:01.895772+00:00", "permission_basis": "PMLR official publicly available publication; paper-specific reuse rights unverified", "bytes": 5062063}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -307,8 +307,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/W04-1013/"]
     note_path: "docs/literature/papers/P-019/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-019/official.pdf", "sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e", "source_url": "https://aclanthology.org/W04-1013.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:45.818331+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 77520}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -327,8 +327,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/1904.09675", "https://openreview.net/forum?id=SkeHuCVFDr"]
     note_path: "docs/literature/papers/P-020/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-020/official.pdf", "sha256": "9796d7a74e978bcc251c3d245ae2e7123eadf70bde04ffaa30bd409afc0062b3", "source_url": "https://arxiv.org/pdf/1904.09675", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:49.374184+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 2197308}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -347,8 +347,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2023.acl-long.107/"]
     note_path: "docs/literature/papers/P-021/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-021/official.pdf", "sha256": "5aa20475ecf731a0d15904ed0fed30215136131eb10af03254203ec5f3f1deca", "source_url": "https://aclanthology.org/2023.acl-long.107.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:53.726871+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 452409}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -367,8 +367,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2024.lrec-main.941/"]
     note_path: "docs/literature/papers/P-022/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-022/official.pdf", "sha256": "3daf0d3945a738c86d2837d922fe4319f1751f528a59a22ecc78dbd38be14fac", "source_url": "https://aclanthology.org/2024.lrec-main.941.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:58.362286+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 3055806}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -407,8 +407,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v13/bergstra12a.html"]
     note_path: "docs/literature/papers/P-024/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-024/official.pdf", "sha256": "01e88a175a36afa399e05dc97dce9c5de980130445269cc0e5100d0471887029", "source_url": "https://www.jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:05.203136+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 728274}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -427,8 +427,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2002.06305"]
     note_path: "docs/literature/papers/P-025/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-025/official.pdf", "sha256": "68ae08d15db8130fe6d261562437725977a3dfe112e974839d7c760c464aa6e5", "source_url": "https://arxiv.org/pdf/2002.06305", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:01.742781+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 843093}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -447,8 +447,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v5/grandvalet04a.html"]
     note_path: "docs/literature/papers/P-026/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-026/official.pdf", "sha256": "9d9342f8bb5e69b14b3de257b5f813a5686ce6037c68a2a9723be0b3a0f34166", "source_url": "https://www.jmlr.org/papers/volume5/grandvalet04a/grandvalet04a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:08.529753+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 129905}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -467,8 +467,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v11/cawley10a.html"]
     note_path: "docs/literature/papers/P-027/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-027/official.pdf", "sha256": "db01ac8fabef3064a0297bfcf64fb9791bf35c4d03be7a51f5862260adfca206", "source_url": "https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:11.834767+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 759286}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -487,8 +487,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2021.emnlp-main.594/"]
     note_path: "docs/literature/papers/P-028/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-028/official.pdf", "sha256": "416b17a3fa07da8c811381144c0e042bbfecd2df3a5028ecf03fb5735d7309a8", "source_url": "https://aclanthology.org/2021.emnlp-main.594.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:06.104689+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 779435}
     research_questions: ["RQ-B"]
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -507,8 +507,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2023.emnlp-main.398/"]
     note_path: "docs/literature/papers/P-029/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-029/official.pdf", "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1", "source_url": "https://aclanthology.org/2023.emnlp-main.398.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:10.439186+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 481920}
     research_questions: ["RQ-B"]
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -527,8 +527,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/41639446/", "https://arxiv.org/abs/2411.14199"]
     note_path: "docs/literature/papers/P-030/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-030/official.pdf", "sha256": "26a976b9ec342c2b52f940dca68cc017a9bbbf5bef7b436e97233ab72f1a0989", "source_url": "https://arxiv.org/pdf/2411.14199", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:14.716711+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 3888524}
     research_questions: ["RQ-B"]
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -547,8 +547,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2412.15115"]
     note_path: "docs/literature/papers/P-031/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-031/official.pdf", "sha256": "73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3", "source_url": "https://arxiv.org/pdf/2412.15115", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:18.355709+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1938604}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -567,8 +567,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2004.06190"]
     note_path: "docs/literature/papers/P-032/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-032/official.pdf", "sha256": "e893ec937dd8e5ac2f12aa0d104b8d60b749ee4848073de0bd6dd593154c05e8", "source_url": "https://arxiv.org/pdf/2004.06190", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:21.827016+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 384434}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -587,8 +587,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2024.emnlp-main.499/"]
     note_path: "docs/literature/papers/P-033/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-033/official.pdf", "sha256": "f63a76e127c1bceaae4bf0f8985bc15c44596b34d746424b37f91e34f0dacc14", "source_url": "https://aclanthology.org/2024.emnlp-main.499.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:26.329134+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1545010}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
@@ -627,8 +627,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2507.05201", "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1"]
     note_path: "docs/literature/papers/P-035/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-035/official.pdf", "sha256": "f9849790a0f9c140edd0b86ab8a804d3ef0e9716edbbd591dcd581270ac98124", "source_url": "https://arxiv.org/pdf/2507.05201", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:30.329048+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 2742488}
     access_precheck: "HAI-DEF model terms bağlantısı mevcut; kabul/gated erişim denenmedi."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -647,8 +647,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2604.05081", "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5"]
     note_path: "docs/literature/papers/P-036/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-036/official.pdf", "sha256": "b004f889b6d25f8c444701ae17f07ec065ec17b050b6d30135b36bc18f70c1d9", "source_url": "https://arxiv.org/pdf/2604.05081", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:34.114947+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 3745529}
     access_precheck: "Model HAI-DEF terms; paper lisans ayrıntısı S2."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -667,8 +667,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"]
     note_path: "docs/literature/papers/P-037/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-037/official.html", "sha256": "d26d3408f78505081d243277eb5b09688cb73494378aacfd961e9b7939138efa", "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card", "version": "Official live MedGemma 2 model card", "accessed_utc": "2026-12-09T14:49:38.279987+00:00", "permission_basis": "Public official technical documentation; redistribution terms unverified", "bytes": 182270}
     access_precheck: "Resmi HAI-DEF terms bağlantısı mevcut; checkpoint erişimi/koşulları kabul edilmedi."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -688,8 +688,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2106.03598", "https://huggingface.co/razent/SciFive-base-Pubmed_PMC"]
     note_path: "docs/literature/papers/P-038/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-038/official.pdf", "sha256": "c02f3e51dc80d5738df297205147a1471dafb81197d4dd9f655934ffed642bc0", "source_url": "https://arxiv.org/pdf/2106.03598", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:41.758862+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 321803}
     access_precheck: "Model card erişilebilir; açık lisans etiketi saptanmadı, izin verildi sayılmaz."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -708,8 +708,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.bionlp-1.9/", "https://huggingface.co/GanjinZero/biobart-base", "https://github.com/GanjinZero/BioBART"]
     note_path: "docs/literature/papers/P-039/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-039/official.pdf", "sha256": "d512db6b1b2b298b2d4ee9aa11876866a3975f8974953dbf88bfa18b9703b278", "source_url": "https://aclanthology.org/2022.bionlp-1.9.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:45.963704+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 310009}
     access_precheck: "Seçili biobart-base kartında Apache-2.0; paper/code/veri lisansı ayrı ve tüm varyantlara aktarılmaz."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -728,8 +728,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9846675/", "https://arxiv.org/abs/2201.11838", "https://arxiv.org/abs/2301.11847", "https://huggingface.co/yikuan8/Clinical-Longformer"]
     note_path: "docs/literature/papers/P-040/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-040/official.pdf", "sha256": "596ef2a3ee36dc743f39695a90f0573fa78d73eb63e576b871e978bb615afa68", "source_url": "https://arxiv.org/pdf/2201.11838", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:49.394048+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 134823}
     access_precheck: "HF card fill-mask ve paper ID eşleşiyor; model lisansı açık değil, S2'de netleştirilecek."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -749,8 +749,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2024.findings-acl.348/", "https://huggingface.co/BioMistral/BioMistral-7B"]
     note_path: "docs/literature/papers/P-041/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-041/official.pdf", "sha256": "9cd37d72943ce677705ae866d2a8076a07916741c38558282c614ae8608eef72", "source_url": "https://aclanthology.org/2024.findings-acl.348.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:53.585259+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 311321}
     access_precheck: "BioMistral-7B kartı Apache-2.0; code/model/data şartları ayrı."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -769,8 +769,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://academic.oup.com/jamia/article-abstract/31/9/1833/7645318", "https://arxiv.org/abs/2304.14454", "https://github.com/chaoyi-wu/PMC-LLaMA"]
     note_path: "docs/literature/papers/P-042/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-042/official.pdf", "sha256": "656b5cdc14774381d0d8c19768ce2fdd256525850dc0ab2dc36dcfd43fd98509", "source_url": "https://arxiv.org/pdf/2304.14454", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:56.975365+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1487479}
     access_precheck: "Resmi proje bağlantısı görüldü; inherited LLaMA ve checkpoint koşulları S2, open-source etiketi yeterli değil."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -789,8 +789,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/1901.08746"]
     note_path: "docs/literature/papers/P-043/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-043/official.pdf", "sha256": "ca36358bf3bb2ad4bccc27fa045d43053a9b68a991a52455dc4416685e266345", "source_url": "https://arxiv.org/pdf/1901.08746", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:00.353452+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1403854}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -809,8 +809,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2007.15779", "https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"]
     note_path: "docs/literature/papers/P-044/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-044/official.pdf", "sha256": "8cdc6b2a96ea64ddee4911e12e4c6aafb31a36f269453fd5fd1667ff2dca3ae4", "source_url": "https://arxiv.org/pdf/2007.15779", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:03.741657+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1110628}
     access_precheck: "Seçili model card MIT; paper ve veri koşulları ayrı."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -829,8 +829,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/D19-1371/"]
     note_path: "docs/literature/papers/P-045/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-045/official.pdf", "sha256": "42e7bb57b92fbe6077c073edaffaf173728b7b685395700ac255ce0359344268", "source_url": "https://aclanthology.org/D19-1371.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:07.740440+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 187299}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -849,8 +849,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.acl-long.551/", "https://github.com/michiyasunaga/LinkBERT"]
     note_path: "docs/literature/papers/P-046/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-046/official.pdf", "sha256": "432e4f04c653d460f51220e72607ae97786662549630497315ac8073c7c1eb6e", "source_url": "https://aclanthology.org/2022.acl-long.551.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:12.232690+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1777830}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -869,8 +869,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/1810.09302", "https://github.com/ncbi-nlp/BioSentVec"]
     note_path: "docs/literature/papers/P-047/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-047/official.pdf", "sha256": "85a245f033bd2c63c2faf96a7e97a3a381bd03791d09b95353cb4ad12bdecfcc", "source_url": "https://arxiv.org/pdf/1810.09302", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:15.725677+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 663302}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -949,8 +949,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2203.15959"]
     note_path: "docs/literature/papers/P-051/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-051/official.pdf", "sha256": "34cf4db8bd9a2ba012e2ffdd6e306acd4e9216cb725fbd63f79fddf583701de3", "source_url": "https://arxiv.org/pdf/2203.15959", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:19.218041+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 452191}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -989,8 +989,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2026.findings-acl.554/"]
     note_path: "docs/literature/papers/P-053/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-053/official.pdf", "sha256": "5f3cb4ab33b7addbc0c256887d90635341d65a91612f6afdb067ea7c62ce18ea", "source_url": "https://aclanthology.org/2026.findings-acl.554.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:24.139739+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 6655742}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
@@ -1009,8 +1009,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2021.acl-srw.30/"]
     note_path: "docs/literature/papers/P-054/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-054/official.pdf", "sha256": "512c11bb508872e91614416ef698ecc8e858bb9ee2a82664b65035b4d53b90c2", "source_url": "https://aclanthology.org/2021.acl-srw.30.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:28.810675+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 3472322}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
@@ -1029,8 +1029,8 @@ papers:
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2307.00589", "https://github.com/ncbi/MedCPT"]
     note_path: "docs/literature/papers/P-055/note.md"
-    access_status: "pending"
-    archive: null
+    access_status: "archived"
+    archive: {"path": "data/references/methodology/P-055/official.pdf", "sha256": "36375d5310c4ebee73a73453aba880a5babdedfe7ec2ca40c83ffed8f662b02f", "source_url": "https://arxiv.org/pdf/2307.00589", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:32.180199+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 990380}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP", "RQ-B"]
     decision_links: ["D-004", "D-005", "D-009", "D-012"]
