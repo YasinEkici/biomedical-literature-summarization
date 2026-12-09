@@ -14,6 +14,8 @@
 
 İlgili kaynaklar ve D/C/TD-ID'leri; bilgi başka dosyada varsa kopyalamak yerine bağla.
 
+Bilimsel plan yazılmadan önce AGENT_WORKFLOW §4 / D-014 uygulanır: ilgili registry, DR ve notları tara; karar için gerekli claim'leri gerekiyorsa birincil bölüm/tablo/ek üzerinden doğrula, mevcut not/registry'ye kanıt ve sınır ekle. Doğrulanmış claim'i gereksiz tekrarlama. Kaynak bulgusu, proje çıkarımı ve hipotezi ayır; açık kanıt eksikliğini belirt. Planı mevcut veri/deney sonuçları ve hesaplama bütçesiyle birlikte kur; yeni kaynak yalnız somut karar açığı için. Ayrı literatür raporu veya tüm kaynakların ayrıntılı okunması şartı yoktur.
+
 ## Çıktılar ve bilgi sahipliği
 
 ## Dal ve yetki kuralları

@@ -1,8 +1,8 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Son tamamlanan: [001 — Disease Selection and Data Feasibility](docs/exec-plans/completed/001-disease-selection-feasibility.md).
-   Aktif uygulama planı yok. Sıradaki Plan 002 — Methodological Literature Verification and Reference Archive; henüz başlatılmadı.
+2. Son tamamlanan: [002 — Methodological Literature Verification and Reference Archive](docs/exec-plans/completed/002-methodological-literature-verification-reference-archive.md).
+   Aktif uygulama planı yok; Plan 003 korpus/parser henüz başlatılmadı. D-013/D-014 kalıcıdır.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
@@ -11,6 +11,9 @@
 ## Uygulama sınırları
 
 - Yalnız aktif planın onaylanan kapsam ve slice'larını uygula; kanıtı plana yaz.
+- Bilimsel planı yazmadan önce registry/DR/notlardan ilgili claim'leri belirle; gerektiğinde birincil
+  kanıtı karar derinliğinde doğrula ve mevcut not/registry'yi güncelle (Workflow §4, D-014).
+- Doğrulanmış claim'i gereksiz tekrarlama; bulgu/çıkarım/hipotezi ayır. Yeni kaynak yalnız somut kanıt açığı için.
 - Use a dedicated branch from updated main for every execution plan.
 - Merge completed plans only after researcher approval.
 - Follow the branch policy in docs/AGENT_WORKFLOW.md.
@@ -29,6 +32,10 @@
   kalıcı politika Ultimate Guide §3.1 (D-010). İletişim adresini hiçbir çıktıda gösterme.
 - Plan 001'in erişim yetkisi yeni toplama izni değildir; yeni sorgu/indirme ve model/deney çalışması
   yalnız yeni planın onaylı kapsamıyla yapılır. Hastalık seçimi ve ders sorumlusu onayı takibi D-011'dedir.
+- Plan 002 kapandı; geniş S3/S4 incelemeleri gelecek plan hazırlıklarına devredildi (D-014).
+  P-049 eksikliği biyomedikal temsil planına aittir; yeni plan/indirme/deney için bu kapanış yetki değildir.
+- Literatür: papers/<category>/<P-xxx>/ içinde izlenen note.md ve ignore edilen tam metin/ekler;
+  tek indeks registry.yaml; ID/öncelikler korunur, kaynak farklı kategorilerde çoğaltılmaz (D-013).
 - S3 development exposure kaydı results/feasibility/s3_sample.json'dadır; bu PMID/PMCID/DOI'leri
   ve çözümlenecek çalışma ailelerini ana test/OOF korpusundan koru; başarısızları da unutma.
 - Alan bilgisi/insan değerlendirmesi hastalık seçiminde ikincildir; değerlendirme kapsamı D-009'dadır.

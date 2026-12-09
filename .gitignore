@@ -23,6 +23,15 @@ scratch/
 
 # Downloaded papers are local inputs, including openly licensed PDFs
 *.[pP][dD][fF]
+# Full texts and raw supplements colocated with tracked paper notes
+/docs/literature/papers/**/*.[hH][tT][mM][lL]
+/docs/literature/papers/**/*.[hH][tT][mM]
+/docs/literature/papers/**/*.xml
+/docs/literature/papers/**/*.jats
+/docs/literature/papers/**/*.epub
+/docs/literature/papers/**/*.docx
+/docs/literature/papers/**/*.zip
+/docs/literature/papers/**/supplements/
 
 # Local data/artifact copies; canonical large artifacts belong in Drive
 /data/
