@@ -13,7 +13,8 @@ papers:
     role: "S3 corpus quality and factuality audit"
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
-    note_path: "docs/literature/papers/P-001/note.md"
+    note_path: "docs/literature/papers/10-corpus-and-quality-audit/P-001/note.md"
+    category: "10-corpus-and-quality-audit"
   - paper_id: "P-002"
     citation: "Mela et al. Effect of Low-Dose Mulberry Fruit Extract on Postprandial Glucose and Insulin Responses: A Randomized Pilot Trial in Individuals with Type 2 Diabetes. Nutrients."
     doi: "10.3390/nu16142177"
@@ -21,7 +22,8 @@ papers:
     role: "S3 corpus quality and factuality audit"
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
-    note_path: "docs/literature/papers/P-002/note.md"
+    note_path: "docs/literature/papers/10-corpus-and-quality-audit/P-002/note.md"
+    category: "10-corpus-and-quality-audit"
   - paper_id: "P-003"
     citation: "Rodríguez-Ruiz et al. The Benefits of an Integral HAMMAM Experience Combining Hydrotherapy and Swedish Massage on Pain, Subjective Well-Being and Quality of Life in Women with Endometriosis-Related Chronic Pelvic Pain: A Randomized Controlled Trial. Medicina (Kaunas, Lithuania)."
     doi: "10.3390/medicina60101677"
@@ -29,7 +31,8 @@ papers:
     role: "S3 corpus quality and factuality audit"
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
-    note_path: "docs/literature/papers/P-003/note.md"
+    note_path: "docs/literature/papers/10-corpus-and-quality-audit/P-003/note.md"
+    category: "10-corpus-and-quality-audit"
   - paper_id: "P-004"
     citation: "Parker et al. Online Cognitive-Behavioral Programs for Women Living With Endometriosis: Protocol for a Scoping Review. JMIR research protocols."
     doi: "10.2196/75981"
@@ -37,7 +40,8 @@ papers:
     role: "S3 corpus quality and factuality audit"
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
-    note_path: "docs/literature/papers/P-004/note.md"
+    note_path: "docs/literature/papers/10-corpus-and-quality-audit/P-004/note.md"
+    category: "10-corpus-and-quality-audit"
   - paper_id: "P-005"
     citation: "Li et al. Impact of endometriotic cystectomy on ovarian reserve function and ovulation induction outcomes in women with endometriosis undergoing assisted reproductive technology. Frontiers in endocrinology."
     doi: "10.3389/fendo.2025.1687765"
@@ -45,7 +49,8 @@ papers:
     role: "S3 corpus quality and factuality audit"
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
-    note_path: "docs/literature/papers/P-005/note.md"
+    note_path: "docs/literature/papers/10-corpus-and-quality-audit/P-005/note.md"
+    category: "10-corpus-and-quality-audit"
   - paper_id: "P-006"
     citation: "Bove et al. An early feasibility study for neurological devices: The ARCTRAN study. Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology."
     doi: "10.1007/s10072-025-08367-5"
@@ -53,7 +58,8 @@ papers:
     role: "S3 corpus quality and factuality audit"
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
-    note_path: "docs/literature/papers/P-006/note.md"
+    note_path: "docs/literature/papers/10-corpus-and-quality-audit/P-006/note.md"
+    category: "10-corpus-and-quality-audit"
   - paper_id: "P-007"
     citation: "Cohan et al.. 2018. A Discourse-Aware Attention Model for Abstractive Summarization of Long Documents. NAACL-HLT 2018, Short Papers, 615–621."
     doi: "10.18653/v1/N18-2097"
@@ -66,14 +72,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/N18-2097/"]
-    note_path: "docs/literature/papers/P-007/note.md"
+    note_path: "docs/literature/papers/01-summarization-foundations/P-007/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-007/acl-published.pdf", "sha256": "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748", "source_url": "https://aclanthology.org/N18-2097.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:09.958737+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 306952}
+    archive: {"path": "docs/literature/papers/01-summarization-foundations/P-007/Cohan-2018-discourse-aware-summarization-snapshot.pdf", "sha256": "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748", "source_url": "https://aclanthology.org/N18-2097.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:09.958737+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 306952, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 7, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "01-summarization-foundations"
   - paper_id: "P-008"
     citation: "Mihalcea & Tarau. 2004. TextRank: Bringing Order into Text. EMNLP 2004, 404–411."
     doi: null
@@ -86,14 +93,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/W04-3252/"]
-    note_path: "docs/literature/papers/P-008/note.md"
+    note_path: "docs/literature/papers/01-summarization-foundations/P-008/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-008/official.pdf", "sha256": "9ff1db582adeef6698a165825bdacaaa43fb47fd7319550218ed113bdf0ba42d", "source_url": "https://aclanthology.org/W04-3252.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:14.079281+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 117248}
+    archive: {"path": "docs/literature/papers/01-summarization-foundations/P-008/Mihalcea-Tarau-2004-TextRank-snapshot.pdf", "sha256": "9ff1db582adeef6698a165825bdacaaa43fb47fd7319550218ed113bdf0ba42d", "source_url": "https://aclanthology.org/W04-3252.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:14.079281+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 117248, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 8, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "01-summarization-foundations"
   - paper_id: "P-009"
     citation: "Raffel et al.. 2020. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. JMLR 21(140), 1–67."
     doi: null
@@ -106,14 +114,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v21/20-074.html"]
-    note_path: "docs/literature/papers/P-009/note.md"
+    note_path: "docs/literature/papers/03-general-language-models/P-009/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-009/official.pdf", "sha256": "66cf9f77e46691853703eb6982dea337a53361d509fb99be719b5410c5467e41", "source_url": "https://www.jmlr.org/papers/volume21/20-074/20-074.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:50:54.728915+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 873534}
+    archive: {"path": "docs/literature/papers/03-general-language-models/P-009/Raffel-2020-T5-snapshot.pdf", "sha256": "66cf9f77e46691853703eb6982dea337a53361d509fb99be719b5410c5467e41", "source_url": "https://www.jmlr.org/papers/volume21/20-074/20-074.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:50:54.728915+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 873534, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 67, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "03-general-language-models"
   - paper_id: "P-010"
     citation: "Chung et al.. 2024. Scaling Instruction-Finetuned Language Models. JMLR 25(70), 1–53."
     doi: null
@@ -126,14 +135,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v25/23-0870.html"]
-    note_path: "docs/literature/papers/P-010/note.md"
+    note_path: "docs/literature/papers/03-general-language-models/P-010/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-010/official.pdf", "sha256": "478ed0385e58b5967bcf5c3bb27d7e1b20d2b70753bb73b5fa5e79a365faf78a", "source_url": "https://www.jmlr.org/papers/volume25/23-0870/23-0870.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:50:58.097314+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 1416412}
+    archive: {"path": "docs/literature/papers/03-general-language-models/P-010/Chung-2024-FLAN-T5-snapshot.pdf", "sha256": "478ed0385e58b5967bcf5c3bb27d7e1b20d2b70753bb73b5fa5e79a365faf78a", "source_url": "https://www.jmlr.org/papers/volume25/23-0870/23-0870.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:50:58.097314+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 1416412, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 53, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "03-general-language-models"
   - paper_id: "P-011"
     citation: "Guo et al.. 2022. LongT5: Efficient Text-To-Text Transformer for Long Sequences. Findings of NAACL 2022, 724–736."
     doi: "10.18653/v1/2022.findings-naacl.55"
@@ -146,14 +156,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.findings-naacl.55/"]
-    note_path: "docs/literature/papers/P-011/note.md"
+    note_path: "docs/literature/papers/02-long-document-representation/P-011/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-011/official.pdf", "sha256": "59e364e50dc716dc12468acdb85d1625d2bd5eb046c313a73f85960e36de738e", "source_url": "https://aclanthology.org/2022.findings-naacl.55.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:18.327347+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 384932}
+    archive: {"path": "docs/literature/papers/02-long-document-representation/P-011/Guo-2022-LongT5-snapshot.pdf", "sha256": "59e364e50dc716dc12468acdb85d1625d2bd5eb046c313a73f85960e36de738e", "source_url": "https://aclanthology.org/2022.findings-naacl.55.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:18.327347+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 384932, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 13, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "02-long-document-representation"
   - paper_id: "P-012"
     citation: "Beltagy, Peters & Cohan. 2020. Longformer: The Long-Document Transformer. arXiv preprint."
     doi: "10.48550/arXiv.2004.05150"
@@ -166,14 +177,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2004.05150"]
-    note_path: "docs/literature/papers/P-012/note.md"
+    note_path: "docs/literature/papers/02-long-document-representation/P-012/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-012/official.pdf", "sha256": "053756b54e2d3462d4690b3aed489c962f17df7c3531865e47374c4a651f526c", "source_url": "https://arxiv.org/pdf/2004.05150", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:21.693044+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 539211}
+    archive: {"path": "docs/literature/papers/02-long-document-representation/P-012/Beltagy-2020-Longformer-arxiv-v2.pdf", "sha256": "053756b54e2d3462d4690b3aed489c962f17df7c3531865e47374c4a651f526c", "source_url": "https://arxiv.org/pdf/2004.05150", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:21.693044+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 539211, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2004.05150v2; journal-equivalence unverified", "arxiv_revision": "2004.05150v2", "page_count": 17, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "02-long-document-representation"
   - paper_id: "P-013"
     citation: "Hu et al.. 2021. LoRA: Low-Rank Adaptation of Large Language Models. arXiv preprint; related ICLR 2022 record."
     doi: "10.48550/arXiv.2106.09685"
@@ -186,14 +198,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2106.09685", "https://openreview.net/forum?id=nZeVKeeFYf9"]
-    note_path: "docs/literature/papers/P-013/note.md"
+    note_path: "docs/literature/papers/06-model-adaptation/P-013/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-013/official.pdf", "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a", "source_url": "https://arxiv.org/pdf/2106.09685", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:25.084322+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1609513}
+    archive: {"path": "docs/literature/papers/06-model-adaptation/P-013/Hu-2021-LoRA-arxiv-v2.pdf", "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a", "source_url": "https://arxiv.org/pdf/2106.09685", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:25.084322+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1609513, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2106.09685v2; journal-equivalence unverified", "arxiv_revision": "2106.09685v2", "page_count": 26, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "06-model-adaptation"
   - paper_id: "P-014"
     citation: "Shernazarov, Svitsov & Shi. 2026. Parameter-Efficient Fine-Tuning for Medical Text Summarization: A Comparative Study of Lora, Prompt Tuning, and Full Fine-Tuning. arXiv preprint; related CS & IT 16(06), 1–9."
     doi: "10.48550/arXiv.2603.21970"
@@ -206,14 +219,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2603.21970"]
-    note_path: "docs/literature/papers/P-014/note.md"
+    note_path: "docs/literature/papers/06-model-adaptation/P-014/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-014/official.pdf", "sha256": "f03f1d67aee2faff88bd80e9806c06b72555cc1696e0e5f84dafcfe2ff29347c", "source_url": "https://arxiv.org/pdf/2603.21970", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:28.440932+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 345694}
+    archive: {"path": "docs/literature/papers/06-model-adaptation/P-014/Shernazarov-2026-medical-PEFT-snapshot.pdf", "sha256": "f03f1d67aee2faff88bd80e9806c06b72555cc1696e0e5f84dafcfe2ff29347c", "source_url": "https://arxiv.org/pdf/2603.21970", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:28.440932+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 345694, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Publisher-formatted CS & IT 2026 article with DOI 10.5121/csit.2026.160601, served through arXiv; exact arXiv revision not printed", "arxiv_revision": null, "page_count": 9, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "CC BY notice in PDF"}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "06-model-adaptation"
   - paper_id: "P-015"
     citation: "Manakul & Gales. 2021. Long-Span Summarization via Local Attention and Content Selection. ACL-IJCNLP 2021, 6026–6041."
     doi: "10.18653/v1/2021.acl-long.470"
@@ -226,14 +240,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2021.acl-long.470/"]
-    note_path: "docs/literature/papers/P-015/note.md"
+    note_path: "docs/literature/papers/02-long-document-representation/P-015/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-015/official.pdf", "sha256": "ac675cc151a261594742d3798670db6924b9ecb676394be5f4168a0485b42d61", "source_url": "https://aclanthology.org/2021.acl-long.470.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:32.978744+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1082806}
+    archive: {"path": "docs/literature/papers/02-long-document-representation/P-015/Manakul-Gales-2021-long-span-snapshot.pdf", "sha256": "ac675cc151a261594742d3798670db6924b9ecb676394be5f4168a0485b42d61", "source_url": "https://aclanthology.org/2021.acl-long.470.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:32.978744+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1082806, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 16, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "02-long-document-representation"
   - paper_id: "P-016"
     citation: "Pilault, Li, Subramanian & Pal. 2020. On Extractive and Abstractive Neural Document Summarization with Transformer Language Models. EMNLP 2020, 9308–9319."
     doi: "10.18653/v1/2020.emnlp-main.748"
@@ -246,14 +261,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2020.emnlp-main.748/"]
-    note_path: "docs/literature/papers/P-016/note.md"
+    note_path: "docs/literature/papers/02-long-document-representation/P-016/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-016/official.pdf", "sha256": "9446f2516a0865f89f207861a55f311dba6130b23bda6381ab18fa3b1ad60d34", "source_url": "https://aclanthology.org/2020.emnlp-main.748.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:37.771245+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 4132270}
+    archive: {"path": "docs/literature/papers/02-long-document-representation/P-016/Pilault-2020-extractive-abstractive-snapshot.pdf", "sha256": "9446f2516a0865f89f207861a55f311dba6130b23bda6381ab18fa3b1ad60d34", "source_url": "https://aclanthology.org/2020.emnlp-main.748.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:37.771245+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 4132270, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 12, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "02-long-document-representation"
   - paper_id: "P-017"
     citation: "Zhang et al.. 2022. Summ^N: A Multi-Stage Summarization Framework for Long Input Dialogues and Documents. ACL 2022, 1592–1604."
     doi: "10.18653/v1/2022.acl-long.112"
@@ -266,14 +282,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.acl-long.112/"]
-    note_path: "docs/literature/papers/P-017/note.md"
+    note_path: "docs/literature/papers/02-long-document-representation/P-017/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-017/official.pdf", "sha256": "fc971f3361374daa8b9c0172479d8441a2c50383a4943060346d982a8e751705", "source_url": "https://aclanthology.org/2022.acl-long.112.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:41.914565+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 434393}
+    archive: {"path": "docs/literature/papers/02-long-document-representation/P-017/Zhang-2022-SummN-snapshot.pdf", "sha256": "fc971f3361374daa8b9c0172479d8441a2c50383a4943060346d982a8e751705", "source_url": "https://aclanthology.org/2022.acl-long.112.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:41.914565+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 434393, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 13, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "02-long-document-representation"
   - paper_id: "P-018"
     citation: "Zhang, Zhao, Saleh & Liu. 2020. PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization. ICML 2020, PMLR 119, 11328–11339."
     doi: null
@@ -286,14 +303,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://proceedings.mlr.press/v119/zhang20ae.html"]
-    note_path: "docs/literature/papers/P-018/note.md"
+    note_path: "docs/literature/papers/01-summarization-foundations/P-018/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-018/official.pdf", "sha256": "61280361630c3c60e54197d54db0d3bf79c7573dea9204488fac6c3738bcb1c7", "source_url": "https://proceedings.mlr.press/v119/zhang20ae/zhang20ae.pdf", "version": "PMLR published PDF", "accessed_utc": "2026-12-09T14:51:01.895772+00:00", "permission_basis": "PMLR official publicly available publication; paper-specific reuse rights unverified", "bytes": 5062063}
+    archive: {"path": "docs/literature/papers/01-summarization-foundations/P-018/Zhang-2020-PEGASUS-snapshot.pdf", "sha256": "61280361630c3c60e54197d54db0d3bf79c7573dea9204488fac6c3738bcb1c7", "source_url": "https://proceedings.mlr.press/v119/zhang20ae/zhang20ae.pdf", "version": "PMLR published PDF", "accessed_utc": "2026-12-09T14:51:01.895772+00:00", "permission_basis": "PMLR official publicly available publication; paper-specific reuse rights unverified", "bytes": 5062063, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 12, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "01-summarization-foundations"
   - paper_id: "P-019"
     citation: "Chin-Yew Lin. 2004. ROUGE: A Package for Automatic Evaluation of Summaries. Text Summarization Branches Out, 74–81."
     doi: null
@@ -306,14 +324,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/W04-1013/"]
-    note_path: "docs/literature/papers/P-019/note.md"
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-019/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-019/official.pdf", "sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e", "source_url": "https://aclanthology.org/W04-1013.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:45.818331+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 77520}
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-019/Lin-2004-ROUGE-snapshot.pdf", "sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e", "source_url": "https://aclanthology.org/W04-1013.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:45.818331+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 77520, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 8, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-020"
     citation: "Zhang, Kishore, Wu, Weinberger & Artzi. 2020. BERTScore: Evaluating Text Generation with BERT. arXiv preprint; comments: ICLR 2020."
     doi: "10.48550/arXiv.1904.09675"
@@ -326,14 +345,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/1904.09675", "https://openreview.net/forum?id=SkeHuCVFDr"]
-    note_path: "docs/literature/papers/P-020/note.md"
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-020/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-020/official.pdf", "sha256": "9796d7a74e978bcc251c3d245ae2e7123eadf70bde04ffaa30bd409afc0062b3", "source_url": "https://arxiv.org/pdf/1904.09675", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:49.374184+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 2197308}
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-020/Zhang-2020-BERTScore-arxiv-v3.pdf", "sha256": "9796d7a74e978bcc251c3d245ae2e7123eadf70bde04ffaa30bd409afc0062b3", "source_url": "https://arxiv.org/pdf/1904.09675", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:48:49.374184+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 2197308, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 1904.09675v3; journal-equivalence unverified", "arxiv_revision": "1904.09675v3", "page_count": 43, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-021"
     citation: "Max Grusky. 2023. Rogue Scores. ACL 2023, 1914–1934."
     doi: "10.18653/v1/2023.acl-long.107"
@@ -346,14 +366,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2023.acl-long.107/"]
-    note_path: "docs/literature/papers/P-021/note.md"
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-021/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-021/official.pdf", "sha256": "5aa20475ecf731a0d15904ed0fed30215136131eb10af03254203ec5f3f1deca", "source_url": "https://aclanthology.org/2023.acl-long.107.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:53.726871+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 452409}
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-021/Grusky-2023-Rogue-Scores-snapshot.pdf", "sha256": "5aa20475ecf731a0d15904ed0fed30215136131eb10af03254203ec5f3f1deca", "source_url": "https://aclanthology.org/2023.acl-long.107.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:53.726871+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 452409, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 21, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-022"
     citation: "Bishop, Ananiadou & Xie. 2024. LongDocFACTScore: Evaluating the Factuality of Long Document Abstractive Summarisation. LREC-COLING 2024, 10777–10789."
     doi: null
@@ -366,14 +387,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2024.lrec-main.941/"]
-    note_path: "docs/literature/papers/P-022/note.md"
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-022/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-022/official.pdf", "sha256": "3daf0d3945a738c86d2837d922fe4319f1751f528a59a22ecc78dbd38be14fac", "source_url": "https://aclanthology.org/2024.lrec-main.941.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:58.362286+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 3055806}
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-022/Bishop-2024-LongDocFACTScore-snapshot.pdf", "sha256": "3daf0d3945a738c86d2837d922fe4319f1751f528a59a22ecc78dbd38be14fac", "source_url": "https://aclanthology.org/2024.lrec-main.941.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:48:58.362286+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 3055806, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 13, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "CC BY-NC 4.0 notice on first page"}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-023"
     citation: "Qingyu Chen et al.. 2025. Benchmarking large language models for biomedical natural language processing applications and recommendations. Nature Communications 16, 3280."
     doi: "10.1038/s41467-025-56989-2"
@@ -386,14 +408,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11972378/"]
-    note_path: "docs/literature/papers/P-023/note.md"
-    access_status: "pending"
-    archive: null
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-023/note.md"
+    access_status: "archived"
+    archive: {"source_url": null, "accessed_utc": null, "version": "Nature Communications published version; DOI on page 1", "permission_basis": "Researcher-provided local copy; original acquisition source/date and permissions unknown", "path": "docs/literature/papers/08-evaluation-and-factuality/P-023/Chen-2025-biomedical-NLP-benchmark-manual.pdf", "sha256": "d509f3cf1c1a3fd414d0f3956002d455145486fcb48a9379ba85bd3b84f29f00", "bytes": 1421000, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Nature Communications published version; DOI on page 1", "arxiv_revision": null, "page_count": 16, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "researcher_manual", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "bibliographic_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11972378/", "license_review": "CC BY 4.0 notice in PDF"}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-024"
     citation: "Bergstra & Bengio. 2012. Random Search for Hyper-Parameter Optimization. JMLR 13(10), 281–305."
     doi: null
@@ -406,14 +429,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v13/bergstra12a.html"]
-    note_path: "docs/literature/papers/P-024/note.md"
+    note_path: "docs/literature/papers/07-training-methodology/P-024/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-024/official.pdf", "sha256": "01e88a175a36afa399e05dc97dce9c5de980130445269cc0e5100d0471887029", "source_url": "https://www.jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:05.203136+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 728274}
+    archive: {"path": "docs/literature/papers/07-training-methodology/P-024/Bergstra-Bengio-2012-random-search-snapshot.pdf", "sha256": "01e88a175a36afa399e05dc97dce9c5de980130445269cc0e5100d0471887029", "source_url": "https://www.jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:05.203136+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 728274, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 25, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "07-training-methodology"
   - paper_id: "P-025"
     citation: "Dodge et al.. 2020. Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping. arXiv preprint."
     doi: "10.48550/arXiv.2002.06305"
@@ -426,14 +450,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2002.06305"]
-    note_path: "docs/literature/papers/P-025/note.md"
+    note_path: "docs/literature/papers/07-training-methodology/P-025/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-025/official.pdf", "sha256": "68ae08d15db8130fe6d261562437725977a3dfe112e974839d7c760c464aa6e5", "source_url": "https://arxiv.org/pdf/2002.06305", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:01.742781+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 843093}
+    archive: {"path": "docs/literature/papers/07-training-methodology/P-025/Dodge-2020-randomness-early-stopping-arxiv-v1.pdf", "sha256": "68ae08d15db8130fe6d261562437725977a3dfe112e974839d7c760c464aa6e5", "source_url": "https://arxiv.org/pdf/2002.06305", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:01.742781+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 843093, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2002.06305v1; journal-equivalence unverified", "arxiv_revision": "2002.06305v1", "page_count": 11, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "07-training-methodology"
   - paper_id: "P-026"
     citation: "Bengio & Grandvalet. 2004. No Unbiased Estimator of the Variance of K-Fold Cross-Validation. JMLR 5, 1089–1105."
     doi: null
@@ -446,14 +471,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v5/grandvalet04a.html"]
-    note_path: "docs/literature/papers/P-026/note.md"
+    note_path: "docs/literature/papers/07-training-methodology/P-026/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-026/official.pdf", "sha256": "9d9342f8bb5e69b14b3de257b5f813a5686ce6037c68a2a9723be0b3a0f34166", "source_url": "https://www.jmlr.org/papers/volume5/grandvalet04a/grandvalet04a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:08.529753+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 129905}
+    archive: {"path": "docs/literature/papers/07-training-methodology/P-026/Bengio-Grandvalet-2004-CV-variance-snapshot.pdf", "sha256": "9d9342f8bb5e69b14b3de257b5f813a5686ce6037c68a2a9723be0b3a0f34166", "source_url": "https://www.jmlr.org/papers/volume5/grandvalet04a/grandvalet04a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:08.529753+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 129905, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 17, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "07-training-methodology"
   - paper_id: "P-027"
     citation: "Cawley & Talbot. 2010. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. JMLR 11(70), 2079–2107."
     doi: null
@@ -466,14 +492,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.jmlr.org/papers/v11/cawley10a.html"]
-    note_path: "docs/literature/papers/P-027/note.md"
+    note_path: "docs/literature/papers/07-training-methodology/P-027/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-027/official.pdf", "sha256": "db01ac8fabef3064a0297bfcf64fb9791bf35c4d03be7a51f5862260adfca206", "source_url": "https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:11.834767+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 759286}
+    archive: {"path": "docs/literature/papers/07-training-methodology/P-027/Cawley-Talbot-2010-selection-bias-snapshot.pdf", "sha256": "db01ac8fabef3064a0297bfcf64fb9791bf35c4d03be7a51f5862260adfca206", "source_url": "https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf", "version": "JMLR published PDF", "accessed_utc": "2026-12-09T14:51:11.834767+00:00", "permission_basis": "JMLR official freely available publication; paper-specific reuse rights unverified", "bytes": 759286, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 29, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "07-training-methodology"
   - paper_id: "P-028"
     citation: "DeYoung, Beltagy, van Zuylen, Kuehl & Wang. 2021. MS²: Multi-Document Summarization of Medical Studies. EMNLP 2021, 7494–7513."
     doi: "10.18653/v1/2021.emnlp-main.594"
@@ -486,14 +513,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2021.emnlp-main.594/"]
-    note_path: "docs/literature/papers/P-028/note.md"
+    note_path: "docs/literature/papers/09-literature-synthesis/P-028/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-028/official.pdf", "sha256": "416b17a3fa07da8c811381144c0e042bbfecd2df3a5028ecf03fb5735d7309a8", "source_url": "https://aclanthology.org/2021.emnlp-main.594.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:06.104689+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 779435}
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-028/DeYoung-2021-MS2-snapshot.pdf", "sha256": "416b17a3fa07da8c811381144c0e042bbfecd2df3a5028ecf03fb5735d7309a8", "source_url": "https://aclanthology.org/2021.emnlp-main.594.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:06.104689+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 779435, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 20, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-B"]
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "09-literature-synthesis"
   - paper_id: "P-029"
     citation: "Gao, Yen, Yu & Chen. 2023. Enabling Large Language Models to Generate Text with Citations. EMNLP 2023, 6465–6488."
     doi: "10.18653/v1/2023.emnlp-main.398"
@@ -506,14 +534,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2023.emnlp-main.398/"]
-    note_path: "docs/literature/papers/P-029/note.md"
+    note_path: "docs/literature/papers/09-literature-synthesis/P-029/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-029/official.pdf", "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1", "source_url": "https://aclanthology.org/2023.emnlp-main.398.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:10.439186+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 481920}
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-029/Gao-2023-citations-snapshot.pdf", "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1", "source_url": "https://aclanthology.org/2023.emnlp-main.398.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:10.439186+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 481920, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 24, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-B"]
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "09-literature-synthesis"
   - paper_id: "P-030"
     citation: "Akari Asai et al.. 2026. Synthesizing scientific literature with retrieval-augmented language models. Nature 650(8103), 857–863."
     doi: "10.1038/s41586-025-10072-4"
@@ -526,14 +555,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/41639446/", "https://arxiv.org/abs/2411.14199"]
-    note_path: "docs/literature/papers/P-030/note.md"
+    note_path: "docs/literature/papers/09-literature-synthesis/P-030/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-030/official.pdf", "sha256": "26a976b9ec342c2b52f940dca68cc017a9bbbf5bef7b436e97233ab72f1a0989", "source_url": "https://arxiv.org/pdf/2411.14199", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:14.716711+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 3888524}
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-030/Asai-2024-OpenScholar-arxiv-v1.pdf", "sha256": "26a976b9ec342c2b52f940dca68cc017a9bbbf5bef7b436e97233ab72f1a0989", "source_url": "https://arxiv.org/pdf/2411.14199", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:14.716711+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 3888524, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2411.14199v1; journal-equivalence unverified", "arxiv_revision": "2411.14199v1", "page_count": 53, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-B"]
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "09-literature-synthesis"
   - paper_id: "P-031"
     citation: "Qwen team (Yang et al.). 2025. Qwen2.5 Technical Report. arXiv technical report."
     doi: "10.48550/arXiv.2412.15115"
@@ -546,14 +576,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2412.15115"]
-    note_path: "docs/literature/papers/P-031/note.md"
+    note_path: "docs/literature/papers/03-general-language-models/P-031/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-031/official.pdf", "sha256": "73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3", "source_url": "https://arxiv.org/pdf/2412.15115", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:18.355709+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1938604}
+    archive: {"path": "docs/literature/papers/03-general-language-models/P-031/Qwen-Team-2025-Qwen2.5-arxiv-v2.pdf", "sha256": "73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3", "source_url": "https://arxiv.org/pdf/2412.15115", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:18.355709+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1938604, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2412.15115v2; journal-equivalence unverified", "arxiv_revision": "2412.15115v2", "page_count": 26, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "03-general-language-models"
   - paper_id: "P-032"
     citation: "Alexios Gidiotis & Grigorios Tsoumakas. 2020. A Divide-and-Conquer Approach to the Summarization of Long Documents. arXiv preprint; related TASLP publication."
     doi: "10.48550/arXiv.2004.06190"
@@ -566,14 +597,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2004.06190"]
-    note_path: "docs/literature/papers/P-032/note.md"
+    note_path: "docs/literature/papers/02-long-document-representation/P-032/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-032/official.pdf", "sha256": "e893ec937dd8e5ac2f12aa0d104b8d60b749ee4848073de0bd6dd593154c05e8", "source_url": "https://arxiv.org/pdf/2004.06190", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:21.827016+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 384434}
+    archive: {"path": "docs/literature/papers/02-long-document-representation/P-032/Gidiotis-Tsoumakas-2020-DANCER-arxiv-v3.pdf", "sha256": "e893ec937dd8e5ac2f12aa0d104b8d60b749ee4848073de0bd6dd593154c05e8", "source_url": "https://arxiv.org/pdf/2004.06190", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:21.827016+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 384434, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2004.06190v3; journal-equivalence unverified", "arxiv_revision": "2004.06190v3", "page_count": 14, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "02-long-document-representation"
   - paper_id: "P-033"
     citation: "Liyan Tang, Philippe Laban & Greg Durrett. 2024. MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents. EMNLP 2024, 8818–8847."
     doi: "10.18653/v1/2024.emnlp-main.499"
@@ -586,14 +618,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2024.emnlp-main.499/"]
-    note_path: "docs/literature/papers/P-033/note.md"
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-033/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-033/official.pdf", "sha256": "f63a76e127c1bceaae4bf0f8985bc15c44596b34d746424b37f91e34f0dacc14", "source_url": "https://aclanthology.org/2024.emnlp-main.499.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:26.329134+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1545010}
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-033/Tang-2024-MiniCheck-snapshot.pdf", "sha256": "f63a76e127c1bceaae4bf0f8985bc15c44596b34d746424b37f91e34f0dacc14", "source_url": "https://aclanthology.org/2024.emnlp-main.499.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:26.329134+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1545010, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 30, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     research_questions: ["RQ-EVAL"]
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-034"
     citation: "Lutz Prechelt. 1998. Early Stopping - But When?. Neural Networks: Tricks of the Trade, LNCS 1524, 55–69."
     doi: "10.1007/3-540-49430-8_3"
@@ -606,14 +639,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://link.springer.com/chapter/10.1007/3-540-49430-8_3", "https://publikationen.bibliothek.kit.edu/7498"]
-    note_path: "docs/literature/papers/P-034/note.md"
-    access_status: "pending"
-    archive: null
+    note_path: "docs/literature/papers/07-training-methodology/P-034/note.md"
+    access_status: "archived"
+    archive: {"source_url": null, "accessed_utc": null, "version": "15-page author-formatted chapter manuscript; precise edition/version unconfirmed", "permission_basis": "Researcher-provided local copy; original acquisition source/date and permissions unknown", "path": "docs/literature/papers/07-training-methodology/P-034/Prechelt-1998-early-stopping-manual.pdf", "sha256": "5f7fc52ae96385d33064f54662fb7da16bb09d7d105230f025a0877f3be89c08", "bytes": 255893, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "15-page author-formatted chapter manuscript; precise edition/version unconfirmed", "arxiv_revision": null, "page_count": 15, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "researcher_manual", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "bibliographic_url": "https://link.springer.com/chapter/10.1007/3-540-49430-8_3", "license_review": "No clear license notice located; researcher-provided author-formatted reference copy"}
     research_questions: ["RQ-TRAIN"]
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
     scientific_audit_status: "pending_S3"
+    category: "07-training-methodology"
   - paper_id: "P-035"
     citation: "Andrew Sellergren et al.. 2025. MedGemma Technical Report."
     doi: "10.48550/arXiv.2507.05201"
@@ -626,14 +660,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2507.05201", "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1"]
-    note_path: "docs/literature/papers/P-035/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-035/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-035/official.pdf", "sha256": "f9849790a0f9c140edd0b86ab8a804d3ef0e9716edbbd591dcd581270ac98124", "source_url": "https://arxiv.org/pdf/2507.05201", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:30.329048+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 2742488}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-035/Sellergren-2026-MedGemma-report-arxiv-v4.pdf", "sha256": "f9849790a0f9c140edd0b86ab8a804d3ef0e9716edbbd591dcd581270ac98124", "source_url": "https://arxiv.org/pdf/2507.05201", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:30.329048+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 2742488, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2507.05201v4; journal-equivalence unverified", "arxiv_revision": "2507.05201v4", "page_count": 60, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "HAI-DEF model terms bağlantısı mevcut; kabul/gated erişim denenmedi."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "DR4'te MedGemma adı var; varyant/sürüm ve uzun bağlam matrisi yeni."
+    category: "04-biomedical-language-models"
   - paper_id: "P-036"
     citation: "Andrew Sellergren et al.. 2026. MedGemma 1.5 Technical Report."
     doi: "10.48550/arXiv.2604.05081"
@@ -646,14 +681,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2604.05081", "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5"]
-    note_path: "docs/literature/papers/P-036/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-036/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-036/official.pdf", "sha256": "b004f889b6d25f8c444701ae17f07ec065ec17b050b6d30135b36bc18f70c1d9", "source_url": "https://arxiv.org/pdf/2604.05081", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:34.114947+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 3745529}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-036/Sellergren-2026-MedGemma-1.5-arxiv-v2.pdf", "sha256": "b004f889b6d25f8c444701ae17f07ec065ec17b050b6d30135b36bc18f70c1d9", "source_url": "https://arxiv.org/pdf/2604.05081", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:34.114947+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 3745529, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2604.05081v2; journal-equivalence unverified", "arxiv_revision": "2604.05081v2", "page_count": 23, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Model HAI-DEF terms; paper lisans ayrıntısı S2."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Güncel resmi sürüm keşfi; DR'deki aile adından ayrı primary report."
+    category: "04-biomedical-language-models"
   - paper_id: "P-037"
     citation: "Google. 2026. MedGemma 2 model card."
     doi: null
@@ -666,15 +702,16 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"]
-    note_path: "docs/literature/papers/P-037/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-037/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-037/official.html", "sha256": "d26d3408f78505081d243277eb5b09688cb73494378aacfd961e9b7939138efa", "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card", "version": "Official live MedGemma 2 model card", "accessed_utc": "2026-12-09T14:49:38.279987+00:00", "permission_basis": "Public official technical documentation; redistribution terms unverified", "bytes": 182270}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-037/Google-2026-MedGemma-2-model-card-snapshot.html", "sha256": "d26d3408f78505081d243277eb5b09688cb73494378aacfd961e9b7939138efa", "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card", "version": "Official live MedGemma 2 model card", "accessed_utc": "2026-12-09T14:49:38.279987+00:00", "permission_basis": "Public official technical documentation; redistribution terms unverified", "bytes": 182270, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Official MedGemma 2 model card HTML snapshot; immutable source revision unavailable", "arxiv_revision": null, "page_count": null, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Resmi HAI-DEF terms bağlantısı mevcut; checkpoint erişimi/koşulları kabul edilmedi."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "DR sonrasındaki resmi sürüm keşfi; model card ayrı provenance."
     record_type: "technical_documentation"
+    category: "04-biomedical-language-models"
   - paper_id: "P-038"
     citation: "Long N. Phan, James T. Anibal et al.. 2021. SciFive: a text-to-text transformer model for biomedical literature."
     doi: "10.48550/arXiv.2106.03598"
@@ -687,14 +724,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2106.03598", "https://huggingface.co/razent/SciFive-base-Pubmed_PMC"]
-    note_path: "docs/literature/papers/P-038/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-038/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-038/official.pdf", "sha256": "c02f3e51dc80d5738df297205147a1471dafb81197d4dd9f655934ffed642bc0", "source_url": "https://arxiv.org/pdf/2106.03598", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:41.758862+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 321803}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-038/Phan-2021-SciFive-arxiv-v1.pdf", "sha256": "c02f3e51dc80d5738df297205147a1471dafb81197d4dd9f655934ffed642bc0", "source_url": "https://arxiv.org/pdf/2106.03598", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:41.758862+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 321803, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2106.03598v1; journal-equivalence unverified", "arxiv_revision": "2106.03598v1", "page_count": 7, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Model card erişilebilir; açık lisans etiketi saptanmadı, izin verildi sayılmaz."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Legacy DR1'de mevcut; kompakt full-text temsiline aktarım sorusu yeni."
+    category: "04-biomedical-language-models"
   - paper_id: "P-039"
     citation: "Hongyi Yuan, Zheng Yuan, Ruyi Gan, Jiaxing Zhang, Yutao Xie, Sheng Yu. 2022. BioBART: Pretraining and Evaluation of A Biomedical Generative Language Model."
     doi: "10.18653/v1/2022.bionlp-1.9"
@@ -707,14 +745,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.bionlp-1.9/", "https://huggingface.co/GanjinZero/biobart-base", "https://github.com/GanjinZero/BioBART"]
-    note_path: "docs/literature/papers/P-039/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-039/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-039/official.pdf", "sha256": "d512db6b1b2b298b2d4ee9aa11876866a3975f8974953dbf88bfa18b9703b278", "source_url": "https://aclanthology.org/2022.bionlp-1.9.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:45.963704+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 310009}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-039/Yuan-2022-BioBART-snapshot.pdf", "sha256": "d512db6b1b2b298b2d4ee9aa11876866a3975f8974953dbf88bfa18b9703b278", "source_url": "https://aclanthology.org/2022.bionlp-1.9.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:45.963704+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 310009, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 13, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Seçili biobart-base kartında Apache-2.0; paper/code/veri lisansı ayrı ve tüm varyantlara aktarılmaz."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Legacy DR1'de mevcut; genel/Bio aynı-generator kontrollü temsil bağlantısı genişletildi."
+    category: "04-biomedical-language-models"
   - paper_id: "P-040"
     citation: "Yikuan Li, Ramsey M. Wehbe, Faraz S. Ahmad, Hanyin Wang, Yuan Luo. 2023. A comparative study of pretrained language models for long clinical text."
     doi: "10.1093/jamia/ocac225"
@@ -727,15 +766,16 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9846675/", "https://arxiv.org/abs/2201.11838", "https://arxiv.org/abs/2301.11847", "https://huggingface.co/yikuan8/Clinical-Longformer"]
-    note_path: "docs/literature/papers/P-040/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-040/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-040/official.pdf", "sha256": "596ef2a3ee36dc743f39695a90f0573fa78d73eb63e576b871e978bb615afa68", "source_url": "https://arxiv.org/pdf/2201.11838", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:49.394048+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 134823}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-040/Li-2022-Clinical-Longformer-arxiv-v3.pdf", "sha256": "596ef2a3ee36dc743f39695a90f0573fa78d73eb63e576b871e978bb615afa68", "source_url": "https://arxiv.org/pdf/2201.11838", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:49.394048+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 134823, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2201.11838v3; journal-equivalence unverified", "arxiv_revision": "2201.11838v3", "page_count": 9, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "HF card fill-mask ve paper ID eşleşiyor; model lisansı açık değil, S2'de netleştirilecek."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Uzun klinik encoder alanı için hedefli yeni primary source."
     pmid: "36451266"
+    category: "04-biomedical-language-models"
   - paper_id: "P-041"
     citation: "Yanis Labrak, Adrien Bazoge, Emmanuel Morin, Pierre-Antoine Gourraud, Mickael Rouvier, Richard Dufour. 2024. BioMistral: A Collection of Open-Source Pretrained Large Language Models for Medical Domains."
     doi: "10.18653/v1/2024.findings-acl.348"
@@ -748,14 +788,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2024.findings-acl.348/", "https://huggingface.co/BioMistral/BioMistral-7B"]
-    note_path: "docs/literature/papers/P-041/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-041/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-041/official.pdf", "sha256": "9cd37d72943ce677705ae866d2a8076a07916741c38558282c614ae8608eef72", "source_url": "https://aclanthology.org/2024.findings-acl.348.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:53.585259+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 311321}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-041/Labrak-2024-BioMistral-snapshot.pdf", "sha256": "9cd37d72943ce677705ae866d2a8076a07916741c38558282c614ae8608eef72", "source_url": "https://aclanthology.org/2024.findings-acl.348.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:49:53.585259+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 311321, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 17, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "BioMistral-7B kartı Apache-2.0; code/model/data şartları ayrı."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Yeni domain-model/uzunluk ayrımı; isimden long-context sonucu çıkarılmadı."
+    category: "04-biomedical-language-models"
   - paper_id: "P-042"
     citation: "Chaoyi Wu, Weixiong Lin, Xiaoman Zhang, Ya Zhang, Weidi Xie, Yanfeng Wang. 2024. PMC-LLaMA: toward building open-source language models for medicine."
     doi: "10.1093/jamia/ocae045"
@@ -768,14 +809,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://academic.oup.com/jamia/article-abstract/31/9/1833/7645318", "https://arxiv.org/abs/2304.14454", "https://github.com/chaoyi-wu/PMC-LLaMA"]
-    note_path: "docs/literature/papers/P-042/note.md"
+    note_path: "docs/literature/papers/04-biomedical-language-models/P-042/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-042/official.pdf", "sha256": "656b5cdc14774381d0d8c19768ce2fdd256525850dc0ab2dc36dcfd43fd98509", "source_url": "https://arxiv.org/pdf/2304.14454", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:56.975365+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1487479}
+    archive: {"path": "docs/literature/papers/04-biomedical-language-models/P-042/Wu-2023-PMC-LLaMA-arxiv-v3.pdf", "sha256": "656b5cdc14774381d0d8c19768ce2fdd256525850dc0ab2dc36dcfd43fd98509", "source_url": "https://arxiv.org/pdf/2304.14454", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:49:56.975365+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1487479, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2304.14454v3; journal-equivalence unverified", "arxiv_revision": "2304.14454v3", "page_count": 11, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Resmi proje bağlantısı görüldü; inherited LLaMA ve checkpoint koşulları S2, open-source etiketi yeterli değil."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "DR4 Chen kıyasındaki PMC-LLaMA zaten var; ağırlık/sürüm/bağlam/contamination matrisi yeni."
+    category: "04-biomedical-language-models"
   - paper_id: "P-043"
     citation: "Jinhyuk Lee et al.. 2020. BioBERT: a pre-trained biomedical language representation model for biomedical text mining."
     doi: "10.1093/bioinformatics/btz682"
@@ -788,14 +830,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/1901.08746"]
-    note_path: "docs/literature/papers/P-043/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-043/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-043/official.pdf", "sha256": "ca36358bf3bb2ad4bccc27fa045d43053a9b68a991a52455dc4416685e266345", "source_url": "https://arxiv.org/pdf/1901.08746", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:00.353452+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1403854}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-043/Lee-2019-BioBERT-snapshot.pdf", "sha256": "ca36358bf3bb2ad4bccc27fa045d43053a9b68a991a52455dc4416685e266345", "source_url": "https://arxiv.org/pdf/1901.08746", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:00.353452+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1403854, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Bioinformatics published layout with DOI 10.1093/bioinformatics/btz682; exact arXiv revision not printed", "arxiv_revision": null, "page_count": 7, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "CC BY 4.0 notice in PDF"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Legacy DR1/2'de mevcut; selector rolü derinleştirildi."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-044"
     citation: "Yu Gu et al.. 2021. Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing."
     doi: "10.1145/3458754"
@@ -808,14 +851,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2007.15779", "https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"]
-    note_path: "docs/literature/papers/P-044/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-044/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-044/official.pdf", "sha256": "8cdc6b2a96ea64ddee4911e12e4c6aafb31a36f269453fd5fd1667ff2dca3ae4", "source_url": "https://arxiv.org/pdf/2007.15779", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:03.741657+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1110628}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-044/Gu-2021-PubMedBERT-arxiv-v6.pdf", "sha256": "8cdc6b2a96ea64ddee4911e12e4c6aafb31a36f269453fd5fd1667ff2dca3ae4", "source_url": "https://arxiv.org/pdf/2007.15779", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:03.741657+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 1110628, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2007.15779v6; journal-equivalence unverified", "arxiv_revision": "2007.15779v6", "page_count": 24, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Seçili model card MIT; paper ve veri koşulları ayrı."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Legacy DR1/2'de mevcut; ad tekilleştirmesi/selector sorusu yeni."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-045"
     citation: "Iz Beltagy, Kyle Lo, Arman Cohan. 2019. SciBERT: A Pretrained Language Model for Scientific Text."
     doi: "10.18653/v1/D19-1371"
@@ -828,14 +872,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/D19-1371/"]
-    note_path: "docs/literature/papers/P-045/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-045/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-045/official.pdf", "sha256": "42e7bb57b92fbe6077c073edaffaf173728b7b685395700ac255ce0359344268", "source_url": "https://aclanthology.org/D19-1371.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:07.740440+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 187299}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-045/Beltagy-2019-SciBERT-snapshot.pdf", "sha256": "42e7bb57b92fbe6077c073edaffaf173728b7b685395700ac255ce0359344268", "source_url": "https://aclanthology.org/D19-1371.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:07.740440+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 187299, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 6, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "DR4/legacy'de model/metrik adayı olarak var; aynı bütçeli selector rolü yeni."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-046"
     citation: "Michihiro Yasunaga, Jure Leskovec, Percy Liang. 2022. LinkBERT: Pretraining Language Models with Document Links."
     doi: "10.18653/v1/2022.acl-long.551"
@@ -848,14 +893,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2022.acl-long.551/", "https://github.com/michiyasunaga/LinkBERT"]
-    note_path: "docs/literature/papers/P-046/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-046/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-046/official.pdf", "sha256": "432e4f04c653d460f51220e72607ae97786662549630497315ac8073c7c1eb6e", "source_url": "https://aclanthology.org/2022.acl-long.551.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:12.232690+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1777830}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-046/Yasunaga-2022-LinkBERT-snapshot.pdf", "sha256": "432e4f04c653d460f51220e72607ae97786662549630497315ac8073c7c1eb6e", "source_url": "https://aclanthology.org/2022.acl-long.551.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:12.232690+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 1777830, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 14, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Legacy DR2'de metrik encoder'ı; selector ve citation pretraining sınırı genişletildi."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-047"
     citation: "Qingyu Chen, Yifan Peng, Zhiyong Lu. 2019. BioSentVec: creating sentence embeddings for biomedical texts."
     doi: "10.1109/ICHI.2019.8904728"
@@ -868,14 +914,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/1810.09302", "https://github.com/ncbi-nlp/BioSentVec"]
-    note_path: "docs/literature/papers/P-047/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-047/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-047/official.pdf", "sha256": "85a245f033bd2c63c2faf96a7e97a3a381bd03791d09b95353cb4ad12bdecfcc", "source_url": "https://arxiv.org/pdf/1810.09302", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:15.725677+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 663302}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-047/Chen-2020-BioSentVec-snapshot.pdf", "sha256": "85a245f033bd2c63c2faf96a7e97a3a381bd03791d09b95353cb4ad12bdecfcc", "source_url": "https://arxiv.org/pdf/1810.09302", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:15.725677+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 663302, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Author manuscript obtained via arXiv; exact arXiv revision not printed (PDF creation date is not revision evidence)", "arxiv_revision": null, "page_count": 5, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Sentence embedding boşluğu için hedefli yeni kaynak."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-048"
     citation: "Yijia Zhang, Qingyu Chen, Zhihao Yang, Hongfei Lin, Zhiyong Lu. 2019. BioWordVec, improving biomedical word embeddings with subword information and MeSH."
     doi: "10.1038/s41597-019-0055-0"
@@ -888,14 +935,16 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.nature.com/articles/s41597-019-0055-0", "https://github.com/ncbi-nlp/BioSentVec"]
-    note_path: "docs/literature/papers/P-048/note.md"
-    access_status: "pending"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-048/note.md"
+    access_status: "unavailable"
     archive: null
     access_precheck: "Yayıncı metadata'sında CC BY4.0; model/embedding koşulları ayrıca incelenecek."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "MeSH bilgi temsili için yeni primary source."
+    category: "05-biomedical-text-representation"
+    archive_review: {"checked_at": "2026-12-09T16:53:39.526948+00:00", "result": "not found in local archive or paper folders; no automatic download attempted", "permissions": "unknown"}
   - paper_id: "P-049"
     citation: "Tian Cheng Xia, Flavio Bertini, Danilo Montesi. 2025 institutional / 2026 issue. Large Language Models Evaluation for PubMed Extractive Summarisation."
     doi: "10.1145/3766905"
@@ -908,14 +957,16 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://doi.org/10.1145/3766905", "https://air.unipr.it/handle/11381/3038673", "https://cris.unibo.it/handle/11585/1036178"]
-    note_path: "docs/literature/papers/P-049/note.md"
-    access_status: "pending"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-049/note.md"
+    access_status: "unavailable"
     archive: null
     access_precheck: "DOI/ACM landing araçta açılamadı; kurumsal metadata erişilebilir, UNIPR dosya yok. İzinli başka resmi kopyanın durumu S2; bypass yok."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Araştırmacının DOI ile istediği yeni kaynak; geniş general/domain extractive kıyası doğrudan temsil sorusuna bağlı."
+    category: "05-biomedical-text-representation"
+    archive_review: {"checked_at": "2026-12-09T16:53:39.526948+00:00", "result": "not found in local archive or paper folders; no automatic download attempted", "permissions": "unknown"}
   - paper_id: "P-050"
     citation: "Laura Plaza, Alberto Díaz, Pablo Gervás. 2011. A semantic graph-based approach to biomedical summarisation."
     doi: "10.1016/j.artmed.2011.06.005"
@@ -928,14 +979,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.sciencedirect.com/science/article/abs/pii/S0933365711000753"]
-    note_path: "docs/literature/papers/P-050/note.md"
-    access_status: "pending"
-    archive: null
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-050/note.md"
+    access_status: "archived"
+    archive: {"source_url": null, "accessed_utc": null, "version": "Artificial Intelligence in Medicine published layout, volume 53 (2011), DOI on page 1", "permission_basis": "Researcher-provided local copy; original acquisition source/date and permissions unknown", "path": "docs/literature/papers/05-biomedical-text-representation/P-050/Plaza-2011-semantic-graph-manual.pdf", "sha256": "9d554ae4ba1dd5643dc7888990f5b499f4d524dd023b077fee5afef4dd981b5d", "bytes": 1181889, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Artificial Intelligence in Medicine published layout, volume 53 (2011), DOI on page 1", "arxiv_revision": null, "page_count": 14, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "researcher_manual", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "bibliographic_url": "https://www.sciencedirect.com/science/article/abs/pii/S0933365711000753", "license_review": "All rights reserved; researcher-provided reference copy, further reuse permission unknown"}
     access_precheck: "Yayıncı arama metadata'sı açık; landing araçta açılamadı, tam metin/lisans pending_S2."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "UMLS/knowledge graph kompakt temsil boşluğunu tamamlayan yeni kaynak."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-051"
     citation: "Amanuel Alambo, Tanvi Banerjee, Krishnaprasad Thirunarayan, Michael Raymer. 2022. Entity-driven Fact-aware Abstractive Summarization of Biomedical Literature."
     doi: "10.48550/arXiv.2203.15959"
@@ -948,14 +1000,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2203.15959"]
-    note_path: "docs/literature/papers/P-051/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-051/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-051/official.pdf", "sha256": "34cf4db8bd9a2ba012e2ffdd6e306acd4e9216cb725fbd63f79fddf583701de3", "source_url": "https://arxiv.org/pdf/2203.15959", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:19.218041+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 452191}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-051/Alambo-2022-entity-fact-aware-arxiv-v1.pdf", "sha256": "34cf4db8bd9a2ba012e2ffdd6e306acd4e9216cb725fbd63f79fddf583701de3", "source_url": "https://arxiv.org/pdf/2203.15959", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:19.218041+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 452191, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "arXiv 2203.15959v1; journal-equivalence unverified", "arxiv_revision": "2203.15959v1", "page_count": 8, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Entity/relation-aware abstractive aktarım için yeni kaynak."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-052"
     citation: "Yongping Du, Qingxiao Li, Lulin Wang, Yanqing He. 2020. Biomedical-domain pre-trained language model for extractive summarization."
     doi: "10.1016/j.knosys.2020.105964"
@@ -968,14 +1021,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://www.sciencedirect.com/science/article/abs/pii/S0950705120302859"]
-    note_path: "docs/literature/papers/P-052/note.md"
-    access_status: "pending"
-    archive: null
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-052/note.md"
+    access_status: "archived"
+    archive: {"source_url": null, "accessed_utc": null, "version": "Knowledge-Based Systems published layout, volume 199 (2020), DOI on page 1", "permission_basis": "Researcher-provided local copy; original acquisition source/date and permissions unknown", "path": "docs/literature/papers/05-biomedical-text-representation/P-052/Du-2020-BioBERTSum-manual.pdf", "sha256": "57d2144f951f99271a954739f99f8a1a18d6e11ef1cfe2250ac6cad5e1984780", "bytes": 1119586, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Knowledge-Based Systems published layout, volume 199 (2020), DOI on page 1", "arxiv_revision": null, "page_count": 9, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "researcher_manual", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "bibliographic_url": "https://www.sciencedirect.com/science/article/abs/pii/S0950705120302859", "license_review": "All rights reserved; researcher-provided reference copy, further reuse permission unknown"}
     access_precheck: "Resmi metadata preview var; tam metin satın alma/kurum erişimi göstergesi, izinli arşiv kopyası pending_S2."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Domain-specific extractive + yapı birleşimi için yeni primary source."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-053"
     citation: "Batuhan Nursal, Cassie S. Mitchell. 2026. Understanding LLMs’ summarization capabilities: an analysis of biomedical abstract and lay summary generation."
     doi: "10.18653/v1/2026.findings-acl.554"
@@ -988,14 +1042,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2026.findings-acl.554/"]
-    note_path: "docs/literature/papers/P-053/note.md"
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-053/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-053/official.pdf", "sha256": "5f3cb4ab33b7addbc0c256887d90635341d65a91612f6afdb067ea7c62ce18ea", "source_url": "https://aclanthology.org/2026.findings-acl.554.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:24.139739+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 6655742}
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-053/Nursal-Mitchell-2026-summarization-snapshot.pdf", "sha256": "5f3cb4ab33b7addbc0c256887d90635341d65a91612f6afdb067ea7c62ce18ea", "source_url": "https://aclanthology.org/2026.findings-acl.554.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:24.139739+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 6655742, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 25, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "DR4'te zaten var; MedGemma/general-model karşılaştırma boşluğuna bağlandı."
+    category: "08-evaluation-and-factuality"
   - paper_id: "P-054"
     citation: "Vivek Gupta, Prerna Bharti, Pegah Nokhiz, Harish Karnick. 2021. SumPubMed: Summarization Dataset of PubMed Scientific Articles."
     doi: "10.18653/v1/2021.acl-srw.30"
@@ -1008,14 +1063,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://aclanthology.org/2021.acl-srw.30/"]
-    note_path: "docs/literature/papers/P-054/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-054/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-054/official.pdf", "sha256": "512c11bb508872e91614416ef698ecc8e858bb9ee2a82664b65035b4d53b90c2", "source_url": "https://aclanthology.org/2021.acl-srw.30.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:28.810675+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 3472322}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-054/Gupta-2021-SumPubMed-snapshot.pdf", "sha256": "512c11bb508872e91614416ef698ecc8e858bb9ee2a82664b65035b4d53b90c2", "source_url": "https://aclanthology.org/2021.acl-srw.30.pdf", "version": "ACL published PDF", "accessed_utc": "2026-12-09T14:50:28.810675+00:00", "permission_basis": "ACL official publicly accessible publication; redistribution rights not inferred", "bytes": 3472322, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "PDF layout/version examined; exact revision unconfirmed", "arxiv_revision": null, "page_count": 12, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "DR4'te mevcut; Xia veri tanımını ayırmak için bibliyografik envantere alındı."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-055"
     citation: "Qiao Jin, Won Kim, Qingyu Chen, Donald C. Comeau, Lana Yeganova, W. John Wilbur, Zhiyong Lu. 2023. MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval."
     doi: "10.1093/bioinformatics/btad651"
@@ -1028,14 +1084,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://arxiv.org/abs/2307.00589", "https://github.com/ncbi/MedCPT"]
-    note_path: "docs/literature/papers/P-055/note.md"
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-055/note.md"
     access_status: "archived"
-    archive: {"path": "data/references/methodology/P-055/official.pdf", "sha256": "36375d5310c4ebee73a73453aba880a5babdedfe7ec2ca40c83ffed8f662b02f", "source_url": "https://arxiv.org/pdf/2307.00589", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:32.180199+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 990380}
+    archive: {"path": "docs/literature/papers/05-biomedical-text-representation/P-055/Jin-2023-MedCPT-snapshot.pdf", "sha256": "36375d5310c4ebee73a73453aba880a5babdedfe7ec2ca40c83ffed8f662b02f", "source_url": "https://arxiv.org/pdf/2307.00589", "version": "arXiv preprint (version in URL where specified); equivalence to published version unverified", "accessed_utc": "2026-12-09T14:50:32.180199+00:00", "permission_basis": "Official author-submitted arXiv copy; paper-specific reuse license unverified", "bytes": 990380, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Author manuscript obtained via arXiv; exact arXiv revision not printed (PDF creation date is not revision evidence)", "arxiv_revision": null, "page_count": 31, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "previous_automated_archive", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "license_review": "No paper-specific reuse license concluded from public availability; keep local only"}
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP", "RQ-B"]
     decision_links: ["D-004", "D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Biyomedikal embedding/retrieval boşluğu için yeni; B ve kompakt A seçim rolleri ayrı."
+    category: "05-biomedical-text-representation"
   - paper_id: "P-056"
     citation: "Azzedine Aftiss, Salima Lamsiyah, Said Ouatik El Alaoui, Christoph Schommer. 2024. BioMDSum: An Effective Hybrid Biomedical Multi-Document Summarization Method Based on PageRank and Longformer Encoder-Decoder."
     doi: "10.1109/ACCESS.2024.3514915"
@@ -1048,14 +1105,15 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://orbilu.uni.lu/handle/10993/63568"]
-    note_path: "docs/literature/papers/P-056/note.md"
-    access_status: "pending"
-    archive: null
+    note_path: "docs/literature/papers/09-literature-synthesis/P-056/note.md"
+    access_status: "archived"
+    archive: {"source_url": null, "accessed_utc": null, "version": "IEEE Access published version, volume 12 (2024), DOI on page 1", "permission_basis": "Researcher-provided local copy; original acquisition source/date and permissions unknown", "path": "docs/literature/papers/09-literature-synthesis/P-056/Aftiss-2024-BioMDSum-manual.pdf", "sha256": "079a4456278e2f84ed7fd36f23a00d2ce3b8cf915425c1ba86c51b4fc6b316d4", "bytes": 3247981, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "IEEE Access published version, volume 12 (2024), DOI on page 1", "arxiv_revision": null, "page_count": 19, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "researcher_manual", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "bibliographic_url": "https://orbilu.uni.lu/handle/10993/63568", "license_review": "CC BY-NC-ND 4.0 notice in PDF"}
     access_precheck: "Resmi kurum kaydı author-postprint linki bildiriyor; sayfa araçta açılamadı, kurum kullanım koşulları S2."
     research_questions: ["RQ-REP", "RQ-B"]
     decision_links: ["D-004", "D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Hibrit temsil zinciri için yeni, görev B ile ilişki."
+    category: "09-literature-synthesis"
   - paper_id: "P-057"
     citation: "Qianqian Xie, Jennifer Amy Bishop, Prayag Tiwari, Sophia Ananiadou. 2022. Pre-trained language models with domain knowledge for biomedical extractive summarization."
     doi: "10.1016/j.knosys.2022.109460"
@@ -1068,11 +1126,12 @@ papers:
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
     metadata_sources: ["https://research.aalto.fi/en/publications/pre-trained-language-models-with-domain-knowledge-for-biomedical-/", "https://github.com/nactem/KeBioSum"]
-    note_path: "docs/literature/papers/P-057/note.md"
-    access_status: "pending"
-    archive: null
+    note_path: "docs/literature/papers/05-biomedical-text-representation/P-057/note.md"
+    access_status: "archived"
+    archive: {"source_url": null, "accessed_utc": null, "version": "Institutional cover + published article reprint, Knowledge-Based Systems 252 (2022), DOI on page 2", "permission_basis": "Researcher-provided local copy; original acquisition source/date and permissions unknown", "path": "docs/literature/papers/05-biomedical-text-representation/P-057/Xie-2022-KeBioSum-manual.pdf", "sha256": "300a1fdee98cc471c9d467eeef995f703a763bfac6690d7e9e16bbc3219f194d", "bytes": 1018705, "verified_at": "2026-12-09T16:53:39.526948+00:00", "verified_version": "Institutional cover + published article reprint, Knowledge-Based Systems 252 (2022), DOI on page 2", "arxiv_revision": null, "page_count": 13, "identity_check": "Title and author block compared with registry; DOI where printed; PDF front matter only, no scientific claim audit", "acquisition": "researcher_manual", "training_reuse_permission": "not assessed; local reference archive does not grant model-training rights", "bibliographic_url": "https://research.aalto.fi/en/publications/pre-trained-language-models-with-domain-knowledge-for-biomedical-/", "license_review": "CC BY and research/educational use statement on repository cover"}
     access_precheck: "Kurum kaydı publisher version ve CC BY bildiriyor; arşiv henüz yok."
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
     scientific_audit_status: "pending_S3"
     origin: "Domain-knowledge + structural/context selection için doğrudan yeni primary source; ayrıntılı inceleme P2."
+    category: "05-biomedical-text-representation"

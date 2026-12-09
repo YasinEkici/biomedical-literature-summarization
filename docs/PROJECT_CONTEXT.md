@@ -2,7 +2,7 @@
 
 Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir. [Plan 000](exec-plans/completed/000-project-initialization.md) ve [Plan 001](exec-plans/completed/001-disease-selection-feasibility.md) tamamlandı. Araştırmacı Parkinson hastalığını seçti (D-011); ders sorumlusu konu onayı takipte, nihai N D-006 kapsamında açık. S1–S5 kanıtları ve sonraki korpus/parser planına devir tablosu tamamlanan Plan 001'dedir.
 
-Aktif [Plan 002 — Methodological Literature Verification and Reference Archive](exec-plans/active/002-methodological-literature-verification-reference-archive.md) için S0–S1 kaynak envanteri/bibliyografik doğrulama teslimi araştırmacı incelemesindedir. S2 arşiv ve S3 bilimsel sonuç denetimi başlamadı. Uzun bağlamlı domain modelleri ve biyomedikal kompakt temsil araştırmasının kapsamı D-012'de; literatür kapsamı deney kapsamını genişletmez. Korpus/parser sonraki ayrı plana devredilir (önerilen 003); plan sırasının sahibi [Workflow §4](AGENT_WORKFLOW.md#4-execution-plans).
+Aktif [Plan 002 — Methodological Literature Verification and Reference Archive](exec-plans/active/002-methodological-literature-verification-reference-archive.md) için S0–S1 onaylandı; S2 konu bazlı yerel arşiv teslimi araştırmacı incelemesindedir. S3 bilimsel sonuç denetimi başlamadı. Uzun bağlamlı domain modelleri ve biyomedikal kompakt temsil araştırmasının kapsamı D-012'de; literatür kapsamı deney kapsamını genişletmez. Korpus/parser sonraki ayrı plana devredilir (önerilen 003); plan sırasının sahibi [Workflow §4](AGENT_WORKFLOW.md#4-execution-plans).
 
 Plan 000'ın ortam/Colab/Drive kabul kanıtı doğrulandı ve araştırmacı kapanışı onayladı. Bu doğrulama bilimsel deney sonucu değildir; ayrıntılar tamamlanan planda tutulur.
 
