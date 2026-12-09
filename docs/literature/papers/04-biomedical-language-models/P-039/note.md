@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** Legacy DR1'de mevcut; genel/Bio aynı-generator kontrollü temsil bağlantısı genişletildi.
 - **İlişki:** RQ-MODEL; D-005, D-006, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** Seçili biobart-base kartında Apache-2.0; paper/code/veri lisansı ayrı ve tüm varyantlara aktarılmaz. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** Seçili biobart-base kartında Apache-2.0; paper/code/veri lisansı ayrı ve tüm varyantlara aktarılmaz. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 

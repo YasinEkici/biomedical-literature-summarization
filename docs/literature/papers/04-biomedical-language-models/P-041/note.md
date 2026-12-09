@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** Yeni domain-model/uzunluk ayrımı; isimden long-context sonucu çıkarılmadı.
 - **İlişki:** RQ-MODEL; D-005, D-006, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** BioMistral-7B kartı Apache-2.0; code/model/data şartları ayrı. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** BioMistral-7B kartı Apache-2.0; code/model/data şartları ayrı. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 

@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** Hibrit temsil zinciri için yeni, görev B ile ilişki.
 - **İlişki:** RQ-REP, RQ-B; D-004, D-005, D-009, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** Resmi kurum kaydı author-postprint linki bildiriyor; sayfa araçta açılamadı, kurum kullanım koşulları S2. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** Resmi kurum kaydı author-postprint linki bildiriyor; sayfa araçta açılamadı, kurum kullanım koşulları S2. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 

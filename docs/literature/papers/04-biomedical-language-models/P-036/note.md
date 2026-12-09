@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** Güncel resmi sürüm keşfi; DR'deki aile adından ayrı primary report.
 - **İlişki:** RQ-MODEL; D-005, D-006, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** Model HAI-DEF terms; paper lisans ayrıntısı S2. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** Model HAI-DEF terms; paper lisans ayrıntısı S2. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 

@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** Legacy DR1/2'de mevcut; ad tekilleştirmesi/selector sorusu yeni.
 - **İlişki:** RQ-REP; D-005, D-009, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** Seçili model card MIT; paper ve veri koşulları ayrı. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** Seçili model card MIT; paper ve veri koşulları ayrı. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 

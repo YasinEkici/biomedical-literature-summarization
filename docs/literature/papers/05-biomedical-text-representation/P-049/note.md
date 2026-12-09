@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P1; Doğrudan genel/biyomedikal extractive karşılaştırması, temel temsil sorusuna yakındır.
 - **Köken:** Araştırmacının DOI ile istediği yeni kaynak; geniş general/domain extractive kıyası doğrudan temsil sorusuna bağlı.
 - **İlişki:** RQ-REP; D-005, D-009, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** DOI/ACM landing araçta açılamadı; kurumsal metadata erişilebilir, UNIPR dosya yok. İzinli başka resmi kopyanın durumu S2; bypass yok. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** DOI/ACM landing araçta açılamadı; kurumsal metadata erişilebilir, UNIPR dosya yok. İzinli başka resmi kopyanın durumu S2; bypass yok. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 
@@ -31,3 +31,7 @@ SumPubMed ve multi-document veri görevleri, genel/biyomedikal encoder kıyaslar
 ## DR kökeni ve yeni katkı izi
 
 Mevcut current/legacy Markdown raporlarında bu kaynağın ad/kimlik anahtarlarıyla doğrudan eşleşme saptanmadı. Bu sınırlı tarama literatürde yokluk iddiası değildir. Araştırmacının D-012 kapsam boşluğu için hedefli keşif; konu düzeyindeki DR4–DR6 örtüşmesi aktif planın kapsam tablosunda tutulur.
+
+## S2 yerel dosya durumu
+
+Araştırmacının belirttiği konumlarda bu kaynak için manuel tam metin bulunmadı. Registry unavailable yalnız yerel dosya yokluğunu belirtir. İndirme tekrarlanmadı; dosya temininde kimlik/sürüm/hash/izin kontrolü gerekir. S3 bilimsel claim denetimi pending kalır.

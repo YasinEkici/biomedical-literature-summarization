@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** MeSH bilgi temsili için yeni primary source.
 - **İlişki:** RQ-REP; D-005, D-009, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** Yayıncı metadata'sında CC BY4.0; model/embedding koşulları ayrıca incelenecek. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** Yayıncı metadata'sında CC BY4.0; model/embedding koşulları ayrıca incelenecek. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 
@@ -31,3 +31,7 @@ MeSH/subword bilgisi, kaynak gövdesinden çıkarılan kavramlarla kompakt seçi
 ## DR kökeni ve yeni katkı izi
 
 Mevcut current/legacy Markdown raporlarında bu kaynağın ad/kimlik anahtarlarıyla doğrudan eşleşme saptanmadı. Bu sınırlı tarama literatürde yokluk iddiası değildir. Araştırmacının D-012 kapsam boşluğu için hedefli keşif; konu düzeyindeki DR4–DR6 örtüşmesi aktif planın kapsam tablosunda tutulur.
+
+## S2 yerel dosya durumu
+
+Araştırmacının belirttiği konumlarda bu kaynak için manuel tam metin bulunmadı. Registry unavailable yalnız yerel dosya yokluğunu belirtir. İndirme tekrarlanmadı; dosya temininde kimlik/sürüm/hash/izin kontrolü gerekir. S3 bilimsel claim denetimi pending kalır.

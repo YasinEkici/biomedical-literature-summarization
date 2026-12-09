@@ -7,7 +7,7 @@
 - **Öncelik gerekçesi:** P2; Domain/temsil katkısı araştırmaya değer; görev, kontrollü kanıt ve Colab aktarımı henüz sınırlandırılmadığından P1'e otomatik yükseltilmedi.
 - **Köken:** DR4 Chen kıyasındaki PMC-LLaMA zaten var; ağırlık/sürüm/bağlam/contamination matrisi yeni.
 - **İlişki:** RQ-MODEL; D-005, D-006, D-012. Mevcut C-001/C-002 sayımlarına yeni deneysel destek eklemez.
-- **Erişim / izin ön incelemesi:** Resmi proje bağlantısı görüldü; inherited LLaMA ve checkpoint koşulları S2, open-source etiketi yeterli değil. Registry arşiv durumu `pending`, `archive: null`; pending erişilemez demek değildir.
+- **Erişim / izin ön incelemesi:** Resmi proje bağlantısı görüldü; inherited LLaMA ve checkpoint koşulları S2, open-source etiketi yeterli değil. Bu S1 ön kontrolü tarihseldir; güncel S2 arşiv/eksik durumu registry içindedir.
 
 ## Araştırma sorusu ve aktarım
 
