@@ -9,6 +9,6 @@
   "exclusion_types": ["review", "meta-analysis", "case report", "study protocol", "editorial", "commentary", "opinion", "retracted publication"],
   "cohort_scope": ["parkinson_centered", "comparative", "parkinson_secondary", "uncertain", "not_applicable"],
   "task_b_start": "eligible_task_a_pairs",
-  "smoke": {"max_network_requests_including_retries": 6, "max_unique_articles": 1, "max_retries_per_request": 1, "max_download_bytes": 10485760, "max_requests_per_second_shared": 2, "status": "not_run"},
+  "smoke": {"max_network_requests_including_retries": 6, "max_unique_articles": 1, "max_retries_per_request": 1, "max_download_bytes": 10485760, "max_requests_per_second_shared": 2, "status": "passed", "evidence": "results/feasibility/plan003_smoke.json"},
   "development_exposure_sources": ["results/feasibility/s3_sample.json", "results/feasibility/plan003_development_exposure.json"]
 }

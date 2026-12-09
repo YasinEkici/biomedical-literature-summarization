@@ -1,6 +1,6 @@
 # Plan 003 — Parkinson Corpus Construction and Data Quality
 
-**Durum / tarih:** S0–S2 onaylı, uygulama sürüyor / 9 Aralık 2026.
+**Durum / tarih:** S0–S2 teslimi tamamlandı, araştırmacı incelemesinde; S3–S6 başlamadı / 9 Aralık 2026.
 **Araştırmacı onayı:** S0, S1 ve sınırlı S2 smoke açıkça onaylandı; S3–S6 bekliyor.
 **Önerilen uygulama dalı:** `plan/003-parkinson-corpus-construction-data-quality`, onay sonrasında güncel main'den.
 **Guide aşaması:** P0 sonrası korpus/QC; temsil pilotu ayrı.
@@ -107,6 +107,18 @@ S2 başlamadan önce kesin üst sınır: toplam **6 ağ isteği** (retry dahil),
 
 **Kısıtlı literatür kontrolü:** MS² çok belgeli tıbbi çalışma sentezi, FactPICO RCT abstract→plain-language factuality görevidir; bunlar 200–500 PD makalesinde karma kohort performansını ölçmez. PMC11915115 (PMID 40094699, DOI 10.1001/jamaneurol.2025.0112) PD/MSA/PSP karşılaştırmalı örneği incelendi; otomatik korpus/pilot adayı değildir ve bu incelemede development exposure oldu. PMID 42157002 browser challenge nedeniyle doğrulanamadı; engel aşılmadı ve sonuç varsayılmadı.
 
-**S0–S2 mevcut durum:** Kapsam ve yetki güncellemesi yapıldı. S1 kod/test ve S2 gerçek smoke kanıtı henüz oluşturulmadı; başarılı gösterilmez. S3–S6 başlatılmadı.
+**S0–S2 mevcut durum:** S0 kapsamı, S1 kod/test ve S2 sınırlandırılmış gerçek smoke tamamlandı; sonuçlar aşağıdadır. S3–S6 başlatılmadı.
 
-**Ara kontrol kanıtı:** `uv --cache-dir .cache/uv run --locked --offline python -m unittest discover -s tests -v` → 32 test çalıştı, 1 atlandı, diğerleri geçti. Bu testler mevcut Plan 001/000 kodları içindir; Plan 003'ün OAI istemcisi veya toplam istek/byte sınırı uygulandı anlamına gelmez. `src/feasibility.py` PubMed batch parser ve cache/retry kullanır; PMC tam metin için `structural_audit.py` sınırlı Plan 001 istemcisi bulunur. Mevcut kodun OAI-PMH, toplam 6 istek/1 makale/1 retry/10 MiB bütçesi ve tüm erişim yolları için ortak stop'u kanıtlanmadı. S1 bu kod ve meaningful fixture testlerini geliştirmeden, S2 de gerçek istek/kimlik/lisans/cache kanıtı olmadan tamamlanamaz. Bu teslim yalnız ara checkpoint'tir.
+**Tarihsel ara kontrol:** İlk çalıştırmada 32 testten 1'i Git executable bulunamadığından atlandı; sonraki teslimde Git yolu BIOMED_TEST_GIT ile tanımlanınca aynı test de geçti. İlk aşamada OAI istemcisi ve bütçe testleri henüz yoktu; aşağıdaki teslim bu eksikliği giderir.
+
+## S0–S2 uygulama kanıtı / araştırmacı incelemesi
+
+**S0:** D-015 ve `configs/plan003_corpus.json` araştırmacının onayladığı 300+10 operasyonel hedef, ampirik araştırma, PD merkezli karşılaştırmalı kohort, B başlangıç ilişkisi ve sınırları kaydeder. Nihai N/D-004/D-011 onayı açık. Ek example PMC11915115 / PMID 40094699 exposure `results/feasibility/plan003_development_exposure.json` içinde; PMID 42157002 browser challenge nedeniyle doğrulanmadı, ihtiyaten ayrılır.
+
+**S1:** `src/plan003_smoke.py` mevcut `parse_pubmed` ve `SharedPolicy` kullanır; yalnız önceden maruz kalınmış PMID 39074992 / PMC11292896, yalnız PubMed EFetch ve PMC OAI GetRecord, sabit 6 istek/10 MiB/1 retry üst sınırı. Bütçe ve cache hash'i süreçler arası kilit altında, istek ve okuma ilerleyişi diske işlenir; cache tekrarında ağ yok. 401/403/429 veya HTML challenge'da dur; HTTP 5xx sınırlı retry, shared rate 2/sn, gizli değer yanıt içinde yansırsa cache'e alma. Ortak `SharedPolicy` iç içe kullanımda thread kilidi RLock oldu. Bu yalnız smoke istemcisidir, kapsamlı batch toplayıcı/JATS parser değildir; diğer süreçlerin aynı policy dizinini kullanması gerekir, dış programlar ve farklı cihazlar kontrol edilemez.
+
+**Testler:** `BIOMED_TEST_GIT` GitHub Desktop Git executable yoluna ayarlanıp `uv --cache-dir .cache/uv run --locked --offline python -m unittest discover -s tests -v` → **40 test, tamamı geçti, atlanan yok**. Önceki skip Git'in PATH'te bulunmamasıydı; araştırmacının Git yazarlığı değiştirilmedi. Sekiz yeni test tek ID/endpoint, istek/byte/retry, hash/cache, 403 ve HTML challenge shared stop, metadata/kimlik/lisans ve OA set hatalarını sınar. Süreçler arası ortak hız testi mevcut pakette geçti. Gerçek servis kimlik alanı `pmcid` ile fixture `pmc` farkı ilk kontrolde hata verdi; ham yanıt yeniden indirilmeden kod/fixture düzeltilip test edildi.
+
+**S2:** [Smoke manifesti](../../../results/feasibility/plan003_smoke.json). Gerçek **2 ağ isteği**, **167.818 bayt**, **1 benzersiz makale**, retry yok; yeniden kontroller iki cache hit ile ağsız. PubMed PMID/PMCID/DOI, başlık/abstract/yazar/dergi/tarih/yayın türü alanları ve OAI JATS gövdesi eşleşti; `pmc-open` set ve makaleye özgü CC BY 4.0 URI gözlendi. Üçüncü taraf izinleri ayrıca incelenmeli; scientific eligibility bu smoke'ta kararlaştırılmadı. Yanıt hash'leri manifestte, ham XML `.cache/plan003-smoke/` altında Git dışında. Manifest zamanı yeniden doğrulama gözlemidir; ilk HTTP erişim timestamp'i istemcide tutulmadığı için geriye dönük uydurulmadı. PMID mevcut Plan 001 30 development-exposure listesinde zaten vardı, yeni makale exposure oluşturulmadı.
+
+**S3 devri:** JATS section/alt section, body dışı table-wrap/xref, inline ve target alanları için kaynak konumlu parser, fixture'lar ve gerçek lisans istisnaları; OAI envelope ve `pmcid` aliası göz önünde tutulmalı. Parser/ana korpus henüz üretilmedi; S3–S6 araştırmacı incelemesine kadar başlamaz.
