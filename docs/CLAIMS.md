@@ -10,7 +10,7 @@ Birim test veya bootstrap başarısı bilimsel kalite kanıtı değildir. Litera
 
 - **Tarih / durum:** 8 Aralık 2026 / Nitelikli.
 - **İddia:** Ortak tarih/filtre ve yıl tabakalı 1.000'er metadata örneğiyle incelenen sekiz adayda, çekirdek CC0/CC BY PMC indeksine eşleşen gözlenen kayıt sayısı 286–413'tür. Bu yalnız metadata potansiyelidir; 200 uygun tam metin çifti veya nihai N doğrulanmış değildir.
-- **Kanıt:** [Plan 001 S2](exec-plans/active/001-disease-selection-feasibility.md), [sayım CSV](../results/feasibility/candidate_summary.csv), [sorgu/yanıt hash ve provenance](../results/feasibility/query_runs.json).
+- **Kanıt:** [Plan 001 S2](exec-plans/completed/001-disease-selection-feasibility.md), [sayım CSV](../results/feasibility/candidate_summary.csv), [sorgu/yanıt hash ve provenance](../results/feasibility/query_runs.json).
 - **Sınırlar:** Makale bazlı lisans/istisnalar, konu ve özgün araştırma uygunluğu, çalışma aileleri, XML ve girdi/abstract ayrımı henüz kesinleştirilmedi. Örneklem oranı bütün popülasyonun kesin uygunluk oranı değildir; ağırlıklı tahmin ve varsayımsal QC kaybı bu sınırı kaldırmaz. Model performansı veya B'de çelişkili bulgu varlığı iddia edilmez.
 - **Değerlendiren / ilgili:** Coding agent; araştırmacı 9 Aralık 2026'da S2 sonuçlarını ve kümülatif örneklem sapmasını kabul etti. Sınırlar değişmedi.
 
@@ -18,6 +18,6 @@ Birim test veya bootstrap başarısı bilimsel kalite kanıtı değildir. Litera
 
 - **Tarih / durum:** 9 Aralık 2026 / Nitelikli; araştırmacı S3 sonuçlarını kabul etti, kapsam sınırları değişmedi.
 - **İddia:** Parkinson, tip 2 diyabet ve endometriozis için önceden kilitlenen onar makalede 30/30 JATS ayrıştırma, PMID/PMCID/DOI eşleşmesi ve makaleye özgü çekirdek CC BY URI'si doğrulandı. Yapısal başarı, hastalık odaklı özgün araştırma uygunluğunu tek başına sağlamadı; protokol/konu dışı ve sınır kayıtları ayrı etiketlendi.
-- **Kanıt:** [S3 özet](../results/feasibility/s3_candidate_summary.csv), [bilimsel denetim](../results/feasibility/s3_scientific_audit.csv), [ham yanıt hash/provenance](../results/feasibility/s3_query_runs.json), [Plan 001 S3](exec-plans/active/001-disease-selection-feasibility.md); P-001–P-006 dar kaynak kontrolleri.
+- **Kanıt:** [S3 özet](../results/feasibility/s3_candidate_summary.csv), [bilimsel denetim](../results/feasibility/s3_scientific_audit.csv), [ham yanıt hash/provenance](../results/feasibility/s3_query_runs.json), [Plan 001 S3](exec-plans/completed/001-disease-selection-feasibility.md); P-001–P-006 dar kaynak kontrolleri.
 - **Sınırlar:** Çeşitlilik odaklı n=10/aday; literatür prevalansı, kesin N, model kalitesi, token/Colab maliyeti veya temsil üstünlüğü tahmini değildir. Üçüncü taraf lisans istisnaları, kısmi hedef tekrarları ve çalışma aileleri nihai veri planında denetlenir. 30 kayıt development exposure olarak korunur; bağımsız 10 uygun pilotun tamamlandığı iddia edilmez.
-- **Değerlendiren:** Coding agent; araştırmacı S3'ü kabul edip S4'ü onayladı. S4'ün gerekçeli hastalık önerisi aktif plandadır; deneysel üstünlük iddiası değildir ve nihai hastalık seçimi yapılmadı.
+- **Değerlendiren:** Coding agent; araştırmacı S3/S4 sonuçlarını kabul etti. Plan 001 S5'teki Parkinson seçimi D-011'de kayıtlıdır; bu araştırma kararı deneysel üstünlük veya kesin korpus uygunluğu iddiası değildir. C-001/C-002 nitelikli kalır.

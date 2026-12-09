@@ -1,6 +1,8 @@
 # Project Context
 
-Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir. [Plan 000](exec-plans/completed/000-project-initialization.md) tamamlandı; aktif [Plan 001](exec-plans/active/001-disease-selection-feasibility.md) araştırmacı tarafından onaylandı. Tek hastalık/en az 200 geçerli kayıt kararı D-001'dir. Hastalık henüz seçilmedi; gerçekleşen bilimsel sorgu ve sonuçların durumu aktif planda tutulur.
+Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir. [Plan 000](exec-plans/completed/000-project-initialization.md) ve [Plan 001](exec-plans/completed/001-disease-selection-feasibility.md) tamamlandı. Araştırmacı Parkinson hastalığını seçti (D-011); ders sorumlusu konu onayı takipte, nihai N D-006 kapsamında açık. S1–S5 kanıtları ve sonraki korpus/parser planına devir tablosu tamamlanan Plan 001'dedir.
+
+Aktif uygulama planı yoktur. Sıradaki **Plan 002 — Methodological Literature Verification and Reference Archive** henüz başlatılmadı; korpus/parser çalışmaları ondan sonraki plana devredilir (önerilen numara 003). Plan sırasının tek sahibi [Workflow §4](AGENT_WORKFLOW.md#4-execution-plans); bu kapanış yeni planı veya veri toplamayı yetkilendirmez.
 
 Plan 000'ın ortam/Colab/Drive kabul kanıtı doğrulandı ve araştırmacı kapanışı onayladı. Bu doğrulama bilimsel deney sonucu değildir; ayrıntılar tamamlanan planda tutulur.
 
@@ -13,7 +15,7 @@ Plan 000'ın ortam/Colab/Drive kabul kanıtı doğrulandı ve araştırmacı kap
 | [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) | Çalışma, slice, onay ve dal metodolojisi. |
 | [MODEL_TRAINING_PROTOCOL.md](MODEL_TRAINING_PROTOCOL.md) | Taslak eğitim/inference/runtime sözleşmesi; yürütülmüş deney değildir. |
 
-Güncel araştırmacı kararları eski belge önerilerini ilgili konuda günceller. Kalan farklılıklar aktif planda görünür tutulur; kapsam kendiliğinden değişmez. Görev B'nin model kullanım koşulu D-004'te açık araştırma kararıdır; altyapıyı engellemez.
+Güncel araştırmacı kararları eski belge önerilerini ilgili konuda günceller. Kalan farklılıklar ilgili plan ve karar kaydında görünür tutulur; kapsam kendiliğinden değişmez. Görev B'nin model kullanım koşulu D-004'te açık araştırma kararıdır; altyapıyı engellemez.
 
 ## Çalışma alanları
 

@@ -12,6 +12,7 @@ Bu belge agent'a *eğitimi nasıl yürüteceğini* söyler. Bilimsel kapsam içi
 
 ## 1. Hedef ve kapsam sınırı
 
+- Araştırmacı Görev A/B için Parkinson hastalığını seçti (D-011). Ders sorumlusu konu onayı takiptedir; nihai N D-006 kapsamında açık kalır. Plan 001 kapandı; sonraki Plan 002 yöntemsel literatür doğrulaması ve referans arşividir, henüz başlatılmadı. Korpus/parser ve temsil/runtime çalışmaları daha sonraki onaylı planlara aittir.
 - Tek hastalık; 200 uygun PMC gövdesi–yazar abstract'ı çifti zorunlu alt sınırdır, kesin N değildir. D-006 uyarınca tercih 250–300, kalite yeterliyse 300; fizibilitede 200/250/300 ve zorlama olmadan 500 uygun çift potansiyeli incelenir. Nihai N kalite/lisans, temsil pilotu ve ölçülen Colab eğitim maliyetiyle ana deneylerden önce belirlenir. Sayı için düşük kaliteli veya konu dışı makale eklenmez. Ana korpustan bağımsız 10 pilot hedefi korunur.
 - Görev A: İngilizce temiz bilimsel makale gövdesi → İngilizce yazar abstract'ına benzer üretim. Yazar abstract'ı hedef etikettir; model girdisi, prompt örneği, retrieval sorgusu veya pasaj seçici için kullanılmaz. Eğitim sırasında hedef olarak kullanılması normaldir.
 - Küçük model: FLAN-T5-base aday checkpoint. Büyük model: 7–8B instruction model adayı, Colab pilotu ile fizibilite; gerektiğinde belgelenmiş 3B geri dönüş.

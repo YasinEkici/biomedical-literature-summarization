@@ -11,6 +11,7 @@
 - **İlgili:** Plan 000 §1; bilimsel veri/run henüz yok.
 - **Onaylayan:** Araştırmacı, bu oturumdaki açık talimat.
 - **Netleştirme:** 200 kayıt zorunlu alt sınırdır; nihai korpus hedefi ve seçim kapısı D-006'dadır.
+- **Güncel durum / 9 Aralık 2026:** Plan 001 tamamlandı; araştırmacının Parkinson seçimi ve konu onayı takibi D-011'dedir. Yukarıdaki başlangıç bağlamı tarihsel kayıttır.
 
 ## D-002 — Tek bağımlılık yönetimi: uv
 
@@ -63,6 +64,7 @@
 - **Gerekçe / etki:** Daha büyük uygun korpusun eğitim/validation kapasitesiyle maliyet dengesi fizibilitede incelenir; daha yüksek sayının otomatik kalite veya performans artışı sağladığı iddia edilmez. Yalnız 200–249 uygun kayıt mümkünse gerekçeli seçenek olarak raporlanır; kalite ölçütleri gevşetilmez.
 - **İlgili:** D-001 ve D-005; sonraki Plan 001 / Guide P0–P3. Plan 001 henüz başlatılmadı; Plan 000'da veri toplama yapılmaz.
 - **Karar sahibi / onaylayan:** Nihai N için araştırmacı; çerçeve bu oturumdaki açık talimatla onaylı.
+- **Güncel durum / 9 Aralık 2026:** Plan 001 kapandı; nihai N açık kalır. Minimum 200, tercih 250–300, koşullu 400–500 ve ana korpustan bağımsız 10 pilot korunur. Sıradaki Plan 002 yöntemsel literatür doğrulamasıdır; korpus/parser devir koşulları tamamlanan Plan 001 S4'tedir. Önceki "Plan 001 henüz başlatılmadı" ifadesi kararın başlangıç tarihine aittir.
 
 ## D-007 — Rutin Git yetkisi, dal yönetimi ve yazarlık
 
@@ -80,7 +82,7 @@
 - **Karar:** Plan 001 adayları için ortak PubMed yayın tarihi aralığı **2023-01-01–2026-11-08**, iki uç dahil. **CC0 ve CC BY çekirdek katman**, diğer lisanslar ayrı koşullu katmandır. CC BY-NC/SA/ND gibi farklı aileler CC BY diye eşleştirilmez; belirsiz veya eksik lisans uygun kabul edilmez.
 - **Uygulama:** OA üyeliği, lisans ailesi/URI'si, makaleye özgü lisans ve istisnalar, XML erişimi ayrı kontrol edilir. Koşullu kayıtlar ek inceleme ve açık araştırmacı onayı olmadan uygun korpus sayısına eklenmez. Çekirdek sınıflandırması da tek başına bütün uygunluk kontrollerinin geçtiği anlamına gelmez. Tarih başka PMC tarih alanıyla sessizce değiştirilmez.
 - **Gerekçe / etki:** Ortak zaman penceresi karşılaştırılabilirliği korur; erişim ile yeniden kullanım uygunluğunu ayırır. Config yürürlükteki sorgu ayarlarını, sorgu çıktıları gerçekleşen ayarların tarihsel kaydını taşır. Nihai N D-006 kapsamında açık kalır.
-- **İlgili:** [Plan 001 S0–S3](exec-plans/active/001-disease-selection-feasibility.md); D-001/D-003/D-006.
+- **İlgili:** [Plan 001 S0–S3](exec-plans/completed/001-disease-selection-feasibility.md); D-001/D-003/D-006.
 - **Onaylayan:** Araştırmacının tarih/lisans seçeneklerine verdiği yanıtlar ve eklemelerle Plan 001 uygulama onayı.
 
 ## D-009 — Değerlendirme önceliği ve insan incelemesinin kapsamı
@@ -91,7 +93,7 @@
 - **Korunan zorunluluk:** Ders yönergesinin manuel uygunluk/kalite incelemeleri, bilimsel kanıt ve PMID desteği kontrolleri, **en az 20 gerçek hatalı/başarısız özetin hata analizi** korunur. Hedefli başarısız örneklerden genel hata prevalansı çıkarılmaz. Otomatik metrik başarısı tek başına olgusallık kanıtı değildir.
 - **Koşullu seçenek:** Kapsamlı, çok değerlendiricili ve kör insan değerlendirmesi mevcut aşamanın zorunlu hedefi değildir; ihtiyaç veya akademik yayına dönüşüm halinde kapsam/bütçe kararıyla ele alınabilir. Gerçekleşmeyen değerlendirici erişimi veya inceleme süresi ölçülmüş gibi sunulmaz.
 - **Gerekçe / etki:** Ders gerekliliklerini korurken insan değerlendirmesi organizasyonunun hastalık seçimini yönlendirmesini ve gereksiz kapsam genişlemesini önler. D-005'in kontrollü deney ve randomness gereklilikleri değişmez.
-- **İlgili:** [Plan 001](exec-plans/active/001-disease-selection-feasibility.md); Ultimate Guide §5/9; Model Training Protocol §9/11.
+- **İlgili:** [Plan 001](exec-plans/completed/001-disease-selection-feasibility.md); Ultimate Guide §5/9; Model Training Protocol §9/11.
 - **Onaylayan:** Araştırmacının Plan 001 ek kapsam düzeltmesi ve açık uygulama onayı.
 
 ## D-010 — NCBI erişim güvenliği ve özel iletişim bilgisi
@@ -102,3 +104,14 @@
 - **Gerekçe / etki:** S2 yetkili kapsamda devam eder; gerçek API başarısı ayrı kanıtlanır. Yerel hız koordinasyonu dış uygulama/paylaşımlı IP trafiğini kontrol etmez; kusursuz erişim garantisi verilmez. Durdurulan erişim sessizce tekrar başlatılmaz.
 - **İlgili:** Plan 001 S2; `src/ncbi_policy.py`, `src/feasibility.py`; D-003/D-007.
 - **Onaylayan:** Araştırmacının özel iletişim adresi ve kalıcı API kuralları talimatı.
+
+## D-011 — Parkinson hastalığının seçimi ve konu onayı takibi
+
+- **Tarih / durum:** 9 Aralık 2026 / Araştırmacı seçimi onaylı; ders sorumlusu konu onayı açık takip maddesi.
+- **Bağlam / seçenekler:** Plan 001 S1'de farklı alanlardan sekiz aday, S2'de ortak yöntemle metadata fizibilitesi, S3'te Parkinson/T2D/endometriozis için kilitli onar makale ve S4'te nitel karar matrisi incelendi. Araştırmacı S4'ü kabul edip araştırma konusunu açıkça seçti.
+- **Karar:** Görev A ve Görev B için ortak hastalık **Parkinson hastalığıdır**. Tip 2 diyabet gerekçeli alternatif olarak korunur; otomatik konu değişimi veya ikinci hastalık korpusu yetkisi verilmez. Yeniden değerlendirme gerekirse araştırmacı kararı kaydedilir.
+- **Gerekçe / kanıt:** Parkinson örneklerindeki mekanizma, genetik/görüntüleme ve rehabilitasyon temaları B sentezine; uzun gövdeler ve bölüm çeşitliliği A temsil karşılaştırmasına; P-001/P-006'daki payda/alt grup örnekleri factuality denetimine dayanak sağlar. S2'de 1.000 metadata kaydında 413 çekirdek indeks eşleşmesi ve yaklaşık 10.022 yıl ağırlıklı çekirdek metadata havuzu tahmini, tercih edilen N için araştırmaya değer rezerv gösterir. Bunlar kesin uygun çift sayısı değildir. T2D'nin daha büyük tahmini rezervi ve P-002'nin tablo/doz örnekleri alternatif gerekçesidir; Parkinson'ın ölçülmüş model/maliyet üstünlüğü iddia edilmez.
+- **Sınırlar / etkiler:** Küçük çeşitlilik örneklemi literatüre genellenmez; nihai N, tüm korpus eligibility/lisans/aile denetimi ve Colab maliyeti doğrulanmış değildir. D-006'nın minimum 200, tercih 250–300, koşullu 400–500 ve ayrı 10 uygun pilot hedefi değişmez. D-004 ile D-005'in pilot sonrası HPO/early-stopping/bütçe ayrıntıları açık kalır. S3 maruziyetleri ve ilişkili aileler ana OOF korpusundan korunur; veri toplama, metadata, lisans, tablo, hedef sızıntısı ve scientific eligibility kabul koşulları aşağıdaki planın S4 devir tablosundadır.
+- **Ders sorumlusu takibi / sorumlu:** Yerel güncel v4 yönergesi §3 konu seçimini ders sorumlusunun onayına bağlar. Bu onayın alındığına dair kanıt henüz yoktur. Araştırmacı onayı takip edip tarih/kanıt referansını bu kayda işleyecek; sonraki bilimsel plan incelemelerinde durum görünür tutulacak. Araştırmacı seçimi öğretim üyesi onayı yerine geçmez. Bu açık takip Plan 001'in onaylanan kapanışını engellemez.
+- **İlgili:** [Tamamlanan Plan 001 S1–S5](exec-plans/completed/001-disease-selection-feasibility.md), `results/feasibility/` S2/S3 artifact'leri; C-001/C-002; P-001/P-002/P-006. Sonraki plan **002 — Methodological Literature Verification and Reference Archive**; korpus/parser çalışmaları bundan sonraki planın konusudur. Plan sırası Workflow §4'tedir.
+- **Onaylayan:** Araştırmacı; S4 kabulü, Parkinson seçimi, Plan 001 kapanışı ve main merge/push için açık talimat. Bu onay Plan 002'yi başlatmaz.

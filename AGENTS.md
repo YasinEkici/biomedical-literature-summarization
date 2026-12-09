@@ -1,8 +1,8 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Aktif plan: [001 — Disease Selection and Data Feasibility](docs/exec-plans/active/001-disease-selection-feasibility.md).
-   Araştırmacı planı onayladı; slice durumu ve uygulama kanıtı aktif plandadır.
+2. Son tamamlanan: [001 — Disease Selection and Data Feasibility](docs/exec-plans/completed/001-disease-selection-feasibility.md).
+   Aktif uygulama planı yok. Sıradaki Plan 002 — Methodological Literature Verification and Reference Archive; henüz başlatılmadı.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
@@ -27,8 +27,8 @@
 - Elle yönetilen requirements dosyası veya ikinci bağımlılık kilidi oluşturma.
 - NCBI erişiminde ortak hız/durdurma bütçesi ve smoke/cache kuralları zorunlu;
   kalıcı politika Ultimate Guide §3.1 (D-010). İletişim adresini hiçbir çıktıda gösterme.
-- Plan 001 yalnız sınırlı API/metadata sorgusu ve küçük makale örneklemi incelemesine izin verir.
-- Nihai hastalık seçimi araştırmacınındır; geniş ölçekli veri toplama, model indirme/eğitim ve deney yok.
+- Plan 001'in erişim yetkisi yeni toplama izni değildir; yeni sorgu/indirme ve model/deney çalışması
+  yalnız yeni planın onaylı kapsamıyla yapılır. Hastalık seçimi ve ders sorumlusu onayı takibi D-011'dedir.
 - S3 development exposure kaydı results/feasibility/s3_sample.json'dadır; bu PMID/PMCID/DOI'leri
   ve çözümlenecek çalışma ailelerini ana test/OOF korpusundan koru; başarısızları da unutma.
 - Alan bilgisi/insan değerlendirmesi hastalık seçiminde ikincildir; değerlendirme kapsamı D-009'dadır.
