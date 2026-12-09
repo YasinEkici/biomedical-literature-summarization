@@ -1,6 +1,6 @@
 # Plan 002 — Methodological Literature Verification and Reference Archive
 
-**Durum / tarih:** S0–S2 araştırmacı tarafından kabul edildi; D-014 kapsam değişikliği uygulandı, kapanış değerlendirmesine hazır. Geniş S3/S4 incelemeleri ertelendi, bilimsel olarak tamamlanmadı / 9 Aralık 2026.
+**Durum / tarih:** Tamamlandı; araştırmacı kapanışı ve main merge/push onayladı / 9 Aralık 2026. S0–S2 kabul edildi; geniş S3/S4 bilimsel incelemeleri yapılmadan ilgili gelecek planlara devredildi (D-014).
 
 **Araştırmacı onayı:** S2 kabul edildi; ihtiyaç odaklı plan öncesi literatür doğrulaması D-014 ile onaylı. Bu teslimde yalnız P-048/P-049 yerel arşiv kontrolü, korpus/parser için kritik claim triyajı, kalıcı çalışma kuralı ve kapsam/kapanış hazırlığı var. Geniş S3/S4 gelecek planların hazırlığına devredildi. Yeni plan, model/temsil/eğitim kararı, indirme, deney veya main merge yok.
 
@@ -287,3 +287,21 @@ Tek ayrıntılı gereksinim sahibi [Plan 001 S4 devir tablosu](../completed/001-
 **Kalıcı kural:** Workflow §4 kanonik; AGENTS ve execution TEMPLATE kısa hatırlatmalar içerir. D-014 onaylı kapsam değişikliğini kaydeder. Bilimsel kanıt plan yazımının girdisidir; uygulama sonrasına bırakılan formalite değildir. Ayrı protokol, rapor veya literatür indeksi oluşturulmadı.
 
 **Kapanış hazırlığı doğrulaması:** `python -X utf8 .cache/plan002_close_check.py` → PASS. 57 registry kimliği/ana kategori ve 23 P1/28 P2; tüm bilimsel claim durumları aynı. 50 arşiv dosyası/69.190.106 bayt, eski 49 dosyanın hash'leri/provenance'ı ve manuel P-048 hedef hash/format/ignore/kimlik kontrolü geçti; P-049 eksik. 12 yetkili dosyanın 55 yerel bağlantısı, code fence ve whitespace kontrolleri geçti; AGENTS 80 satırın altında. Başlangıç snapshot'ına göre CLAIMS, Tech Debt, diğer paper note'lar, kod/veri/config/notebook/uv/önceki planlar ve ham DR girdileri değişmedi. Özel iletişim değeri yazdırılmadan kontrol edildi. API/ağ, deney veya birim test koşusu yapılmadı; değişiklik bilimsel runner kodunu etkilemiyor. Mevcut plan dalı/main tabanı doğrulandı; Plan 003 ve completed taşıması yok. Rutin seçili stage incelemesi, İngilizce commit ve plan dalına push teslimde raporlanır.
+
+
+## Kapanış — araştırmacı kabulü / 9 Aralık 2026
+
+Araştırmacı son teslimi ve D-014 kapsamını kabul ederek Plan 002 kapanışını, completed taşımasını, kapanış commit'ini, güncel main ile güvenli birleştirmeyi ve main push'ı açıkça onayladı. Yukarıdaki inceleme/active/merge bekleme ifadeleri tarihsel checkpoint'lerdir; güncel durum bu kapanıştır. Plan 003 başlatılmadı, Parkinson korpusu indirilmedi.
+
+| Çalışma | Kapanış durumu |
+|---|---|
+| S0–S1 | Kapsam, hedefli keşif, bibliyografik kimlik/sürüm/öncelik ve kaynak–soru–karar bağları kabul edildi. 51 yöntemsel kayıt (23 P1/28 P2) ve altı önceki biyomedikal kayıt korunur. |
+| S2 | Konu bazlı arşiv ve manuel kontroller kabul edildi; 50 dosya, 49 PDF + 1 HTML, 69.190.106 bayt. P-048 sonradan manuel doğrulandı. Bilinmeyen sürüm/edinim/izin alanları uydurulmadı; Git dışı dosyalar korunur. |
+| Geniş S3/S4 | Gerçekleştirilmedi ve bilimsel doğrulama olarak kapatılmadı. İlgili geliştirme planlarının hazırlığına yukarıdaki D-014 devir matrisiyle aktarıldı. Claim durumları açık; yalnız kaynak kimliği/arşiv kontrolü bilimsel sonuç kanıtı değildir. |
+| S5 | Kapsam değişikliği, kalıcı kural, devir ve kayıt kontrolleri kabul edildi; plan completed konumuna taşındı, giriş belgeleri güncellendi. Git sonucu kapanış raporunda verilir. |
+
+**Devredilenler/açıklar:** P-049 Xia yerel PDF'i eksik; biyomedikal temsil planının hazırlığında gerektiğinde temin ve ilgili claim kontrolü yapılacak, Plan 002 kapanış blokeri değil. D-013 arşiv düzeni ve D-014 plan öncesi hedefli doğrulama kalıcıdır. Model/temsil/eğitim/evaluator kararları ve D-004, D-006, D-011 ders sorumlusu onayı, D-005 pilot sonrası ayrıntıları açık kalır. C-001/C-002 nitelikli, TD-001 açık; bunlara yeni başarı atfedilmedi.
+
+**Korpus/parser:** Plan 001 S4 devir tablosu ve artifact'leri değişmeden korundu. Metadata/provenance, lisans/istisnalar, scientific eligibility, body dışı tablolar, hedef alanları, study-family, development exposure/ana OOF dışlama ve ayrı 10 pilot koşulları sonraki korpus/parser planının girdisidir. Ayrıntılı gereksinim tablosu yeniden üretilmedi; Plan 003 bu kapanışla başlamaz.
+
+**Kapanış kontrolleri:** Mevcut registry/57 not ve 50 arşiv hash/ignore/yol/öncelik/claim durumları; eski plan/CLAIMS/DECISIONS/Tech Debt tutarlılığı; giriş bağlantıları ve kullanıcı ham girdileri snapshot ile karşılaştırılır. Kod/config/sonuç/notebook/bağımlılık değişmediği için birim test/Colab/API/deney koşusu yapılmaz. Seçili stage gizlilik/whitespace incelemesi ve Git yazar kimliği kontrolü sonrası yalnız yetkili commit/merge/push uygulanır. Zorlayıcı push/reset, geçmiş yeniden yazma ve collaborator/erişim değişikliği yoktur.
