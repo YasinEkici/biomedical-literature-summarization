@@ -16,8 +16,8 @@ Birim test veya bootstrap başarısı bilimsel kalite kanıtı değildir. Litera
 
 ## C-002 — Kilitli S3 örneğinde yapısal erişim ve bilimsel uygunluk ayrımı
 
-- **Tarih / durum:** 9 Aralık 2026 / Nitelikli; araştırmacı S3 incelemesinde.
+- **Tarih / durum:** 9 Aralık 2026 / Nitelikli; araştırmacı S3 sonuçlarını kabul etti, kapsam sınırları değişmedi.
 - **İddia:** Parkinson, tip 2 diyabet ve endometriozis için önceden kilitlenen onar makalede 30/30 JATS ayrıştırma, PMID/PMCID/DOI eşleşmesi ve makaleye özgü çekirdek CC BY URI'si doğrulandı. Yapısal başarı, hastalık odaklı özgün araştırma uygunluğunu tek başına sağlamadı; protokol/konu dışı ve sınır kayıtları ayrı etiketlendi.
 - **Kanıt:** [S3 özet](../results/feasibility/s3_candidate_summary.csv), [bilimsel denetim](../results/feasibility/s3_scientific_audit.csv), [ham yanıt hash/provenance](../results/feasibility/s3_query_runs.json), [Plan 001 S3](exec-plans/active/001-disease-selection-feasibility.md); P-001–P-006 dar kaynak kontrolleri.
 - **Sınırlar:** Çeşitlilik odaklı n=10/aday; literatür prevalansı, kesin N, model kalitesi, token/Colab maliyeti veya temsil üstünlüğü tahmini değildir. Üçüncü taraf lisans istisnaları, kısmi hedef tekrarları ve çalışma aileleri nihai veri planında denetlenir. 30 kayıt development exposure olarak korunur; bağımsız 10 uygun pilotun tamamlandığı iddia edilmez.
-- **Değerlendiren:** Coding agent; nihai hastalık seçimi yapılmadı.
+- **Değerlendiren:** Coding agent; araştırmacı S3'ü kabul edip S4'ü onayladı. S4'ün gerekçeli hastalık önerisi aktif plandadır; deneysel üstünlük iddiası değildir ve nihai hastalık seçimi yapılmadı.
