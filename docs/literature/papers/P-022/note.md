@@ -1,0 +1,39 @@
+# P-022 — LongDocFACTScore: Evaluating the Factuality of Long Document Abstractive Summarisation
+
+- **Kimlik:** Bishop, Ananiadou & Xie; 2024; LREC-COLING 2024, 10777–10789. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `2024.lrec-main.941`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** ACL/ELRA-ICCL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2024.lrec-main.941/); yalnız bibliyografik alanlar kontrol edildi.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+Korelasyon, veri seti, insanın kaynak erişimi ve gövde/referans değerlendirmesinin ayrımı.
+
+**Projeye aktarım — henüz öneri:** DR5/6: LongSciVerify, kaynak pasajı getirme ve puanlama; korelasyon, insanın kanıta erişimi ve kaynak/referans karşılaştırması ayrılır.
+
+**Sınırlılık / aktarım sınırı:** ACL kaydında DOI alanı boş; otomatik DOI türetilmedi. τ doğruluk yüzdesi değildir; retrieval hatası ayrıca denetlenmelidir.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-022-C01 | DR6'da LongSciVerify / LongEval PubMed için summary-level Kendall τ 0,61 / 0,29; metriklerin kaynak gövdeye karşı hesaplandığı ve uyum katsayılarının doğru veri setine bağlandığı iddiaları denetlenecek. | DR6: §5.1 ve Tablo 2–4; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Chatgpt Deep Research 6.md:12` — Proje için seçilecek değerlendirme paketi
+- `docs/literature/current/Claude Deep Research 6.md:18` — Proje için seçilen ölçüm seti
+- `docs/literature/current/DR5_Birlesik_Rapor.md:73` — 5. DR6 kararı
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- [Makale abstract'ında yayımlanan kod/veri bağlantısı](https://github.com/jbshp/LongDocFACTScore); içerik/weights indirilmedi, kod çalıştırılmadı.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.

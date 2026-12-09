@@ -1,0 +1,39 @@
+# P-021 — Rogue Scores
+
+- **Kimlik:** Max Grusky; 2023; ACL 2023, 1914–1934. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.18653/v1/2023.acl-long.107. Kimlik: `2023.acl-long.107`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** ACL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2023.acl-long.107/); yalnız bibliyografik alanlar kontrol edildi.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+ROUGE paket/ayar/sürüm farklarının karşılaştırılabilirliğe etkisi.
+
+**Projeye aktarım — henüz öneri:** DR6: ROUGE uygulama/sürüm/ayar farkları, L/Lsum ve karşılaştırılabilirlik; resmi paket ile üçüncü taraf uygulaması ayrılır.
+
+**Sınırlılık / aktarım sınırı:** Bir paketin adı veya yüksek skor, doğru ayar ya da bilimsel kalite garantisi değildir.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-021-C01 | ROUGE paket/ayar/sürüm farklarının karşılaştırılabilirliğe etkisi. | Uygulama farkları ve raporlama önerileri; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Claude Deep Research 6.md:82` — 1.5 ROUGE ve BERTScore: hangi soruyu yanıtlarlar, neyi ayıramazlar?
+- `docs/literature/current/DR6_Birlesik_Rapor.md:35` — 3. Uygulayacağımız protokol
+- `docs/literature/legacy/Claude Deep Research 2.md:159` — 3.4 Kapsama, sıkıştırma ve çıkarımsallık
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.

@@ -2,7 +2,7 @@
 
 Güncel kapsam ve onaylı tercihler [DECISIONS](DECISIONS.md) içindedir. [Plan 000](exec-plans/completed/000-project-initialization.md) ve [Plan 001](exec-plans/completed/001-disease-selection-feasibility.md) tamamlandı. Araştırmacı Parkinson hastalığını seçti (D-011); ders sorumlusu konu onayı takipte, nihai N D-006 kapsamında açık. S1–S5 kanıtları ve sonraki korpus/parser planına devir tablosu tamamlanan Plan 001'dedir.
 
-Aktif uygulama planı yoktur. Sıradaki **Plan 002 — Methodological Literature Verification and Reference Archive** henüz başlatılmadı; korpus/parser çalışmaları ondan sonraki plana devredilir (önerilen numara 003). Plan sırasının tek sahibi [Workflow §4](AGENT_WORKFLOW.md#4-execution-plans); bu kapanış yeni planı veya veri toplamayı yetkilendirmez.
+Aktif [Plan 002 — Methodological Literature Verification and Reference Archive](exec-plans/active/002-methodological-literature-verification-reference-archive.md) için S0–S1 onaylandı: kaynak envanteri, bibliyografik kimlik/sürüm ve claim eşleştirmesi. S2 arşiv/S3 bilimsel doğrulama öncesinde araştırmacı incelemesinde durulur. Korpus/parser çalışmaları sonraki ayrı plana devredilir (önerilen 003). Plan sırasının tek sahibi [Workflow §4](AGENT_WORKFLOW.md#4-execution-plans); bu izin Parkinson korpusunu veya model indirmeyi kapsamaz.
 
 Plan 000'ın ortam/Colab/Drive kabul kanıtı doğrulandı ve araştırmacı kapanışı onayladı. Bu doğrulama bilimsel deney sonucu değildir; ayrıntılar tamamlanan planda tutulur.
 

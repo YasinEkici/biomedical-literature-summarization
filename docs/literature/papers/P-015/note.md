@@ -1,0 +1,38 @@
+# P-015 — Long-Span Summarization via Local Attention and Content Selection
+
+- **Kimlik:** Manakul & Gales; 2021; ACL-IJCNLP 2021, 6026–6041. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.18653/v1/2021.acl-long.470. Kimlik: `2021.acl-long.470`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** ACL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2021.acl-long.470/); yalnız bibliyografik alanlar kontrol edildi.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+Eğitim sabit tutulurken yalnız testte seçim değişimi; +1,40/+1,43 ayrımı.
+
+**Projeye aktarım — henüz öneri:** DR5: Ek Tablo 11'de eğitim sabitken test seçimi karşılaştırması; üretici pencere bütçesi ile seçicinin toplam maliyeti farklıdır.
+
+**Sınırlılık / aktarım sınırı:** Sabit üretici penceresi seçicinin gövdeyi tarama maliyetini eşitlemez; bölüm kotası üstünlüğü çıkarılamaz.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-015-C01 | DR5'te 45,06→46,46 ROUGE-1 (+1,40) ile başka iki satırdan çıkarılan +1,43 ayrılıyor; eğitim sabitken test seçiminin değişmesi iddiası denetlenecek. | DR5: Ek Tablo 11; eğitim/test girdisi satırları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Claude Deep Research 5.md:41` — 2. Deneysel kanıt tablosu
+- `docs/literature/current/DR5_Birlesik_Rapor.md:13` — 1. İki araştırma ne kattı?
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.

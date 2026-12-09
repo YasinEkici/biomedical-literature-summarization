@@ -1,0 +1,40 @@
+# P-018 — PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization
+
+- **Kimlik:** Zhang, Zhao, Saleh & Liu; 2020; ICML 2020, PMLR 119, 11328–11339. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `PMLR v119/zhang20ae`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** PMLR published version; related arXiv:1912.08777. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://proceedings.mlr.press/v119/zhang20ae.html); yalnız bibliyografik alanlar kontrol edildi.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+Az örnekli PubMed özetleme tablosunun checkpoint ve örnek sayısı koşulları.
+
+**Projeye aktarım — henüz öneri:** DR4: az örnekli özetleme sonuçlarının eğitim verisi/checkpoint/metric koşulları. Parkinson için başarı eğrisi veya yeterli N çıkarılmaz.
+
+**Sınırlılık / aktarım sınırı:** Düşük-veri benchmark skorları Parkinson için tahmin veya nihai N seçme kuralı değildir.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-018-C01 | DR4'te PubMed için 100 / 1.000 eğitim örneğinde 34,05 / 40,15 ROUGE-1 aktarılıyor; checkpoint ve az-veri koşulları denetlenecek. | DR4: Tablo E.1; 100/1000 örnek sonuçları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Chatgpt Deep Research 4.md:22` — Kanıt tablosu
+- `docs/literature/current/Claude Deep Research 4.md:27` — 2. Kanıt tablosu (deney düzeyinde)
+- `docs/literature/current/DR4_Birlesik_Rapor.md:42` — LoRA karşılaştırması bulunuyor. Bizim örneklemimizde hangi yöntemin kazanacağı henüz bilinmiyor.
+- `docs/literature/legacy/Chatgpt Deep Research 2.md:214` — Annotated bibliography ve sonuç
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- [PMLR sayfasından izlenen resmi kod](https://github.com/google-research/pegasus/); içerik/weights indirilmedi, kod çalıştırılmadı.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.

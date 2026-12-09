@@ -1,0 +1,40 @@
+# P-010 — Scaling Instruction-Finetuned Language Models
+
+- **Kimlik:** Chung et al.; 2024; JMLR 25(70), 1–53. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `JMLR 23-0870`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** JMLR published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v25/23-0870.html); yalnız bibliyografik alanlar kontrol edildi.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+Instruction tuning'in kapsamı; FLAN-T5 başlangıç modeliyle bizim adaptasyonumuzun ayrımı.
+
+**Projeye aktarım — henüz öneri:** DR4/5: FLAN-T5 adayının dayanağı; instruction tuning ile bizim fold içi adaptasyonumuz farklıdır. Checkpoint/model card eşleşmesi gerekir.
+
+**Sınırlılık / aktarım sınırı:** Instruction eğitimi, bizim grup fold'larında gözetimli adaptasyonun yerine geçmez.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-010-C01 | Instruction tuning'in kapsamı; FLAN-T5 başlangıç modeliyle bizim adaptasyonumuzun ayrımı. | FLAN-T5 model/ölçek ve veri koşulları; model card ilişkisi; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Chatgpt Deep Research 4.md:25` — Kanıt tablosu
+- `docs/literature/current/Claude Deep Research 4.md:33` — 2. Kanıt tablosu (deney düzeyinde)
+- `docs/literature/current/DR4_Birlesik_Rapor.md:13` — 1. İki rapor nerede birleşiyor, nerede ayrılıyor?
+- `docs/literature/legacy/Chatgpt Deep Research 1.md:35` — Supervised fine-tuning neden paired target ister?
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- [Google model card; yalnız metadata](https://huggingface.co/google/flan-t5-base); içerik/weights indirilmedi, kod çalıştırılmadı.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.

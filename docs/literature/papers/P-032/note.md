@@ -1,0 +1,39 @@
+# P-032 — A Divide-and-Conquer Approach to the Summarization of Long Documents
+
+- **Kimlik:** Alexios Gidiotis & Grigorios Tsoumakas; 2020; arXiv preprint; related TASLP publication. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.2004.06190. Kimlik: `arXiv:2004.06190`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** arXiv:2004.06190v3; 2020-09-23. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2004.06190); yalnız bibliyografik alanlar kontrol edildi.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+Bölüm bazlı kaynak–hedef eşlemesinde gözetim ve inference; örnek çoğaltmanın etkisi.
+
+**Projeye aktarım — henüz öneri:** Araştırmacı P1'e yükseltti: bölüm tabanlı uzun metin temsili, hedef eşleme ve aile izolasyonu.
+
+**Sınırlılık / aktarım sınırı:** IEEE yayıncı DOI'si 10.1109/TASLP.2020.3037401 DR/yazar-kopyası adayıdır; DOI landing erişilemedi. ArXiv V3 kimliği doğrulandı; yayıncıyla içerik eşdeğerliği S3'e açık.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-032-C01 | DR5'te DANCER LSTM 44,09 / PEGASUS 46,34 ROUGE-1 farklı model koşulları olarak aktarılıyor; bölüm–abstract cümle eşleme ve test referansı erişimi ayrıca denetlenecek. | DR5: yöntem, bölüm hedef eşleme ve PubMed deney tablosu; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Chatgpt Deep Research 5.md:30` — Deneysel kanıt tablosu
+- `docs/literature/current/Claude Deep Research 4.md:156` — Sources
+- `docs/literature/current/DR5_Birlesik_Rapor.md:35` — 2. Özgün deneylerin kontrolü
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.

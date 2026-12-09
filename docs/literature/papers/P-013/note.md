@@ -1,0 +1,40 @@
+# P-013 — LoRA: Low-Rank Adaptation of Large Language Models
+
+- **Kimlik:** Hu et al.; 2021; arXiv preprint; related ICLR 2022 record. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.2106.09685. Kimlik: `arXiv:2106.09685`.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Okunacak sürüm:** arXiv:2106.09685v2; 2021-10-16. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2106.09685); [resmi kayıt 2](https://openreview.net/forum?id=nZeVKeeFYf9). OpenReview bağlantıları varsa sayfa tarayıcı doğrulamasında durdu; o yayının arXiv kimliği ayrı doğrulandı.
+- **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
+
+## Araştırma sorusu ve proje ilişkisi
+
+Low-rank adaptasyonun full FT karşısındaki parametre, bellek ve kalite koşulları.
+
+**Projeye aktarım — henüz öneri:** DR4 / legacy DR1: adaptasyon mekanizması ve parametre/bellek karşılaştırması; biyomedikal düşük-veri üstünlüğü garantisi değildir.
+
+**Sınırlılık / aktarım sınırı:** Genel görevlerde LoRA sonucu biyomedikal küçük-veri üstünlüğü değildir; ICLR kaydının tam sürüm karşılaştırması erişim engeli nedeniyle bekliyor.
+
+## Claim eşleştirmesi — sonuç doğrulaması bekliyor
+
+| Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
+|---|---|---|---|
+| P-013-C01 | Low-rank adaptasyonun full FT karşısındaki parametre, bellek ve kalite koşulları. | Adaptasyon yöntemi ve karşılaştırma tabloları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+
+**DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
+
+- `docs/literature/current/Chatgpt Deep Research 4.md:25` — Kanıt tablosu
+- `docs/literature/current/Claude Deep Research 4.md:31` — 2. Kanıt tablosu (deney düzeyinde)
+- `docs/literature/current/DR4_Birlesik_Rapor.md:14` — 1. İki rapor nerede birleşiyor, nerede ayrılıyor?
+- `docs/literature/legacy/Chatgpt Deep Research 1.md:127` — Abstractive modeller
+
+## Yazım için bilimsel kayıt ve deney koşulları
+
+- **Birincil bulgu ve kanıt:** `not_checked_S3`; sonuç/parafraz, PDF+basılı sayfa/bölüm/tablo/şekil ve gerekirse hesap satırı burada tutulacak. DR sayısı yayımlanan sonuç diye taşınmayacak.
+- **Deney koşulları:** `not_checked_S3`; gerçek görev/veri sürümü, split ve bağımsız örnek sayısı, checkpoint, girdi/çıktı token bütçesi, adaptasyon/precision, HPO/early stopping/seed ve metrik ayarları ayrılacak. Kaynak belirtmezse ancak okunduktan sonra `not_reported` denecek.
+- **Yazar sınırlılığı / bizim çıkarımımız:** Kaynağın kendi kısıtları ve proje koşullarındaki aktarım sınırı ayrı yazılacak; istatistiksel anlamlılık, örneklem, karşılaştırma kontrolleri ve yeniden üretim durumu korunacak. Pilotla yanıtlanacak soru literatürden zorla kapatılmayacak.
+
+## Resmi uygulama / model / veri bağlantıları
+
+- Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
+
+**Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
