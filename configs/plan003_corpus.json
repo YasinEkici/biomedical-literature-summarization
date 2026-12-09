@@ -1,0 +1,14 @@
+{
+  "plan_id": "003",
+  "publication_window": {"start": "2023-01-01", "end": "2026-11-08", "field": "PubMed publication date [dp]"},
+  "query_source": "configs/disease_feasibility.json",
+  "main_minimum": 200,
+  "operational_target": 300,
+  "pilot_target": 10,
+  "sampling": {"method": "seeded_year_stratified_random", "equal_year_quotas": false, "seed": null, "reserve_scenarios": [400, 500]},
+  "exclusion_types": ["review", "meta-analysis", "case report", "study protocol", "editorial", "commentary", "opinion", "retracted publication"],
+  "cohort_scope": ["parkinson_centered", "comparative", "parkinson_secondary", "uncertain", "not_applicable"],
+  "task_b_start": "eligible_task_a_pairs",
+  "smoke": {"max_network_requests_including_retries": 6, "max_unique_articles": 1, "max_retries_per_request": 1, "max_download_bytes": 10485760, "max_requests_per_second_shared": 2, "status": "not_run"},
+  "development_exposure_sources": ["results/feasibility/s3_sample.json", "results/feasibility/plan003_development_exposure.json"]
+}

@@ -43,3 +43,9 @@ Aşağıdakiler ad/kimlik eşleşmesidir; rapordaki sonuçlar doğrulanmış kab
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 003 hazırlığı — sınırlandırılmış kaynak kontrolü
+
+- **Doğrulanan kaynak yöntemi:** Gupta ve arkadaşları, §2, basılı s. 293 (PDF s. 2): SumPubMed BMC makalelerinde front abstract'ı hedef, body'yi kaynak alır. Ön işleme sayıları ve atıfları yer tutucularla değiştirir; tablo, şekil ve açıklamalarını çıkarır. Noun-phrase varyantı kaynak/hedef ortak isim öbeklerinden yararlanır.
+- **Projeye çıkarım:** Bu işlemler bilimsel sayıları/kanıtı kaybettirebilir ve hedefe dayalı varyant test girdisine taşınırsa sızıntı oluşturabilir; ham JATS, tablo kanıtı ve hedef ayrı korunmalı. SumPubMed kendi Parkinson korpusumuz değildir.
+- **Durum:** Yalnız bu veri kurulum açıklaması doğrulandı; kaynakların tüm deney sonuçları ve P-054-C01'in tam benchmark karşılaştırması pending kalır.

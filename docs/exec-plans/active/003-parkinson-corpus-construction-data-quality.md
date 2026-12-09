@@ -1,0 +1,112 @@
+# Plan 003 — Parkinson Corpus Construction and Data Quality
+
+**Durum / tarih:** S0–S2 onaylı, uygulama sürüyor / 9 Aralık 2026.
+**Araştırmacı onayı:** S0, S1 ve sınırlı S2 smoke açıkça onaylandı; S3–S6 bekliyor.
+**Önerilen uygulama dalı:** `plan/003-parkinson-corpus-construction-data-quality`, onay sonrasında güncel main'den.
+**Guide aşaması:** P0 sonrası korpus/QC; temsil pilotu ayrı.
+
+## Amaç, kapsam ve kapsam dışı
+
+Görev A için Parkinson merkezli, lisansı ve bilimsel uygunluğu doğrulanmış PMC OA tam metin–author abstract çiftleri; B için özgün PubMed abstract'ları ve izlenebilir kimlikler oluştur. En az 200 uygun benzersiz A çifti ve B abstract'ı zorunlu; 300 operasyonel aday hedefi, 250–300 tercih ve 400–500 kalite/maliyete bağlı deterministik rezerv alternatifidir. Ayrı 10 uygun pilot hedefi ana N'ye eklenmez. Nihai N D-006 uyarınca temsil pilotu ve ölçülmüş Colab maliyetinden sonra araştırmacıya aittir. D-004 ve D-011 konu onayı açık kalır.
+
+S2 yalnız sayısal olarak sınırlı erişim smoke testini yetkilendirir. S3–S6, kapsamlı korpus indirme, parser implementasyonu, temsil/truncation/chunking, model/tokenizer indirme, eğitim, inference, HPO veya B sentezi yetkili değildir. Tamamlanan [Plan 001 S4 devir tablosu](../completed/001-disease-selection-feasibility.md#sonraki-korpusparser-planına-devir) ayrıntılı gereksinimlerin sahibidir; Plan 002/D-014 plan öncesi kanıt kuralı geçerlidir.
+
+## Girdiler ve kayıt bağlantıları
+
+v4 §3.1/3.3/4/5/7/8; [DECISIONS](../../DECISIONS.md) D-001/004/005/006/008/010/011/014; [CLAIMS](../../CLAIMS.md) C-001/C-002; [Tech Debt](../tech-debt.md) TD-001; [Plan 002](../completed/002-methodological-literature-verification-reference-archive.md); `configs/disease_feasibility.json`, `results/feasibility/`, `src/ncbi_policy.py`, `src/feasibility.py`, `src/structural_audit.py` ve mevcut testler.
+
+**Plan öncesi kaynak kontrolü:** [P-007](../../literature/papers/01-summarization-foundations/P-007/note.md) §5 s.618 ve [P-054](../../literature/papers/05-biomedical-text-representation/P-054/note.md) §2 s.293 doğrudan PDF'ten incelendi. Cohan bölüm-temelli corpus'ta tablo/şekilleri çıkarır; SumPubMed sayı/atıf yer tutucuları ve tablo/şekil çıkarımı kullanır, noun-phrase varyantında hedef ile kesişim kullanır. Bunlar mevcut benchmark kurulumlarıdır; bilimsel kanıtı ve hedef izolasyonunu korumak için burada aynen uygulanmaz. Model başarısı ve iki çalışmanın tüm claim'leri doğrulanmadı. Kaynak bulgusu ve proje çıkarımı ilgili notlarda kayıtlıdır.
+
+**Erişim değişikliği:** [PMC'nin resmi duyurusu](https://ncbiinsights.ncbi.nlm.nih.gov/2026/02/12/pmc-article-dataset-distribution-services/) eski OA Web Service'in 2026'da kaldırılacağını bildiriyor; mevcut `oa` bağımlılığının çalıştığı varsayılmaz. [PMC izinli otomatik servisleri](https://pmc.ncbi.nlm.nih.gov/tools/textmining/) ve [OAI-PMH JATS/izin koşulları](https://pmc.ncbi.nlm.nih.gov/tools/oai/) uygulama öncesi doğrulanır. Seçilen servis yoksa veri üretimi durur; HTML scraping veya erişim engeli aşma yok.
+
+## Bilimsel ve teknik tasarım
+
+### Seçim ve örnekleme
+
+D-008'in 2023-01-01–2026-11-08 PubMed yayın tarihleri ve Plan 001 Parkinson MeSH/TIAB sorgusu başlangıç adayıdır; tarih genişletme veya başka sorgu değişimi araştırmacı kararına sunulur. S1 query/provenance/sayımlarını yeni tarama sonucu diye sunma. Tam aday listesini ve query translation/warning'leri sakla. Uygunluk filtreleri tüm adaylara aynı uygulanır; OA/lisans/araştırma uygunluğu ayrı aşamalardır.
+
+Öneri: seed ve önceden kaydedilmiş kurallarla yıl tabakalı örnekleme; PubMed metadata ile kabaca çalışma türü ve konu temsili için kapsama hedefi, belirsiz sınıflar `unknown`. Yalnız uzun/kısa veya kolay erişilen XML'leri seçme. Tabakalı seçim mevcut yayın dağılımını değiştirebilir; aday ve seçilen dağılımları, ağırlıklar/eksik tabakaları raporla; popülasyon prevalansı iddia etme. Rastgele basit örneklem karşılaştırma seçeneği, küçük sınıfların zorla doldurulmaması koşuluyla araştırmacıya sunulur. Her dışlama ve yedek seçim sırası/seed kaydedilir; kalite sayıyı tamamlamak için gevşetilmez.
+
+### Şema ve depolama önerisi
+
+Tek sürümlü mantıksal kayıt: `ids` (PMID, PMCID, DOI nullable, URL); `bibliography` (başlık, sıralı yazarlar, dergi, yayın tarihi ve türleri, dil, MeSH); `abstract` (orijinal PubMed/JATS metni ve structured label'lar, kaynak ve farklılık); `fulltext` (XML hash, JATS sürüm/tarih, sıralı bölümler/bloklar, tablo/şekil referansları); `rights` (OA kanıtı, makale lisansı/URI/sürüm, istisna ve karar); `quality` (eligibility, problemli yayın, hata/uyarı ve karar gerekçeleri); `relationships` (duplicate/study-family, exposure, pilot/ana rol); `provenance` (tam sorgu/çeviri, sonuç listesi/count, tarih, kaynak endpoint, response hash, parser/config sürümü). Eksik değer null + neden; DOI yokluğu tek başına eleme değildir. S3/S4'te örneklerle test edilip nihai şema plan uygulamasında gözden geçirilir.
+
+Git dışı `data/raw/<version>/` değişmez yanıt/XML; `data/processed/<version>/` yapılandırılmış kayıtlar ve özel QC; Git'e yalnız lisans/gizlilik kontrolünden geçen küçük kimlik/hash/sayı manifestleri, kod/config/test/belgeler. Colab Drive'ı yetkili salt okunur sürüm kaynağı olarak bağlar; çalışma çıktıları sürümlü tek hedefe yazılır, kopya yalnız ihtiyaç ve hash doğrulamasıyla. Yol/hash/veri sürümü loglanır; hiçbir gizli iletişim bilgisi veya ham telifli metin Git'e girmez.
+
+### XML, haklar ve sızıntı
+
+Ham JATS byte'ları ve hash değişmez. Model/tokenizer bağımsız parser bölüm/alt bölüm ağacı, kaynak node yolu/ID, sıralı paragraf/liste/başlık, inline bilimsel metin, matematik ve atıf/xref'leri korur; bilinmeyen node'ları sessizce düşürmez. `table-wrap`, body dışı float ve xref ilişkileri tekilleştirilir; caption, sütun/satır, hücre, birim/dipnot ve kaynak konumu tutulur. Şekil caption'ı ayrı kanıt türü; görsel verinin kendisi metne çevrilmiş sayılmaz. Third-party istisnaları tablo/şekil bazında karantinaya alınır.
+
+Front abstract'lar, author summary, highlights ve keywords hedef/girdi dışı ayrı alanlarda; references, acknowledgments, funding ve ikincil back matter saklanır fakat body girdisi varsayılanına eklenmez. Body içinde gizli abstract/tekrar başlıkları ve birebir/kısmi hedef tekrarları uyarı veya inceleme oluşturur; benzer diye meşru Results cümlesi otomatik silinmez. Model girdisi bu planda üretilmez. PubMed/JATS abstract farkı ve seçilen referans kökeni kaydedilir.
+
+### Eligibility, aile ve kalite
+
+Otomatik: PMID/PMCID/DOI eşleşmesi, dil/tarih, metadata eksikleri, erişim/OA ve makale lisansı URI'si, XML/abstract/bölüm varlığı, exact duplicate, yayın tipi ve retraction/correction/concern işaretleri, hedef alan/sızıntısı adayları. Makale türü etiketi, başlık eşleşmesi veya çekirdek lisans tek başına nihai uygunluk değildir. Retraction gibi açık olumsuz statüler dışlama; düzeltme/concern ve mevcut olmayan durum inceleme/kontrol bekliyor; kontrol yokluğu güvenli demek değildir. Yayın durumunu resmi PubMed/PMC metadata'sıyla sorgulama ve snapshot zamanını kaydetme planlanır.
+
+Hedefli insan incelemesi: PD merkeziliği, sekonder parkinsonizm/MSA, karma kohort ve PD alt grubu, klinik/preklinik, özgün araştırma/protokol/review sınırı, vaka raporu politikası, belirsiz lisans ve üçüncü taraf, şüpheli aile ve sızıntısı. İlgili veri kaydı başına neden/kaynak/evaluatör/zaman, belirsiz veya çözümsüzse karantina; tüm korpusu tam metin manuel okumaya bağlama. A ve B eligibility bağımsız kaydedilir; uygun A çiftleri B başlangıç korpusudur. B-only desteği şemada kalır, ayrıca toplamak bu aşamada zorunlu değildir.
+
+PMID/PMCID/DOI, normalize başlık/abstract ve yayın ilişkilerinden exact/near duplicate adayları; çalışma/kohort/trial ID ve manuel teyitle family grupları; belirsiz aileler test izolasyonu doğrulanana kadar karantina. `results/feasibility/s3_sample.json` içindeki **30 exposure ve ilişkili aileler ana OOF korpusunun tamamından** dışlanır; yalnız bir fold'dan dışlama yeterli değildir. Pilot ve ana korpus ID/yakın kopya/aile düzeyinde ayrılır. Pilot adayları mevcut exposure'ı içerebilir fakat on uygunluğu, bağımsızlığı ve lisansı ayrıca doğrulanır; 30 exposure otomatik pilot sayılmaz.
+
+## Dal ve yetki kuralları
+
+- Use a dedicated branch from updated main for every execution plan.
+- Merge completed plans only after researcher approval.
+- Follow the branch policy in docs/AGENT_WORKFLOW.md.
+- Yalnız onaylı slice'lar; stage incelemesi ve rutin commit/push yetkisi D-007 kapsamında. Taslakta branch/commit/push yapılmaz.
+
+## Slice'lar ve kabul kriterleri
+
+| Slice | Amaç / yöntem, bağımlılık | Dosyalar / ölçülebilir kabul |
+|---|---|---|
+| S0 | Kapsam, güncel servis ve örnekleme kararları; araştırmacı onayı | Bu plan + config: tarih/sorgu, hedef ve lisans katmanı; bütçe, vaka raporu/retraction ve B-only politikaları açık veya koşullu. Sınırsız toplama yok. |
+| S1 | Mevcut NCBI client/cache ve parser kodunu inceleyip minimum fixture temelli genişletme; S0 | `src/`, `tests/`, config: shared budget, batch/cache, circuit breaker, kimlik ve gerçekçi metadata fixture testleri; 429/5xx, eksik kayıt ve özel bilgi sızıntısı testleri. Mevcut kod reuse edilir, yeni bağımlılık yalnız gerekçeyle uv lock içinde. |
+| S2 | İzinli küçük smoke, cache/servis doğrulama; S1 | Git dışı cache + küçük manifest: tek kontrollü batch'te ID eşleşmesi, OA/lisans, JATS/hash, zaman, tekrar çalıştırmada cache hit; 403/tekrarlayan limitte dur ve bildir. Smoke ID'leri development exposure olarak kaydet, ana OOF'tan dışla. Başarısızsa ölçekleme yok. |
+| S3 | Model bağımsız JATS parser ve kalite fixture'ları; S1/S2 | `src/`, `tests/`: hiyerarşi/sıra, table-wrap dış body, çoklu xref, nested sections, mixed inline, figure caption ve üçüncü taraf, structured/alternate abstract, keywords, references, malformed/missing, duplicate table ve kısmi sızıntı fixture'ları. Her kaynak fixture karşısında beklenen yapı ve konumlar doğrulanır; ham XML byte/hash değişmez. |
+| S4 | Önceden sabit aday sırası ve bounded batch ile aday metadata/lisans edinimi; S0–S2 | Git dışı cache, küçük güvenli manifestler: sorgu/çeviri/warning/count ve eksiksiz çekilen PMID listesi; yanıt hash/sürüm ve hata/eksik/retraction durumu; tekrar çalıştırmada indirme tekrarı yok. Bilinmeyen sıfır sayılmaz. Beklenmeyen servis politikası/engelde dur. |
+| S5 | Eligibility/QC ve family/exposure kararı; S3/S4 | Git dışı yapılandırılmış veri + gerekçeli audit: A/B ayrı uygunluk, lisans/istisna, duplicate/family/30+smoke exposure, bekleyenler ve dışlamalar; otomatik/manuel karar ayrımı, deterministik seçim; sayısal akış muhasebesi ve örnek kaynak karşılaştırması. |
+| S6 | Ayrı pilot ve ana aday sürümü, teslim; S5 | 10 uygun aile-bağımsız pilot hedefi; ana ve pilot arasında ID/near-duplicate/family sıfır kesişim; ana OOF'da exposure sıfır. En az 200 A ve B doğrulanır veya eksik açık blocker olarak raporlanır. 250/300 ve koşullu 400/500 rezerv/senaryoları; nihai N sabitlenmez. Her dosyanın sürüm/hash/provenance ve izin durumu, sayım/yeniden başlatma kontrolleri ve araştırmacı incelemesi. |
+
+S2 ve S4 gerçek ağ erişimi yalnız bu plan ve ilgili slice onayından sonra; kapsamlı toplama/bütçe aşımı için durup sonuç bildir. Geliştirilen testler bilgi kaybı, sızıntı, sistematik eksik veya erişim güvenliği gibi davranışları sınar; bilimsel eligibility otomatik testlerle doğrulanmış sayılmaz.
+
+## API, maliyet ve açık kararlar
+
+NCBI resmi [kullanım kuralları](https://www.ncbi.nlm.nih.gov/home/about/policies/) ve PMC servis bazlı kurallar her uygulama öncesi tekrar kontrol edilir. Proje D-010 ortak süreçler arası en fazla 2 istek/sn ile genel 3/sn sınırından daha sıkıdır; toplu işler için NCBI'nin zamanlama kuralı (>100 istek için hafta sonu veya ABD Doğu saati 21–05) değerlendirilir. Batch, local cache, sınırlı retry/exponential backoff ve tekrar eden 429/erişim reddinde ortak stop; IP/proxy değiştirme yok. İletişim bilgisi yalnız çalışma ortamında, log/URL/manifest/rapora yazılmadan; API key yalnız yetkili secret. Bağımsız Drive/Colab süreçlerinin ortak bütçeyi paylaşıp paylaşmadığı doğrulanmadan eşzamanlı iş başlatılmaz; servis bazlı farklı kurallar ayrıca uygulanır.
+
+API sayısı = gerçek query + ceil(metadata N/batch) + PMC hak/ID/JATS batch'leri + retry; net kapasite servisler/sunum boyutları ile smoke'ta ölçülür, eksik API sonucu tahminle doldurulmaz. Depolama ve insan inceleme süresi gerçek batch'ten sonra raporlanır; GPU/Colab eğitim süresi bu planda tahmin edilmez.
+
+Araştırmacı incelemesi için: (1) D-008 tarih aralığı korunması veya gerekçeli revizyon; (2) rastgele yıl tabakalı örnekleme + kapsama mı, basit rastgele mi; (3) olgu raporu/mixed-cohort sınırı; (4) B-only kayıtları kullanımı ve ikincil lisanslar için onay; (5) QA/retraction belirsizlikleri ve manuel inceleme iş yükü; (6) bounded aday/batch/disk bütçesi; (7) öğretim üyesi konu onayı ve D-004 takibi. Bunlar taslakla kapanmaz.
+
+## Çıktılar ve bilgi sahipliği
+
+Parser/client ve anlamlı testler `src/`/`tests/`; ayarlar `configs/`; Git dışı raw/processed + provenance; küçük paylaşılabilir hash/sayı manifestleri `results/`; karar/claim/borç mevcut kayıtlarda. Plan 001 S4 devir koşulları tek sahibinde kalır. Sonraki temsil pilotuna lisanslı kaynak-konumlu gövde, ayrı hedef, 10 pilot ve ana adaylar, QC/family/exposure raporu ve ölçülmemiş maliyet belirsizliği devredilir; test fold'ları veya model seçimi burada yapılmaz.
+
+## Riskler ve açık kararlar
+
+Servis değişikliği; OA açık lisansının eğitim/üçüncü taraf koşullarını otomatik karşılamaması; yetersiz geçerli çift veya taraflı örneklem; eksik bölüm/tablolar; correction/retraction bilgisi geç gelmesi; study-family çözümündeki belirsizlik; açıklanmamış kaynak yeniden kullanım hakları. D-004/D-006/D-011, koşullu lisans ve TD-001 açık tutulur. D-005'in 5 fold × 3 seed ve validation HPO/early stopping gereği korunur; korpus boyutu test sonucu veya varsayılan Colab donanımıyla belirlenmez.
+
+## Uygulama kanıtı
+
+Taslak hazırlığında mevcut kod/plan/v4 ve P-007/P-054 ilgili kaynak bölümleri okundu; notlarda sınırlı bibliyografik yöntem claim'leri kaydedildi. Yeni PMC/PubMed korpusu indirilmedi, kod/model/eğitim çalıştırılmadı. Kullanıcı incelemesi ve uygulama onayı beklenir.
+
+## Kapanış
+
+Her slice gerçek çıktıları ve hata/eksiklerle kaydedilir. Korpus alt sınırı, bağımsız pilot ve izlenebilir QC sağlanamazsa tamamlandı denmez; araştırmacıya seçenekler/engel raporlanır. Tamamlanan plan taşıması ve main merge yalnız araştırmacı onayıyla.
+
+
+## Araştırmacının onaylı S0 kapsam düzeltmeleri
+
+Tarih 2023-01-01–2026-11-08 ve Parkinson sorgusu korunur. Operasyonel hedef 300 uygun ana + aile düzeyinde bağımsız 10 uygun pilot; nihai N D-006/pilot/maliyet sonrasına açıktır. Yıl tabakalı seed-kontrollü seçim oransal ve izlenebilir; yılları eşitleme veya konu/tasarım için katı kota yok. 400–500 için deterministik aday rezervi tutulabilir, rezervin tamamını indirmek zorunlu değil.
+
+A/B çekirdek korpusu özgün ampirik araştırma: klinik denemeler, gözlemsel, genetik/moleküler/görüntüleme, yeni birincil veri analizli hesaplamalı ve PD'ye özgü preklinik çalışmalar dahil. Review türleri, meta-analysis, vaka raporu, protokol, editorial/opinion, retracted ve özgün ampirik bulgusu olmayanlar dışlanır. Case series yalnız sistematik özgün veri/bulgu varsa koşullu değerlendirilir. `Journal Article` tek başına kanıt değildir. Bu dışlamalar metodolojik literatür arşivine uygulanmaz.
+
+Karma kohort kategorik dışlanmaz: PD merkezli PD–sağlıklı kontrol, PD evre/tedavi, PD komorbidite ve PD preklinik doğrudan; PD–MSA/PSP/Alzheimer veya diğer hastalıklı karşılaştırma PD merkezi amaç ve yorumlanabilir PD/karşılaştırmalı sonuçsa koşullu uygundur. PD yalnız kovaryat/yüzeysel anma veya PD bulgusu ayrıştırılamıyorsa dışlanır. Hastalık adının geçmesi tek başına dışlama değildir. `cohort_scope` parkinson_centered/comparative/parkinson_secondary/uncertain/not_applicable ve gerekli diğer hastalıklar basitçe tutulur; kota veya yeni ontoloji yok. A özgün bütün gövde–abstract ilişkisini korur; PD cümlelerinden yeni hedef oluşturulmaz. B sentez planında grup/PMID ayrımı zorunludur. Karşılaştırmalı grup bazlı değerlendirme yeterli veri varsa aynı tahminlerden keşifsel seçenektir. Kapsam değişikliği yalnız development/kalite/iş yüküyle; test/OOF performansına göre değil.
+
+Tüm adaylara otomatik kontroller, tüm kayıtlara title/abstract düzeyinde bilimsel tarama, şüphelilere hedefli Methods/Results, otomatik uygunlardan kontrollü rastgele kalite kontrolü; sistematik hata çıkarsa kapsam gerekçeyle artar. Agent ve araştırmacı değerlendirmesi ayrı loglanır; şüpheli kayıtlar karantinada ve topluca araştırmacıya sunulur. Oran/süre ancak gerçekleşirse ölçülür.
+
+S2 başlamadan önce kesin üst sınır: toplam **6 ağ isteği** (retry dahil), **1 benzersiz makale**, **en fazla 1 retry/istek**, toplam **10 MiB** indirme; mevcut cache ve önceki exposure önceliklidir. Bütçe tükendiğinde veya erişim reddinde dur; gizli iletişim bilgisi dışarı sızdırılmaz. PMC OAI-PMH GetRecord `metadataPrefix=pmc` güncel resmi adaydır; lisans/format/endpoint smoke sonuçları gerçek gözleme bağlıdır. PMC servisi eşzamanlı istek istemez; 2/sn proje limiti üst sınırdır, süreçler arası ortak ve sıralı uygulanır.
+
+**Kısıtlı literatür kontrolü:** MS² çok belgeli tıbbi çalışma sentezi, FactPICO RCT abstract→plain-language factuality görevidir; bunlar 200–500 PD makalesinde karma kohort performansını ölçmez. PMC11915115 (PMID 40094699, DOI 10.1001/jamaneurol.2025.0112) PD/MSA/PSP karşılaştırmalı örneği incelendi; otomatik korpus/pilot adayı değildir ve bu incelemede development exposure oldu. PMID 42157002 browser challenge nedeniyle doğrulanamadı; engel aşılmadı ve sonuç varsayılmadı.
+
+**S0–S2 mevcut durum:** Kapsam ve yetki güncellemesi yapıldı. S1 kod/test ve S2 gerçek smoke kanıtı henüz oluşturulmadı; başarılı gösterilmez. S3–S6 başlatılmadı.
+
+**Ara kontrol kanıtı:** `uv --cache-dir .cache/uv run --locked --offline python -m unittest discover -s tests -v` → 32 test çalıştı, 1 atlandı, diğerleri geçti. Bu testler mevcut Plan 001/000 kodları içindir; Plan 003'ün OAI istemcisi veya toplam istek/byte sınırı uygulandı anlamına gelmez. `src/feasibility.py` PubMed batch parser ve cache/retry kullanır; PMC tam metin için `structural_audit.py` sınırlı Plan 001 istemcisi bulunur. Mevcut kodun OAI-PMH, toplam 6 istek/1 makale/1 retry/10 MiB bütçesi ve tüm erişim yolları için ortak stop'u kanıtlanmadı. S1 bu kod ve meaningful fixture testlerini geliştirmeden, S2 de gerçek istek/kimlik/lisans/cache kanıtı olmadan tamamlanamaz. Bu teslim yalnız ara checkpoint'tir.
