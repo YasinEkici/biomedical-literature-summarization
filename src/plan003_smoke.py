@@ -9,6 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from src.ncbi_policy import SharedPolicy, PolicyStop
 from src.feasibility import parse_pubmed
 
@@ -106,6 +107,7 @@ class SmokeClient:
             else:
                 path.write_bytes(data)
                 budget[kind + '_sha256'] = hashlib.sha256(data).hexdigest()
+                budget[kind + '_retrieved_at_utc'] = datetime.now(timezone.utc).isoformat()
         if failure:
             raise PolicyStop(failure)
         return data, False

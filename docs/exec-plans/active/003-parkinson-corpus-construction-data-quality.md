@@ -1,7 +1,7 @@
 # Plan 003 — Parkinson Corpus Construction and Data Quality
 
-**Durum / tarih:** S0–S2 teslimi tamamlandı, araştırmacı incelemesinde; S3–S6 başlamadı / 9 Aralık 2026.
-**Araştırmacı onayı:** S0, S1 ve sınırlı S2 smoke açıkça onaylandı; S3–S6 bekliyor.
+**Durum / tarih:** S0–S2 kabul edildi; S3 parser teslimi araştırmacı incelemesinde, S4–S6 başlamadı / 10 Aralık 2026.
+**Araştırmacı onayı:** S0–S2 kabulü ve S3 parser açıkça onaylandı; S4–S6 bekliyor.
 **Önerilen uygulama dalı:** `plan/003-parkinson-corpus-construction-data-quality`, onay sonrasında güncel main'den.
 **Guide aşaması:** P0 sonrası korpus/QC; temsil pilotu ayrı.
 
@@ -9,7 +9,7 @@
 
 Görev A için Parkinson merkezli, lisansı ve bilimsel uygunluğu doğrulanmış PMC OA tam metin–author abstract çiftleri; B için özgün PubMed abstract'ları ve izlenebilir kimlikler oluştur. En az 200 uygun benzersiz A çifti ve B abstract'ı zorunlu; 300 operasyonel aday hedefi, 250–300 tercih ve 400–500 kalite/maliyete bağlı deterministik rezerv alternatifidir. Ayrı 10 uygun pilot hedefi ana N'ye eklenmez. Nihai N D-006 uyarınca temsil pilotu ve ölçülmüş Colab maliyetinden sonra araştırmacıya aittir. D-004 ve D-011 konu onayı açık kalır.
 
-S2 yalnız sayısal olarak sınırlı erişim smoke testini yetkilendirir. S3–S6, kapsamlı korpus indirme, parser implementasyonu, temsil/truncation/chunking, model/tokenizer indirme, eğitim, inference, HPO veya B sentezi yetkili değildir. Tamamlanan [Plan 001 S4 devir tablosu](../completed/001-disease-selection-feasibility.md#sonraki-korpusparser-planına-devir) ayrıntılı gereksinimlerin sahibidir; Plan 002/D-014 plan öncesi kanıt kuralı geçerlidir.
+S3 yalnız yerel mevcut XML üzerinde model bağımsız parser ve testleri yetkilendirir. S4–S6, yeni ağ/indirme, temsil/truncation/chunking, model/tokenizer indirme, eğitim, inference, HPO veya B sentezi yetkili değildir. Tamamlanan [Plan 001 S4 devir tablosu](../completed/001-disease-selection-feasibility.md#sonraki-korpusparser-planına-devir) ayrıntılı gereksinimlerin sahibidir; Plan 002/D-014 plan öncesi kanıt kuralı geçerlidir.
 
 ## Girdiler ve kayıt bağlantıları
 
@@ -122,3 +122,15 @@ S2 başlamadan önce kesin üst sınır: toplam **6 ağ isteği** (retry dahil),
 **S2:** [Smoke manifesti](../../../results/feasibility/plan003_smoke.json). Gerçek **2 ağ isteği**, **167.818 bayt**, **1 benzersiz makale**, retry yok; yeniden kontroller iki cache hit ile ağsız. PubMed PMID/PMCID/DOI, başlık/abstract/yazar/dergi/tarih/yayın türü alanları ve OAI JATS gövdesi eşleşti; `pmc-open` set ve makaleye özgü CC BY 4.0 URI gözlendi. Üçüncü taraf izinleri ayrıca incelenmeli; scientific eligibility bu smoke'ta kararlaştırılmadı. Yanıt hash'leri manifestte, ham XML `.cache/plan003-smoke/` altında Git dışında. Manifest zamanı yeniden doğrulama gözlemidir; ilk HTTP erişim timestamp'i istemcide tutulmadığı için geriye dönük uydurulmadı. PMID mevcut Plan 001 30 development-exposure listesinde zaten vardı, yeni makale exposure oluşturulmadı.
 
 **S3 devri:** JATS section/alt section, body dışı table-wrap/xref, inline ve target alanları için kaynak konumlu parser, fixture'lar ve gerçek lisans istisnaları; OAI envelope ve `pmcid` aliası göz önünde tutulmalı. Parser/ana korpus henüz üretilmedi; S3–S6 araştırmacı incelemesine kadar başlamaz.
+
+## S3 — model bağımsız JATS parser teslimi / 10 Aralık 2026
+
+**Yetki ve kapsam:** Araştırmacı S0–S2'yi kabul edip yalnız S3'ü onayladı. `src/jats_parser.py` ham XML byte'larını değiştirmeden SHA-256 hesaplar; tek article/OAI envelope seçer. Çıktı model girdisi değil, kaynak yapıdır: orijinal qualified tag/attributes, node ID, namespace'ten bağımsız sibling-indeksli path, `text`/`tail` ve sıralı `children`; `front`, hiyerarşik `body`, `targets`, `back_matter`, diğer article içeriği, IDs, article permissions, tables, figures, xref konumları, leakage adayları ve warnings. XML parser'ın normalleştirdiği lexical entity/newline biçimi ham byte ile korunur; tree metninden byte birebir yeniden üretim iddia edilmez.
+
+Body dışı tablolar article genelinde indexlenir; tekrarlı xref'ler tek tabloya bağlanır. Aynı ID'li farklı düğümler warning + quarantine; source tree korunur. Fig caption ve grafik node'ları ayrı, resim çözümlemesi yok. Her tablo/şekilde `component_rights=unverified`, `third_party_exceptions=review_required`; article lisansı parçaya otomatik aktarılmaz. Structured/alternate abstract ve keywords front'ta ayrı listelenir; body'de target başlıklı node'lar ve uzun abstract paragraf benzerlikleri `leakage_candidates` olarak işaretlenir, hiçbir meşru Results cümlesi silinmez. Bu işlem kapsamlı semantik leakage denetimi veya son model girdisi değildir. Missing/malformed XML, eksik meta/body ve kimlik uyuşmazlığı quarantine; bilinmeyen node'lar korunur ve warning verilir.
+
+**Sentetik testler:** `tests/test_jats_parser.py` nested sections/sıra, inline Unicode/CI/birim, list, body dışı tablo/iki xref, başlık/hücre/dipnot, duplicate-ID quarantine, structured/alternate abstract, keyword, target/legitimate tekrar, figure caption/third-party, malformed/missing, konum ve ham hash ile pmc/pmcid aliasını kapsar. Smoke gelecekte yeni yanıt cache'lerken `*_retrieved_at_utc` yazar; eski cache timestamp'i uydurulmadı ve yeni timestamp testi eklendi. Git yolu ile `uv --cache-dir .cache/uv run --locked --offline python -m unittest discover -s tests -v`: **43 test tamamı geçti**.
+
+**Gerçek kaynak karşılaştırması:** Yerel Plan 001 exposure cache'i üzerinde kaynak response SHA-256 manifesti doğrulandı, XML body `itertext` çıktısıyla parser ağacından reconstructed metin birebir eşleşti, section/table sayıları kaynakla karşılaştırıldı ve input hash değişmedi: PMC10634419 **4 bölüm/1 tablo/12 uyarı**, PMC11292896 **16/4/13**, PMC12056365 **21/5/22**. PMC11292896 için ek olarak S2 OAI envelope ve PMID/PMCID/DOI kimlik kontrolü geçti. Bunlar development-exposure kayıtlarıdır; ana OOF korpusundan aileleriyle dışlanır. Bu karşılaştırmalar tüm korpusun bilimsel kalitesini veya her tablonun semantik doğruluğunu doğrulamaz.
+
+**Sınırlılıklar/S4 kapısı:** Uyarılardaki bilinmeyen yapıların anlamı, partial/paraphrase leakage, kolon/rowspan ve görüntü tablosu semantiği, üçüncü taraf hakları ve kaynak konumunun downstream gösterimi örnek/korpus QC'sinde incelenmelidir; `unresolved_xref` her zaman kayıp tablo anlamına gelmez. S4 için araştırmacı onayı, güncel PMC erişim/ortak rate ve bounded batch kuralları, mevcut exposure/aile izolasyonu, manifest/cache güvenliği ve yeni parser'ın gerçek karmaşık tablo QC'si gerekir. Hiçbir ağ isteği/yeni makale/model/tokenizer indirme, training veya S4–S6 yürütülmedi.

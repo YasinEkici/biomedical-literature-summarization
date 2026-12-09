@@ -56,6 +56,7 @@ class SmokeTests(unittest.TestCase):
             state = json.loads((Path(d)/'smoke/budget/state.json').read_text())
             self.assertEqual(state['requests'], 2)
             self.assertEqual(state['bytes'], len(OAI))
+            self.assertIn('oai_retrieved_at_utc', state)
 
     def test_denial_persists_stop_and_no_cache(self):
         with tempfile.TemporaryDirectory() as d:
