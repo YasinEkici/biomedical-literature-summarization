@@ -1,9 +1,9 @@
-# P-023 — Benchmarking large language models for biomedical natural language processing applications and recommendations
+# P-023 — L17 / P1
 
 - **Kimlik:** Qingyu Chen et al.; 2025; Nature Communications 16, 3280. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.1038/s41467-025-56989-2. Kimlik: `PMCID:PMC11972378`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** Published version; 2025-04-06. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11972378/); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11972378/).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -18,13 +18,13 @@ Okunabilirlik, tamlık ve doğruluğun aynı değerlendirmede nasıl ayrıldığ
 
 | Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
 |---|---|---|---|
-| P-023-C01 | DR4/6'da GPT-4 / BART için okunabilirlik 4,73 / 4,05; tamlık 3,57 / 4,02; doğruluk 4,83 / 4,76 aktarılıyor. 50 makale/hekim, payda ve aktarılan benchmark koşulları denetlenecek. | DR4/6: Tablo 2/4; 50 örnek/hekim koşulları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+| P-023-C01 | Okunabilirlik, tamlık ve doğruluğun aynı değerlendirmede nasıl ayrıldığı. | DR4/6: Tablo 2/4; 50 örnek/hekim koşulları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 6.md:29` — Biyomedikal tam metin → abstract kanıtı
 - `docs/literature/current/Claude Deep Research 4.md:31` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:15` — 1. İki rapor nerede birleşiyor, nerede ayrılıyor?
+- `docs/literature/current/Claude Deep Research 6.md:8` — DR6 — Tam Metinden Üretilen Bilimsel Abstract Nasıl Değerlendirilmeli? Literatür, Kanıt Zinciri Denetimi ve Uygulama Protokolü
 - `docs/literature/legacy/Claude Deep Research 3.md:298` — 12. Açıklamalı kaynakça ve resmi kaynak bağlantıları
 
 ## Yazım için bilimsel kayıt ve deney koşulları
@@ -38,3 +38,8 @@ Okunabilirlik, tamlık ve doğruluğun aynı değerlendirmede nasıl ayrıldığ
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-EVAL; D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

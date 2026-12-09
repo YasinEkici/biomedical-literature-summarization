@@ -1,9 +1,9 @@
-# P-008 — TextRank: Bringing Order into Text
+# P-008 — L02 / P1
 
 - **Kimlik:** Mihalcea & Tarau; 2004; EMNLP 2004, 404–411. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `W04-3252`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** ACL conference version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/W04-3252/); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/W04-3252/).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -37,3 +37,8 @@ Cümle grafı ve sıralama kuralının extractive baseline olarak tanımı.
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-REP; D-005, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

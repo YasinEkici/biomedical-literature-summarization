@@ -1,9 +1,9 @@
-# P-028 — MS²: Multi-Document Summarization of Medical Studies
+# P-028 — L22 / P1
 
 - **Kimlik:** DeYoung, Beltagy, van Zuylen, Kuehl & Wang; 2021; EMNLP 2021, 7494–7513. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.18653/v1/2021.emnlp-main.594. Kimlik: `2021.emnlp-main.594`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** ACL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2021.emnlp-main.594/); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2021.emnlp-main.594/).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -36,3 +36,8 @@ Birden çok tıbbi çalışmanın hedefi ve bulgu yönü temsili.
 - [Ai2 kod/veri projesi; yalnız metadata](https://github.com/allenai/ms2); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-B; D-001, D-004, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

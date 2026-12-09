@@ -1,9 +1,9 @@
-# P-010 — Scaling Instruction-Finetuned Language Models
+# P-010 — L04 / P1
 
 - **Kimlik:** Chung et al.; 2024; JMLR 25(70), 1–53. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `JMLR 23-0870`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** JMLR published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v25/23-0870.html); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v25/23-0870.html).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -23,8 +23,8 @@ Instruction tuning'in kapsamı; FLAN-T5 başlangıç modeliyle bizim adaptasyonu
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 4.md:25` — Kanıt tablosu
-- `docs/literature/current/Claude Deep Research 4.md:33` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:13` — 1. İki rapor nerede birleşiyor, nerede ayrılıyor?
+- `docs/literature/current/Chatgpt Deep Research 5.md:36` — Deneysel kanıt tablosu
+- `docs/literature/current/Chatgpt Deep Research 6.md:167` — On makalelik pilot
 - `docs/literature/legacy/Chatgpt Deep Research 1.md:35` — Supervised fine-tuning neden paired target ister?
 
 ## Yazım için bilimsel kayıt ve deney koşulları
@@ -38,3 +38,8 @@ Instruction tuning'in kapsamı; FLAN-T5 başlangıç modeliyle bizim adaptasyonu
 - [Google model card; yalnız metadata](https://huggingface.co/google/flan-t5-base); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-MODEL; D-005, D-006, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

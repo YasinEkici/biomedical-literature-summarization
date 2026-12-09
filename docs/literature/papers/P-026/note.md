@@ -1,9 +1,9 @@
-# P-026 — No Unbiased Estimator of the Variance of K-Fold Cross-Validation
+# P-026 — L20 / P1
 
 - **Kimlik:** Bengio & Grandvalet; 2004; JMLR 5, 1089–1105. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `JMLR grandvalet04a`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** JMLR published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v5/grandvalet04a.html); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v5/grandvalet04a.html).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -36,3 +36,8 @@
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-TRAIN; D-005, D-006, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

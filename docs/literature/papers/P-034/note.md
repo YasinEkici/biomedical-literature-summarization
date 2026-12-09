@@ -1,9 +1,9 @@
-# P-034 — Early Stopping - But When?
+# P-034 — L28 / P2
 
 - **Kimlik:** Lutz Prechelt; 1998; Neural Networks: Tricks of the Trade, LNCS 1524, 55–69. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.1007/3-540-49430-8_3. Kimlik: `DOI:10.1007/3-540-49430-8_3`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** 1998 print chapter; publisher online date 2002; KIT repository copy. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://link.springer.com/chapter/10.1007/3-540-49430-8_3); [resmi kayıt 2](https://publikationen.bibliothek.kit.edu/7498); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://link.springer.com/chapter/10.1007/3-540-49430-8_3); [resmi kayıt 2](https://publikationen.bibliothek.kit.edu/7498).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -22,7 +22,7 @@ Validation early stopping ölçütünün zaman/genelleme ödünleşimi.
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
-- D-005 için tamamlayıcı birincil kaynak; belirli bir DR sayısal iddiası bu yayına atfedilmedi.
+- `docs/literature/legacy/Chatgpt Deep Research 1.md:151` — Full fine-tuning ve LoRA kanıtı
 
 ## Yazım için bilimsel kayıt ve deney koşulları
 
@@ -35,3 +35,8 @@ Validation early stopping ölçütünün zaman/genelleme ödünleşimi.
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-TRAIN; D-005, D-006, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

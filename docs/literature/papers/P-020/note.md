@@ -1,9 +1,9 @@
-# P-020 — BERTScore: Evaluating Text Generation with BERT
+# P-020 — L14 / P1
 
 - **Kimlik:** Zhang, Kishore, Wu, Weinberger & Artzi; 2020; arXiv preprint; comments: ICLR 2020. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.1904.09675. Kimlik: `arXiv:1904.09675`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** arXiv:1904.09675v3; 2020-02-24. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/1904.09675); [resmi kayıt 2](https://openreview.net/forum?id=SkeHuCVFDr). OpenReview bağlantıları varsa sayfa tarayıcı doğrulamasında durdu; o yayının arXiv kimliği ayrı doğrulandı.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/1904.09675); [resmi kayıt 2](https://openreview.net/forum?id=SkeHuCVFDr).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -23,8 +23,8 @@ Embedding benzerliği, IDF/rescaling ve model katmanı/uzunluk ayarlarının kap
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 4.md:24` — Kanıt tablosu
+- `docs/literature/current/Chatgpt Deep Research 6.md:10` — Proje için seçilecek değerlendirme paketi
 - `docs/literature/current/Claude Deep Research 4.md:32` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:48` — Büyük model daha akıcı yazabilir ve aynı anda daha fazla ana bilgi atlayabilir.
 - `docs/literature/legacy/Chatgpt Deep Research 1.md:188` — Output-length fairness
 
 ## Yazım için bilimsel kayıt ve deney koşulları
@@ -38,3 +38,8 @@ Embedding benzerliği, IDF/rescaling ve model katmanı/uzunluk ayarlarının kap
 - [ArXiv kod bağlantısının kanonik adresi; metadata kontrolü](https://github.com/Tiiiger/bert_score); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-EVAL; D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

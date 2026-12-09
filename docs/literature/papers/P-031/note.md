@@ -1,9 +1,9 @@
-# P-031 — Qwen2.5 Technical Report
+# P-031 — L25 / P2
 
 - **Kimlik:** Qwen team (Yang et al.); 2025; arXiv technical report. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.2412.15115. Kimlik: `arXiv:2412.15115`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** arXiv:2412.15115v2; 2025-01-03; v1 2024-12-19. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2412.15115); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2412.15115).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -24,7 +24,7 @@ Base/instruct ayrımı ve raporun açık model ailesiyle eşleşmesi.
 
 - `docs/literature/current/Chatgpt Deep Research 4.md:13` — Başlıca ampirik bulgular
 - `docs/literature/current/Claude Deep Research 4.md:32` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:61` — 3. Bu projede hangi sırayla deney yapalım?
+- `docs/literature/current/Claude Deep Research 5.md:19` — 1.1 Doğrudan biyomedikal tam metin → abstract deneyine dayanan sonuçlar
 
 ## Yazım için bilimsel kayıt ve deney koşulları
 
@@ -37,3 +37,8 @@ Base/instruct ayrımı ve raporun açık model ailesiyle eşleşmesi.
 - [Qwen model card; yalnız metadata](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-MODEL; D-005, D-006, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

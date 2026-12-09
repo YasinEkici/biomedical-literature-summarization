@@ -1,9 +1,9 @@
-# P-015 — Long-Span Summarization via Local Attention and Content Selection
+# P-015 — L09 / P1
 
 - **Kimlik:** Manakul & Gales; 2021; ACL-IJCNLP 2021, 6026–6041. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.18653/v1/2021.acl-long.470. Kimlik: `2021.acl-long.470`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** ACL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2021.acl-long.470/); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2021.acl-long.470/).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -18,7 +18,7 @@ Eğitim sabit tutulurken yalnız testte seçim değişimi; +1,40/+1,43 ayrımı.
 
 | Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
 |---|---|---|---|
-| P-015-C01 | DR5'te 45,06→46,46 ROUGE-1 (+1,40) ile başka iki satırdan çıkarılan +1,43 ayrılıyor; eğitim sabitken test seçiminin değişmesi iddiası denetlenecek. | DR5: Ek Tablo 11; eğitim/test girdisi satırları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+| P-015-C01 | Eğitim sabit tutulurken yalnız testte seçim değişimi; +1,40/+1,43 ayrımı. | DR5: Ek Tablo 11; eğitim/test girdisi satırları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
@@ -36,3 +36,8 @@ Eğitim sabit tutulurken yalnız testte seçim değişimi; +1,40/+1,43 ayrımı.
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-REP; D-005, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

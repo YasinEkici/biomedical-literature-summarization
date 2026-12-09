@@ -1,9 +1,9 @@
-# P-032 — A Divide-and-Conquer Approach to the Summarization of Long Documents
+# P-032 — L26 / P1
 
 - **Kimlik:** Alexios Gidiotis & Grigorios Tsoumakas; 2020; arXiv preprint; related TASLP publication. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.2004.06190. Kimlik: `arXiv:2004.06190`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** arXiv:2004.06190v3; 2020-09-23. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2004.06190); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2004.06190).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -18,13 +18,13 @@ Bölüm bazlı kaynak–hedef eşlemesinde gözetim ve inference; örnek çoğal
 
 | Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
 |---|---|---|---|
-| P-032-C01 | DR5'te DANCER LSTM 44,09 / PEGASUS 46,34 ROUGE-1 farklı model koşulları olarak aktarılıyor; bölüm–abstract cümle eşleme ve test referansı erişimi ayrıca denetlenecek. | DR5: yöntem, bölüm hedef eşleme ve PubMed deney tablosu; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+| P-032-C01 | Bölüm bazlı kaynak–hedef eşlemesinde gözetim ve inference; örnek çoğaltmanın etkisi. | DR5: yöntem, bölüm hedef eşleme ve PubMed deney tablosu; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 5.md:30` — Deneysel kanıt tablosu
 - `docs/literature/current/Claude Deep Research 4.md:156` — Sources
-- `docs/literature/current/DR5_Birlesik_Rapor.md:35` — 2. Özgün deneylerin kontrolü
+- `docs/literature/current/Claude Deep Research 5.md:44` — 2. Deneysel kanıt tablosu
 
 ## Yazım için bilimsel kayıt ve deney koşulları
 
@@ -37,3 +37,8 @@ Bölüm bazlı kaynak–hedef eşlemesinde gözetim ve inference; örnek çoğal
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-REP; D-005, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

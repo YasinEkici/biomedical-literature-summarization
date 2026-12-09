@@ -1,9 +1,9 @@
-# P-014 — Parameter-Efficient Fine-Tuning for Medical Text Summarization: A Comparative Study of Lora, Prompt Tuning, and Full Fine-Tuning
+# P-014 — L08 / P1
 
 - **Kimlik:** Shernazarov, Svitsov & Shi; 2026; arXiv preprint; related CS & IT 16(06), 1–9. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.2603.21970. Kimlik: `arXiv:2603.21970`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** arXiv:2603.21970v1; 2026-03-23. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2603.21970); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2603.21970).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -18,13 +18,13 @@ Aynı FLAN-T5-base üzerinde LoRA/full FT ROUGE kıyası ve ayar adaleti.
 
 | Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
 |---|---|---|---|
-| P-014-C01 | DR4'te FLAN-T5-base LoRA 41,91 / full FT 38,65 ROUGE-1 aktarılıyor; 512-token girdi, veri miktarı ve tuning bütçesiyle birlikte denetlenecek. | DR4: yöntem ve Tablo 1–3; 41,91/38,65 R1 iddiası; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+| P-014-C01 | Aynı FLAN-T5-base üzerinde LoRA/full FT ROUGE kıyası ve ayar adaleti. | DR4: yöntem ve Tablo 1–3; 41,91/38,65 R1 iddiası; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 5.md:36` — Deneysel kanıt tablosu
 - `docs/literature/current/Claude Deep Research 4.md:33` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:14` — 1. İki rapor nerede birleşiyor, nerede ayrılıyor?
+- `docs/literature/current/Claude Deep Research 5.md:226` — Sources
 - `docs/literature/legacy/Claude Deep Research 1.md:181` — 6.1 Özetlemeye özgü ve biyomedikal kanıt
 
 ## Yazım için bilimsel kayıt ve deney koşulları
@@ -38,3 +38,8 @@ Aynı FLAN-T5-base üzerinde LoRA/full FT ROUGE kıyası ve ayar adaleti.
 - [ArXiv sayfasından izlenen yazar kodu](https://github.com/eracoding/llm-medical-summarization); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-MODEL; D-005, D-006, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

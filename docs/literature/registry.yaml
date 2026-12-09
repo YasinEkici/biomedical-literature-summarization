@@ -54,16 +54,13 @@ papers:
     verification_status: "claim_verified"
     verified_at: "2026-12-09"
     note_path: "docs/literature/papers/P-006/note.md"
-
-# Plan 002 S0/S1: metadata only; archive=null and access_status=pending are not access grants.
-# Priority/topics are canonical here; claim checks and resource links live in each note.
   - paper_id: "P-007"
     citation: "Cohan et al.. 2018. A Discourse-Aware Attention Model for Abstractive Summarization of Long Documents. NAACL-HLT 2018, Short Papers, 615–621."
     doi: "10.18653/v1/N18-2097"
     url: "https://aclanthology.org/N18-2097/"
     role: "DR4 / legacy DR1: tam makale→abstract ve PubMed benchmark kökeni; bölüm yapısı, veri/ön işleme ve checkpoint çakışması. Hazır benchmark bizim korpusumuz değildir."
     priority: "P1"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "N18-2097"
     version: "ACL conference version"
     verification_status: "metadata_verified"
@@ -72,6 +69,11 @@ papers:
     note_path: "docs/literature/papers/P-007/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-008"
     citation: "Mihalcea & Tarau. 2004. TextRank: Bringing Order into Text. EMNLP 2004, 404–411."
     doi: null
@@ -87,6 +89,11 @@ papers:
     note_path: "docs/literature/papers/P-008/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-009"
     citation: "Raffel et al.. 2020. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. JMLR 21(140), 1–67."
     doi: null
@@ -102,6 +109,11 @@ papers:
     note_path: "docs/literature/papers/P-009/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-010"
     citation: "Chung et al.. 2024. Scaling Instruction-Finetuned Language Models. JMLR 25(70), 1–53."
     doi: null
@@ -117,13 +129,18 @@ papers:
     note_path: "docs/literature/papers/P-010/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-011"
     citation: "Guo et al.. 2022. LongT5: Efficient Text-To-Text Transformer for Long Sequences. Findings of NAACL 2022, 724–736."
     doi: "10.18653/v1/2022.findings-naacl.55"
     url: "https://aclanthology.org/2022.findings-naacl.55/"
     role: "DR4/5: bağlam/model boyutu tabloları, tokenizer ve eğitim koşulları; farklı eğitilmiş konfigürasyonlar aynı donmuş modelde inference ablation sayılmaz."
     priority: "P1"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "2022.findings-naacl.55"
     version: "ACL published version"
     verification_status: "metadata_verified"
@@ -132,13 +149,18 @@ papers:
     note_path: "docs/literature/papers/P-011/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-012"
     citation: "Beltagy, Peters & Cohan. 2020. Longformer: The Long-Document Transformer. arXiv preprint."
     doi: "10.48550/arXiv.2004.05150"
     url: "https://arxiv.org/abs/2004.05150"
     role: "DR4 / v4: LED alternatifi ve encoder–decoder uzantısının sürümü; encoder Longformer tek başına üretici gibi sunulmaz."
     priority: "P1"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "arXiv:2004.05150"
     version: "arXiv:2004.05150v2; 2020-12-02"
     verification_status: "metadata_verified"
@@ -147,6 +169,11 @@ papers:
     note_path: "docs/literature/papers/P-012/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-013"
     citation: "Hu et al.. 2021. LoRA: Low-Rank Adaptation of Large Language Models. arXiv preprint; related ICLR 2022 record."
     doi: "10.48550/arXiv.2106.09685"
@@ -158,10 +185,15 @@ papers:
     version: "arXiv:2106.09685v2; 2021-10-16"
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
-    metadata_sources: ["https://arxiv.org/abs/2106.09685","https://openreview.net/forum?id=nZeVKeeFYf9"]
+    metadata_sources: ["https://arxiv.org/abs/2106.09685", "https://openreview.net/forum?id=nZeVKeeFYf9"]
     note_path: "docs/literature/papers/P-013/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-014"
     citation: "Shernazarov, Svitsov & Shi. 2026. Parameter-Efficient Fine-Tuning for Medical Text Summarization: A Comparative Study of Lora, Prompt Tuning, and Full Fine-Tuning. arXiv preprint; related CS & IT 16(06), 1–9."
     doi: "10.48550/arXiv.2603.21970"
@@ -177,13 +209,18 @@ papers:
     note_path: "docs/literature/papers/P-014/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-015"
     citation: "Manakul & Gales. 2021. Long-Span Summarization via Local Attention and Content Selection. ACL-IJCNLP 2021, 6026–6041."
     doi: "10.18653/v1/2021.acl-long.470"
     url: "https://aclanthology.org/2021.acl-long.470/"
     role: "DR5: Ek Tablo 11'de eğitim sabitken test seçimi karşılaştırması; üretici pencere bütçesi ile seçicinin toplam maliyeti farklıdır."
     priority: "P1"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "2021.acl-long.470"
     version: "ACL published version"
     verification_status: "metadata_verified"
@@ -192,13 +229,18 @@ papers:
     note_path: "docs/literature/papers/P-015/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-016"
     citation: "Pilault, Li, Subramanian & Pal. 2020. On Extractive and Abstractive Neural Document Summarization with Transformer Language Models. EMNLP 2020, 9308–9319."
     doi: "10.18653/v1/2020.emnlp-main.748"
     url: "https://aclanthology.org/2020.emnlp-main.748/"
     role: "DR4/5: extract-then-abstract; öğrenilmiş seçici ve oracle etiketleri. Test referansına erişim ile train içi etiket türetme ayrılır."
     priority: "P2"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "2020.emnlp-main.748"
     version: "ACL published version"
     verification_status: "metadata_verified"
@@ -207,13 +249,18 @@ papers:
     note_path: "docs/literature/papers/P-016/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-017"
     citation: "Zhang et al.. 2022. Summ^N: A Multi-Stage Summarization Framework for Long Input Dialogues and Documents. ACL 2022, 1592–1604."
     doi: "10.18653/v1/2022.acl-long.112"
     url: "https://aclanthology.org/2022.acl-long.112/"
     role: "DR5: chunking/hiyerarşi, hedef eşleme ve ara özet kaybı. AMI gibi komşu görev ablation'ı PubMed sonucu sayılmaz."
     priority: "P1"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "2022.acl-long.112"
     version: "ACL published version; related arXiv:2110.10150"
     verification_status: "metadata_verified"
@@ -222,13 +269,18 @@ papers:
     note_path: "docs/literature/papers/P-017/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-018"
     citation: "Zhang, Zhao, Saleh & Liu. 2020. PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization. ICML 2020, PMLR 119, 11328–11339."
     doi: null
     url: "https://proceedings.mlr.press/v119/zhang20ae.html"
     role: "DR4: az örnekli özetleme sonuçlarının eğitim verisi/checkpoint/metric koşulları. Parkinson için başarı eğrisi veya yeterli N çıkarılmaz."
     priority: "P2"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "PMLR v119/zhang20ae"
     version: "PMLR published version; related arXiv:1912.08777"
     verification_status: "metadata_verified"
@@ -237,6 +289,11 @@ papers:
     note_path: "docs/literature/papers/P-018/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-019"
     citation: "Chin-Yew Lin. 2004. ROUGE: A Package for Automatic Evaluation of Summaries. Text Summarization Branches Out, 74–81."
     doi: null
@@ -252,6 +309,11 @@ papers:
     note_path: "docs/literature/papers/P-019/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-020"
     citation: "Zhang, Kishore, Wu, Weinberger & Artzi. 2020. BERTScore: Evaluating Text Generation with BERT. arXiv preprint; comments: ICLR 2020."
     doi: "10.48550/arXiv.1904.09675"
@@ -263,10 +325,15 @@ papers:
     version: "arXiv:1904.09675v3; 2020-02-24"
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
-    metadata_sources: ["https://arxiv.org/abs/1904.09675","https://openreview.net/forum?id=SkeHuCVFDr"]
+    metadata_sources: ["https://arxiv.org/abs/1904.09675", "https://openreview.net/forum?id=SkeHuCVFDr"]
     note_path: "docs/literature/papers/P-020/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-021"
     citation: "Max Grusky. 2023. Rogue Scores. ACL 2023, 1914–1934."
     doi: "10.18653/v1/2023.acl-long.107"
@@ -282,6 +349,11 @@ papers:
     note_path: "docs/literature/papers/P-021/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-022"
     citation: "Bishop, Ananiadou & Xie. 2024. LongDocFACTScore: Evaluating the Factuality of Long Document Abstractive Summarisation. LREC-COLING 2024, 10777–10789."
     doi: null
@@ -297,6 +369,11 @@ papers:
     note_path: "docs/literature/papers/P-022/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-023"
     citation: "Qingyu Chen et al.. 2025. Benchmarking large language models for biomedical natural language processing applications and recommendations. Nature Communications 16, 3280."
     doi: "10.1038/s41467-025-56989-2"
@@ -312,6 +389,11 @@ papers:
     note_path: "docs/literature/papers/P-023/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-024"
     citation: "Bergstra & Bengio. 2012. Random Search for Hyper-Parameter Optimization. JMLR 13(10), 281–305."
     doi: null
@@ -327,6 +409,11 @@ papers:
     note_path: "docs/literature/papers/P-024/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-025"
     citation: "Dodge et al.. 2020. Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping. arXiv preprint."
     doi: "10.48550/arXiv.2002.06305"
@@ -342,6 +429,11 @@ papers:
     note_path: "docs/literature/papers/P-025/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-026"
     citation: "Bengio & Grandvalet. 2004. No Unbiased Estimator of the Variance of K-Fold Cross-Validation. JMLR 5, 1089–1105."
     doi: null
@@ -357,6 +449,11 @@ papers:
     note_path: "docs/literature/papers/P-026/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-027"
     citation: "Cawley & Talbot. 2010. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. JMLR 11(70), 2079–2107."
     doi: null
@@ -372,13 +469,18 @@ papers:
     note_path: "docs/literature/papers/P-027/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-028"
     citation: "DeYoung, Beltagy, van Zuylen, Kuehl & Wang. 2021. MS²: Multi-Document Summarization of Medical Studies. EMNLP 2021, 7494–7513."
     doi: "10.18653/v1/2021.emnlp-main.594"
     url: "https://aclanthology.org/2021.emnlp-main.594/"
     role: "Legacy DR3 / Guide B: çalışma bulgularını birleştirme ve kanıt temsili. Referans derleme hedefi bizim anlatısal PMID sentezimizle aynı görev değildir."
     priority: "P1"
-    topics: ["synthesis","attribution"]
+    topics: ["synthesis", "attribution"]
     identifier: "2021.emnlp-main.594"
     version: "ACL published version"
     verification_status: "metadata_verified"
@@ -387,13 +489,18 @@ papers:
     note_path: "docs/literature/papers/P-028/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-B"]
+    decision_links: ["D-001", "D-004", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-029"
     citation: "Gao, Yen, Yu & Chen. 2023. Enabling Large Language Models to Generate Text with Citations. EMNLP 2023, 6465–6488."
     doi: "10.18653/v1/2023.emnlp-main.398"
     url: "https://aclanthology.org/2023.emnlp-main.398/"
     role: "Legacy DR2/3 / Guide: ALCE atıf desteği ve kapsamı. Atıf varlığı, PMID geçerliliği ve bilimsel destek farklı kontrollerdir."
     priority: "P1"
-    topics: ["synthesis","attribution"]
+    topics: ["synthesis", "attribution"]
     identifier: "2023.emnlp-main.398"
     version: "ACL published version"
     verification_status: "metadata_verified"
@@ -402,21 +509,31 @@ papers:
     note_path: "docs/literature/papers/P-029/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-B"]
+    decision_links: ["D-001", "D-004", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-030"
     citation: "Akari Asai et al.. 2026. Synthesizing scientific literature with retrieval-augmented language models. Nature 650(8103), 857–863."
     doi: "10.1038/s41586-025-10072-4"
     url: "https://pubmed.ncbi.nlm.nih.gov/41639446/"
     role: "Legacy DR3 / Guide: bilimsel retrieval ve atıflı sentez; açık arama ile sabit 200+ abstract'ın temsili farklıdır. Yayın/preprint başlık-sürüm ilişkisi S1'de kontrol edilir; büyük retrieval altyapısı taşınmaz."
     priority: "P2"
-    topics: ["synthesis","attribution"]
+    topics: ["synthesis", "attribution"]
     identifier: "PMID:41639446"
     version: "Published version; epub 2026-02-04; related preprint arXiv:2411.14199"
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
-    metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/41639446/","https://arxiv.org/abs/2411.14199"]
+    metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/41639446/", "https://arxiv.org/abs/2411.14199"]
     note_path: "docs/literature/papers/P-030/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-B"]
+    decision_links: ["D-001", "D-004", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-031"
     citation: "Qwen team (Yang et al.). 2025. Qwen2.5 Technical Report. arXiv technical report."
     doi: "10.48550/arXiv.2412.15115"
@@ -432,13 +549,18 @@ papers:
     note_path: "docs/literature/papers/P-031/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-032"
     citation: "Alexios Gidiotis & Grigorios Tsoumakas. 2020. A Divide-and-Conquer Approach to the Summarization of Long Documents. arXiv preprint; related TASLP publication."
     doi: "10.48550/arXiv.2004.06190"
     url: "https://arxiv.org/abs/2004.06190"
     role: "Araştırmacı P1'e yükseltti: bölüm tabanlı uzun metin temsili, hedef eşleme ve aile izolasyonu."
     priority: "P1"
-    topics: ["long_document","summarization"]
+    topics: ["long_document", "summarization"]
     identifier: "arXiv:2004.06190"
     version: "arXiv:2004.06190v3; 2020-09-23"
     verification_status: "metadata_verified"
@@ -447,13 +569,18 @@ papers:
     note_path: "docs/literature/papers/P-032/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-033"
     citation: "Liyan Tang, Philippe Laban & Greg Durrett. 2024. MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents. EMNLP 2024, 8818–8847."
     doi: "10.18653/v1/2024.emnlp-main.499"
     url: "https://aclanthology.org/2024.emnlp-main.499/"
     role: "Araştırmacının istediği P2 ayrıntılı factuality alternatifi; S3'te yöntem/koşul/sınırlılık incelenecek, araç çalıştırılmayacak."
     priority: "P2"
-    topics: ["factuality","evaluation"]
+    topics: ["factuality", "evaluation"]
     identifier: "2024.emnlp-main.499"
     version: "ACL published version"
     verification_status: "metadata_verified"
@@ -462,6 +589,11 @@ papers:
     note_path: "docs/literature/papers/P-033/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-009", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
   - paper_id: "P-034"
     citation: "Lutz Prechelt. 1998. Early Stopping - But When?. Neural Networks: Tricks of the Trade, LNCS 1524, 55–69."
     doi: "10.1007/3-540-49430-8_3"
@@ -473,7 +605,474 @@ papers:
     version: "1998 print chapter; publisher online date 2002; KIT repository copy"
     verification_status: "metadata_verified"
     verified_at: "2026-12-09"
-    metadata_sources: ["https://link.springer.com/chapter/10.1007/3-540-49430-8_3","https://publikationen.bibliothek.kit.edu/7498"]
+    metadata_sources: ["https://link.springer.com/chapter/10.1007/3-540-49430-8_3", "https://publikationen.bibliothek.kit.edu/7498"]
     note_path: "docs/literature/papers/P-034/note.md"
     access_status: "pending"
     archive: null
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
+    metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
+    scientific_audit_status: "pending_S3"
+  - paper_id: "P-035"
+    citation: "Andrew Sellergren et al.. 2025. MedGemma Technical Report."
+    doi: "10.48550/arXiv.2507.05201"
+    url: "https://arxiv.org/abs/2507.05201"
+    role: "Tıbbi domain adaptation, uzun bağlam ve bilimsel full-text→abstract için gerçek doğrudan deney var mı?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.48550/arXiv.2507.05201"
+    version: "arXiv:2507.05201v4 (2026-04-06); v1 2025-07-07; related Nature Medicine DOI 10.1038/s41591-026-04626-w"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/2507.05201", "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1"]
+    note_path: "docs/literature/papers/P-035/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "HAI-DEF model terms bağlantısı mevcut; kabul/gated erişim denenmedi."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "DR4'te MedGemma adı var; varyant/sürüm ve uzun bağlam matrisi yeni."
+  - paper_id: "P-036"
+    citation: "Andrew Sellergren et al.. 2026. MedGemma 1.5 Technical Report."
+    doi: "10.48550/arXiv.2604.05081"
+    url: "https://arxiv.org/abs/2604.05081"
+    role: "Uzun EHR/doküman yeteneği bilimsel abstract üretimine hangi şartlarda aktarılabilir?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.48550/arXiv.2604.05081"
+    version: "arXiv:2604.05081v2 (2026-05-01); v1 2026-04-06"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/2604.05081", "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5"]
+    note_path: "docs/literature/papers/P-036/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Model HAI-DEF terms; paper lisans ayrıntısı S2."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Güncel resmi sürüm keşfi; DR'deki aile adından ayrı primary report."
+  - paper_id: "P-037"
+    citation: "Google. 2026. MedGemma 2 model card."
+    doi: null
+    url: "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+    role: "Etkin/aktif parametre ile toplam parametre, mimari bağlam ile doğrulanmış kullanım nasıl ayrılır?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+    version: "Live official model card observed 2026-12-09; immutable revision not pinned"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"]
+    note_path: "docs/literature/papers/P-037/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Resmi HAI-DEF terms bağlantısı mevcut; checkpoint erişimi/koşulları kabul edilmedi."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "DR sonrasındaki resmi sürüm keşfi; model card ayrı provenance."
+    record_type: "technical_documentation"
+  - paper_id: "P-038"
+    citation: "Long N. Phan, James T. Anibal et al.. 2021. SciFive: a text-to-text transformer model for biomedical literature."
+    doi: "10.48550/arXiv.2106.03598"
+    url: "https://arxiv.org/abs/2106.03598"
+    role: "Biyomedikal T5, kompakt gövde temsilinden abstract üretmek için nasıl bir adaydır?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.48550/arXiv.2106.03598"
+    version: "arXiv:2106.03598v1 (2021-05-28)"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/2106.03598", "https://huggingface.co/razent/SciFive-base-Pubmed_PMC"]
+    note_path: "docs/literature/papers/P-038/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Model card erişilebilir; açık lisans etiketi saptanmadı, izin verildi sayılmaz."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Legacy DR1'de mevcut; kompakt full-text temsiline aktarım sorusu yeni."
+  - paper_id: "P-039"
+    citation: "Hongyi Yuan, Zheng Yuan, Ruyi Gan, Jiaxing Zhang, Yutao Xie, Sheng Yu. 2022. BioBART: Pretraining and Evaluation of A Biomedical Generative Language Model."
+    doi: "10.18653/v1/2022.bionlp-1.9"
+    url: "https://aclanthology.org/2022.bionlp-1.9/"
+    role: "BART ile BioBART kıyasındaki özetleme görevi bizim makale→abstract görevimizle aynı mı?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.18653/v1/2022.bionlp-1.9"
+    version: "BioNLP 2022 published, pp97–109; related arXiv:2204.03905"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://aclanthology.org/2022.bionlp-1.9/", "https://huggingface.co/GanjinZero/biobart-base", "https://github.com/GanjinZero/BioBART"]
+    note_path: "docs/literature/papers/P-039/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Seçili biobart-base kartında Apache-2.0; paper/code/veri lisansı ayrı ve tüm varyantlara aktarılmaz."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Legacy DR1'de mevcut; genel/Bio aynı-generator kontrollü temsil bağlantısı genişletildi."
+  - paper_id: "P-040"
+    citation: "Yikuan Li, Ramsey M. Wehbe, Faraz S. Ahmad, Hanyin Wang, Yuan Luo. 2023. A comparative study of pretrained language models for long clinical text."
+    doi: "10.1093/jamia/ocac225"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9846675/"
+    role: "Clinical-Longformer/Clinical-BigBird hangi görevlerde uzun klinik metni işler, selector olarak kullanılabilir mi?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.1093/jamia/ocac225"
+    version: "JAMIA30(2):340–347; online2022-11-30, issue2023; related arXiv2301.11847v1 and2201.11838v3"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9846675/", "https://arxiv.org/abs/2201.11838", "https://arxiv.org/abs/2301.11847", "https://huggingface.co/yikuan8/Clinical-Longformer"]
+    note_path: "docs/literature/papers/P-040/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "HF card fill-mask ve paper ID eşleşiyor; model lisansı açık değil, S2'de netleştirilecek."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Uzun klinik encoder alanı için hedefli yeni primary source."
+    pmid: "36451266"
+  - paper_id: "P-041"
+    citation: "Yanis Labrak, Adrien Bazoge, Emmanuel Morin, Pierre-Antoine Gourraud, Mickael Rouvier, Richard Dufour. 2024. BioMistral: A Collection of Open-Source Pretrained Large Language Models for Medical Domains."
+    doi: "10.18653/v1/2024.findings-acl.348"
+    url: "https://aclanthology.org/2024.findings-acl.348/"
+    role: "Medikal decoder ve quantization kanıtı, makale özetleme ve aynı-bütçeli kıyas açısından ne sağlar?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.18653/v1/2024.findings-acl.348"
+    version: "Findings ACL2024 pp5848–5864; related arXiv2402.10373"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://aclanthology.org/2024.findings-acl.348/", "https://huggingface.co/BioMistral/BioMistral-7B"]
+    note_path: "docs/literature/papers/P-041/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "BioMistral-7B kartı Apache-2.0; code/model/data şartları ayrı."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Yeni domain-model/uzunluk ayrımı; isimden long-context sonucu çıkarılmadı."
+  - paper_id: "P-042"
+    citation: "Chaoyi Wu, Weixiong Lin, Xiaoman Zhang, Ya Zhang, Weidi Xie, Yanfeng Wang. 2024. PMC-LLaMA: toward building open-source language models for medicine."
+    doi: "10.1093/jamia/ocae045"
+    url: "https://academic.oup.com/jamia/article-abstract/31/9/1833/7645318"
+    role: "PMC ön eğitimi, model sürümleri ve Chen'deki karşılaştırma A için hangi kanıtı veriyor?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.1093/jamia/ocae045"
+    version: "JAMIA31(9):1833–1843; related arXiv2304.14454v3 (2023-08-25)"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://academic.oup.com/jamia/article-abstract/31/9/1833/7645318", "https://arxiv.org/abs/2304.14454", "https://github.com/chaoyi-wu/PMC-LLaMA"]
+    note_path: "docs/literature/papers/P-042/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Resmi proje bağlantısı görüldü; inherited LLaMA ve checkpoint koşulları S2, open-source etiketi yeterli değil."
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "DR4 Chen kıyasındaki PMC-LLaMA zaten var; ağırlık/sürüm/bağlam/contamination matrisi yeni."
+  - paper_id: "P-043"
+    citation: "Jinhyuk Lee et al.. 2020. BioBERT: a pre-trained biomedical language representation model for biomedical text mining."
+    doi: "10.1093/bioinformatics/btz682"
+    url: "https://arxiv.org/abs/1901.08746"
+    role: "BioBERT cümle/paragraf önem seçimi için hangi pretraining ve görev kanıtını sağlar?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1093/bioinformatics/btz682"
+    version: "arXiv1901.08746v4(2019-10-18); related Bioinformatics2020 publication"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/1901.08746"]
+    note_path: "docs/literature/papers/P-043/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Legacy DR1/2'de mevcut; selector rolü derinleştirildi."
+  - paper_id: "P-044"
+    citation: "Yu Gu et al.. 2021. Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing."
+    doi: "10.1145/3458754"
+    url: "https://arxiv.org/abs/2007.15779"
+    role: "PubMedBERT/BiomedBERT'in domain ön eğitimi ve vocab etkisi kompakt selector için nasıl sınanmalı?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1145/3458754"
+    version: "arXiv2007.15779v6(2021-09-16); related ACM publication"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/2007.15779", "https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"]
+    note_path: "docs/literature/papers/P-044/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Seçili model card MIT; paper ve veri koşulları ayrı."
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Legacy DR1/2'de mevcut; ad tekilleştirmesi/selector sorusu yeni."
+  - paper_id: "P-045"
+    citation: "Iz Beltagy, Kyle Lo, Arman Cohan. 2019. SciBERT: A Pretrained Language Model for Scientific Text."
+    doi: "10.18653/v1/D19-1371"
+    url: "https://aclanthology.org/D19-1371/"
+    role: "Bilimsel-domain encoder ile genel encoder sabit generator öncesinde hangi adil kontrollerle karşılaştırılabilir?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.18653/v1/D19-1371"
+    version: "EMNLP-IJCNLP2019 pp3615–3620"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://aclanthology.org/D19-1371/"]
+    note_path: "docs/literature/papers/P-045/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "DR4/legacy'de model/metrik adayı olarak var; aynı bütçeli selector rolü yeni."
+  - paper_id: "P-046"
+    citation: "Michihiro Yasunaga, Jure Leskovec, Percy Liang. 2022. LinkBERT: Pretraining Language Models with Document Links."
+    doi: "10.18653/v1/2022.acl-long.551"
+    url: "https://aclanthology.org/2022.acl-long.551/"
+    role: "Citation-link pretraining ile biyomedikal pasaj temsili ve kaynak/aile kontaminasyonu nasıl denetlenir?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.18653/v1/2022.acl-long.551"
+    version: "ACL2022 pp8003–8016; BioLinkBERT variant"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://aclanthology.org/2022.acl-long.551/", "https://github.com/michiyasunaga/LinkBERT"]
+    note_path: "docs/literature/papers/P-046/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Legacy DR2'de metrik encoder'ı; selector ve citation pretraining sınırı genişletildi."
+  - paper_id: "P-047"
+    citation: "Qingyu Chen, Yifan Peng, Zhiyong Lu. 2019. BioSentVec: creating sentence embeddings for biomedical texts."
+    doi: "10.1109/ICHI.2019.8904728"
+    url: "https://arxiv.org/abs/1810.09302"
+    role: "Biyomedikal cümle benzerliği embedding'i önem/çeşitlilik seçimine hangi sınırlı kanıtı sağlar?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1109/ICHI.2019.8904728"
+    version: "ICHI2019; arXiv1810.09302v6(2020-01-24)"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/1810.09302", "https://github.com/ncbi-nlp/BioSentVec"]
+    note_path: "docs/literature/papers/P-047/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Sentence embedding boşluğu için hedefli yeni kaynak."
+  - paper_id: "P-048"
+    citation: "Yijia Zhang, Qingyu Chen, Zhihao Yang, Hongfei Lin, Zhiyong Lu. 2019. BioWordVec, improving biomedical word embeddings with subword information and MeSH."
+    doi: "10.1038/s41597-019-0055-0"
+    url: "https://www.nature.com/articles/s41597-019-0055-0"
+    role: "MeSH/subword bilgisi, kaynak gövdesinden çıkarılan kavramlarla kompakt seçimde nasıl değerlendirilebilir?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1038/s41597-019-0055-0"
+    version: "Scientific Data6:52; 2019-05-10"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://www.nature.com/articles/s41597-019-0055-0", "https://github.com/ncbi-nlp/BioSentVec"]
+    note_path: "docs/literature/papers/P-048/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Yayıncı metadata'sında CC BY4.0; model/embedding koşulları ayrıca incelenecek."
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "MeSH bilgi temsili için yeni primary source."
+  - paper_id: "P-049"
+    citation: "Tian Cheng Xia, Flavio Bertini, Danilo Montesi. 2025 institutional / 2026 issue. Large Language Models Evaluation for PubMed Extractive Summarisation."
+    doi: "10.1145/3766905"
+    url: "https://doi.org/10.1145/3766905"
+    role: "SumPubMed ve multi-document veri görevleri, genel/biyomedikal encoder kıyasları ve sabit generator için aktarım ne kadar doğrudan?"
+    priority: "P1"
+    topics: ["domain_representation"]
+    identifier: "10.1145/3766905"
+    version: "Institutional2025 record; publisher7(1) article4,1–23,14-Jan-2026; exact online history pending"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://doi.org/10.1145/3766905", "https://air.unipr.it/handle/11381/3038673", "https://cris.unibo.it/handle/11585/1036178"]
+    note_path: "docs/literature/papers/P-049/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "DOI/ACM landing araçta açılamadı; kurumsal metadata erişilebilir, UNIPR dosya yok. İzinli başka resmi kopyanın durumu S2; bypass yok."
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Araştırmacının DOI ile istediği yeni kaynak; geniş general/domain extractive kıyası doğrudan temsil sorusuna bağlı."
+  - paper_id: "P-050"
+    citation: "Laura Plaza, Alberto Díaz, Pablo Gervás. 2011. A semantic graph-based approach to biomedical summarisation."
+    doi: "10.1016/j.artmed.2011.06.005"
+    url: "https://www.sciencedirect.com/science/article/abs/pii/S0933365711000753"
+    role: "UMLS kavram/ilişki grafı bilimsel kaynak cümlelerini nasıl seçiyor?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1016/j.artmed.2011.06.005"
+    version: "Artificial Intelligence in Medicine53(1):1–14"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://www.sciencedirect.com/science/article/abs/pii/S0933365711000753"]
+    note_path: "docs/literature/papers/P-050/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Yayıncı arama metadata'sı açık; landing araçta açılamadı, tam metin/lisans pending_S2."
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "UMLS/knowledge graph kompakt temsil boşluğunu tamamlayan yeni kaynak."
+  - paper_id: "P-051"
+    citation: "Amanuel Alambo, Tanvi Banerjee, Krishnaprasad Thirunarayan, Michael Raymer. 2022. Entity-driven Fact-aware Abstractive Summarization of Biomedical Literature."
+    doi: "10.48550/arXiv.2203.15959"
+    url: "https://arxiv.org/abs/2203.15959"
+    role: "Biyomedikal entity bilgisinin encoder–decoder özetlemesine enjeksiyonu kontrollü temsil deneyiyle nasıl ayrışır?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.48550/arXiv.2203.15959"
+    version: "arXiv2203.15959v1(2022-03-30)"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/2203.15959"]
+    note_path: "docs/literature/papers/P-051/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Entity/relation-aware abstractive aktarım için yeni kaynak."
+  - paper_id: "P-052"
+    citation: "Yongping Du, Qingxiao Li, Lulin Wang, Yanqing He. 2020. Biomedical-domain pre-trained language model for extractive summarization."
+    doi: "10.1016/j.knosys.2020.105964"
+    url: "https://www.sciencedirect.com/science/article/abs/pii/S0950705120302859"
+    role: "BioBERTSum'da domain encoder ve sentence-position bilgisi hangi extractive hedefi öğreniyor?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1016/j.knosys.2020.105964"
+    version: "Knowledge-Based Systems199:105964,2020-07-08"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://www.sciencedirect.com/science/article/abs/pii/S0950705120302859"]
+    note_path: "docs/literature/papers/P-052/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Resmi metadata preview var; tam metin satın alma/kurum erişimi göstergesi, izinli arşiv kopyası pending_S2."
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Domain-specific extractive + yapı birleşimi için yeni primary source."
+  - paper_id: "P-053"
+    citation: "Batuhan Nursal, Cassie S. Mitchell. 2026. Understanding LLMs’ summarization capabilities: an analysis of biomedical abstract and lay summary generation."
+    doi: "10.18653/v1/2026.findings-acl.554"
+    url: "https://aclanthology.org/2026.findings-acl.554/"
+    role: "Genel ve medikal modellerin bilimsel abstract görevindeki kıyası hangi kontrollere sahip?"
+    priority: "P2"
+    topics: ["domain_models"]
+    identifier: "10.18653/v1/2026.findings-acl.554"
+    version: "Findings ACL2026; abstract and lay conditions must stay separate"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://aclanthology.org/2026.findings-acl.554/"]
+    note_path: "docs/literature/papers/P-053/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-005", "D-006", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "DR4'te zaten var; MedGemma/general-model karşılaştırma boşluğuna bağlandı."
+  - paper_id: "P-054"
+    citation: "Vivek Gupta, Prerna Bharti, Pegah Nokhiz, Harish Karnick. 2021. SumPubMed: Summarization Dataset of PubMed Scientific Articles."
+    doi: "10.18653/v1/2021.acl-srw.30"
+    url: "https://aclanthology.org/2021.acl-srw.30/"
+    role: "Xia'nın single-document SumPubMed kaynağı Cohan PubMed'den hangi veri/bölüm/target farklarıyla ayrılıyor?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.18653/v1/2021.acl-srw.30"
+    version: "ACL-IJCNLP SRW2021 pp292–303"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://aclanthology.org/2021.acl-srw.30/"]
+    note_path: "docs/literature/papers/P-054/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "DR4'te mevcut; Xia veri tanımını ayırmak için bibliyografik envantere alındı."
+  - paper_id: "P-055"
+    citation: "Qiao Jin, Won Kim, Qingyu Chen, Donald C. Comeau, Lana Yeganova, W. John Wilbur, Zhiyong Lu. 2023. MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval."
+    doi: "10.1093/bioinformatics/btad651"
+    url: "https://arxiv.org/abs/2307.00589"
+    role: "Biyomedikal retriever/reranker gövde pasajı seçimine nasıl adapte edilebilir; query kaynağı nedir?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1093/bioinformatics/btad651"
+    version: "arXiv2307.00589v2(2023-10-04); Bioinformatics39(11):btad651"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://arxiv.org/abs/2307.00589", "https://github.com/ncbi/MedCPT"]
+    note_path: "docs/literature/papers/P-055/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
+    research_questions: ["RQ-REP", "RQ-B"]
+    decision_links: ["D-004", "D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Biyomedikal embedding/retrieval boşluğu için yeni; B ve kompakt A seçim rolleri ayrı."
+  - paper_id: "P-056"
+    citation: "Azzedine Aftiss, Salima Lamsiyah, Said Ouatik El Alaoui, Christoph Schommer. 2024. BioMDSum: An Effective Hybrid Biomedical Multi-Document Summarization Method Based on PageRank and Longformer Encoder-Decoder."
+    doi: "10.1109/ACCESS.2024.3514915"
+    url: "https://orbilu.uni.lu/handle/10993/63568"
+    role: "Embedding/clustering/PageRank ardından LED zinciri hangi multi-document görevi çözüyor?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1109/ACCESS.2024.3514915"
+    version: "IEEE Access12:188013–188031; repository author postprint"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://orbilu.uni.lu/handle/10993/63568"]
+    note_path: "docs/literature/papers/P-056/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Resmi kurum kaydı author-postprint linki bildiriyor; sayfa araçta açılamadı, kurum kullanım koşulları S2."
+    research_questions: ["RQ-REP", "RQ-B"]
+    decision_links: ["D-004", "D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Hibrit temsil zinciri için yeni, görev B ile ilişki."
+  - paper_id: "P-057"
+    citation: "Qianqian Xie, Jennifer Amy Bishop, Prayag Tiwari, Sophia Ananiadou. 2022. Pre-trained language models with domain knowledge for biomedical extractive summarization."
+    doi: "10.1016/j.knosys.2022.109460"
+    url: "https://research.aalto.fi/en/publications/pre-trained-language-models-with-domain-knowledge-for-biomedical-/"
+    role: "KeBioSum/PICO knowledge adapters ile genel/domain encoder kontrollü seçim sorusuna hangi kanıt sağlanıyor?"
+    priority: "P2"
+    topics: ["domain_representation"]
+    identifier: "10.1016/j.knosys.2022.109460"
+    version: "Knowledge-Based Systems252:109460; online2022-07-19, issue2022-09-27"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-09"
+    metadata_sources: ["https://research.aalto.fi/en/publications/pre-trained-language-models-with-domain-knowledge-for-biomedical-/", "https://github.com/nactem/KeBioSum"]
+    note_path: "docs/literature/papers/P-057/note.md"
+    access_status: "pending"
+    archive: null
+    access_precheck: "Kurum kaydı publisher version ve CC BY bildiriyor; arşiv henüz yok."
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-005", "D-009", "D-012"]
+    scientific_audit_status: "pending_S3"
+    origin: "Domain-knowledge + structural/context selection için doğrudan yeni primary source; ayrıntılı inceleme P2."

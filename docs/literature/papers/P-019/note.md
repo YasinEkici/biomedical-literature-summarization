@@ -1,9 +1,9 @@
-# P-019 — ROUGE: A Package for Automatic Evaluation of Summaries
+# P-019 — L13 / P1
 
 - **Kimlik:** Chin-Yew Lin; 2004; Text Summarization Branches Out, 74–81. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `W04-1013`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** ACL workshop version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/W04-1013/); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/W04-1013/).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -23,8 +23,8 @@ ROUGE-1/2/L tanımı, payda ve precision/recall/F1 farkı.
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 4.md:23` — Kanıt tablosu
-- `docs/literature/current/Claude Deep Research 4.md:26` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:24` — Uzun bağlamın getirisi var. Getirinin büyüklüğü hangi iki koşulu karşılaştırdığımıza bağlı.
+- `docs/literature/current/Chatgpt Deep Research 5.md:50` — Tek hedef abstract varken chunking: eğitim ve test işleyişi
+- `docs/literature/current/Chatgpt Deep Research 6.md:9` — Proje için seçilecek değerlendirme paketi
 - `docs/literature/legacy/Chatgpt Deep Research 1.md:277` — Açıklamalı bibliyografya ve resmi kaynaklar
 
 ## Yazım için bilimsel kayıt ve deney koşulları
@@ -38,3 +38,8 @@ ROUGE-1/2/L tanımı, payda ve precision/recall/F1 farkı.
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-EVAL; D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

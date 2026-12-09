@@ -1,9 +1,9 @@
-# P-016 — On Extractive and Abstractive Neural Document Summarization with Transformer Language Models
+# P-016 — L10 / P2
 
 - **Kimlik:** Pilault, Li, Subramanian & Pal; 2020; EMNLP 2020, 9308–9319. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.18653/v1/2020.emnlp-main.748. Kimlik: `2020.emnlp-main.748`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** ACL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2020.emnlp-main.748/); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2020.emnlp-main.748/).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -24,7 +24,7 @@ Giriş + seçilmiş cümleler, yalnız giriş ve oracle koşullarının ayrımı
 
 - `docs/literature/current/Chatgpt Deep Research 5.md:28` — Deneysel kanıt tablosu
 - `docs/literature/current/Claude Deep Research 4.md:67` — 4.3 Deney türü 3: Aynı model, farklı miktarda kaynak metin
-- `docs/literature/current/DR4_Birlesik_Rapor.md:52` — Sınırlı girdide hangi cümlelerin seçildiğine bakmak için dayanak var.
+- `docs/literature/current/Claude Deep Research 5.md:46` — 2. Deneysel kanıt tablosu
 
 ## Yazım için bilimsel kayıt ve deney koşulları
 
@@ -37,3 +37,8 @@ Giriş + seçilmiş cümleler, yalnız giriş ve oracle koşullarının ayrımı
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-REP; D-005, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

@@ -1,9 +1,9 @@
-# P-030 — Synthesizing scientific literature with retrieval-augmented language models
+# P-030 — L24 / P2
 
 - **Kimlik:** Akari Asai et al.; 2026; Nature 650(8103), 857–863. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.1038/s41586-025-10072-4. Kimlik: `PMID:41639446`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** Published version; epub 2026-02-04; related preprint arXiv:2411.14199. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://pubmed.ncbi.nlm.nih.gov/41639446/); [resmi kayıt 2](https://arxiv.org/abs/2411.14199); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://pubmed.ncbi.nlm.nih.gov/41639446/); [resmi kayıt 2](https://arxiv.org/abs/2411.14199).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -18,7 +18,7 @@ Retrieval/atıf üretimi mimarisi ile sabit korpusun temsilî sentezi arasındak
 
 | Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
 |---|---|---|---|
-| P-030-C01 | Legacy DR3'te GPT-4o için %78–90 atıf uydurma ve OpenScholar'ın atıf başarısı aktarılıyor; soru/alan/payda ve arXiv–Nature sürümü ayrılmadan genellenmeyecek. | Task/kanıt kapsamı ve citation evaluation; sürüm farkları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+| P-030-C01 | Retrieval/atıf üretimi mimarisi ile sabit korpusun temsilî sentezi arasındaki aktarım. | Task/kanıt kapsamı ve citation evaluation; sürüm farkları; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
@@ -35,3 +35,8 @@ Retrieval/atıf üretimi mimarisi ile sabit korpusun temsilî sentezi arasındak
 - Metadata sayfasında açık bir paper-specific kod/model/veri bağlantısı saptanmadı; tüm yayında bulunmadığı iddia edilmiyor. Tam metinden bağlantı kontrolü S3'te yeniden yapılacak.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-B; D-001, D-004, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

@@ -1,9 +1,9 @@
-# P-009 — Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+# P-009 — L03 / P1
 
 - **Kimlik:** Raffel et al.; 2020; JMLR 21(140), 1–67. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `JMLR 20-074`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** JMLR published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v21/20-074.html); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://www.jmlr.org/papers/v21/20-074.html).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -23,8 +23,8 @@ Genel text-to-text ön eğitim ile görev fine-tuning karşılaştırmasının a
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
 - `docs/literature/current/Chatgpt Deep Research 4.md:22` — Kanıt tablosu
-- `docs/literature/current/Claude Deep Research 4.md:30` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/current/DR4_Birlesik_Rapor.md:13` — 1. İki rapor nerede birleşiyor, nerede ayrılıyor?
+- `docs/literature/current/Chatgpt Deep Research 5.md:31` — Deneysel kanıt tablosu
+- `docs/literature/current/Chatgpt Deep Research 6.md:167` — On makalelik pilot
 - `docs/literature/legacy/Chatgpt Deep Research 1.md:128` — Abstractive modeller
 
 ## Yazım için bilimsel kayıt ve deney koşulları
@@ -38,3 +38,8 @@ Genel text-to-text ön eğitim ile görev fine-tuning karşılaştırmasının a
 - [Yayın sayfasından izlenen resmi kod](https://github.com/google-research/text-to-text-transfer-transformer); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-MODEL; D-005, D-006, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.

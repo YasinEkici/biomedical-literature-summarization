@@ -1,8 +1,8 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Aktif plan: [002 — Methodological Literature Verification and Reference Archive](docs/exec-plans/active/002-methodological-literature-verification-reference-archive.md).
-   Yalnız S0–S1 onaylı; teslim sonrası S2–S3 için araştırmacı değerlendirmesinde dur. Son tamamlanan plan 001'dir.
+2. Aktif: [002 — Methodological Literature Verification and Reference Archive](docs/exec-plans/active/002-methodological-literature-verification-reference-archive.md).
+   S0–S1 teslimi incelemede; S2–S3 için yeni araştırmacı değerlendirmesi gerekir. Kapsam D-012'dedir.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
@@ -29,8 +29,8 @@
   kalıcı politika Ultimate Guide §3.1 (D-010). İletişim adresini hiçbir çıktıda gösterme.
 - Plan 001'in erişim yetkisi yeni toplama izni değildir; yeni sorgu/indirme ve model/deney çalışması
   yalnız yeni planın onaylı kapsamıyla yapılır. Hastalık seçimi ve ders sorumlusu onayı takibi D-011'dedir.
-- Plan 002 S0–S1 yalnız envanter/bibliyografik metadata; PDF arşivi, bilimsel claim doğrulaması,
-  model/tokenizer/Parkinson korpusu indirme ve main merge bu checkpoint'te yetkili değildir.
+- Plan 002'de şimdilik yalnız kaynak keşfi/bibliyografik metadata ve erişim ön incelemesi yetkili;
+  tam metin arşivi, bilimsel sonuç denetimi, model/tokenizer/korpus indirme ve deney başlatma yok.
 - S3 development exposure kaydı results/feasibility/s3_sample.json'dadır; bu PMID/PMCID/DOI'leri
   ve çözümlenecek çalışma ailelerini ana test/OOF korpusundan koru; başarısızları da unutma.
 - Alan bilgisi/insan değerlendirmesi hastalık seçiminde ikincildir; değerlendirme kapsamı D-009'dadır.

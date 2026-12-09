@@ -1,9 +1,9 @@
-# P-012 — Longformer: The Long-Document Transformer
+# P-012 — L06 / P1
 
 - **Kimlik:** Beltagy, Peters & Cohan; 2020; arXiv preprint. Tam başlık/kanonik bibliyografya [registry](../../registry.yaml) içindedir. DOI: 10.48550/arXiv.2004.05150. Kimlik: `arXiv:2004.05150`.
 - **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
 - **Okunacak sürüm:** arXiv:2004.05150v2; 2020-12-02. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
-- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2004.05150); yalnız bibliyografik alanlar kontrol edildi.
+- **Metadata kanıtı:** [resmi kayıt 1](https://arxiv.org/abs/2004.05150).
 - **Erişim/lisans/arşiv:** `pending`; yerel PDF/HTML arşivi ve hash yok. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
 
 ## Araştırma sorusu ve proje ilişkisi
@@ -22,8 +22,10 @@ Encoder Longformer ile üretici LED'in sürüm ve deney ayrımı.
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
-- `docs/literature/current/Claude Deep Research 4.md:29` — 2. Kanıt tablosu (deney düzeyinde)
-- `docs/literature/legacy/Claude Deep Research 1.md:166` — 5.2 Üretici (abstractive) modeller
+- `docs/literature/current/Chatgpt Deep Research 4.md:52` — Küçük task-adapted model ile büyük inference-only model
+- `docs/literature/current/Chatgpt Deep Research 5.md:36` — Deneysel kanıt tablosu
+- `docs/literature/current/Chatgpt Deep Research 6.md:11` — Proje için seçilecek değerlendirme paketi
+- `docs/literature/legacy/Chatgpt Deep Research 1.md:69` — Referans üretme seçeneklerinin karşılaştırması
 
 ## Yazım için bilimsel kayıt ve deney koşulları
 
@@ -36,3 +38,8 @@ Encoder Longformer ile üretici LED'in sürüm ve deney ayrımı.
 - [Ai2 model card; yalnız metadata](https://huggingface.co/allenai/led-base-16384); içerik/weights indirilmedi, kod çalıştırılmadı.
 
 **Sonraki kontrol:** S2 için izinli sürüm ve arşiv; S3 için yukarıdaki bilimsel bulgu, koşul ve claim konumları. S0/S1 teslimi bu aşamaları başlatmaz.
+
+## S0–S1 kaynak–claim–karar bağı
+
+- **Soru/karar:** RQ-REP; D-005, D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.
