@@ -1,9 +1,10 @@
-"""Offline S5 pilot checks; agent judgements remain in the acquisition manifest."""
+"""Evidence-based source QC and release; scientific judgements stay in the manifest."""
 import hashlib
 import json
 import math
 import re
 import time
+import random
 from difflib import SequenceMatcher
 from collections import Counter,defaultdict
 from pathlib import Path
@@ -26,8 +27,121 @@ def family_cues(text):
     return sorted(set(re.findall(r'\b(?:NCT\d{8}|ISRCTN\d{8}|ChiCTR\d{8,}|GSE\d+)\b',text,re.I)))
 
 
+def strong_family_groups(pmids, edges, protected_pmids=()):
+    """Connected components of evidenced edges only, including external exposure."""
+    parent={i:i for i in set(pmids)|set(protected_pmids)|{e[k] for e in edges for k in ('a','b')}}
+    def find(i):
+        while parent[i]!=i:i=parent[i]
+        return i
+    for edge in edges:
+        a,b=find(edge['a']),find(edge['b'])
+        parent[max(a,b)]=min(a,b)
+    protected_groups={find(i) for i in protected_pmids}
+    return {i:{'group_id':'study-'+find(i),'exposure_family':find(i) in protected_groups} for i in pmids}
+
+
 def cohort_cues(text):
     return [name for name,pattern in [('PPMI',r'\bPPMI\b|Parkinson.s Progression Markers Initiative'),('UK_Biobank',r'UK Biobank'),('NHANES',r'\bNHANES\b'),('PDBP',r'\bPDBP\b')] if re.search(pattern,text,re.I)]
+
+
+def acceptance(row, audit, notice_check=None, exposed=False):
+    """Evidence gates for corpus membership, independent of representation readiness.
+
+    Unknown gates remain pending. A harmless erratum requires an explicit dated
+    disposition; lexical overlap and shared database names are not exclusion gates.
+    """
+    notice_check=notice_check or {}
+    science=audit.get('scientific_review',{})
+    identity=audit.get('identity_check',{})
+    target=audit.get('target_alignment',{})
+    gates={
+        'core_article_license':audit.get('rights',{}).get('status')=='core',
+        'scientific_eligibility':science.get('status')=='eligible',
+        'metadata':bool(audit.get('metadata_check')) and all(audit['metadata_check'].values()),
+        'identities':identity.get('pmid_pmcid_doi_expected_checked') is True and identity.get('mismatch') is False,
+        'fulltext':row.get('access')=='retrieved' and audit.get('source_integrity',{}).get('parser_status') in ('parsed','parsed_with_warnings'),
+        'author_target':target.get('primary_author_abstract_present') is True and (target.get('decision')=='same' or audit.get('target_alignment_review',{}).get('resolved') is True),
+        'exposure_isolation':not exposed and not audit.get('family_review',{}).get('confirmed_exposure_family') and not audit.get('family_review',{}).get('documented_overlap_evidence'),
+        'current_publication_status':notice_check.get('checked_at_utc') is not None and notice_check.get('status')=='clear',
+        'serious_integrity_clear':not audit.get('blocking_integrity_issues'),
+        'target_blocks_locatable':not audit.get('unlocatable_target_block'),
+    }
+    return {'accepted':all(gates.values()),'gates':gates,'pending_or_failed':[k for k,v in gates.items() if not v],
+            'task_a':all(gates.values()),'task_b_shared_core':all(gates.values()),
+            'model_input_ready':False,'input_handoff':['exclude_all_structural_targets','exclude_recorded_B_paths','exclude_explicit_third_party_components','serialize_tables_math_and_sections_in_representation_plan'],
+            'scope':'Evidence-backed agent QC, not specialist peer review or absolute retraction guarantee.'}
+
+
+def publication_check(pubmed_node, retrieved_at_utc, source_sha256, correction_reviews=None):
+    """Dated PubMed status/linked-notice evidence; absence is not a guarantee."""
+    if not retrieved_at_utc or not source_sha256:raise ValueError('Publication audit requires actual fetch provenance')
+    notices=[{'type':n.get('RefType'),'pmid':n.findtext('PMID')} for n in pubmed_node.findall('MedlineCitation/CommentsCorrectionsList/CommentsCorrections')]
+    types=[n.text or '' for n in pubmed_node.findall('MedlineCitation/Article/PublicationTypeList/PublicationType')]
+    status='clear';holds=[]
+    for t in types:
+        if t in ('Retracted Publication','Retraction of Publication'):status='retracted';holds.append(t)
+        elif t=='Expression of Concern':status='expression_of_concern';holds.append(t)
+    for n in notices:
+        if n['type'] in ('RetractedIn','RetractionOf'):status='retracted';holds.append(n)
+        elif n['type'] in ('ExpressionOfConcernIn','ExpressionOfConcernFor'):status='expression_of_concern';holds.append(n)
+        elif n['type']=='ErratumIn':
+            review=(correction_reviews or {}).get(n['pmid'],{})
+            if review.get('status')!='nonmaterial':
+                if status=='clear':status='material_correction' if review.get('status')=='material' else 'pending_correction'
+                holds.append(n)
+    return {'status':status,'checked_at_utc':retrieved_at_utc,'source_sha256':source_sha256,
+            'publication_types':types,'linked_notices':notices,'holds':holds,
+            'scope':'Current PubMed EFetch publication types and CommentsCorrections; local JATS also screened. No absolute guarantee or independent comprehensive retraction registry coverage.'}
+
+
+def local_source_audit(metadata, raw):
+    """Current single-record QC, including one article selected from an intact batch."""
+    p=parse_jats(raw,{k:metadata.get(k) for k in ('pmid','pmcid','doi')})
+    result={'metadata_check':{k:bool(v) for k,v in {
+        'pmid':metadata.get('pmid'),'pmcid':metadata.get('pmcid'),'title':metadata.get('title'),
+        'abstract':any(x['text'].strip() for x in metadata.get('abstract',[])),
+        'authors':any(any(a.values()) for a in metadata.get('authors',[])),'journal':metadata.get('journal'),
+        'date':metadata.get('dates',{}).get('journal') or metadata.get('dates',{}).get('article'),
+        'publication_type':metadata.get('publication_types'),'source_url':metadata.get('source_url'),
+        'english':'eng' in metadata.get('languages',[])}.items()},
+        'identity_check':{'pmid_pmcid_doi_expected_checked':True,'mismatch':any(w['code'] in ('identifier_mismatch','conflicting_article_id') for w in p['warnings'])},
+        'source_integrity':{'raw_sha256':p['source_sha256'],'parser_status':p['status'],'container_article_index':p.get('source_container_article_index',1)},
+        'blocking_integrity_issues':[w['code'] for w in p['warnings'] if w.get('impact')=='quarantine'],
+        'warnings':p['warnings'],'rights':{'status':'not_locally_verifiable'},'target_alignment':{'primary_author_abstract_present':False},
+        'future_target_exclusion_paths':sorted(set(x['path'] for x in p['leakage_candidates'] if x.get('category')=='B')),
+        'leakage_category_counts':dict(Counter(x.get('category') for x in p['leakage_candidates'])),
+        'family':{'status':'screened_no_strong_link_identified','registration_or_accession_candidates':[], 'cohort_mentions':[]},
+        'third_party_review_paths':[]}
+    if p['body'] is None:return result,p
+    root=ET.fromstring(raw);articles=[n for n in root.iter() if local(n.tag)=='article']
+    article=articles[p.get('source_container_article_index',1)-1]
+    meta=next((c for f in article if local(f.tag)=='front' for c in f if local(c.tag)=='article-meta'),None)
+    result['rights']=article_rights(meta)
+    primary=next((n for n in meta if local(n.tag)=='abstract' and (n.get('abstract-type') or '').lower() in ('','structured','unstructured')),None)
+    ps=[n for n in primary.iter() if local(n.tag)=='p'] if primary is not None else []
+    author=normalize(' '.join(candidate_text(n) for n in ps) if ps else candidate_text(primary) if primary is not None else '')
+    pubmed=normalize(' '.join(x['text'] for x in metadata['abstract']))
+    result['target_alignment']={'primary_author_abstract_present':bool(author),'normalized_equal':author==pubmed,'decision':'same' if author==pubmed else 'source_version_or_format_difference_requires_review','lexical_similarity_diagnostic':round(SequenceMatcher(None,author,pubmed,autojunk=False).ratio(),5)}
+    primary_index=next((i for i,n in enumerate((n for n in meta if local(n.tag)=='abstract'),1) if n is primary),None)
+    result['reference_target']={'source':'JATS primary author abstract','path':f'/article[1]/front[1]/article-meta[1]/abstract[{primary_index}]' if primary_index else None,'path_scope':'JATS counterpart; release reference uses original PubMed AbstractText','raw_response_sha256':p['source_sha256'],'container_article_index':p.get('source_container_article_index',1),'original_pubmed_abstract_preserved':True}
+    body=node_text(p['body'])
+    result['family'].update(registration_or_accession_candidates=family_cues(body),cohort_mentions=cohort_cues(body))
+    # A retracted citation in the bibliography is not a retraction of this paper.
+    result['local_publication_flags']=[local(n.tag)+':'+str(n.attrib) for n in [article]+list(meta.iter()) if local(n.tag) in ('related-article','article') and any(x in str(n.attrib).lower() for x in ('retract','concern'))]
+    result['cited_publication_flags']=[str(n.attrib) for n in article.iter() if local(n.tag)=='related-article' and n not in list(meta.iter()) and any(x in str(n.attrib).lower() for x in ('retract','concern'))]
+    if result['local_publication_flags']:result['blocking_integrity_issues'].append('local_publication_status_flag')
+    for component in p['tables']+p['figures']:
+        # Explicit component permissions are retained and excluded by default;
+        # absence of a separate license never grants third-party rights.
+        component_nodes=list(walk(component['node']))
+        component_text=node_text(component['node'])
+        if any(n['tag']=='permissions' for n in component_nodes) or re.search(r'reprinted|reproduced (?:with|from)|permission (?:of|from)|not (?:included|covered) (?:in|by).*licen[cs]e|third.party|all rights reserved',component_text,re.I):
+            result['third_party_review_paths'].append(component['path'])
+    result['component_input_exclusion_paths']=list(result['third_party_review_paths'])
+    result['component_policy']='No image input. Explicit third-party/permission components excluded pending permission review; article license never inferred as third-party grant.'
+    result['body_words']=len(body.split());result['abstract_words']=len(author.split())
+    result['sections']=sum(n['tag']=='sec' for n in walk(p['body']));result['tables']=len(p['tables'])
+    return result,p
 
 
 def budget_scenarios(yield_count,used,observed_n=100):
@@ -47,123 +161,124 @@ def budget_scenarios(yield_count,used,observed_n=100):
     return result
 
 
+def cached_sources():
+    report=json.loads((ROOT/'results/feasibility/plan003_acquisition.json').read_text(encoding='utf8'));state=json.loads((ROOT/'data/raw/plan003/s4/budget/state.json').read_text(encoding='utf8'));metadata={};rawmap={}
+    for response in state['responses'].values():
+        raw=(ROOT/response['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=response['sha256']:raise ValueError('Source hash mismatch')
+        if b'<PubmedArticleSet' in raw:metadata.update({m['pmid']:m for m in parse_pubmed(raw)})
+        if b'<article ' in raw or b'<article>' in raw or b'<article\n' in raw:
+            for article in ET.fromstring(raw).iter():
+                if local(article.tag)!='article':continue
+                for f in article:
+                    if local(f.tag)!='front':continue
+                    for meta in f:
+                        if local(meta.tag)!='article-meta':continue
+                        for n in meta:
+                            if local(n.tag)=='article-id' and n.get('pub-id-type') in ('pmc','pmcid'):
+                                rawmap['PMC'+''.join(n.itertext()).strip().removeprefix('PMC')]=(response,raw)
+    return report,state,metadata,rawmap
+
+
 def run():
-    start=time.perf_counter()
-    out=ROOT/'results/feasibility/plan003_acquisition.json';report=json.loads(out.read_text())
-    state=json.loads((ROOT/'data/raw/plan003/s4/budget/state.json').read_text())
-    metadata={};articles={};pubmed_notices={}
-    for value in state['responses'].values():
-        raw=(ROOT/value['path']).read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=value['sha256']:raise ValueError('Raw response hash mismatch')
-        if b'<PubmedArticleSet' in raw:
-            metadata.update({m['pmid']:m for m in parse_pubmed(raw)})
-            for node in ET.fromstring(raw).findall('PubmedArticle'):
-                pmid=node.findtext('MedlineCitation/PMID')
-                pubmed_notices[pmid]=[{'type':n.get('RefType'),'pmid':n.findtext('PMID')} for n in node.findall('MedlineCitation/CommentsCorrectionsList/CommentsCorrections')]
-        else:
-            p=parse_jats(raw)
-            if p['body'] is not None:articles[p['ids']['normalized_pmcid']]=(value,raw,p)
-    # Existing exposure/family evidence; no network or new target calibration.
-    exposure_files=list((ROOT/'data/raw/plan001/s3').glob('*.response'))
-    exposure_text={}
-    for path in exposure_files:
-        p=parse_jats(path.read_bytes())
-        if p['body']:exposure_text[p['ids']['normalized_pmcid']]=node_text(p['body'])
-    exposure_cues={pmc:family_cues(t) for pmc,t in exposure_text.items()}
-    exposure_cohorts={pmc:cohort_cues(t) for pmc,t in exposure_text.items() if cohort_cues(t)}
-    same_ids=defaultdict(list);same_titles=defaultdict(list);all_cues={};all_cohorts={}
+    """Re-evaluate recorded evidence; never invent manual scientific decisions."""
+    report,state,metadata,rawmap=cached_sources()
+    protected=json.loads((ROOT/'results/feasibility/s3_sample.json').read_text(encoding='utf8'))['articles']+json.loads((ROOT/'results/feasibility/plan003_development_exposure.json').read_text(encoding='utf8'))['records']
+    protected.append({'pmid':'42157002'})
+    identities={(k,str(x[k]).casefold()) for x in protected for k in ('pmid','pmcid','doi') if x.get(k)}
+    groups=strong_family_groups([x['pmid'] for x in report['records']],report.get('family_evidence',{}).get('strong_edges',[]),[x['pmid'] for x in protected])
     for row in report['records']:
-        m=metadata[row['pmid']];audit=row.setdefault('s5_pilot',{})
-        audit['metadata_check']={k:bool(v) for k,v in {'pmid':m['pmid'],'title':m['title'],'abstract':any(x['text'].strip() for x in m['abstract']),'authors':any(any(a.values()) for a in m['authors']),'journal':m['journal'],'publication_date':m['dates']['journal'] or m['dates']['article'],'publication_type':m['publication_types'],'source_url':m['source_url'],'english':'eng' in m['languages']}.items()}
-        audit['doi_optional_present']=bool(m['doi'])
-        audit['cached_linked_notices']=pubmed_notices.get(row['pmid'],[])
-        audit['known_version_family_edges']=[{'source_pmid':row['pmid'],'target_pmid':n['pmid'],'relationship':n['type']} for n in audit['cached_linked_notices'] if n['type'] in ('UpdateOf','UpdateIn','RepublishedFrom','RepublishedIn')]
-        audit['retraction_verification']='cached PubMed publication types/linked notices and local JATS only; no live retraction registry check'
-        same_titles[re.sub(r'\W+','',m['title'].casefold())].append(row['pmid'])
-        for k in ('pmcid','doi'):
-            if m.get(k):same_ids[(k,m[k].casefold())].append(row['pmid'])
-        text=m['title']+' '+' '.join(x['text'] for x in m['abstract'])
-        audit['retraction_local_flags']=[]
-        if row['pmcid'] in articles:
-            value,raw,p=articles[row['pmcid']];root=ET.fromstring(raw)
-            identity=parse_jats(raw,{k:m.get(k) for k in ('pmid','pmcid','doi')})
-            audit['identity_check']={'pmid_pmcid_doi_expected_checked':True,'mismatch':any(w['code'] in ('identifier_mismatch','conflicting_article_id') for w in identity['warnings'])}
-            if audit['identity_check']['mismatch']:raise ValueError('Identity mismatch in S5')
-            article=next(n for n in root.iter() if local(n.tag)=='article')
-            meta=next(n for n in article.iter() if local(n.tag)=='article-meta')
-            audit['rights']=article_rights(meta)
-            primary=next((n for n in meta if local(n.tag)=='abstract' and (n.get('abstract-type') or '').lower() in ('','structured','unstructured')),None)
-            ps=[n for n in primary.iter() if local(n.tag)=='p'] if primary is not None else []
-            author=normalize(' '.join(candidate_text(n) for n in ps) if ps else candidate_text(primary) if primary is not None else '')
-            pubmed=normalize(' '.join(x['text'] for x in m['abstract']))
-            audit['target_alignment']={'primary_author_abstract_present':bool(author),'normalized_equal':author==pubmed,'lexical_similarity_diagnostic':round(SequenceMatcher(None,author,pubmed,autojunk=False).ratio(),5),'decision':'same' if author==pubmed else 'source_version_or_format_difference_requires_review','threshold_policy':'No acceptance threshold inferred from this diagnostic.'}
-            text+=' '+node_text(p['body'])
-            paths={n['path']:n for n in walk(p['body'])}
-            audit['leakage_review']=[dict(signal=x,disposition=audit.get('signal_dispositions',{}).get(x['path'],'natural_scientific_overlap_preserve' if x['category']=='D' else 'pending_context_review' if x.get('review_required') else 'diagnostic_context_preserve'),content_deleted=False) for x in p['leakage_candidates']]
-            audit['table_audit']=[]
-            for table in p['tables']:
-                n=table['node'];tags=Counter(x['tag'] for x in walk(n))
-                spans=[{'path':x['path'],'attributes':{k:v for k,v in x['attributes'].items() if k in ('rowspan','colspan')}} for x in walk(n) if any(k in ('rowspan','colspan') and v.isdigit() and int(v)>1 for k,v in x['attributes'].items())]
-                audit['table_audit'].append(dict(path=table['path'],body_external=not table['path'].startswith('/article[1]/body['),scope=table.get('scope'),xref_paths=table.get('xref_paths'),rows=tags['tr'],cells=tags['td']+tags['th'],caption_present=bool(tags['caption']),footnotes_present=bool(tags['fn'] or tags['table-wrap-foot']),span_cell_count=len(spans),span_examples=spans[:3],image_only=table.get('image_only',False),component_rights='unverified_not_inferred_from_article'))
-            component_notes=[]
+        audit=row.get('acceptance_audit',{})
+        if not audit:raise ValueError('Source/scientific evidence audit missing; do not silently accept')
+        if row['access']=='retrieved':
+            response,raw=rawmap[row['pmcid']]
+            if response['sha256']!=row['raw_sha256']:raise ValueError('Source evidence hash mismatch')
+        exposed=any((k,str(row.get(k)).casefold()) in identities for k in ('pmid','pmcid','doi') if row.get(k))
+        exposed=exposed or groups[row['pmid']]['exposure_family']
+        audit.setdefault('family_screen',{}).update(group_id=groups[row['pmid']]['group_id'],direct_or_strong_family_exposure=exposed)
+        row['corpus_acceptance']=acceptance(row,audit,row.get('publication_check'),exposed)
+        row['s5_pilot']['final_acceptance']=row['corpus_acceptance']['accepted']
+        row.setdefault('historical_screening_state',{k:row[k] for k in ('scientific_eligibility','study_family','retraction_status') if k in row})
+        row['scientific_eligibility']=audit.get('scientific_review',{}).get('status','unresolved')
+        row['study_family']=groups[row['pmid']]['group_id']
+        row['retraction_status']=row.get('publication_check',{}).get('status','not_checked_for_final_acceptance')
+    selected=report.get('corpus_release',{})
+    selected_ids=set(selected.get('main_pmids',[])+selected.get('pilot_pmids',[]))
+    if any(x['pmid'] in selected_ids and not x['corpus_acceptance']['accepted'] for x in report['records']):raise ValueError('Release member no longer passes evidence gates')
+    report.setdefault('acceptance_summary',{}).update(accepted=sum(x['corpus_acceptance']['accepted'] for x in report['records']),not_accepted=sum(not x['corpus_acceptance']['accepted'] for x in report['records']))
+    (ROOT/'results/feasibility/plan003_acquisition.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    return report
+
+def prepare_release():
+    report,state,metadata,rawmap=cached_sources()
+    good=[x for x in report['records'] if x.get('corpus_acceptance',{}).get('accepted')]
+    if len(good)<310:raise ValueError('Insufficient accepted records')
+    # First 310 in documented mixed-frame deterministic acquisition order; no length,
+    # target outcome, model score or ease-of-parsing ranking. Seven remain reserve.
+    selected=good[:310];groups=defaultdict(list)
+    for row in selected:groups[row['acceptance_audit']['family_screen']['group_id']].append(row)
+    group_ids=sorted(groups);random.Random('1729:plan003:independent-pilot-groups').shuffle(group_ids)
+    pilot=[]
+    for gid in group_ids:
+        if len(pilot)+len(groups[gid])<=10:pilot+=groups[gid]
+        if len(pilot)==10:break
+    if len(pilot)!=10:raise ValueError('Cannot select ten intact-family pilot records')
+    pilot_ids={r['pmid'] for r in pilot};main=[r for r in selected if r['pmid'] not in pilot_ids]
+    assert len(main)==300
+    assert {x['acceptance_audit']['family_screen']['group_id'] for x in main}.isdisjoint({x['acceptance_audit']['family_screen']['group_id'] for x in pilot})
+    directory=ROOT/'data/processed/plan003';directory.mkdir(parents=True,exist_ok=True)
+    artifacts={};subset_stats={}
+    for name,rows in [('main',main),('pilot',pilot)]:
+        output=directory/(name+'.jsonl');lines=[]
+        for row in rows:
+            a=row['acceptance_audit'];response,raw=rawmap[row['pmcid']]
+            p=parse_jats(raw,{k:row.get(k) for k in ('pmid','pmcid','doi')})
+            if p['status']=='quarantine' or p['source_sha256']!=row['raw_sha256']:raise ValueError('Final source integrity/identity gate')
+            paths={n['path'] for root in [p['front'],p['body']]+p['back_matter']+p['other_article_content'] if root for n in walk(root)}
+            for path in a.get('future_target_exclusion_paths',[]):
+                if path not in paths:raise ValueError('Mandatory target exclusion path does not exist')
+            # Recompute explicit component exclusions on current source structures.
+            import re
+            exclusions=[]
             for component in p['tables']+p['figures']:
-                if re.search(r'reproduced|reprinted|adapted|permission|courtesy|copyright',node_text(component['node']),re.I):component_notes.append(component['path'])
-            audit['third_party_review_paths']=component_notes
-            source_body=next((n for n in article if local(n.tag)=='body'),None)
-            same_text=node_text(p['body'])==''.join(source_body.itertext())
-            source_tables=[n for n in article.iter() if local(n.tag)=='table-wrap']
-            if not same_text or len(source_tables)!=len(p['tables']):raise ValueError('Source structure mismatch')
-            audit['source_integrity']={'raw_sha256':value['sha256'],'tree_text_preserved':same_text,'table_count_matches_source':True,'parser_status':p['status']}
-            audit['warnings']={code:sum(w['code']==code for w in p['warnings']) for code in {w['code'] for w in p['warnings']}}
-            audit['section_titles']=[' '.join(node_text(n).split()) for n in walk(p['body']) if n['tag']=='title']
-            for node in root.iter():
-                if local(node.tag)=='related-article' and re.search('retract|withdraw',str(node.attrib),re.I):audit['retraction_local_flags'].append(dict(node.attrib))
-        else:audit['rights']={'status':'not_locally_verifiable','third_party_grants':'not_inferred'}
-        all_cues[row['pmid']]=family_cues(text)
-        all_cohorts[row['pmid']]=cohort_cues(text)
-        audit['family']={'registration_or_accession_candidates':all_cues[row['pmid']],'cohort_mentions':all_cohorts[row['pmid']],'exposure_cue_matches':[pmc for pmc,cues in exposure_cues.items() if set(cues)&set(all_cues[row['pmid']])],'status':'pending_family_resolution','caveat':'Body mentions can cite other studies; shared public cohort is not proof of identical subjects.'}
-        audit['qc_role']='prespecified_agent_QC_not_method_calibration; no split assignment'
-    duplicate_groups=[v for v in list(same_ids.values())+list(same_titles.values()) if len(v)>1]
-    summary=Counter();unresolved=0
+                text=node_text(component['node'])
+                if any(n['tag']=='permissions' for n in walk(component['node'])) or re.search(r'reprinted|reproduced (?:with|from)|permission (?:of|from)|not (?:included|covered) (?:in|by).*licen[cs]e|third.party|all rights reserved',text,re.I):exclusions.append(component['path'])
+            a['component_input_exclusion_paths']=exclusions
+            a['component_policy']='Explicit exceptions excluded from future input pending permission review; images excluded, separate grants never inferred.'
+            m=metadata[row['pmid']]
+            record={'schema_version':'plan003-source-v1','subset_role':name,'metadata':m,
+                    'source':{'raw_path':response['path'],'raw_sha256':p['source_sha256'],'retrieved_at_utc':response['retrieved_at_utc'],'container_article_index':p.get('source_container_article_index',1),'query_frame':row.get('selection_frame','original_PubMed_frame'),'publication_year_stratum':row['year']},
+                    'structured_jats':p,'corpus_acceptance':row['corpus_acceptance'],'publication_check':row['publication_check'],
+                    'qc':a,'reference_target':{'source':'Original PubMed author abstract fields','structured_abstract':m['abstract'],'alignment_evidence':a.get('target_alignment_review') or a['target_alignment'],'jats_targets_preserved_separately':True},
+                    'future_input_exclusions':{'B_source_paths':a.get('future_target_exclusion_paths',[]),'explicit_third_party_component_paths':exclusions,'all_isolated_targets':p['isolated_targets'],'images':True},
+                    'model_input_produced':False}
+            lines.append(json.dumps(record,ensure_ascii=False))
+            row['corpus_role']=name
+        temporary=output.with_suffix('.tmp')
+        temporary.write_text('\n'.join(lines)+'\n',encoding='utf8')
+        temporary.replace(output)
+        artifacts[name]={'path':str(output.relative_to(ROOT)),'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),'bytes':output.stat().st_size,'records':len(rows)}
+        subset_stats[name]={'years':dict(Counter(x['year'] for x in rows)),'license_uris':dict(Counter(u for x in rows for u in x['acceptance_audit']['rights']['license_uris'])),'sampling_frames':dict(Counter(x.get('selection_frame','original_PubMed_frame') for x in rows)),'B_records':sum(bool(x['acceptance_audit'].get('future_target_exclusion_paths')) for x in rows),'component_exclusion_records':sum(bool(x['acceptance_audit'].get('component_input_exclusion_paths')) for x in rows)}
+    for row in good[310:]:row['corpus_role']='accepted_reserve'
     for row in report['records']:
-        a=row['s5_pilot'];science=a.get('scientific_review',{'status':'unresolved'})
-        a['task_b_scientific_suitability']='provisional' if science['status']=='eligible' else science['status']
-        reasons=[]
-        if science['status']=='excluded':reasons.append(science['reason_code'])
-        elif science['status']!='eligible':reasons.append('scientific_scope_unresolved')
-        if row['access']!='retrieved':reasons.append('fulltext_unavailable_or_deferred')
-        if a['rights']['status']!='core':reasons.append('license_'+a['rights']['status'])
-        if not all(a['metadata_check'].values()):reasons.append('metadata_incomplete')
-        if a.get('family_review',{}).get('confirmed_exposure_family'):reasons.append('confirmed_exposure_family')
-        if a.get('family_review',{}).get('documented_overlap_evidence'):reasons.append('documented_exposure_cohort_overlap')
-        if a.get('target_alignment',{}).get('decision')!='same' and row['access']=='retrieved' and not a.get('target_alignment_review',{}).get('resolved'):reasons.append('target_alignment_unresolved')
-        if any(n['type'] in ('ErratumIn','RetractedIn','RetractionOf') for n in a['cached_linked_notices']):reasons.append('linked_notice_requires_review')
-        if any(x['disposition']=='pending_context_review' for x in a.get('leakage_review',[])) and not a.get('leakage_context_review',{}).get('resolved'):reasons.append('leakage_context_unresolved')
-        a['task_a_status']='provisional_candidate' if not reasons else 'not_provisional'
-        a['task_a_reasons']=reasons
-        a['task_b_shared_core_status']=a['task_a_status']
-        a['final_acceptance']=False
-        a['pilot_disposition']='provisional_candidate' if not reasons else 'scientific_exclusion' if science['status']=='excluded' else 'outside_core_license' if a['rights']['status']=='noncore' else 'unresolved_or_unavailable'
-        a['future_input_constraints']=['isolate_structural_targets','respect_recorded_target_block_paths','resolve_component_rights','math_and_table_aware_serialization','family_and_retraction_clearance_before_final_acceptance']
-        summary['scientific_'+science['status']]+=1;summary['license_'+a['rights']['status']]+=1
-        summary['task_a_provisional']+=not reasons
-        summary['task_b_abstract_scientifically_suitable']+=science['status']=='eligible'
-        summary['task_b_shared_core_provisional']+=not reasons
-        if science['status']=='unresolved' or a['rights']['status'] in ('conflicting','unknown','not_locally_verifiable') or any('unresolved' in x or 'overlap' in x for x in reasons) or a['family']['exposure_cue_matches']:unresolved+=1
-    report['s5_current']={'status':'iterative_QC_pending_researcher_review; S5_not_completed','reviewer':'agent_not_domain_expert','summary':dict(summary),'unresolved_records_union':unresolved,'duplicate_groups':duplicate_groups,'exposure_family_cues':exposure_cues,'exposure_cohort_mentions':exposure_cohorts,'exclusion_reason_counts_overlapping':dict(Counter(reason for x in report['records'] for reason in x['s5_pilot']['task_a_reasons'])),'budget_scenarios':budget_scenarios(summary['task_a_provisional'],state,len(report['records'])),'automated_elapsed_seconds':round(time.perf_counter()-start,3),'network_requests':0,'scientific_review_caveat':'Agent screening and targeted local source QC, not final expert validation. Family/retraction verification and component permissions remain acceptance gates.'}
-    report['s5_current']['dispositions_nonoverlapping']=dict(Counter(x['s5_pilot']['pilot_disposition'] for x in report['records']))
-    report['cycle_comparison']={}
-    for label,rows in [('first100',report['records'][:100]),('second100',report['records'][100:]),('cumulative',report['records'])]:
-        report['cycle_comparison'][label]=dict(candidates=len(rows),fulltexts=sum(x['access']=='retrieved' for x in rows),science=dict(Counter(x['s5_pilot'].get('scientific_review',{}).get('status','unresolved') for x in rows)),rights=dict(Counter(x['s5_pilot']['rights']['status'] for x in rows)),provisional=sum(x['s5_pilot']['task_a_status']=='provisional_candidate' for x in rows),final=sum(x['s5_pilot']['final_acceptance'] for x in rows),access=dict(Counter(x['access'] for x in rows)),exclusion_reasons=dict(Counter(z for x in rows for z in x['s5_pilot']['task_a_reasons'])))
-    if state.get('cycle2'):
-        reviewed={x['pmid'] for x in report['records'] if x['s5_pilot'].get('scientific_review') and x['access']!='not_requested_after_checkpoint_stop'}
-        with SharedPolicy(ROOT/'data/raw/plan003/s4/budget').state() as latest:
-            for index,batch in enumerate(latest['batches'][4:],5):
-                if batch.get('completed') and set(batch['ids'])<=reviewed:
-                    batch['qc_checked']=True
-                    report.setdefault('cycle2_qc_checkpoints',{}).setdefault(str(index),{'completed_batch':index,'new_group_so_far':report['cycle_comparison']['second100'],'systematic_issue_observed':False})
-    out.write_text(json.dumps(report,indent=2)+'\n')
-    print(json.dumps(report['s5_current']['summary']));print('Unresolved union',unresolved)
+        if not row['corpus_acceptance']['accepted']:row['corpus_role']='scientific_exclusion' if row['acceptance_audit'].get('scientific_review',{}).get('status')=='excluded' else 'not_accepted_reserve_or_unavailable'
+    report['corpus_release']={'status':'freeze_ready_pending_researcher_closure_and_D006','main_pmids':[x['pmid'] for x in main],'pilot_pmids':[x['pmid'] for x in pilot],'accepted_reserve_pmids':[x['pmid'] for x in good[310:]],'artifacts':artifacts,'subset_stats':subset_stats,
+        'selection':'First 310 evidence-accepted records in documented deterministic acquisition order. Pilot: seeded shuffle of strong-family groups, whole groups until exactly10; main=remaining300. No training, fold or test assignment.',
+        'pilot_seed':'1729:plan003:independent-pilot-groups','strong_family_overlap_main_pilot':[],'direct_exposure_overlap':[],
+        'D006_recommendation':'300 main +10 independent pilot; D006 remains open pending researcher and measured Colab representation cost.',
+        'sampling_caveat':'Original PubMed-frame 200 plus current core-OA-filtered frame are not statistically equivalent; final corpus is a mixed-frame licensed research sample, not representative prevalence or unbiased estimate of all PD literature.',
+        'transfer':'Use immutable raw cache and source JSONL under data/ in existing Drive artifact layout; copy selected artifacts once by hash to Colab local disk. No Drive transfer or Colab run observed.',
+        'model_input_readiness':False,'handoff':['Target/alternate-summary isolation and mandatory B-path exclusions in every representation','Explicit third-party component exclusions; no image content','MathML/table/figure-caption source-aware serialization and compact representation trials','Grouped CV using strong-family graph; weak source hints remain inspectable; no fold/test here','D004, D006 and D011 teacher approval remain open']}
+    report['status']='S4_S5_S6_freeze_ready_pending_researcher_closure'
+    report['s4_status']='bounded acquisition stopped at sufficient accepted pool; no further network authorized by this status'
+    report['budget']={k:v for k,v in state.items() if k not in ('responses','candidate_ids')}
+    report['cache_responses']=state['responses']
+    (ROOT/'results/feasibility/plan003_acquisition.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    print(json.dumps({'main':len(main),'pilot':len(pilot),'accepted_reserve':len(good)-310,'artifacts':artifacts,'stats':subset_stats}))
 
-
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--prepare-release',action='store_true');args=parser.parse_args()
+    report=run()
+    if args.prepare_release:prepare_release()
+    else:print(json.dumps(report['acceptance_summary']))

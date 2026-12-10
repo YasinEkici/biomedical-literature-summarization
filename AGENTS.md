@@ -2,9 +2,9 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif: [003 — Parkinson Corpus Construction and Data Quality](docs/exec-plans/active/003-parkinson-corpus-construction-data-quality.md).
-   İlk 100 aday ve S5 pilotu kabul edildi. İkinci 100 adayın S4/S5 döngüsü incelemede.
-   Toplam 200 aday tavanı doldu; S5 nihai kabulü ve S6 tamamlanmadı. Yeni edinim ayrı onay gerektirir.
-   Aynı veri tabanı/cohort adı tek başına study-family kanıtı değildir. D-013–D-016 geçerli.
+   S4–S6 teslimi kapanış incelemesinde: 300 ana + 10 bağımsız pilot ve 7 kabul edilmiş rezerv.
+   Edinim durdu; model girdisi hazırlığı sonraki plana devredildi. Main merge kapanış onayını bekler.
+   Aynı veri tabanı/cohort adı tek başına study-family kanıtı değildir. D-013–D-017 geçerli.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);

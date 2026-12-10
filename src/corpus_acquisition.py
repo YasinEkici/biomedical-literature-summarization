@@ -65,12 +65,31 @@ class AcquisitionClient(Client):
         p.write_text(json.dumps(state), encoding='utf8')
         p.replace(self.budget.directory / 'state.json')
 
+    def begin_bulk(self):
+        """One authorized extension; never reset prior spending or circuit state."""
+        with self.budget.state() as s:
+            if s.get('stopped'): raise PolicyStop('Existing acquisition stop must be reported')
+            if s.get('bulk',{}).get('completed'):raise PolicyStop('Authorized bulk job completed; no further acquisition')
+            s.setdefault('bulk', dict(baseline={k:s.get(k,0) for k in ('requests','bytes','storage_bytes')},
+                                     requests=0,bytes=0,storage_bytes=0,cache_hits=0,retries=0,candidate_ids=[]))
+        self.bulk=True
+
+    def admit_candidates(self, pmcids):
+        if not getattr(self,'bulk',False):raise ValueError('Bulk not initialized')
+        if any(not re.fullmatch(r'PMC[0-9]+',i) for i in pmcids):raise ValueError('Invalid PMCID')
+        with self.budget.state() as s:
+            old=set(s['bulk']['candidate_ids'])
+            if len(old.union(pmcids))>800:raise PolicyStop('800 new metadata candidate limit')
+            s['bulk']['candidate_ids']=sorted(old.union(pmcids))
+
     def begin_batch(self, ids):
         if not ids or len(ids) > 25 or len(ids) != len(set(ids)):
             raise ValueError('Batch must contain 1–25 unique candidates')
         with self.budget.state() as s:
             if s.get('stopped'):
                 raise PolicyStop('Acquisition stopped; report before resuming')
+            if s.get('bulk',{}).get('completed'):
+                raise PolicyStop('Authorized acquisition completed; no legacy batch restart')
             batches = s.setdefault('batches', [])
             if batches and batches[-1]['ids'] == ids:
                 return
@@ -86,9 +105,16 @@ class AcquisitionClient(Client):
             batches.append(dict(ids=ids, requests=0, bytes=0, storage_bytes=0, cache_hits=0, retries=0))
 
     def get(self, endpoint, params, diagnostic=False):
+        bulk = getattr(self, 'bulk', False)
         if endpoint == 'oai':
             if set(params) != {'pmcid'} or not re.fullmatch(r'PMC[0-9]+', params['pmcid']):
                 raise ValueError('Invalid OAI scope')
+        elif bulk and endpoint in ('esearch', 'elink', 'efetch'):
+            allowed = {'db','dbfrom','id','term','retmode','retmax','retstart','usehistory','WebEnv','query_key','cmd','linkname'}
+            if not set(params) <= allowed or params.get('db') not in ('pubmed','pmc'):
+                raise ValueError('Invalid bounded bulk request')
+            if endpoint == 'efetch' and (not re.fullmatch(r'[0-9]+(?:,[0-9]+)*',params.get('id','')) or len(params['id'].split(',')) > 200):
+                raise ValueError('Invalid batch identifiers')
         elif endpoint == 'efetch':
             self.validate_request(endpoint, params)
         else:
@@ -98,8 +124,10 @@ class AcquisitionClient(Client):
         with self.budget.state() as s:
             if s.get('stopped'):
                 raise PolicyStop('Acquisition stopped; report before resuming')
-            b = s['batches'][-1]
-            if endpoint == 'efetch' and not set(params['id'].split(',')).issubset(b['ids']):
+            b = s['bulk'] if bulk else s['batches'][-1]
+            if bulk and params.get('db')=='pmc' and endpoint in ('elink','efetch') and 'id' in params and not {'PMC'+i for i in params['id'].split(',')}.issubset(b['candidate_ids']):
+                raise ValueError('PMC metadata/fulltext outside admitted candidate scope')
+            if not bulk and endpoint == 'efetch' and not set(params['id'].split(',')).issubset(b['ids']):
                 raise ValueError('Metadata outside current batch')
             if endpoint == 'oai' and params['pmcid'] not in b.get('allowed_pmcids', []):
                 raise ValueError('OAI article not linked to current batch metadata')
@@ -119,19 +147,21 @@ class AcquisitionClient(Client):
                 req = urllib.request.Request('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/' + endpoint + '.fcgi', data=urllib.parse.urlencode(values).encode())
             req.add_header('Accept-Encoding', 'gzip, deflate')
             for attempt in range(1 if diagnostic else 2):
-                base=s.get('cycle2',{})
+                base=s['bulk']['baseline'] if bulk else s.get('cycle2',{})
+                wire_limit=1024**3 if bulk else 200*1024**2
+                batch_limit=1024**3 if bulk else 50*1024**2
                 used_requests=s.get('requests',0)-base.get('requests',0)
                 used_bytes=s.get('bytes',0)-base.get('bytes',0)
                 used_storage=s.get('storage_bytes',0)-base.get('storage_bytes',0)
                 # Keep this daytime checkpoint below PMC's >100-request off-peak rule.
-                if used_requests >= 100 or b['requests'] >= 30 or used_bytes >= 200*1024**2 or b['bytes'] >= 50*1024**2 or used_storage >= 200*1024**2 or b['storage_bytes'] >= 50*1024**2:
+                if used_requests >= 100 or b['requests'] >= (1000 if bulk else 30) or used_bytes >= wire_limit or b['bytes'] >= batch_limit or used_storage >= wire_limit or b['storage_bytes'] >= batch_limit:
                     s['stopped'] = 'request_budget'; self.persist(s)
                     raise PolicyStop('HTTP attempt budget reached')
                 self.policy.acquire()
                 s['requests'] = s.get('requests', 0) + 1; b['requests'] += 1
                 if attempt: b['retries'] += 1
                 event=dict(endpoint=endpoint, params=params, attempt=attempt+1, started_at_utc=datetime.now(timezone.utc).isoformat(), outcome='started')
-                event['base_url']='https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/' if endpoint=='oai' else 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
+                event['base_url']='https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/' if endpoint=='oai' else 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'+endpoint+'.fcgi'
                 event['request_parameters']=dict(verb='GetRecord',identifier='oai:pubmedcentral.nih.gov:'+params['pmcid'][3:],metadataPrefix='pmc') if endpoint=='oai' else dict(params)
                 if diagnostic:
                     event['purpose']='researcher_authorized_single_diagnostic'
@@ -142,7 +172,7 @@ class AcquisitionClient(Client):
                     with self.opener.open(req, timeout=60) as response:
                         parts = []
                         while True:
-                            remaining = min(50*1024**2-b['bytes'], 200*1024**2-(s.get('bytes', 0)-base.get('bytes',0)))
+                            remaining = min(batch_limit-b['bytes'], wire_limit-(s.get('bytes', 0)-base.get('bytes',0)))
                             if remaining <= 0:
                                 raise PolicyStop('Download byte budget reached')
                             part = response.read(min(65536, remaining))
@@ -152,7 +182,7 @@ class AcquisitionClient(Client):
                             self.persist(s)
                         wire = b''.join(parts)
                         encoding = response.headers.get('Content-Encoding', '').lower()
-                    limit = min(50*1024**2-b['storage_bytes'], 200*1024**2-(s.get('storage_bytes', 0)-base.get('storage_bytes',0)))
+                    limit = min(batch_limit-b['storage_bytes'], wire_limit-(s.get('storage_bytes', 0)-base.get('storage_bytes',0)))
                     if encoding in ('gzip', 'deflate'):
                         dec = zlib.decompressobj(31 if encoding == 'gzip' else 15)
                         data = dec.decompress(wire, limit+1)
@@ -166,8 +196,14 @@ class AcquisitionClient(Client):
                         try: self.policy.signal(403)
                         except PolicyStop: pass
                         raise PolicyStop('Access challenge or rate warning')
-                    try: ET.fromstring(data)
-                    except ET.ParseError: raise PolicyStop('Unexpected malformed service XML') from None
+                    try:
+                        if bulk and params.get('retmode') == 'json':
+                            decoded=json.loads(data)
+                            if decoded.get('error'):raise PolicyStop('Entrez service error')
+                        else:
+                            decoded=ET.fromstring(data)
+                            if any(local(n.tag).upper()=='ERROR' for n in decoded.iter()):raise PolicyStop('Entrez service error')
+                    except (ET.ParseError,json.JSONDecodeError): raise PolicyStop('Unexpected malformed service response') from None
                     if endpoint=='oai' and any(local(n.tag)=='error' for n in ET.fromstring(data).iter()):
                         info=oai_error_details(data,params,200,(self.email,os.getenv('NCBI_API_KEY')),trusted_request=True)
                         event.update(info)
@@ -183,7 +219,7 @@ class AcquisitionClient(Client):
                     code = getattr(error, 'code', None)
                     event.update(outcome='http_failure',http_status=code)
                     if isinstance(error, urllib.error.HTTPError):
-                        remaining=min(8192,50*1024**2-b['bytes'],200*1024**2-(s.get('bytes',0)-base.get('bytes',0)))
+                        remaining=min(8192,batch_limit-b['bytes'],wire_limit-(s.get('bytes',0)-base.get('bytes',0)))
                         body=error.read(max(0,remaining)) if error.fp is not None else b''
                         s['bytes']=s.get('bytes',0)+len(body);b['bytes']+=len(body)
                         encoding=(error.headers or {}).get('Content-Encoding','').lower()
@@ -393,7 +429,126 @@ def run(cycle2=False, metadata_only=False, one_batch=False):
     print(json.dumps(dict(status=report['status'],candidates=len(report['records']),stop_reason=report.get('stop_reason'))))
 
 
+def bulk_client():
+    report=json.loads((ROOT/'results/feasibility/plan003_acquisition.json').read_text(encoding='utf8'))
+    if report.get('corpus_release'):raise PolicyStop('Corpus release prepared; new acquisition needs researcher scope')
+    c=AcquisitionClient(ROOT/'data/raw/plan003/s4',(ROOT/'.cache/ncbi-contact').read_text(encoding='utf8').strip(),policy=SharedPolicy(ROOT/'.cache/ncbi-policy'))
+    c.begin_bulk()
+    return c
+
+def search(c,**params):
+    r=json.loads(c.get('esearch',dict(params,retmode='json')))['esearchresult']
+    if r.get('errorlist') or r.get('warninglist'):raise PolicyStop('Search warning/error; inspect cached response')
+    return r
+
+def build_core_frame():
+    c=bulk_client()
+    cfg=json.loads((ROOT/'configs/disease_feasibility.json').read_text(encoding='utf8'))
+    q=next(x['disease_query'] for x in cfg['candidates'] if x['id']=='parkinson_disease')
+    term=cfg['candidate_query_template'].format(disease_query=q)
+    report=json.loads((ROOT/'results/feasibility/plan003_acquisition.json').read_text(encoding='utf8'))
+    frame=report.setdefault('core_frame',{'method':'exact PubMed query linked to PMC; current OA and exact CC BY/CC0 index prefilter; JATS rights remain decisive','years':{}})
+    for year in ('2023','2024','2025','2026'):
+        if year in frame['years']:continue
+        r=search(c,db='pubmed',term=term+' AND '+year+'[dp]',retmax=0,usehistory='y')
+        link=ET.fromstring(c.get('elink',dict(dbfrom='pubmed',db='pmc',cmd='neighbor_history',query_key=r['querykey'],WebEnv=r['webenv'],linkname='pubmed_pmc')))
+        h=link.find('.//LinkSetDbHistory')
+        if h is None:raise PolicyStop('Missing PMC history linkage')
+        env=link.findtext('.//WebEnv');key=h.findtext('QueryKey')
+        f=search(c,db='pmc',term='"open access"[filter] AND ("cc by license"[filter] OR "cc0 license"[filter])',query_key=key,WebEnv=env,usehistory='y',retmax=9999)
+        if len(set(f['idlist']))!=int(f['count']):raise PolicyStop('Incomplete filtered year pool')
+        frame['years'][year]={'pubmed_count':int(r['count']),'query_translation':r.get('querytranslation'),'core_index_count':int(f['count']),'core_index_translation':f.get('querytranslation'),'pmcids':['PMC'+i for i in f['idlist']]}
+        (ROOT/'results/feasibility/plan003_acquisition.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+        print(year, r['count'],f['count'],flush=True)
+    print('Frame complete',flush=True)
+
+def core_candidate_order(report):
+    excluded={x.get('pmcid') for x in report['records'][:200]}
+    for file in ('s3_sample.json','plan003_development_exposure.json'):
+        text=(ROOT/'results/feasibility'/file).read_text(encoding='utf8')
+        import re
+        excluded.update(re.findall(r'PMC\d+',text))
+    pools={y:sorted(set(x['pmcids'])-excluded,key=lambda v:int(v[3:])) for y,x in report['core_frame']['years'].items()}
+    seen=set()
+    for y,pool in pools.items():
+        pools[y]=[i for i in pool if i not in seen];seen.update(pool)
+        random.Random('1729:plan003:core:'+y).shuffle(pools[y])
+    sizes={y:len(p) for y,p in pools.items()};total=sum(sizes.values());used={y:0 for y in pools};result=[]
+    for k in range(total):
+        y=max((y for y in pools if used[y]<sizes[y]),key=lambda y:((k+1)*sizes[y]/total-used[y],y))
+        result.append((y,pools[y][used[y]]));used[y]+=1
+    return result
+
+def bulk_metadata_batch(n=100):
+    c=bulk_client();path=ROOT/'results/feasibility/plan003_acquisition.json';report=json.loads(path.read_text(encoding='utf8'))
+    order=core_candidate_order(report)
+    with c.budget.state() as state:already=set(state['bulk']['candidate_ids'])
+    selected=[(y,p) for y,p in order if p not in already][:n]
+    if len(already)+len(selected)>800:raise PolicyStop('Metadata cap')
+    c.admit_candidates([p for y,p in selected])
+    linked=ET.fromstring(c.get('elink',dict(dbfrom='pmc',db='pubmed',linkname='pmc_pubmed',cmd='neighbor',id=','.join(p[3:] for y,p in selected))))
+    pmids=sorted({x.text for x in linked.findall('.//LinkSetDb/Link/Id')},key=int)
+    if not pmids:raise PolicyStop('No mapped PubMed records')
+    data=c.get('efetch',dict(db='pubmed',id=','.join(pmids),retmode='xml'))
+    records=parse_pubmed(data)
+    old={r['pmid'] for r in report['records']}; bypmc={r['pmcid']:r for r in records}
+    cards=[]
+    for y,pmc in selected:
+        if pmc not in bypmc:
+            report.setdefault('bulk_unmapped',[]).append({'pmcid':pmc,'year':y,'status':'mapping_or_metadata_missing'});continue
+        m=bypmc[pmc]
+        if m['pmid'] in old:raise PolicyStop('Previously acquired PMID in filtered frame')
+        row=dict(pmid=m['pmid'],pmcid=pmc,doi=m.get('doi'),year=y,access='metadata_only',publication_types=m['publication_types'],exposure='prespecified_fixed_QC_not_method_calibration',selection_frame='core_OA_index',s5_pilot={})
+        exclusion=definite_type_exclusion(m)
+        if exclusion:
+            row['s5_pilot']['scientific_review']={'status':'excluded','reason_code':exclusion,'reviewer':'deterministic_publication_type_prescreen','evidence':m['publication_types']}
+            row['access']='not_requested_scientific_exclusion'
+        report['records'].append(row);old.add(m['pmid'])
+        cards.append({'pmid':m['pmid'],'title':m['title'],'type':m['publication_types'],'abstract':' '.join(x['text'] for x in m['abstract'])})
+    report.setdefault('bulk_metadata_rounds',[]).append({'selected_pmcids':[p for y,p in selected],'metadata_pmids':[r['pmid'] for r in records],'metadata_sha256':hashlib.sha256(data).hexdigest()})
+    path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    (ROOT/'.cache/bulk_cards.json').write_text(json.dumps(cards,indent=2),encoding='utf8')
+    print('new metadata',len(cards),'excluded by type',sum(bool(definite_type_exclusion(m)) for m in records),flush=True)
+
+def bulk_fulltext():
+    c=bulk_client();path=ROOT/'results/feasibility/plan003_acquisition.json';report=json.loads(path.read_text(encoding='utf8'))
+    selected=[x for x in report['records'][200:] if x['access']=='metadata_only' and x['s5_pilot'].get('scientific_review',{}).get('status')=='eligible']
+    for k in range(0,len(selected),20):
+        batch=selected[k:k+20]
+        data=c.get('efetch',dict(db='pmc',id=','.join(x['pmcid'][3:] for x in batch),retmode='xml'))
+        available=set()
+        for node in ET.fromstring(data).findall('./article/front/article-meta/article-id'):
+            if node.get('pub-id-type') in ('pmc','pmcid'):available.add('PMC'+''.join(node.itertext()).strip().removeprefix('PMC'))
+        cache=c.runs[-1]
+        for row in batch:
+            row.update(access='retrieved' if row['pmcid'] in available else 'official_batch_fulltext_unavailable',raw_sha256=hashlib.sha256(data).hexdigest(),raw_path=cache['path'],raw_retrieved_at_utc=cache['retrieved_at_utc'])
+        path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+        print('Fulltext batch',len(batch),'returned',len(available),flush=True)
+
+def bulk_publication_checks():
+    from src.corpus_quality import publication_check
+    c=bulk_client();path=ROOT/'results/feasibility/plan003_acquisition.json';report=json.loads(path.read_text(encoding='utf8'))
+    selected=[x for x in report['records'] if x['access']=='retrieved' and x.get('acceptance_audit',{}).get('rights',{}).get('status')=='core' and x['s5_pilot'].get('scientific_review',{}).get('status')=='eligible' and not x.get('publication_check')]
+    for k in range(0,len(selected),200):
+        batch=selected[k:k+200]
+        data=c.get('efetch',dict(db='pubmed',id=','.join(x['pmid'] for x in batch),retmode='xml'))
+        nodes={n.findtext('MedlineCitation/PMID'):n for n in ET.fromstring(data).findall('PubmedArticle')}
+        cache=c.runs[-1]
+        if set(nodes)!={x['pmid'] for x in batch}:raise PolicyStop('Incomplete publication-status audit')
+        for row in batch:row['publication_check']=publication_check(nodes[row['pmid']],cache['retrieved_at_utc'],cache['sha256'],report.get('correction_reviews'))
+        path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+        print('Current publication status checked',len(batch),flush=True)
+
+
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser();parser.add_argument('--cycle2',action='store_true');parser.add_argument('--metadata-only',action='store_true');parser.add_argument('--one-batch',action='store_true');args=parser.parse_args()
-    run(args.cycle2,args.metadata_only,args.one_batch)
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--bulk',choices=('frame','metadata','fulltext','publication-checks'))
+    parser.add_argument('--metadata-count',type=int,default=100)
+    parser.add_argument('--cycle2',action='store_true');parser.add_argument('--metadata-only',action='store_true');parser.add_argument('--one-batch',action='store_true')
+    args=parser.parse_args()
+    if args.bulk:
+        if args.metadata_count<1 or args.metadata_count>100:parser.error('Metadata batch must contain 1–100 candidates')
+        if args.bulk=='metadata':bulk_metadata_batch(args.metadata_count)
+        else:{'frame':build_core_frame,'fulltext':bulk_fulltext,'publication-checks':bulk_publication_checks}[args.bulk]()
+    else:run(args.cycle2,args.metadata_only,args.one_batch)

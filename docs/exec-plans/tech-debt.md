@@ -2,17 +2,19 @@
 
 ## TD-005 — Kaynak abstract artefaktı ve matematiksel hedef gösterimi
 
-- **Tarih / durum:** 10 Aralık 2026 / Açık; yalnız ilgili kayıtların hedef kabul kapısı.
+- **Tarih / durum:** 10 Aralık 2026 / Açık, model girdisi/hedef gösterimi planına devredildi; MathML dönüşümü tek başına korpus kabul kapısı değildir (D-017).
 - **Kanıt:** PMID 38989954 PubMed AbstractText başında `JOURNAL/.../image-tiff` medya yolu var; JATS author abstract'ı bu öneki taşımıyor. PMID 39964544 JATS abstract'ında MathML/TeX alternatiflerini basit itertext birleştirmek preamble/tekrarlı gösterim üretiyor. Eski PMID 40065217 de TeX farkıyla bekler, ayrıca bilimsel NMA dışlaması vardır.
 - **Etki / eylem:** Orijinal kaynaklar korunur, otomatik prefix silinmedi ve model hedefi oluşturulmadı. Kaynak seçimi/non-author not ayrımı ile math-aware serialization ilgili hedef hazırlığında kayda özgü çözümlenmeli. Bu iki yeni kayıt genel parser mimarisi veya yeni leakage araştırma döngüsü açmak için gerekçe değildir; diğer edinim devam edebilir.
+- **S6 sınırı:** PMID 38989954 ayrıca noncore lisanslı, PMID 39964544 ayrıca D-015 bilimsel kapsamı belirsizdir; korpusa alınmadılar. Bunlar salt matematik serialization nedeniyle reddedilmiş kayıtlar değildir. Yeterli açık uygun kayıt bulunduğu için rezerv sorunlarını zorla çözme gerekmez.
 
 ## TD-004 — S5 yerel izin çelişkisi ve erişilemeyen düzeltme metinleri
 
-- **Tarih / durum:** 10 Aralık 2026 / Açık, nihai kabul öncesinde çözülmeli.
+- **Tarih / durum:** 10 Aralık 2026 / İlgili rezerv kayıtları için açık; seçilmiş 300+10 korpusun kapanış blokeri değil. Belirsizler kabul edilmedi.
 - **Kanıt:** PMID 37901127 / PMC10601670 JATS `license_ref` CC BY-NC, izin paragrafı CC BY bildiriyor. Çelişki çekirdeğe kabul edilmedi; kayıt ayrıca tek vaka nedeniyle bilimsel olarak dışarıda. Dört başka tam metinde yalnız text-mining/fair-use beyanı var; bunlardan CC BY/CC0 izni çıkarılmadı.
 - **Düzeltme bağlantıları:** PMID 39178731 → ErratumIn 39242277; PMID 37719154 → ErratumIn 40822239. Yerel metadata bağlantıları gerçek, düzeltme metinleri cache'de yok. İlk kayıt noncore; ikinci kayıt provisional kabul havuzundan beklemeye alındı. Düzeltme bulundu diye retracted sayılmadı.
 - **İkinci döngü güncellemesi:** PMID 41664511 → ErratumIn 43068878 yerel metadata'da bulundu; metin yok ve kayıt pending. Tam metindeki bilinmeyen izin sayısı toplam 8'e çıktı; çelişki 1 aynı vaka kaydı. Bunları çözmek için ek correction/diagnostic isteği yapılmadı. UK Biobank veya aynı veri tabanı tek başına aile kanıtı sayılmıyor; gerçek çalışma/katılımcı örtüşmesi gösterilmeden bu gerekçeyle ret uygulanmaz.
 - **Sonraki eylem / bütçe:** Bu tur sıfır ağ. Önce tek PubMed EFetch metadata batch'i ile iki erratumun içeriği, gerekirse çelişkili izin için resmî yayıncı izin kaydı önerilir: iki ilk deneme, en fazla iki retry, toplam 4 HTTP denemesi ve 1 MiB tavan, ayrıca onay gerekir. Eksik lisansları zorla çözmek için ağ/izin sınırı aşılmaz. Bilimsel vaka dışlaması nedeniyle izin çelişkisinin çözümü öncelikli korpus büyütme blokeri değildir; düzeltme kaydı ve olası aile ilişkileri S5 kabul kapılarıdır.
+- **S6 güncellemesi:** D-017 güncel PubMed kontrolünde core/ampirik adaylardan beşinde ErratumIn bağlantısı var: 37719154, 41664511, 40383932, 38182602, 37481569. Düzeltmenin maddi etkisi kanıtlanmadığından beşi de rezervde; erratum geri çekilme veya kesin ret sayılmadı. Çelişkili bir ve bilinmeyen sekiz JATS lisansı çekirdeğe alınmadı. Eski sıfır-ağ/ayrı bütçe satırı tarihsel öneridir; gerçekleşen güncel kontrol ana acquisition manifestindedir. Tüm rezervleri çözme zorunluluğu kaldırıldı.
 
 ## TD-002 — Yardımcı article-id çokluğu nedeniyle S4 karantinası
 

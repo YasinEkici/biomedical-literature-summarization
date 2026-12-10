@@ -2,7 +2,7 @@
 
 Araştırma konusu Parkinson hastalığıdır; en az 200 geçerli kayıt hedefiyle makale özetleme ve PMID bağlantılı literatür sentezi projesi. Nihai korpus büyüklüğü ve ders sorumlusu konu onayı takibi [DECISIONS](docs/DECISIONS.md) içindedir; kaynak haritası [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) dosyasındadır.
 
-Son tamamlanan: [Plan 002 — Methodological Literature Verification and Reference Archive](docs/exec-plans/completed/002-methodological-literature-verification-reference-archive.md). S0–S2 kabul edildi; geniş bilimsel S3/S4 incelemeleri ilgili gelecek planların hazırlığına devredildi (D-014). Aktif Plan 003: S0–S3 kabul edildi; İlk 100 aday/S5 pilot kabul edildi; ikinci 100 adayın S4/S5 döngüsü teslim edildi. 200 adayda duruldu; S5 nihai kabulü ve S6 tamamlanmadı. Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
+Son tamamlanan: [Plan 002 — Methodological Literature Verification and Reference Archive](docs/exec-plans/completed/002-methodological-literature-verification-reference-archive.md). S0–S2 kabul edildi; geniş bilimsel incelemeler ilgili gelecek planlara devredildi (D-014). Aktif Plan 003 kapanış incelemesinde: 300 ana makale + 10 bağımsız pilot ve 7 kabul edilmiş rezerv hazır (D-017). Kaynak veri ve hash/provenance hazır; model girdisi hazırlığı sonraki plana ait. Edinim durdu; main merge araştırmacı onayını bekler. Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
 
 Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; araştırmacı kapanışı onayladı. Kanıt ve sonraki aşamalara devredilen takip maddeleri tamamlanan plandadır.
 

@@ -43,6 +43,18 @@ def parse_jats(payload, expected=None):
             return result
         stack.extend((c,depth+1) for c in node)
     articles = [n for n in root.iter() if local(n.tag) == 'article']
+    if len(articles) > 1 and expected and expected.get('pmcid'):
+        # Select without reserializing the immutable batch response. Paths below
+        # remain article-relative; container index and whole-response hash bind it.
+        wanted = str(expected['pmcid']).removeprefix('PMC')
+        matches = []
+        for index_, item in enumerate(articles, 1):
+            meta = next((c for f in item if local(f.tag)=='front' for c in f if local(c.tag)=='article-meta'), None)
+            if meta is not None and any(local(n.tag)=='article-id' and n.get('pub-id-type') in ('pmc','pmcid') and ''.join(n.itertext()).strip().removeprefix('PMC')==wanted for n in meta):
+                matches.append((index_, item))
+        if len(matches)==1:
+            result['source_container_article_index']=matches[0][0]
+            articles=[matches[0][1]]
     if len(articles) != 1:
         result['warnings'].append({'code': 'article_count', 'region':'document', 'impact':'quarantine', 'count': len(articles)})
         return result

@@ -17,6 +17,50 @@ class Response(io.BytesIO):
 
 
 class AcquisitionTests(unittest.TestCase):
+    def test_core_frame_order_preserves_exclusions_and_seed_without_length_ranking(self):
+        from src.corpus_acquisition import core_candidate_order
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);folder=root/'results/feasibility';folder.mkdir(parents=True)
+            (folder/'s3_sample.json').write_text('{"articles":[{"pmcid":"PMC2"}]}')
+            (folder/'plan003_development_exposure.json').write_text('{"records":[]}')
+            report={'records':[{'pmcid':'PMC1'}], 'core_frame':{'years':{'2023':{'pmcids':['PMC1','PMC2','PMC3','PMC4']},'2024':{'pmcids':['PMC4','PMC5','PMC6']}}}}
+            with patch('src.corpus_acquisition.ROOT',root):
+                first=core_candidate_order(report);second=core_candidate_order(report)
+            self.assertEqual(first,second)
+            self.assertEqual({p for y,p in first},{'PMC3','PMC4','PMC5','PMC6'})
+            self.assertEqual(len(first),4)
+
+    def test_bulk_preserves_spending_and_enforces_shared_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d)
+            with c.budget.state() as s:s.update(requests=135,bytes=4722535,storage_bytes=21143895)
+            c.begin_bulk();c.begin_bulk()
+            c.admit_candidates(['PMC'+str(i) for i in range(800)])
+            with self.assertRaises(PolicyStop):c.admit_candidates(['PMC9999'])
+            with patch.object(c.opener,'open',return_value=Response(b'{"esearchresult":{"count":"0"}}')):
+                c.get('esearch',dict(db='pmc',term='smoke',retmode='json'))
+            with c.budget.state() as s:
+                self.assertEqual(s['requests'],136)
+                self.assertEqual(s['bulk']['baseline']['requests'],135)
+                s['requests']=235
+            with patch.object(c.opener,'open') as op,self.assertRaises(PolicyStop):
+                c.get('esearch',dict(db='pmc',term='different',retmode='json'))
+            op.assert_not_called()
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d);c.begin_bulk()
+            with patch.object(c.opener,'open') as op,self.assertRaises(ValueError):
+                c.get('efetch',dict(db='pmc',id='1',retmode='xml'))
+            op.assert_not_called()
+            c.admit_candidates(['PMC1'])
+            with c.budget.state() as s:s['bytes']=1024**3
+            with patch.object(c.opener,'open') as op,self.assertRaises(PolicyStop):
+                c.get('efetch',dict(db='pmc',id='1',retmode='xml'))
+            op.assert_not_called()
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d);c.begin_bulk()
+            with c.budget.state() as s:s['bulk']['completed']=True
+            with self.assertRaises(PolicyStop):c.begin_bulk()
+
     def test_new_cycle_expansion_requires_prior_qc(self):
         with tempfile.TemporaryDirectory() as d:
             c=self.client(d)

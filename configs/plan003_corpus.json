@@ -50,28 +50,46 @@
     "results/feasibility/plan003_development_exposure.json"
   ],
   "acquisition": {
-    "status": "second_100_cycle_complete_200_candidates_pending_review",
-    "batch_max_unique_candidates": 25,
-    "batch_max_http_attempts_including_retries": 30,
-    "batch_max_wire_bytes": 52428800,
-    "batch_max_uncompressed_bytes": 52428800,
+    "status": "completed_freeze_ready_pending_researcher_closure",
+    "historical_cycles": {
+      "status": "second_100_cycle_complete_200_candidates_pending_review",
+      "batch_max_unique_candidates": 25,
+      "batch_max_http_attempts_including_retries": 30,
+      "batch_max_wire_bytes": 52428800,
+      "batch_max_uncompressed_bytes": 52428800,
+      "max_retries_per_request": 1,
+      "cumulative_max_unique_candidates": 200,
+      "cumulative_max_http_attempts_including_retries": 185,
+      "daytime_checkpoint_http_ceiling": 100,
+      "cumulative_max_wire_bytes": 211977010,
+      "cumulative_max_uncompressed_bytes": 219800751,
+      "evidence": "results/feasibility/plan003_acquisition.json",
+      "cycle2": {
+        "additional_candidates": 100,
+        "additional_http_attempts": 120,
+        "additional_wire_bytes": 209715200,
+        "additional_xml_bytes": 209715200,
+        "baseline_requests": 65,
+        "baseline_wire_bytes": 2261810,
+        "baseline_xml_bytes": 10085551,
+        "daytime_operational_http_ceiling": 100
+      }
+    },
+    "authorized_additional_metadata_candidates": 800,
+    "authorized_additional_http_attempts_including_retries": 1000,
+    "authorized_additional_wire_bytes": 1073741824,
+    "baseline_requests": 135,
+    "baseline_wire_bytes": 4722535,
+    "baseline_raw_bytes": 21143895,
+    "metadata_batch_max": 100,
+    "fulltext_batch_max": 20,
     "max_retries_per_request": 1,
-    "cumulative_max_unique_candidates": 200,
-    "cumulative_max_http_attempts_including_retries": 185,
-    "daytime_checkpoint_http_ceiling": 100,
-    "cumulative_max_wire_bytes": 211977010,
-    "cumulative_max_uncompressed_bytes": 219800751,
-    "evidence": "results/feasibility/plan003_acquisition.json",
-    "cycle2": {
-      "additional_candidates": 100,
-      "additional_http_attempts": 120,
-      "additional_wire_bytes": 209715200,
-      "additional_xml_bytes": 209715200,
-      "baseline_requests": 65,
-      "baseline_wire_bytes": 2261810,
-      "baseline_xml_bytes": 10085551,
-      "daytime_operational_http_ceiling": 100
-    }
+    "max_requests_per_second_shared": 2,
+    "operational_daytime_job_http_ceiling": 100,
+    "operational_daytime_reason": "Official PMC high-volume guidance; total job used47 attempts through allowed batch E-utilities, no concurrency or limit evasion.",
+    "sampling_frame": "Exact original PubMed disease/date/English/abstract query linked to current core-license PMC OA index; article JATS license still required.",
+    "exclude_previous_200_and_development_exposure": true,
+    "evidence": "results/feasibility/plan003_acquisition.json"
   },
   "quality_pilot": {
     "scope": "existing_100_candidates_offline_only",
@@ -81,8 +99,12 @@
     "evidence": "results/feasibility/plan003_acquisition.json#s5_pilot"
   },
   "quality_current": {
-    "scope": "second_100_metadata_prescreen_then_iterative_local_S5",
-    "status": "delivered_pending_researcher_review_not_full_S5",
-    "evidence": "results/feasibility/plan003_acquisition.json#cycle2_delivery"
+    "status": "source_acceptance_completed_pending_closure",
+    "evidence": "results/feasibility/plan003_acquisition.json#corpus_release",
+    "main": 300,
+    "pilot": 10,
+    "accepted_reserve": 7,
+    "model_input_ready": false,
+    "D006": "recommend300; remains open"
   }
 }
