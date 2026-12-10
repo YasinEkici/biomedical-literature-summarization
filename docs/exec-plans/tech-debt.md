@@ -1,11 +1,18 @@
 # Tech Debt
 
+## TD-006 — Araştırma türü etiketlerinin tamamlanması
+
+- **Tarih / durum / önem:** 11 Aralık 2026 / Açık, sonraki temsil ve veri analizi planına devredildi / Düşük; Plan 003 kapanış blokeri değil.
+- **Kanıt / etki:** Kabul edilmiş 300 ana makalenin 64'ünde standart `study_class` var (42 klinik, 19 preklinik/temel, 2 hesaplamalı, 1 karma); 236 ana, 8 pilot ve 7 kabul edilmiş rezervde bu etiket eksik. Bilimsel eligibility kabulü bu ek sınıflamadan ayrıdır. Mevcut alt kümeden tüm korpusun klinik/preklinik oranı çıkarılmaz.
+- **Sonraki eylem / kapı:** İlgili sonraki planın veri analizi hazırlığında mevcut metadata/QC kanıtıyla gerekli sınıfları tamamla; belirsizleri açık tut. Bu kapanışta yeniden makale incelemesi veya yeni edinim yapılmaz. Kaynak metinler, kabul kararları ve JSONL dosyaları korunur.
+
 ## TD-005 — Kaynak abstract artefaktı ve matematiksel hedef gösterimi
 
 - **Tarih / durum:** 10 Aralık 2026 / Açık, model girdisi/hedef gösterimi planına devredildi; MathML dönüşümü tek başına korpus kabul kapısı değildir (D-017).
 - **Kanıt:** PMID 38989954 PubMed AbstractText başında `JOURNAL/.../image-tiff` medya yolu var; JATS author abstract'ı bu öneki taşımıyor. PMID 39964544 JATS abstract'ında MathML/TeX alternatiflerini basit itertext birleştirmek preamble/tekrarlı gösterim üretiyor. Eski PMID 40065217 de TeX farkıyla bekler, ayrıca bilimsel NMA dışlaması vardır.
 - **Etki / eylem:** Orijinal kaynaklar korunur, otomatik prefix silinmedi ve model hedefi oluşturulmadı. Kaynak seçimi/non-author not ayrımı ile math-aware serialization ilgili hedef hazırlığında kayda özgü çözümlenmeli. Bu iki yeni kayıt genel parser mimarisi veya yeni leakage araştırma döngüsü açmak için gerekçe değildir; diğer edinim devam edebilir.
 - **S6 sınırı:** PMID 38989954 ayrıca noncore lisanslı, PMID 39964544 ayrıca D-015 bilimsel kapsamı belirsizdir; korpusa alınmadılar. Bunlar salt matematik serialization nedeniyle reddedilmiş kayıtlar değildir. Yeterli açık uygun kayıt bulunduğu için rezerv sorunlarını zorla çözme gerekmez.
+- **11 Aralık kapanış devri:** Seçilmiş korpusta B kaynak yollarının ve açık üçüncü taraf bileşen dışlamalarının uygulanması, tablo/MathML/caption serialization, tokenizer ve model girdisi hazırlığı sonraki onaylı temsil planına aittir. Kaynak korpus kabul edildi; bu işler tamamlanmış gösterilmez. Veri edinimi durdu.
 
 ## TD-004 — S5 yerel izin çelişkisi ve erişilemeyen düzeltme metinleri
 

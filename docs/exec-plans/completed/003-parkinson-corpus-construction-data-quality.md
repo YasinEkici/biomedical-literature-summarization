@@ -1,7 +1,7 @@
 # Plan 003 — Parkinson Corpus Construction and Data Quality
 
-**Durum / tarih:** S0–S6 kaynak korpusu hazırlığı tamamlandı, araştırmacı kapanış incelemesinde: 300 ana + 10 bağımsız pilot ve 7 kabul edilmiş rezerv / 10 Aralık 2026. Model girdileri üretilmedi.
-**Araştırmacı onayı:** D-017 sadeleştirmesi, mevcut 200 adayın gerçek kabulü, core OA evreninde tek bounded ek edinim (en çok 800 yeni aday / 1.000 HTTP / 1 GiB) ve S6 hazırlığı yetkilendirildi. Gerçekte 575 yeni aday, 47 HTTP, 17.583.420 ağ baytı kullanıldı; hedefte edinim durdu. D-004/D-006/öğretim üyesi onayı açık; main merge son kapanış onayını bekler.
+**Durum / tarih:** S6 dahil tamamlandı ve araştırmacı tarafından kabul edildi / 11 Aralık 2026. D-006 kapalı: 300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv. Kaynak korpus hazır; model girdileri hazırlanmadı.
+**Araştırmacı onayı:** Kapanış commit/push ve güncel main'e güvenli merge/push açıkça onaylandı. Önceki S4–S6 teslimi ve bütçeler aşağıda tarihsel kanıttır. D-004 ve öğretim üyesi konu onayı açık; yeni edinim, model/eğitim/fold veya sonraki plan yetkisi verilmedi.
 **Önerilen uygulama dalı:** `plan/003-parkinson-corpus-construction-data-quality`, onay sonrasında güncel main'den.
 **Guide aşaması:** P0 sonrası korpus/QC; temsil pilotu ayrı.
 
@@ -210,6 +210,10 @@ Taslak hazırlığında mevcut kod/plan/v4 ve P-007/P-054 ilgili kaynak bölüml
 ## Kapanış
 
 Her slice gerçek çıktıları ve hata/eksiklerle kaydedilir. Korpus alt sınırı, bağımsız pilot ve izlenebilir QC sağlanamazsa tamamlandı denmez; araştırmacıya seçenekler/engel raporlanır. Tamamlanan plan taşıması ve main merge yalnız araştırmacı onayıyla.
+
+**11 Aralık 2026 kapanış kaydı:** S0–S6 kabul edildi. D-006, 300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv ile kapalıdır. 317 kaydın PMID/PMCID/DOI kümeleri ayrık; pilot ile ana/rezerv arasında bilinen güçlü aile kesişimi ve korunan development exposure eşleşmesi yok. İki kaynak JSONL'nin kayıt sırası/boyutu/SHA-256 değerleri, 180 cache yanıtı ve yedi rezervin kimlik/parse kanıtı ağsız doğrulandı; kaynak dosyalar yeniden üretilmedi veya değiştirilmedi. Yerel tam paket: **76 test geçti, skip yok**. Geçmiş örnekleme evreni değişikliği ve temsil edilebilirlik sınırı aynen korunur; güncel retraction kontrolü 10 Aralık erişiminin kanıtıdır, bu kapanışta yeni kontrol yapılmadı.
+
+**Sonraki plana devir:** Standart `study_class` etiketi eksik 236 ana, 8 pilot ve 7 kabul edilmiş rezerv kayıt sonraki temsil/veri analizi hazırlığında tamamlanacak (TD-006); mevcut 64 ana kayıt etiketi tüm korpusa genellenmez. İki ana kayıttaki zorunlu B hedef bloğu yolları, altı ana kayıttaki açık üçüncü taraf bileşen dışlamaları, yapısal hedef ayrımı, tablo/MathML/caption serialization, tokenizer analizi ve ortak temiz tabandan model girdisi oluşturma sonraki planın işleridir. Study-family güçlü bağlantıları ve zayıf ipuçları gelecekteki grouped cross-validation için korunur; fold üretilmedi. Kaynak veri hazırdır, eğitim girdisi hazır değildir. D-004, D-011 ve ilgili açık teknik borçlar kapanmaz; sonraki plan başlatılmadı. Aşağıdaki eski açık-N/onay bekleme satırları tarihsel aşama kayıtlarıdır.
 
 ## S4–S6 son teslim — D-017 sadeleştirmesi / 10 Aralık 2026
 

@@ -50,7 +50,7 @@
     "results/feasibility/plan003_development_exposure.json"
   ],
   "acquisition": {
-    "status": "completed_freeze_ready_pending_researcher_closure",
+    "status": "completed_researcher_approved_closed",
     "historical_cycles": {
       "status": "second_100_cycle_complete_200_candidates_pending_review",
       "batch_max_unique_candidates": 25,
@@ -99,12 +99,20 @@
     "evidence": "results/feasibility/plan003_acquisition.json#s5_pilot"
   },
   "quality_current": {
-    "status": "source_acceptance_completed_pending_closure",
+    "status": "source_corpus_researcher_approved_closed",
     "evidence": "results/feasibility/plan003_acquisition.json#corpus_release",
     "main": 300,
     "pilot": 10,
     "accepted_reserve": 7,
     "model_input_ready": false,
-    "D006": "recommend300; remains open"
+    "D006": "closed:300_main_10_independent_pilot_7_accepted_reserve"
+  },
+  "final_corpus": {
+    "decision": "D-006",
+    "status": "researcher_approved_2026-12-11",
+    "main": 300,
+    "independent_pilot": 10,
+    "accepted_reserve": 7,
+    "model_input_ready": false
   }
 }

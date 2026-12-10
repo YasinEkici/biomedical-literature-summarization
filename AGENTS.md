@@ -1,9 +1,9 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Aktif: [003 — Parkinson Corpus Construction and Data Quality](docs/exec-plans/active/003-parkinson-corpus-construction-data-quality.md).
-   S4–S6 teslimi kapanış incelemesinde: 300 ana + 10 bağımsız pilot ve 7 kabul edilmiş rezerv.
-   Edinim durdu; model girdisi hazırlığı sonraki plana devredildi. Main merge kapanış onayını bekler.
+2. Son tamamlanan: [003 — Parkinson Corpus Construction and Data Quality](docs/exec-plans/completed/003-parkinson-corpus-construction-data-quality.md).
+   S6 dahil kabul edildi; D-006 kapalı: 300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv.
+   Kaynak korpus hazır, model girdileri hazır değil. Aktif plan yok; sonraki planı başlatma.
    Aynı veri tabanı/cohort adı tek başına study-family kanıtı değildir. D-013–D-017 geçerli.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.

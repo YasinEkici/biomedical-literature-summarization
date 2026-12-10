@@ -1,6 +1,6 @@
 {
-  "status": "S4_S5_S6_freeze_ready_pending_researcher_closure",
-  "final_accepted_count": null,
+  "status": "Plan003_completed_researcher_approved",
+  "final_accepted_count": 317,
   "batches": [
     {
       "ids": [
@@ -170747,7 +170747,7 @@
     "model_input_ready": false
   },
   "corpus_release": {
-    "status": "freeze_ready_pending_researcher_closure_and_D006",
+    "status": "researcher_approved_source_corpus_closed",
     "main_pmids": [
       "38600296",
       "41556298",
@@ -171132,7 +171132,6 @@
     "pilot_seed": "1729:plan003:independent-pilot-groups",
     "strong_family_overlap_main_pilot": [],
     "direct_exposure_overlap": [],
-    "D006_recommendation": "300 main +10 independent pilot; D006 remains open pending researcher and measured Colab representation cost.",
     "sampling_caveat": "Original PubMed-frame 200 plus current core-OA-filtered frame are not statistically equivalent; final corpus is a mixed-frame licensed research sample, not representative prevalence or unbiased estimate of all PD literature.",
     "transfer": "Use immutable raw cache and source JSONL under data/ in existing Drive artifact layout; copy selected artifacts once by hash to Colab local disk. No Drive transfer or Colab run observed.",
     "model_input_readiness": false,
@@ -171141,7 +171140,8 @@
       "Explicit third-party component exclusions; no image content",
       "MathML/table/figure-caption source-aware serialization and compact representation trials",
       "Grouped CV using strong-family graph; weak source hints remain inspectable; no fold/test here",
-      "D004, D006 and D011 teacher approval remain open"
+      "D004 and D011 teacher approval remain open; D006 closed",
+      "Complete missing study_class labels for236 main,8 pilot and7 accepted-reserve records in next representation/data-analysis plan (TD-006); existing64 main labels are not a representative proportion estimate."
     ],
     "validation": {
       "results": {
@@ -171168,7 +171168,17 @@
       "src\\corpus_quality.py": "b8fef4c2bf85fc962c4c1cc6cb115df726bed5235224757c2c6934cb018ea8e9",
       "configs\\plan003_corpus.json": "add5d0c653d6a2caefe81160ce5ee73e5002a94449070f97b1a9b65ef3c173eb",
       "uv.lock": "ee9c666e962cf7dde9c2ec92bc0534574a089d22a2a3cd422385b15ee174bf51"
-    }
+    },
+    "D006_recommendation_history": "300 main +10 independent pilot; D006 remains open pending researcher and measured Colab representation cost.",
+    "D006_decision": {
+      "status": "closed",
+      "researcher_approval_local_date": "2026-12-11",
+      "main": 300,
+      "independent_pilot": 10,
+      "accepted_reserve": 7,
+      "measured_Colab_cost": false
+    },
+    "implementation_sha256_scope": "Artifact-generation files recorded at Plan003 delivery commit36ff086; retained unchanged. Closure config metadata is separately hashed below; raw/JSONL hashes and selections unchanged."
   },
   "historical_snapshot_fields": {
     "fields": [
@@ -171183,6 +171193,40 @@
     ],
     "meaning": "Pre-D017 checkpoints retained as historical evidence; current acceptance owner is acceptance_summary, record corpus_acceptance and corpus_release."
   },
-  "s5_status": "evidence_acceptance_completed_pending_closure",
-  "s6_status": "source_release_freeze_ready_pending_researcher_closure_D006_open"
+  "s5_status": "evidence_acceptance_completed_researcher_approved",
+  "s6_status": "source_corpus_closed_D006_closed_model_inputs_pending",
+  "closure": {
+    "researcher_approval_local_date": "2026-12-11",
+    "timezone": "Europe/Istanbul",
+    "plan_path": "docs/exec-plans/completed/003-parkinson-corpus-construction-data-quality.md",
+    "previous_delivery_commit": "36ff086",
+    "previous_manifest_sha256": "6c469120f4c4fc7afc97897ae00fcc6ad982ae6df8e180a39f2d96ded7ffd8d2",
+    "identity_counts": {
+      "main": 300,
+      "pilot": 10,
+      "accepted_reserve": 7
+    },
+    "identity_overlap_pmid_pmcid_doi": 0,
+    "pilot_vs_main_and_reserve_strong_family_overlap": 0,
+    "exposure_overlap": 0,
+    "verified_cached_responses": 180,
+    "raw_and_jsonl_hashes_unchanged": true,
+    "new_NCBI_requests": 0,
+    "publication_status_scope": "Existing10December2026 PubMed/JATS checks preserved; no live refresh at closure.",
+    "source_corpus_ready": true,
+    "model_inputs_ready": false,
+    "D006": "closed",
+    "D004": "open",
+    "teacher_topic_approval": "unverified_open",
+    "deferred_main_study_class_labels": 236,
+    "study_class_labels_present": 64,
+    "tech_debt": "TD-006",
+    "config_at_closure_sha256": "f768d7cba0a9c9debc75292a89d3d8bbc0c3f01235275e009920f89bde779210",
+    "next_plan_started": false,
+    "git_authorization": "Researcher explicitly approved closure commit/push and safe merge/push into updated main.",
+    "deferred_pilot_study_class_labels": 8,
+    "deferred_reserve_study_class_labels": 7,
+    "tests_passed": 76,
+    "tests_skipped": 0
+  }
 }
