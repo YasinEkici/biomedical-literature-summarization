@@ -1,5 +1,6 @@
 """Plan 003 S4: bounded candidate acquisition; never final scientific acceptance."""
 import hashlib
+import csv
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,32 @@ from src.ncbi_policy import SharedPolicy, PolicyStop
 from src.jats_parser import parse_jats, local
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def oai_error_details(data, params, status, private_values=(), trusted_request=False):
+    """Only authenticated-by-shape, matching OAI item errors are non-systemic."""
+    safe=data.decode('utf8',errors='replace')[:4096]
+    for value in private_values:
+        if value:
+            for variant in (value,urllib.parse.quote(value),urllib.parse.quote_plus(value)):
+                safe=safe.replace(variant,'[REDACTED]')
+    safe=re.sub(r'[\w.+%-]+@[\w.-]+','[REDACTED_EMAIL]',safe)
+    info=dict(http_status=status,oai_error_codes=[],safe_response=safe,classification='ambiguous_service_error',stop_reason='unresolved HTTP/protocol error')
+    if len(data)>4096:return info
+    try: root=ET.fromstring(data)
+    except ET.ParseError:return info
+    ns='{http://www.openarchives.org/OAI/2.0/}'
+    request=root.find(ns+'request')
+    codes=[n.get('code') for n in root.findall(ns+'error')]
+    info['oai_error_codes']=codes
+    match=request is not None and request.get('identifier')=='oai:pubmedcentral.nih.gov:'+params.get('pmcid','')[3:] and request.get('verb')=='GetRecord' and request.get('metadataPrefix')=='pmc'
+    # PMC's observed error envelope omits request attributes. Accept only when
+    # tied to our allowlisted, non-redirected outbound request and official base.
+    if trusted_request and request is not None and not request.attrib and (request.text or '').strip()=='https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/' and re.fullmatch(r'PMC[0-9]+',params.get('pmcid','')):
+        match=True;info['request_binding']='local allowlisted request; server omits echoed attributes'
+    if status in (200,400) and root.tag==ns+'OAI-PMH' and match and codes and set(codes)<= {'cannotDisseminateFormat','idDoesNotExist'}:
+        info.update(classification='record_format_unavailable',stop_reason=None)
+    return info
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -55,7 +82,7 @@ class AcquisitionClient(Client):
             s['candidate_ids'] = sorted(old.union(ids))
             batches.append(dict(ids=ids, requests=0, bytes=0, storage_bytes=0, cache_hits=0, retries=0))
 
-    def get(self, endpoint, params):
+    def get(self, endpoint, params, diagnostic=False):
         if endpoint == 'oai':
             if set(params) != {'pmcid'} or not re.fullmatch(r'PMC[0-9]+', params['pmcid']):
                 raise ValueError('Invalid OAI scope')
@@ -88,7 +115,7 @@ class AcquisitionClient(Client):
                 values = dict(params, tool='biomedical_corpus_s4', email=self.email)
                 req = urllib.request.Request('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/' + endpoint + '.fcgi', data=urllib.parse.urlencode(values).encode())
             req.add_header('Accept-Encoding', 'gzip, deflate')
-            for attempt in range(2):
+            for attempt in range(1 if diagnostic else 2):
                 # Keep this daytime checkpoint below PMC's >100-request off-peak rule.
                 if s.get('requests', 0) >= 100 or b['requests'] >= 30 or s.get('bytes',0) >= 200*1024**2 or b['bytes'] >= 50*1024**2 or s.get('storage_bytes',0) >= 200*1024**2 or b['storage_bytes'] >= 50*1024**2:
                     s['stopped'] = 'request_budget'; self.persist(s)
@@ -97,6 +124,11 @@ class AcquisitionClient(Client):
                 s['requests'] = s.get('requests', 0) + 1; b['requests'] += 1
                 if attempt: b['retries'] += 1
                 event=dict(endpoint=endpoint, params=params, attempt=attempt+1, started_at_utc=datetime.now(timezone.utc).isoformat(), outcome='started')
+                event['base_url']='https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/' if endpoint=='oai' else 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
+                event['request_parameters']=dict(verb='GetRecord',identifier='oai:pubmedcentral.nih.gov:'+params['pmcid'][3:],metadataPrefix='pmc') if endpoint=='oai' else dict(params)
+                if diagnostic:
+                    event['purpose']='researcher_authorized_single_diagnostic'
+                    b['diagnostic_requests']=b.get('diagnostic_requests',0)+1
                 s.setdefault('attempts',[]).append(event)
                 self.persist(s)
                 try:
@@ -129,6 +161,10 @@ class AcquisitionClient(Client):
                         raise PolicyStop('Access challenge or rate warning')
                     try: ET.fromstring(data)
                     except ET.ParseError: raise PolicyStop('Unexpected malformed service XML') from None
+                    if endpoint=='oai' and any(local(n.tag)=='error' for n in ET.fromstring(data).iter()):
+                        info=oai_error_details(data,params,200,(self.email,os.getenv('NCBI_API_KEY')),trusted_request=True)
+                        event.update(info)
+                        if info['classification']!='record_format_unavailable':raise PolicyStop('Unclassified OAI protocol error')
                     path.write_bytes(data)
                     s['storage_bytes'] = s.get('storage_bytes', 0)+len(data); b['storage_bytes'] += len(data)
                     cache[key] = dict(sha256=hashlib.sha256(data).hexdigest(), retrieved_at_utc=datetime.now(timezone.utc).isoformat(), path=str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name, bytes=len(data))
@@ -139,11 +175,35 @@ class AcquisitionClient(Client):
                 except (urllib.error.URLError, TimeoutError) as error:
                     code = getattr(error, 'code', None)
                     event.update(outcome='http_failure',http_status=code)
-                    if isinstance(error, urllib.error.HTTPError): error.close()
+                    if isinstance(error, urllib.error.HTTPError):
+                        remaining=min(8192,50*1024**2-b['bytes'],200*1024**2-s.get('bytes',0))
+                        body=error.read(max(0,remaining)) if error.fp is not None else b''
+                        s['bytes']=s.get('bytes',0)+len(body);b['bytes']+=len(body)
+                        encoding=(error.headers or {}).get('Content-Encoding','').lower()
+                        error.close()
+                        decoded=body
+                        if encoding in ('gzip','deflate'):
+                            try:decoded=zlib.decompressobj(31 if encoding=='gzip' else 15).decompress(body,4097)
+                            except zlib.error:decoded=b''
+                        info=oai_error_details(decoded,params,code,(self.email,os.getenv('NCBI_API_KEY')),trusted_request=endpoint=='oai')
+                        event.update(info)
+                        if endpoint=='oai' and info['classification']=='record_format_unavailable':
+                            event['outcome']='record_unavailable'
+                            # Preserve a bounded, redacted protocol response, never a raw error page.
+                            safe=info['safe_response'].encode()
+                            if len(safe)>min(50*1024**2-b['storage_bytes'],200*1024**2-s.get('storage_bytes',0)):
+                                s['stopped']='error_storage_budget';self.persist(s)
+                                raise PolicyStop('Error storage budget exhausted')
+                            path.write_bytes(safe)
+                            s['storage_bytes']=s.get('storage_bytes',0)+len(safe);b['storage_bytes']+=len(safe)
+                            cache[key]=dict(sha256=hashlib.sha256(safe).hexdigest(),retrieved_at_utc=datetime.now(timezone.utc).isoformat(),path=str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name,bytes=len(safe),classification='record_format_unavailable',http_status=code)
+                            self.runs.append(dict(endpoint=endpoint,params=params,cache_hit=False,**cache[key]))
+                            self.persist(s)
+                            return safe
                     if code in (401,403,429):
                         try: self.policy.signal(code)
                         except PolicyStop: pass
-                    if attempt == 0 and (code in (500,502,503,504) or code is None):
+                    if not diagnostic and attempt == 0 and (code in (500,502,503,504) or code is None):
                         time.sleep(1); continue
                     s['stopped'] = 'http_failure_' + str(code); self.persist(s)
                     raise PolicyStop('HTTP failure; acquisition stopped') from None
@@ -205,6 +265,16 @@ def metadata_row(sel, m):
     return row
 
 
+def license_prescreen(pmcid):
+    matches=[r for r in csv.DictReader((ROOT/'results/feasibility/article_audit.csv').open(encoding='utf8')) if r['pmcid']==pmcid]
+    labels={r['license_index'] for r in matches}
+    return dict(label=next(iter(labels)) if len(labels)==1 else 'unknown',source='results/feasibility/article_audit.csv',status='historical_index_not_final_license',observed_at=sorted({r['retrieved_at'] for r in matches}))
+
+
+def acquisition_summary(records):
+    return dict(metadata_candidates=len(records),pmcid_present=sum(bool(r['pmcid']) for r in records),access=dict(Counter(r['access'] for r in records)),potential_publication_type_exclusions=sum('publication_type' in r['potential_exclusion'] for r in records),missing_metadata=dict(Counter(k for r in records for k in r['metadata_missing'])),missing_dates=sum(r['date_missing'] for r in records),missing_doi=sum(not r['doi'] for r in records),year_distribution=dict(Counter(r['year'] for r in records)),parser_status=dict(Counter(r['parser_status'] for r in records if 'parser_status' in r)),warnings=dict(Counter(w['code'] for r in records for w in r.get('warnings',[]))),risk_categories=dict(sum((Counter(r.get('risk_categories',{})) for r in records),Counter())),core_license_observed=sum(r.get('core_license',False) for r in records),license_uris=dict(Counter(u for r in records for u in r.get('license_uris',[]))),review_required=sum(r.get('review_required',False) for r in records))
+
+
 def run():
     directory = ROOT/'data/raw/plan003/s4'
     client = AcquisitionClient(directory, (ROOT/'.cache/ncbi-contact').read_text().strip())
@@ -217,7 +287,7 @@ def run():
     report = json.loads(output.read_text()) if output.exists() else dict(status='in_progress', final_accepted_count=None, batches=[], records=[], source_order_sha256=hashlib.sha256(lock.read_bytes()).hexdigest())
     try:
         for offset in range(0,100,25):
-            if len(report['batches']) > offset//25: continue
+            if len(report['batches']) > offset//25 and report['batches'][offset//25].get('completed'): continue
             selected = order['candidates'][offset:offset+25]; ids=[x['pmid'] for x in selected]
             client.begin_batch(ids)
             payload = client.get('efetch',dict(db='pubmed',id=','.join(ids),retmode='xml'))
@@ -232,7 +302,9 @@ def run():
                 row=next(x for x in report['records'] if x['pmid']==sel['pmid'])
                 if row['access']!='not_requested_after_checkpoint_stop': continue
                 m = metadata[sel['pmid']]
+                row['license_prescreen']=license_prescreen(m['pmcid']) if m['pmcid'] else None
                 if not m['pmcid']: row['access']='no_pmcid_in_pubmed'
+                elif row['license_prescreen']['label']=='conditional_cc':row['access']='deferred_noncore_historical_index'
                 else:
                     raw=client.get('oai',dict(pmcid=m['pmcid']))
                     e=ET.fromstring(raw)
@@ -248,9 +320,10 @@ def run():
                     raise PolicyStop('Three consecutive parser quarantines')
             with client.budget.state() as s:
                 s['batches'][-1]['completed']=True
-                report['batches'].append(dict(s['batches'][-1]))
+                report['batches']=[dict(b) for b in s['batches']]
             print(json.dumps(dict(batch=len(report['batches']),candidates=len(report['records']),requests=report['batches'][-1]['requests'],bytes=report['batches'][-1]['bytes'])),flush=True)
         report['status']='S4_checkpoint_complete'
+        report.pop('stop_reason',None)
     except PolicyStop as error:
         report['status']='stopped'; report['stop_reason']=str(error)
         with client.budget.state() as s:
@@ -259,6 +332,10 @@ def run():
         with client.budget.state() as s:
             report['budget']={k:v for k,v in s.items() if k not in ('responses','candidate_ids')}
             report['batches']=[dict(b) for b in s.get('batches',[])]
+            report['cache_responses']=s.get('responses',{})
+        report['summary']=acquisition_summary(report['records'])
+        report['s4_status']=report['status']+'; no final eligibility or split assignment'
+        report.setdefault('provenance_history',[]).extend(client.runs)
         report['provenance']=client.runs
         output.write_text(json.dumps(report,indent=2),encoding='utf8')
     print(json.dumps(dict(status=report['status'],candidates=len(report['records']),stop_reason=report.get('stop_reason'))))

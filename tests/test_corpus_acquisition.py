@@ -17,6 +17,53 @@ class Response(io.BytesIO):
 
 
 class AcquisitionTests(unittest.TestCase):
+    def test_license_prescreen_unknown_and_conditional_are_not_core(self):
+        from src.corpus_acquisition import license_prescreen
+        content='pmcid,license_index,retrieved_at\nPMC1,conditional_cc,2026-12-08\nPMC2,core,2026-12-08\n'
+        with patch.object(Path,'open',side_effect=lambda **kwargs:io.StringIO(content)):
+            self.assertEqual(license_prescreen('PMC1')['label'],'conditional_cc')
+            self.assertEqual(license_prescreen('PMC2')['label'],'core')
+            unknown=license_prescreen('PMC3')
+            self.assertEqual(unknown['label'],'unknown')
+            self.assertEqual(unknown['status'],'historical_index_not_final_license')
+
+    def test_oai_item_error_vs_ambiguous_and_access_denial(self):
+        from src.corpus_acquisition import oai_error_details
+        xml=b'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><request verb="GetRecord" identifier="oai:pubmedcentral.nih.gov:2" metadataPrefix="pmc">endpoint</request><error code="cannotDisseminateFormat">not available</error></OAI-PMH>'
+        self.assertEqual(oai_error_details(xml,{'pmcid':'PMC2'},400)['classification'],'record_format_unavailable')
+        no_echo=b'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><request>https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/</request><error code="cannotDisseminateFormat">The document is unsupported for the given prefix.</error></OAI-PMH>'
+        self.assertEqual(oai_error_details(no_echo,{'pmcid':'PMC2'},400,trusted_request=True)['classification'],'record_format_unavailable')
+        self.assertEqual(oai_error_details(no_echo,{'pmcid':'PMC2'},400)['classification'],'ambiguous_service_error')
+        for payload,params,status in [(xml,{'pmcid':'PMC3'},400),(xml,{'pmcid':'PMC2'},403),(b'<html>unknown</html>',{'pmcid':'PMC2'},400)]:
+            self.assertEqual(oai_error_details(payload,params,status)['classification'],'ambiguous_service_error')
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d)
+            with c.budget.state() as s:s['batches'][-1]['allowed_pmcids']=['PMC2']
+            error=urllib.error.HTTPError('redacted',400,'bad',{},io.BytesIO(xml))
+            with patch.object(c.opener,'open',side_effect=error) as op:
+                self.assertEqual(c.get('oai',{'pmcid':'PMC2'}),xml)
+                self.assertEqual(op.call_count,1)
+            state=json.loads((c.budget.directory/'state.json').read_text())
+            self.assertNotIn('stopped',state);self.assertEqual(state['bytes'],len(xml))
+            self.assertEqual(state['attempts'][0]['oai_error_codes'],['cannotDisseminateFormat'])
+            self.assertIn('started_at_utc',state['attempts'][0])
+
+    def test_error_body_is_bounded_redacted_and_diagnostic_never_retries(self):
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d)
+            payload=b'<html>private@example.invalid '+b'x'*10000
+            error=urllib.error.HTTPError('redacted',400,'bad',{},io.BytesIO(payload))
+            with patch.object(c.opener,'open',side_effect=error),self.assertRaises(PolicyStop):self.fetch(c)
+            s=json.loads((c.budget.directory/'state.json').read_text())
+            self.assertEqual(s['bytes'],8192);self.assertLessEqual(len(s['attempts'][0]['safe_response']),4096)
+            self.assertNotIn('private@example.invalid',json.dumps(s))
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d)
+            failure=urllib.error.HTTPError('redacted',503,'busy',{},io.BytesIO(b''))
+            with patch.object(c.opener,'open',side_effect=failure) as op,self.assertRaises(PolicyStop):
+                c.get('efetch',dict(db='pubmed',id='1',retmode='xml'),diagnostic=True)
+            self.assertEqual(op.call_count,1)
+
     def client(self, d):
         c=AcquisitionClient(Path(d)/'raw','private@example.invalid',policy=SharedPolicy(Path(d)/'shared'))
         c.begin_batch(['1'])

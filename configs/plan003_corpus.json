@@ -50,7 +50,7 @@
     "results/feasibility/plan003_development_exposure.json"
   ],
   "acquisition": {
-    "status": "stopped_http400_first_batch",
+    "status": "S4_checkpoint_complete_100_candidates_pending_S5",
     "batch_max_unique_candidates": 25,
     "batch_max_http_attempts_including_retries": 30,
     "batch_max_wire_bytes": 52428800,

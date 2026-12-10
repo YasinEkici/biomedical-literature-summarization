@@ -23,6 +23,21 @@ XML = '''<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-met
 
 
 class JATSTests(unittest.TestCase):
+    def test_auxiliary_ids_preserved_and_primary_conflicts_still_quarantined(self):
+        extras=b'<article-id pub-id-type="manuscript-id-alternative">A</article-id><article-id pub-id-type="manuscript-id-alternative" assigning-authority="other">B</article-id><article-id pub-id-type="publisher-id">X</article-id><article-id pub-id-type="publisher-id">Y</article-id>'
+        r=parse_jats(XML.replace(b'</article-meta>',extras+b'</article-meta>'))
+        self.assertNotEqual(r['status'],'quarantine')
+        self.assertEqual(r['auxiliary_ids']['manuscript-id-alternative'],['A','B'])
+        self.assertEqual(r['auxiliary_ids']['publisher-id'],['X','Y'])
+        self.assertEqual(len([n for n in r['article_identifiers'] if n['kind']=='publisher-id']),2)
+        self.assertFalse(any(w['code']=='conflicting_article_id' for w in r['warnings']))
+        alias=parse_jats(XML.replace(b'</article-meta>',b'<article-id pub-id-type="pmcid">2</article-id><article-id pub-id-type="pmc">2</article-id></article-meta>'))
+        self.assertNotEqual(alias['status'],'quarantine')
+        for extra in [b'<article-id pub-id-type="pmid">999</article-id>',b'<article-id pub-id-type="doi">10.other/value</article-id>',b'<article-id pub-id-type="pmc">999</article-id>']:
+            q=parse_jats(XML.replace(b'</article-meta>',extra+b'</article-meta>'))
+            self.assertEqual(q['status'],'quarantine')
+            self.assertTrue(any(w['code']=='conflicting_article_id' for w in q['warnings']))
+
     def test_structure_tables_targets_figures_and_source_hash(self):
         before=hashlib.sha256(XML).hexdigest();r=parse_jats(XML,{'pmid':'1','pmcid':'PMC2','doi':'10.x/y'})
         self.assertEqual(before,r['source_sha256']);self.assertEqual(before,hashlib.sha256(XML).hexdigest())

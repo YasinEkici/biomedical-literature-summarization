@@ -2,16 +2,18 @@
 
 ## TD-002 — Yardımcı article-id çokluğu nedeniyle S4 karantinası
 
-- **Tarih / durum:** 10 Aralık 2026 / Açık, tek kayıt karantinada; S5 kabulü öncesinde çözülmeli.
+- **Tarih / durum:** 10 Aralık 2026 / Çözüldü; parser çok değerli yardımcı kimlikleri koruyor. Makale lisans/eligibility kabulü ayrı ve açık.
 - **Kanıt:** PMID 41386553 / PMC12965335 ilk OAI yanıtında aynı türde farklı `manuscript-id-alternative` değerleri var. Mevcut F7 politikası `conflicting_article_id` ve quarantine üretti. PMID/PMCID/DOI mismatch uyarısı yok; yardımcı kimlik çokluğu ile ana kimlik çelişkisi ayrımı incelenmeli. Ham yanıt hash'i ve warning yolları `results/feasibility/plan003_acquisition.json` içindedir.
 - **Etki / sonraki adım:** İlk yerel durma koşulu tek kayıtta gereğinden katıydı; mevcut üç ardışık karantina politikasına uyumlanıp sayaçlar sıfırlanmadan devam edildi. Parser değişmedi, kaydın karantinası korunur. Makale ayrıca CC BY-NC-ND 4.0; çekirdek yeniden kullanım lisansı yok, otomatik kabul edilemez. Yardımcı kimliklerin çok değerli korunması S5 öncesinde hedefli olarak değerlendirilebilir; yeni parser araştırma döngüsü değildir.
 - **Sorumlu / kapı:** Coding agent + araştırmacı; S5 kabulünden önce kayıt bazlı çözüm. Tek örnekten sistematik hata oranı çıkarılmaz.
+- **Kapanış kanıtı:** Araştırmacının recovery onayıyla `article_identifiers` kaynak konumlu tüm değerleri, `auxiliary_ids` yardımcı listeleri korur. Primary ID/alias ve XML ID collision korumaları test edildi. 32 XML'de source tree/hash aynı; yalnız PMC12965335 quarantine → parsed_with_warnings. 62 test geçti; CC BY-NC-ND çekirdeğe alınmadı. Önceki satırlar durma geçmişidir; bu düzeltme yeni parser mimarisi oluşturmadı.
 
 ## TD-003 — S4 ikinci OAI isteğinde HTTP 400
 
-- **Tarih / durum:** 10 Aralık 2026 / Açık; gerçek S4 durma sebebi.
+- **Tarih / durum:** 10 Aralık 2026 / Recovery engeli çözüldü; kayıt istenen formatta erişilemez olarak korunuyor. İlk kayıp yanıtın kesin içeriği bilinmiyor.
 - **Kanıt:** PMID 37187951 / PMC10172433 için OAI GetRecord HTTP 400 döndürdü. İlk başka makale OAI isteği başarılıydı. Hata gövdesi elde tutulmadı; erişim yasağı, lisans engeli veya kalıcı servis arızası olduğu varsayılmaz. Tekrar istek yapılmadı. Bütçe state'i kalıcı stopped durumunda; toplam üç HTTP denemesi.
 - **Sonraki eylem / kapı:** Araştırmacı durma değerlendirmesi; gerekirse mevcut onaylı bütçe içinde tek hedefli hata incelemesi. Alternatif endpoint/proxy veya sınır aşımı yok. Gelecekte hata denemelerinin de UTC timestamp/endpoint/sanitized parametre/HTTP status ledger'ı kalıcıdır; geçmiş hata zamanı uydurulmadı.
+- **Kapanış kanıtı:** Onaylı tek tanılamada HTTP 400 + OAI `cannotDisseminateFormat` gözlendi; resmî OAI §4.1 ve PMC format erişimiyle eşleştirildi. Sunucunun eksik request echo'su yalnız yönlendirmesiz allowlist isteğine ve resmî base URL'ye yerel bağla çözüldü; belirsiz 400/403/limit politikası değişmedi. Hata gövdesi sınırlandırılmış/redakte; status/code/time/params/classification ledger'da. Orijinal 3 + recovery/devam 62 = 65 deneme; 100 aday sınırında duruldu. Teknik hata loglama düzeldi; bu kaydın lisans veya bilimsel uygunluğu doğrulanmış sayılmaz.
 
 Colab/Drive teknik kontrolleri gerçek raporla geçti. Aşağıdaki kullanım gözlemi açık takip maddesidir; altyapı kapanışı için bloker değildir.
 

@@ -21,7 +21,7 @@ def parse_jats(payload, expected=None):
     """Return structured source nodes and warnings; malformed/ambiguous input is quarantined."""
     digest = hashlib.sha256(payload).hexdigest()
     result = {'source_sha256': digest, 'status': 'quarantine', 'warnings': [], 'ids': {},
-              'article_permissions': [], 'front': None, 'body': None, 'targets': [], 'back_matter': [], 'other_article_content': [],
+              'article_permissions': [], 'article_identifiers': [], 'auxiliary_ids': {}, 'front': None, 'body': None, 'targets': [], 'back_matter': [], 'other_article_content': [],
               'tables': [], 'figures': [], 'leakage_candidates': [], 'isolated_targets': [], 'review_required': True, 'review_reasons': ['quarantine']}
     if b'<!--' in payload or re.search(br'<\?(?!xml\s)', payload, re.I):
         result['warnings'].append({'code': 'xml_comments_or_processing_instructions', 'region':'document', 'impact':'informational',
@@ -107,9 +107,14 @@ def parse_jats(payload, expected=None):
             tag=local(n.tag)
             if tag=='article-id':
                 kind=n.get('pub-id-type','unknown');value=txt(n).strip()
-                if kind in result['ids'] and result['ids'][kind]!=value:
+                result['article_identifiers'].append({'kind':kind,'value':value,'attributes':dict(n.attrib),'path':paths[id(n)]})
+                primary=kind in ('pmid','pmc','pmcid','doi')
+                def canonical_id(v):return v.upper().removeprefix('PMC') if kind in ('pmc','pmcid') else v.casefold()
+                if not primary:
+                    result['auxiliary_ids'].setdefault(kind,[]).append(value)
+                if primary and kind in result['ids'] and canonical_id(result['ids'][kind])!=canonical_id(value):
                     result['warnings'].append({'code':'conflicting_article_id','path':paths[id(n)],'field':kind})
-                else:result['ids'][kind]=value
+                elif kind not in result['ids']:result['ids'][kind]=value
             if tag in ('abstract','trans-abstract','kwd-group') or is_target(n):
                 result['targets'].append({'kind':tag,'abstract_type':n.get('abstract-type'),'node':tree(n)})
                 result['isolated_targets'].append({'category':'A','path':paths[id(n)],'kind':tag,'action':'exclude_from_future_input'})
@@ -117,6 +122,8 @@ def parse_jats(payload, expected=None):
         if not any(local(n.tag)=='abstract' and (n.get('abstract-type') or '').lower() in ('','structured','unstructured') for n in meta):
             result['warnings'].append({'code':'missing_primary_abstract','path':paths[id(meta)]})
     pmc=result['ids'].get('pmcid') or result['ids'].get('pmc')
+    if result['ids'].get('pmc') and result['ids'].get('pmcid') and result['ids']['pmc'].upper().removeprefix('PMC')!=result['ids']['pmcid'].upper().removeprefix('PMC'):
+        result['warnings'].append({'code':'conflicting_article_id','field':'pmc_alias'})
     result['ids']['normalized_pmcid']=('PMC'+pmc.removeprefix('PMC')) if pmc else None
     if expected:
         for k,v in expected.items():
