@@ -1,0 +1,1119 @@
+{
+  "status": "stopped",
+  "final_accepted_count": null,
+  "batches": [
+    {
+      "ids": [
+        "41386553",
+        "37187951",
+        "39178731",
+        "42861977",
+        "40641466",
+        "36691434",
+        "38600296",
+        "41556298",
+        "40789285",
+        "37140523",
+        "38925315",
+        "41618357",
+        "40332013",
+        "37980668",
+        "38656628",
+        "42378309",
+        "40319944",
+        "36592898",
+        "39154038",
+        "42084241",
+        "39949050",
+        "37901127",
+        "39183989",
+        "42678368",
+        "41055897"
+      ],
+      "requests": 3,
+      "bytes": 187386,
+      "storage_bytes": 708376,
+      "cache_hits": 1,
+      "retries": 0,
+      "allowed_pmcids": [
+        "PMC12965335",
+        "PMC10172433",
+        "PMC11388273",
+        "PMC9860357",
+        "PMC11187027",
+        "PMC13011789",
+        "PMC13001375",
+        "PMC12027425",
+        "PMC11043296",
+        "PMC13318054",
+        "PMC11330442",
+        "PMC10601670",
+        "PMC11341485",
+        "PMC13347681"
+      ],
+      "completed": false
+    }
+  ],
+  "records": [
+    {
+      "pmid": "41386553",
+      "year": "2025",
+      "pmcid": "PMC12965335",
+      "doi": "10.1016/j.brs.2025.103002",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "retrieved",
+      "abstract_words": 221,
+      "parser_status": "quarantine",
+      "review_required": true,
+      "review_reasons": [
+        "structural_warnings",
+        "quarantine"
+      ],
+      "warnings": [
+        {
+          "code": "unknown_node",
+          "path": "/article[1]/front[1]/article-meta[1]/pub-date[1]/season[1]",
+          "tag": "season",
+          "region": "front",
+          "impact": "informational"
+        },
+        {
+          "code": "conflicting_article_id",
+          "path": "/article[1]/front[1]/article-meta[1]/article-id[9]",
+          "field": "manuscript-id-alternative",
+          "region": "front",
+          "impact": "review"
+        },
+        {
+          "code": "unknown_node",
+          "path": "/article[1]/body[1]/sec[2]/sec[1]/p[4]/disp-formula[1]/math[1]/mrow[1]/munder[1]",
+          "tag": "munder",
+          "region": "body",
+          "impact": "review"
+        },
+        {
+          "code": "unknown_node",
+          "path": "/article[1]/back[1]/ref-list[1]/ref[21]/mixed-citation[1]/part-title[1]",
+          "tag": "part-title",
+          "region": "back",
+          "impact": "informational"
+        },
+        {
+          "code": "unknown_node",
+          "path": "/article[1]/back[1]/ref-list[1]/ref[52]/mixed-citation[1]/part-title[1]",
+          "tag": "part-title",
+          "region": "back",
+          "impact": "informational"
+        }
+      ],
+      "risk_categories": {
+        "D": 3
+      },
+      "isolated_targets": 2,
+      "license_uris": [
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      ],
+      "core_license": false,
+      "pmc_open": true,
+      "component_rights": "unverified; S5 review",
+      "body_words": 8907,
+      "raw_sha256": "c38a49bd873da52bd861709362d9904a7315c08d7045b6dd253008aa4664a827"
+    },
+    {
+      "pmid": "37187951",
+      "year": "2023",
+      "pmcid": "PMC10172433",
+      "doi": "10.1007/s13139-023-00790-w",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "http_failed",
+      "abstract_words": 352,
+      "http_status": 400
+    },
+    {
+      "pmid": "39178731",
+      "year": "2024",
+      "pmcid": "PMC11388273",
+      "doi": "10.1016/j.redox.2024.103320",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 148
+    },
+    {
+      "pmid": "42861977",
+      "year": "2026",
+      "pmcid": null,
+      "doi": "10.1080/17483107.2026.2745368",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 231
+    },
+    {
+      "pmid": "40641466",
+      "year": "2025",
+      "pmcid": null,
+      "doi": "10.1039/d5ay00805k",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 157
+    },
+    {
+      "pmid": "36691434",
+      "year": "2023",
+      "pmcid": "PMC9860357",
+      "doi": "10.1016/j.eclinm.2022.101814",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 410
+    },
+    {
+      "pmid": "38600296",
+      "year": "2024",
+      "pmcid": "PMC11187027",
+      "doi": "10.1007/s13770-024-00635-3",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 264
+    },
+    {
+      "pmid": "41556298",
+      "year": "2026",
+      "pmcid": "PMC13011789",
+      "doi": "10.1002/ana.78116",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 232
+    },
+    {
+      "pmid": "40789285",
+      "year": "2025",
+      "pmcid": null,
+      "doi": "10.1159/000547706",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 267
+    },
+    {
+      "pmid": "37140523",
+      "year": "2023",
+      "pmcid": null,
+      "doi": "10.1016/j.neurom.2023.03.012",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 267
+    },
+    {
+      "pmid": "38925315",
+      "year": "2024",
+      "pmcid": null,
+      "doi": "10.1016/j.freeradbiomed.2024.06.018",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 250
+    },
+    {
+      "pmid": "41618357",
+      "year": "2026",
+      "pmcid": "PMC13001375",
+      "doi": "10.1186/s13024-025-00923-z",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 370
+    },
+    {
+      "pmid": "40332013",
+      "year": "2025",
+      "pmcid": "PMC12027425",
+      "doi": "10.3390/ijms26083556",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 238
+    },
+    {
+      "pmid": "37980668",
+      "year": "2023",
+      "pmcid": null,
+      "doi": "10.3233/JAD-230686",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Letter",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 100
+    },
+    {
+      "pmid": "38656628",
+      "year": "2024",
+      "pmcid": "PMC11043296",
+      "doi": "10.1007/s10433-024-00807-z",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 229
+    },
+    {
+      "pmid": "42378309",
+      "year": "2026",
+      "pmcid": "PMC13318054",
+      "doi": "10.1371/journal.ppat.1014315",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 289
+    },
+    {
+      "pmid": "40319944",
+      "year": "2025",
+      "pmcid": null,
+      "doi": "10.1016/j.bbr.2025.115622",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 250
+    },
+    {
+      "pmid": "36592898",
+      "year": "2023",
+      "pmcid": null,
+      "doi": "10.1016/j.neuro.2022.12.008",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 308
+    },
+    {
+      "pmid": "39154038",
+      "year": "2024",
+      "pmcid": "PMC11330442",
+      "doi": "10.1038/s41531-024-00776-1",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 147
+    },
+    {
+      "pmid": "42084241",
+      "year": "2026",
+      "pmcid": null,
+      "doi": "10.1097/WAD.0000000000000722",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 186
+    },
+    {
+      "pmid": "39949050",
+      "year": "2025",
+      "pmcid": null,
+      "doi": "10.1080/0361073X.2025.2459546",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 196
+    },
+    {
+      "pmid": "37901127",
+      "year": "2023",
+      "pmcid": "PMC10601670",
+      "doi": "10.1159/000532092",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [
+        "publication_type"
+      ],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 253
+    },
+    {
+      "pmid": "39183989",
+      "year": "2024",
+      "pmcid": "PMC11341485",
+      "doi": "10.3389/fnut.2024.1423651",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 300
+    },
+    {
+      "pmid": "42678368",
+      "year": "2026",
+      "pmcid": null,
+      "doi": "10.1093/gerona/glag217",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "no_pmcid_in_pubmed",
+      "abstract_words": 249
+    },
+    {
+      "pmid": "41055897",
+      "year": "2025",
+      "pmcid": "PMC13347681",
+      "doi": "10.1177/1877718X251384816",
+      "metadata_missing": [],
+      "date_missing": false,
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ],
+      "scientific_eligibility": "pending_S5",
+      "retraction_status": "publication_types checked; linked notices pending S5",
+      "study_family": "unresolved",
+      "exposure": "routine_fixed_QC; no method calibration or target-directed manual inspection",
+      "potential_exclusion": [],
+      "access": "not_requested_after_checkpoint_stop",
+      "abstract_words": 241
+    }
+  ],
+  "source_order_sha256": "bd92a0d8322a58ce5a9f0eae6b194a5d2961241f43a823833854ba7288d88ad4",
+  "budget": {
+    "requests": 3,
+    "bytes": 187386,
+    "storage_bytes": 708376,
+    "local_quality_gate_correction": "Isolated auxiliary ID collision retained as quarantine; reuse existing three-consecutive-quarantine batch stop. No access denial or service limit occurred; counters unchanged.",
+    "stopped": "http_failure_400"
+  },
+  "provenance": [
+    {
+      "endpoint": "efetch",
+      "params": {
+        "db": "pubmed",
+        "id": "41386553,37187951,39178731,42861977,40641466,36691434,38600296,41556298,40789285,37140523,38925315,41618357,40332013,37980668,38656628,42378309,40319944,36592898,39154038,42084241,39949050,37901127,39183989,42678368,41055897",
+        "retmode": "xml"
+      },
+      "cache_hit": true,
+      "sha256": "1401804945945ccaa0dc196de93f651dee82a84190cb7f795b7e6dc2d63302ca",
+      "retrieved_at_utc": "2026-12-10T15:04:35.584736+00:00",
+      "path": "data\\raw\\plan003\\s4\\8d0e1efe0a60a3b41f52ab9edebd264a741c4773ae9621035cc4730378b4f9af.xml",
+      "bytes": 563265
+    }
+  ],
+  "candidate_pool_provenance": [
+    {
+      "year": "2023",
+      "query": "(\"Parkinson Disease\"[MeSH Terms] OR \"Parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND (\"2023/01/01\"[dp] : \"2026/11/08\"[dp]) AND english[la] AND hasabstract NOT (\"Review\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Editorial\"[pt] OR \"Comment\"[pt] OR \"Published Erratum\"[pt] OR \"Retraction Notice\"[pt] OR \"Retracted Publication\"[pt] OR \"Clinical Trial Protocol\"[pt] OR \"Preprint\"[pt]) AND 2023[dp]",
+      "count": "6060",
+      "query_translation": "(((\"parkinson disease\"[MeSH Terms] OR \"parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND 2023/01/01:2026/11/08[Date - Publication] AND \"english\"[Language] AND \"hasabstract\"[All Fields]) NOT (\"Review\"[Publication Type] OR \"Systematic Review\"[Publication Type] OR \"Meta-Analysis\"[Publication Type] OR \"Editorial\"[Publication Type] OR \"Comment\"[Publication Type] OR \"Published Erratum\"[Publication Type] OR \"Retraction Notice\"[Publication Type] OR \"Retracted Publication\"[Publication Type] OR \"Clinical Trial Protocol\"[Publication Type] OR \"Preprint\"[Publication Type])) AND 2023/01/01:2023/12/31[Date - Publication]",
+      "warnings": null,
+      "source_hash": "82864bcbc7e020cbfa61e81805777fefbc87fb82dc10d1c9e65c2fb910e8c027",
+      "retrieved_at": "2026-12-08T19:59:37.087036+00:00"
+    },
+    {
+      "year": "2024",
+      "query": "(\"Parkinson Disease\"[MeSH Terms] OR \"Parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND (\"2023/01/01\"[dp] : \"2026/11/08\"[dp]) AND english[la] AND hasabstract NOT (\"Review\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Editorial\"[pt] OR \"Comment\"[pt] OR \"Published Erratum\"[pt] OR \"Retraction Notice\"[pt] OR \"Retracted Publication\"[pt] OR \"Clinical Trial Protocol\"[pt] OR \"Preprint\"[pt]) AND 2024[dp]",
+      "count": "6500",
+      "query_translation": "(((\"parkinson disease\"[MeSH Terms] OR \"parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND 2023/01/01:2026/11/08[Date - Publication] AND \"english\"[Language] AND \"hasabstract\"[All Fields]) NOT (\"Review\"[Publication Type] OR \"Systematic Review\"[Publication Type] OR \"Meta-Analysis\"[Publication Type] OR \"Editorial\"[Publication Type] OR \"Comment\"[Publication Type] OR \"Published Erratum\"[Publication Type] OR \"Retraction Notice\"[Publication Type] OR \"Retracted Publication\"[Publication Type] OR \"Clinical Trial Protocol\"[Publication Type] OR \"Preprint\"[Publication Type])) AND 2024/01/01:2024/12/31[Date - Publication]",
+      "warnings": null,
+      "source_hash": "0dbba2426c9adccd5269eb633c17a5b97f1fa248ded12c79bca0ca298927cae3",
+      "retrieved_at": "2026-12-08T19:59:38.111510+00:00"
+    },
+    {
+      "year": "2025",
+      "query": "(\"Parkinson Disease\"[MeSH Terms] OR \"Parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND (\"2023/01/01\"[dp] : \"2026/11/08\"[dp]) AND english[la] AND hasabstract NOT (\"Review\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Editorial\"[pt] OR \"Comment\"[pt] OR \"Published Erratum\"[pt] OR \"Retraction Notice\"[pt] OR \"Retracted Publication\"[pt] OR \"Clinical Trial Protocol\"[pt] OR \"Preprint\"[pt]) AND 2025[dp]",
+      "count": "7246",
+      "query_translation": "(((\"parkinson disease\"[MeSH Terms] OR \"parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND 2023/01/01:2026/11/08[Date - Publication] AND \"english\"[Language] AND \"hasabstract\"[All Fields]) NOT (\"Review\"[Publication Type] OR \"Systematic Review\"[Publication Type] OR \"Meta-Analysis\"[Publication Type] OR \"Editorial\"[Publication Type] OR \"Comment\"[Publication Type] OR \"Published Erratum\"[Publication Type] OR \"Retraction Notice\"[Publication Type] OR \"Retracted Publication\"[Publication Type] OR \"Clinical Trial Protocol\"[Publication Type] OR \"Preprint\"[Publication Type])) AND 2025/01/01:2025/12/31[Date - Publication]",
+      "warnings": null,
+      "source_hash": "f6d3118a45e5dadf20ab218b80b2d02b896890d74bc92b3a2031995e152b623f",
+      "retrieved_at": "2026-12-08T19:59:39.236670+00:00"
+    },
+    {
+      "year": "2026",
+      "query": "(\"Parkinson Disease\"[MeSH Terms] OR \"Parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND (\"2023/01/01\"[dp] : \"2026/11/08\"[dp]) AND english[la] AND hasabstract NOT (\"Review\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Editorial\"[pt] OR \"Comment\"[pt] OR \"Published Erratum\"[pt] OR \"Retraction Notice\"[pt] OR \"Retracted Publication\"[pt] OR \"Clinical Trial Protocol\"[pt] OR \"Preprint\"[pt]) AND 2026[dp]",
+      "count": "6627",
+      "query_translation": "(((\"parkinson disease\"[MeSH Terms] OR \"parkinson disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"idiopathic Parkinson disease\"[Title/Abstract]) AND 2023/01/01:2026/11/08[Date - Publication] AND \"english\"[Language] AND \"hasabstract\"[All Fields]) NOT (\"Review\"[Publication Type] OR \"Systematic Review\"[Publication Type] OR \"Meta-Analysis\"[Publication Type] OR \"Editorial\"[Publication Type] OR \"Comment\"[Publication Type] OR \"Published Erratum\"[Publication Type] OR \"Retraction Notice\"[Publication Type] OR \"Retracted Publication\"[Publication Type] OR \"Clinical Trial Protocol\"[Publication Type] OR \"Preprint\"[Publication Type])) AND 2026/01/01:2026/12/31[Date - Publication]",
+      "warnings": null,
+      "source_hash": "2556a693c95bf8f4e64ff4854d2032922935597ab4f08f6434d24a1a6f56720a",
+      "retrieved_at": "2026-12-08T19:59:40.138236+00:00"
+    }
+  ],
+  "candidate_order": [
+    {
+      "pmid": "41386553",
+      "year": "2025"
+    },
+    {
+      "pmid": "37187951",
+      "year": "2023"
+    },
+    {
+      "pmid": "39178731",
+      "year": "2024"
+    },
+    {
+      "pmid": "42861977",
+      "year": "2026"
+    },
+    {
+      "pmid": "40641466",
+      "year": "2025"
+    },
+    {
+      "pmid": "36691434",
+      "year": "2023"
+    },
+    {
+      "pmid": "38600296",
+      "year": "2024"
+    },
+    {
+      "pmid": "41556298",
+      "year": "2026"
+    },
+    {
+      "pmid": "40789285",
+      "year": "2025"
+    },
+    {
+      "pmid": "37140523",
+      "year": "2023"
+    },
+    {
+      "pmid": "38925315",
+      "year": "2024"
+    },
+    {
+      "pmid": "41618357",
+      "year": "2026"
+    },
+    {
+      "pmid": "40332013",
+      "year": "2025"
+    },
+    {
+      "pmid": "37980668",
+      "year": "2023"
+    },
+    {
+      "pmid": "38656628",
+      "year": "2024"
+    },
+    {
+      "pmid": "42378309",
+      "year": "2026"
+    },
+    {
+      "pmid": "40319944",
+      "year": "2025"
+    },
+    {
+      "pmid": "36592898",
+      "year": "2023"
+    },
+    {
+      "pmid": "39154038",
+      "year": "2024"
+    },
+    {
+      "pmid": "42084241",
+      "year": "2026"
+    },
+    {
+      "pmid": "39949050",
+      "year": "2025"
+    },
+    {
+      "pmid": "37901127",
+      "year": "2023"
+    },
+    {
+      "pmid": "39183989",
+      "year": "2024"
+    },
+    {
+      "pmid": "42678368",
+      "year": "2026"
+    },
+    {
+      "pmid": "41055897",
+      "year": "2025"
+    },
+    {
+      "pmid": "37719154",
+      "year": "2023"
+    },
+    {
+      "pmid": "39630931",
+      "year": "2024"
+    },
+    {
+      "pmid": "40663664",
+      "year": "2026"
+    },
+    {
+      "pmid": "40356635",
+      "year": "2025"
+    },
+    {
+      "pmid": "36571663",
+      "year": "2023"
+    },
+    {
+      "pmid": "41346780",
+      "year": "2025"
+    },
+    {
+      "pmid": "38649091",
+      "year": "2024"
+    },
+    {
+      "pmid": "42455917",
+      "year": "2026"
+    },
+    {
+      "pmid": "38031945",
+      "year": "2023"
+    },
+    {
+      "pmid": "39810216",
+      "year": "2025"
+    },
+    {
+      "pmid": "39088390",
+      "year": "2024"
+    },
+    {
+      "pmid": "41657423",
+      "year": "2026"
+    },
+    {
+      "pmid": "37209576",
+      "year": "2023"
+    },
+    {
+      "pmid": "40510454",
+      "year": "2025"
+    },
+    {
+      "pmid": "39136378",
+      "year": "2024"
+    },
+    {
+      "pmid": "41730900",
+      "year": "2026"
+    },
+    {
+      "pmid": "37621159",
+      "year": "2023"
+    },
+    {
+      "pmid": "40564036",
+      "year": "2025"
+    },
+    {
+      "pmid": "39699803",
+      "year": "2024"
+    },
+    {
+      "pmid": "42127068",
+      "year": "2026"
+    },
+    {
+      "pmid": "40561270",
+      "year": "2025"
+    },
+    {
+      "pmid": "36645981",
+      "year": "2023"
+    },
+    {
+      "pmid": "39060467",
+      "year": "2024"
+    },
+    {
+      "pmid": "42390437",
+      "year": "2026"
+    },
+    {
+      "pmid": "40208367",
+      "year": "2025"
+    },
+    {
+      "pmid": "36813077",
+      "year": "2023"
+    },
+    {
+      "pmid": "39103189",
+      "year": "2024"
+    },
+    {
+      "pmid": "42826326",
+      "year": "2026"
+    },
+    {
+      "pmid": "40736576",
+      "year": "2025"
+    },
+    {
+      "pmid": "37787445",
+      "year": "2023"
+    },
+    {
+      "pmid": "39323054",
+      "year": "2024"
+    },
+    {
+      "pmid": "42413806",
+      "year": "2026"
+    },
+    {
+      "pmid": "41025098",
+      "year": "2025"
+    },
+    {
+      "pmid": "36705862",
+      "year": "2023"
+    },
+    {
+      "pmid": "38735164",
+      "year": "2024"
+    },
+    {
+      "pmid": "42086052",
+      "year": "2026"
+    },
+    {
+      "pmid": "41092824",
+      "year": "2025"
+    },
+    {
+      "pmid": "37153504",
+      "year": "2023"
+    },
+    {
+      "pmid": "40847294",
+      "year": "2025"
+    },
+    {
+      "pmid": "38921945",
+      "year": "2024"
+    },
+    {
+      "pmid": "42372922",
+      "year": "2026"
+    },
+    {
+      "pmid": "38100122",
+      "year": "2023"
+    },
+    {
+      "pmid": "40565952",
+      "year": "2025"
+    },
+    {
+      "pmid": "38814215",
+      "year": "2024"
+    },
+    {
+      "pmid": "41952722",
+      "year": "2026"
+    },
+    {
+      "pmid": "36825046",
+      "year": "2023"
+    },
+    {
+      "pmid": "40685075",
+      "year": "2025"
+    },
+    {
+      "pmid": "39617762",
+      "year": "2024"
+    },
+    {
+      "pmid": "42374617",
+      "year": "2026"
+    },
+    {
+      "pmid": "37963823",
+      "year": "2023"
+    },
+    {
+      "pmid": "40417848",
+      "year": "2025"
+    },
+    {
+      "pmid": "39474287",
+      "year": "2024"
+    },
+    {
+      "pmid": "41987317",
+      "year": "2026"
+    },
+    {
+      "pmid": "36682504",
+      "year": "2023"
+    },
+    {
+      "pmid": "40065217",
+      "year": "2025"
+    },
+    {
+      "pmid": "38233432",
+      "year": "2024"
+    },
+    {
+      "pmid": "41855233",
+      "year": "2026"
+    },
+    {
+      "pmid": "36698993",
+      "year": "2023"
+    },
+    {
+      "pmid": "39753562",
+      "year": "2025"
+    },
+    {
+      "pmid": "38715656",
+      "year": "2024"
+    },
+    {
+      "pmid": "42315529",
+      "year": "2026"
+    },
+    {
+      "pmid": "36454502",
+      "year": "2023"
+    },
+    {
+      "pmid": "40832547",
+      "year": "2025"
+    },
+    {
+      "pmid": "38672025",
+      "year": "2024"
+    },
+    {
+      "pmid": "42436650",
+      "year": "2026"
+    },
+    {
+      "pmid": "40240965",
+      "year": "2025"
+    },
+    {
+      "pmid": "37238699",
+      "year": "2023"
+    },
+    {
+      "pmid": "40079550",
+      "year": "2025"
+    },
+    {
+      "pmid": "39050239",
+      "year": "2024"
+    },
+    {
+      "pmid": "41865322",
+      "year": "2026"
+    },
+    {
+      "pmid": "36524738",
+      "year": "2023"
+    },
+    {
+      "pmid": "41072649",
+      "year": "2025"
+    },
+    {
+      "pmid": "38442327",
+      "year": "2024"
+    },
+    {
+      "pmid": "36260566",
+      "year": "2023"
+    },
+    {
+      "pmid": "41834305",
+      "year": "2026"
+    }
+  ],
+  "sampling_seed": 1729,
+  "sampling_method": "proportional year deficit schedule; independently shuffled complete year pools",
+  "summary": {
+    "metadata_candidates": 25,
+    "pmcid_present": 14,
+    "access": {
+      "retrieved": 1,
+      "http_failed": 1,
+      "not_requested_after_checkpoint_stop": 12,
+      "no_pmcid_in_pubmed": 11
+    },
+    "potential_publication_type_exclusions": 1,
+    "missing_metadata": {},
+    "missing_dates": 0,
+    "missing_doi": 0,
+    "year_distribution": {
+      "2025": 7,
+      "2023": 6,
+      "2024": 6,
+      "2026": 6
+    },
+    "parsed_records": 0,
+    "quarantine": 1,
+    "warnings": {
+      "unknown_node": 4,
+      "conflicting_article_id": 1
+    },
+    "risk_categories": {
+      "D": 3
+    },
+    "isolated_targets": 2,
+    "abstract_word_range": [
+      100,
+      410
+    ],
+    "http_attempts": 3,
+    "cache_hits": 1,
+    "retries": 0
+  },
+  "s4_status": "partial_checkpoint_stopped_on_HTTP_400; S5/S6 not started",
+  "original_zero_record_count_corrected": "Metadata response already contained all 25 candidates; first quarantine stopped before original per-record checkpoint. Reconstructed offline from immutable cached responses, no network resumption.",
+  "stop_reason": "HTTP failure; acquisition stopped",
+  "failed_attempt": {
+    "endpoint": "oai",
+    "params": {
+      "pmcid": "PMC10172433"
+    },
+    "http_status": 400,
+    "retry": 0,
+    "observed_timestamp_utc": null,
+    "provenance": "Reconstructed from deterministic next pending candidate and persisted HTTP-400 stop; exact attempt timestamp was not captured and is not invented"
+  },
+  "response_archive": [
+    {
+      "endpoint": "efetch",
+      "params": {
+        "db": "pubmed",
+        "id": "41386553,37187951,39178731,42861977,40641466,36691434,38600296,41556298,40789285,37140523,38925315,41618357,40332013,37980668,38656628,42378309,40319944,36592898,39154038,42084241,39949050,37901127,39183989,42678368,41055897",
+        "retmode": "xml"
+      },
+      "sha256": "1401804945945ccaa0dc196de93f651dee82a84190cb7f795b7e6dc2d63302ca",
+      "retrieved_at_utc": "2026-12-10T15:04:35.584736+00:00",
+      "path": "data\\raw\\plan003\\s4\\8d0e1efe0a60a3b41f52ab9edebd264a741c4773ae9621035cc4730378b4f9af.xml",
+      "bytes": 563265
+    },
+    {
+      "endpoint": "oai",
+      "params": {
+        "pmcid": "PMC12965335"
+      },
+      "sha256": "c38a49bd873da52bd861709362d9904a7315c08d7045b6dd253008aa4664a827",
+      "retrieved_at_utc": "2026-12-10T15:04:36.118148+00:00",
+      "path": "data\\raw\\plan003\\s4\\8dea82101347122b847f3e9d844d544cdcae66be3cc21b6824130c6d2fef7f27.xml",
+      "bytes": 145111
+    }
+  ]
+}

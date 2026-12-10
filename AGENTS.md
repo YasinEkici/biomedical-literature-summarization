@@ -2,7 +2,8 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif: [003 — Parkinson Corpus Construction and Data Quality](docs/exec-plans/active/003-parkinson-corpus-construction-data-quality.md).
-   S0–S2 kabul edildi; S3 parser teslimi incelemede. S4–S6 başlamaz. D-013/D-014/D-015 geçerli.
+   S0–S3 kabul edildi. S4 onaylandı; ilk batch'te HTTP 400 ile durdu (TD-003).
+   S5–S6 başlamaz; edinimi durma değerlendirmesi olmadan yeniden başlatma. D-013–D-016 geçerli.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);

@@ -1,7 +1,7 @@
 # Plan 003 — Parkinson Corpus Construction and Data Quality
 
-**Durum / tarih:** S0–S2 kabul edildi; S3 parser teslimi araştırmacı incelemesinde, S4–S6 başlamadı / 10 Aralık 2026.
-**Araştırmacı onayı:** S0–S2 kabulü ve S3 parser açıkça onaylandı; S4–S6 bekliyor.
+**Durum / tarih:** S0–S3 tamamlandı ve kabul edildi; S4 ilk batch sırasında HTTP 400 ile durdu (TD-003), S5–S6 başlamadı / 10 Aralık 2026.
+**Araştırmacı onayı:** S3 bağımsız inceleme/DR7 kabul edildi; S4 25 aday/30 deneme/50 MiB batch ve 100 aday/120 deneme/200 MiB kümülatif sınırlarıyla onaylı. Durma sonucu aşağıda; yeniden edinim öncesinde değerlendirilmelidir.
 **Önerilen uygulama dalı:** `plan/003-parkinson-corpus-construction-data-quality`, onay sonrasında güncel main'den.
 **Guide aşaması:** P0 sonrası korpus/QC; temsil pilotu ayrı.
 
@@ -9,7 +9,7 @@
 
 Görev A için Parkinson merkezli, lisansı ve bilimsel uygunluğu doğrulanmış PMC OA tam metin–author abstract çiftleri; B için özgün PubMed abstract'ları ve izlenebilir kimlikler oluştur. En az 200 uygun benzersiz A çifti ve B abstract'ı zorunlu; 300 operasyonel aday hedefi, 250–300 tercih ve 400–500 kalite/maliyete bağlı deterministik rezerv alternatifidir. Ayrı 10 uygun pilot hedefi ana N'ye eklenmez. Nihai N D-006 uyarınca temsil pilotu ve ölçülmüş Colab maliyetinden sonra araştırmacıya aittir. D-004 ve D-011 konu onayı açık kalır.
 
-S3 yalnız yerel mevcut XML üzerinde model bağımsız parser ve testleri yetkilendirir. S4–S6, yeni ağ/indirme, temsil/truncation/chunking, model/tokenizer indirme, eğitim, inference, HPO veya B sentezi yetkili değildir. Tamamlanan [Plan 001 S4 devir tablosu](../completed/001-disease-selection-feasibility.md#sonraki-korpusparser-planına-devir) ayrıntılı gereksinimlerin sahibidir; Plan 002/D-014 plan öncesi kanıt kuralı geçerlidir.
+S3 yerel XML parser çalışması tamamlandı. S4 yalnız onaylı bounded edinim ve sabit ön QC'yi yetkilendirir. S5–S6, temsil/truncation/chunking, model/tokenizer indirme, eğitim, inference, HPO veya B sentezi yetkili değildir. Tamamlanan [Plan 001 S4 devir tablosu](../completed/001-disease-selection-feasibility.md#sonraki-korpusparser-planına-devir) ayrıntılı gereksinimlerin sahibidir; Plan 002/D-014 plan öncesi kanıt kuralı geçerlidir.
 
 ## Girdiler ve kayıt bağlantıları
 
@@ -53,6 +53,26 @@ PMID/PMCID/DOI, normalize başlık/abstract ve yayın ilişkilerinden exact/near
 - Merge completed plans only after researcher approval.
 - Follow the branch policy in docs/AGENT_WORKFLOW.md.
 - Yalnız onaylı slice'lar; stage incelemesi ve rutin commit/push yetkisi D-007 kapsamında. Taslakta branch/commit/push yapılmaz.
+
+## S4 kontrollü edinim — durma checkpoint'i / 10 Aralık 2026
+
+S3 bağımsız inceleme ve DR7 teslimi araştırmacı tarafından kabul edildi; S3 tamamlandı. S4 onaylı bütçeleri config'e işlendi. Ders sorumlusu konu onayı D-011'de hâlâ açık: v4 konu seçimini onaya bağlar, fakat mevcut proje kayıtlarında gerçek edinim öncesi ayrı zorunlu durma kapısı tanımlı değildir; araştırmacı ayrıca S4'ü açıkça yetkilendirdi. Öğretim üyesinden onay alınmış sayılmadı.
+
+**Yöntem:** Yeni sorgu yerine Plan 001'in hash doğrulamalı tam dört yıl listesi kullanıldı. Her yıl havuzu bağımsız seed 1729 ile karıştırıldı; her prefix'in yıl paylarını yaklaşık koruyan oransal eksik-pay sırası oluşturuldu (100 aday: 2023=25, 2024=24, 2025=27, 2026=24). Bu seed yalnız veri seçimi içindir. PMID düzeyinde 30 eski exposure + 1 ek exposure + 1 ihtiyati örnek seçime alınmadı; metadata sonrasında PMCID/DOI eşleşmesi de koruma kontrolündedir. Aile çözümü S5'te açıktır. İlk 25 adayın yıl dağılımı 6/6/7/6; kolay erişim, uzunluk veya parser sadeliğine göre ön seçim yapılmadı. İlk kaynak listesi 8 Aralık snapshot'ıdır, güncel yeniden sorgu değildir. Sorgu, çeviri, timestamp ve kaynak hash'leri küçük manifestte kayıtlıdır.
+
+**Gerçek edinim:** İlk metadata batch'i 25/25 PMID getirdi; 14 kayıtta PMCID, 11'inde PMCID yok. Zorunlu başlık/abstract/yazar/dergi/yayın türü/URL için alan mevcudiyeti, tarih ve DOI kontrollerinde eksik gözlenmedi; bu kontrol bütün alanların bilimsel doğruluğunun manuel denetimi değildir. Abstract uzunlukları 100–410 whitespace kelime. Yayın türünden 1 olası dışlama işaretlendi; title/abstract bilimsel incelemesi ve retraction bağlantıları S5'e aittir, nihai kabul yoktur.
+
+İlk OAI yanıtı PMID 41386553 / PMC12965335 için geldi: `pmc-open` doğrulandı, lisans **CC BY-NC-ND 4.0** (koşullu, çekirdek CC BY/CC0 değil). Gövde 8.907, PubMed abstract 221 whitespace kelime; tokenizer kullanılmadı. Ana kimliklerde mismatch yok; yardımcı `manuscript-id-alternative` türündeki farklı değerler F7 `conflicting_article_id` karantinasını tetikledi. 4 unknown-node + 1 kimlik uyarısı; 2 A izolasyonu ve 3 D tanı sinyali, B/C sinyali yok. D sinyalleri karantina nedeni değildir. Bilimsel içerik değiştirilmedi; parser politikası gevşetilmedi. İlk yardımcı kimlik karantinası TD-002 olarak korundu; tek kayıt nedeniyle batch durdurma koşulu mevcut art arda üç karantina politikasıyla uyumlandı. Sayaçlar sıfırlanmadı. Sonraki PMID 37187951 / PMC10172433 OAI isteği HTTP 400 döndürünce edinim durdu (TD-003); tekrar denenmedi. Diğer 12 PMCID için OAI isteği yapılmadı; 11 PMCID'siz kaydın tam metni bilinmiyor ve başka servis araması yapılmadı. Bu 25 metadata kaydı nihai korpus değildir; 100 adaylık checkpoint tamamlandı denmez.
+
+| Batch | Metadata | OAI yanıtı | HTTP denemesi / retry | Cache hit | Ağ baytı | Yerel XML baytı | Durum |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 (25 aday) | 25 | 1 | 3 / 0 | 1 | 187.386 | 708.376 | İlk karantinada durdu |
+
+HTTP sıkıştırma sebebiyle wire ve açılmış ham XML boyutları ayrıdır; kod her ikisini ayrı üst sınıra tabi tutar. Yerel konum `data/raw/plan003/s4/`; tüm ham XML, seçim kilidi ve bütçe state'i Git dışındadır. SHA-256, UTC erişim zamanları ve gizli bilgi içermeyen istek parametreleri saklandı. Yerel tekrar QC ağ isteği veya cache hit sayılmadı. Metadata isteği, başarılı OAI isteği ve HTTP 400 döndüren OAI isteği toplam üç denemedir; yeni sorgu ve ID dönüşüm isteği yok. Resmî servis belgelerinin iki tarayıcı okuması veri edinim API sayacından ayrıdır: PMC OAI kuralı erişilebildi, NCBI Books yönlendirmesi challenge döndürdü, aşılmadı. Edinim endpoint'lerinde 401/403/429 gözlenmedi; HTTP 400 beklenmeyen servis yanıtı olarak durma sebebidir. Hata gövdesi arşivlenmediği için daha ayrıntılı neden doğrulanmadı. Başarılı yanıtların UTC erişim zamanları var; HTTP 400 denemesinin tam timestamp'i eski kodda tutulmadığından uydurulmadı. İleri denemelerde hata dahil her girişimin timestamp ve sonucu kalıcı ledger'a yazılır. [PMC OAI dokümantasyonu](https://pmc.ncbi.nlm.nih.gov/tools/oai/) sıralı erişim ve >100 istekte off-peak ister; bu gündüz checkpoint'inde kod daha dar 100 HTTP üst sınırı uygular (araştırmacı kümülatif tavanı 120'dir).
+
+**Kod ve kanıt:** `src/corpus_acquisition.py` mevcut Client doğrulamasını, PubMed parser ve SharedPolicy'yi yeniden kullanır. Her gerçek deneme/retry önce diske sayılır; 25/30/50 MiB batch ve 100 aday/120 deneme/200 MiB tavanları genişletilemez; gündüz 100 deneme operasyonel sınırı vardır. Tek retry, hash doğrulamalı cache, contact yansımasında cache etmeme, redirect yasağı, 429/erişim reddi/challenge/bozuk yanıt/bütçede kalıcı durma uygulanır. Yeni bağımlılık yok. `results/feasibility/plan003_acquisition.json` kaynak sırası, metadata ön kontrolleri, lisans/parser sonuçları, provenance ve gerçek sayaçları içerir. İlk koşu karantinayı satır checkpoint'inden önce bildirdi; kayıtlar ağsız biçimde orijinal iki XML'den kurtarıldı, sonraki duruşlarda satırların kaybolmaması düzeltildi. Paket: **58 test, tamamı başarılı, skip yok**; yeni 5 test aday/istek/byte/retry sınırı, scope, gzip/cache/hash, gizlilik ve kalıcı durmayı sınar.
+
+**Sonraki bütçe değerlendirmesi:** Tek tam metin koşullu lisanslı ve karantinada olduğundan geçerli çift oranı veya 300+10'a ulaşma maliyeti tahmin edilemez. 14/25 PMCID yalnız gözlenen bağlantı oranıdır; lisanslı uygun çift oranı değildir. TD-003 durma değerlendirmesi sonrası önce mevcut batch'in hiç istenmemiş 12 PMCID'si ve başarısız 1 PMCID'si için, batch kalan 27 deneme tavanı içinde kontrollü devam önerilir; bu otomatik yeniden başlatma talimatı değildir. Sonrasında aynı kümülatif onay altında kalan 75 aday/117 deneme/200 MiB eksi 187.386 bayt sınırı korunur; gündüz daha dar 97 deneme payı vardır. 300+10 için yeni ve daha büyük bütçe ancak lisans, erişim ve bilimsel kayıpları ölçen tamamlanmış batch'lerden sonra önerilebilir. D-004/D-006/D-011 ve aile/pilot izolasyonu açık; S5/S6, bölme ataması, model/tokenizer/eğitim yapılmadı. Ham veriler korunarak commit/push sonrası araştırmacı değerlendirmesinde durulur.
 
 ## Slice'lar ve kabul kriterleri
 
