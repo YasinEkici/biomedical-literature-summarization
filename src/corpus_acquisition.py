@@ -76,8 +76,11 @@ class AcquisitionClient(Client):
                 return
             if batches and not batches[-1].get('completed'):
                 raise PolicyStop('Previous batch incomplete')
+            if s.get('cycle2') and len(batches)>=5 and not batches[-1].get('qc_checked'):
+                raise PolicyStop('Previous acquisition batch requires S5 QC before expansion')
             old = set(s.get('candidate_ids', []))
-            if old.intersection(ids) or len(old.union(ids)) > 100:
+            ceiling=200 if s.get('cycle2') else 100
+            if old.intersection(ids) or len(old.union(ids)) > ceiling:
                 raise PolicyStop('Cumulative unique candidate boundary')
             s['candidate_ids'] = sorted(old.union(ids))
             batches.append(dict(ids=ids, requests=0, bytes=0, storage_bytes=0, cache_hits=0, retries=0))
@@ -116,8 +119,12 @@ class AcquisitionClient(Client):
                 req = urllib.request.Request('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/' + endpoint + '.fcgi', data=urllib.parse.urlencode(values).encode())
             req.add_header('Accept-Encoding', 'gzip, deflate')
             for attempt in range(1 if diagnostic else 2):
+                base=s.get('cycle2',{})
+                used_requests=s.get('requests',0)-base.get('requests',0)
+                used_bytes=s.get('bytes',0)-base.get('bytes',0)
+                used_storage=s.get('storage_bytes',0)-base.get('storage_bytes',0)
                 # Keep this daytime checkpoint below PMC's >100-request off-peak rule.
-                if s.get('requests', 0) >= 100 or b['requests'] >= 30 or s.get('bytes',0) >= 200*1024**2 or b['bytes'] >= 50*1024**2 or s.get('storage_bytes',0) >= 200*1024**2 or b['storage_bytes'] >= 50*1024**2:
+                if used_requests >= 100 or b['requests'] >= 30 or used_bytes >= 200*1024**2 or b['bytes'] >= 50*1024**2 or used_storage >= 200*1024**2 or b['storage_bytes'] >= 50*1024**2:
                     s['stopped'] = 'request_budget'; self.persist(s)
                     raise PolicyStop('HTTP attempt budget reached')
                 self.policy.acquire()
@@ -135,7 +142,7 @@ class AcquisitionClient(Client):
                     with self.opener.open(req, timeout=60) as response:
                         parts = []
                         while True:
-                            remaining = min(50*1024**2-b['bytes'], 200*1024**2-s.get('bytes', 0))
+                            remaining = min(50*1024**2-b['bytes'], 200*1024**2-(s.get('bytes', 0)-base.get('bytes',0)))
                             if remaining <= 0:
                                 raise PolicyStop('Download byte budget reached')
                             part = response.read(min(65536, remaining))
@@ -145,7 +152,7 @@ class AcquisitionClient(Client):
                             self.persist(s)
                         wire = b''.join(parts)
                         encoding = response.headers.get('Content-Encoding', '').lower()
-                    limit = min(50*1024**2-b['storage_bytes'], 200*1024**2-s.get('storage_bytes', 0))
+                    limit = min(50*1024**2-b['storage_bytes'], 200*1024**2-(s.get('storage_bytes', 0)-base.get('storage_bytes',0)))
                     if encoding in ('gzip', 'deflate'):
                         dec = zlib.decompressobj(31 if encoding == 'gzip' else 15)
                         data = dec.decompress(wire, limit+1)
@@ -176,7 +183,7 @@ class AcquisitionClient(Client):
                     code = getattr(error, 'code', None)
                     event.update(outcome='http_failure',http_status=code)
                     if isinstance(error, urllib.error.HTTPError):
-                        remaining=min(8192,50*1024**2-b['bytes'],200*1024**2-s.get('bytes',0))
+                        remaining=min(8192,50*1024**2-b['bytes'],200*1024**2-(s.get('bytes',0)-base.get('bytes',0)))
                         body=error.read(max(0,remaining)) if error.fp is not None else b''
                         s['bytes']=s.get('bytes',0)+len(body);b['bytes']+=len(body)
                         encoding=(error.headers or {}).get('Content-Encoding','').lower()
@@ -191,7 +198,7 @@ class AcquisitionClient(Client):
                             event['outcome']='record_unavailable'
                             # Preserve a bounded, redacted protocol response, never a raw error page.
                             safe=info['safe_response'].encode()
-                            if len(safe)>min(50*1024**2-b['storage_bytes'],200*1024**2-s.get('storage_bytes',0)):
+                            if len(safe)>min(50*1024**2-b['storage_bytes'],200*1024**2-(s.get('storage_bytes',0)-base.get('storage_bytes',0))):
                                 s['stopped']='error_storage_budget';self.persist(s)
                                 raise PolicyStop('Error storage budget exhausted')
                             path.write_bytes(safe)
@@ -213,7 +220,7 @@ class AcquisitionClient(Client):
                     raise PolicyStop('Response/budget safety stop') from None
 
 
-def candidate_order():
+def candidate_order(limit=100):
     """Reuse complete, hash-verified year pools; no first-N sampling."""
     requests = json.loads((ROOT/'results/feasibility/query_runs.json').read_text())['requests']
     exclusions = json.loads((ROOT/'results/feasibility/s3_sample.json').read_text())['articles']
@@ -234,7 +241,8 @@ def candidate_order():
         provenance.append(dict(year=year, query=p['term'], count=r['count'], query_translation=r.get('querytranslation'), warnings=r.get('warninglist'), source_hash=q['response_sha256'], retrieved_at=q['retrieved_at']))
     if set(pools) != {'2023','2024','2025','2026'}: raise PolicyStop('Missing year pool')
     sizes = {y:len(v) for y,v in pools.items()}; used = Counter(); order = []
-    for index in range(100):
+    if limit not in (100,200):raise ValueError('Only approved candidate ceilings supported')
+    for index in range(limit):
         # Largest proportional deficit: each prefix approximates year proportions.
         y = max(sorted(pools), key=lambda y: (index+1)*sizes[y]/sum(sizes.values())-used[y])
         order.append(dict(pmid=pools[y][used[y]], year=y)); used[y] += 1
@@ -295,18 +303,34 @@ def acquisition_summary(records):
     return dict(metadata_candidates=len(records),pmcid_present=sum(bool(r['pmcid']) for r in records),access=dict(Counter(r['access'] for r in records)),potential_publication_type_exclusions=sum('publication_type' in r['potential_exclusion'] for r in records),missing_metadata=dict(Counter(k for r in records for k in r['metadata_missing'])),missing_dates=sum(r['date_missing'] for r in records),missing_doi=sum(not r['doi'] for r in records),year_distribution=dict(Counter(r['year'] for r in records)),parser_status=dict(Counter(r['parser_status'] for r in records if 'parser_status' in r)),warnings=dict(Counter(w['code'] for r in records for w in r.get('warnings',[]))),risk_categories=dict(sum((Counter(r.get('risk_categories',{})) for r in records),Counter())),core_license_observed=sum(r.get('core_license',False) for r in records),license_uris=dict(Counter(u for r in records for u in r.get('license_uris',[]))),review_required=sum(r.get('review_required',False) for r in records))
 
 
-def run():
+def definite_type_exclusion(m):
+    types={x.casefold() for x in m['publication_types']}
+    excluded={'review','systematic review','meta-analysis','editorial','comment','published erratum','retraction notice','retracted publication','clinical trial protocol','preprint'}
+    if types & excluded:return 'definite_publication_type'
+    # Case series with systematic results remain conditional under D-015.
+    if 'case reports' in types and re.search(r'\b(?:a|one|single) (?:unique )?(?:case|patient)\b',m['abstract'][0]['text'] if m['abstract'] else '',re.I) and not re.search(r'case series',m['title'],re.I):return 'single_case_report'
+    return None
+
+
+def run(cycle2=False, metadata_only=False, one_batch=False):
     directory = ROOT/'data/raw/plan003/s4'
     client = AcquisitionClient(directory, (ROOT/'.cache/ncbi-contact').read_text().strip())
-    order = candidate_order()
+    order = candidate_order(200 if cycle2 else 100)
     directory.mkdir(parents=True, exist_ok=True)
-    lock = directory/'candidate_order.json'
+    lock = directory/('candidate_order_cycle2.json' if cycle2 else 'candidate_order.json')
     if lock.exists() and json.loads(lock.read_text()) != order: raise PolicyStop('Candidate order changed')
     lock.write_text(json.dumps(order,indent=2),encoding='utf8')
     output = ROOT/'results/feasibility/plan003_acquisition.json'
     report = json.loads(output.read_text()) if output.exists() else dict(status='in_progress', final_accepted_count=None, batches=[], records=[], source_order_sha256=hashlib.sha256(lock.read_bytes()).hexdigest())
+    if cycle2:
+        if order['candidates'][:100]!=report['candidate_order'][:100]:raise PolicyStop('Original candidate prefix changed')
+        with client.budget.state() as s:
+            if not s.get('cycle2'):
+                if len(s['candidate_ids'])!=100 or s['requests']!=65 or not all(b.get('completed') for b in s['batches']):raise PolicyStop('Unexpected cycle1 boundary')
+                s['cycle2']={k:s.get(k,0) for k in ('requests','bytes','storage_bytes')}
+        report['candidate_order']=order['candidates']
     try:
-        for offset in range(0,100,25):
+        for offset in range(100 if cycle2 else 0,200 if cycle2 else 100,25):
             if len(report['batches']) > offset//25 and report['batches'][offset//25].get('completed'): continue
             selected = order['candidates'][offset:offset+25]; ids=[x['pmid'] for x in selected]
             client.begin_batch(ids)
@@ -318,12 +342,18 @@ def run():
             known={x['pmid'] for x in report['records']}
             report['records'].extend(metadata_row(sel,metadata[sel['pmid']]) for sel in selected if sel['pmid'] not in known)
             output.write_text(json.dumps(report,indent=2),encoding='utf8')
+            if metadata_only:
+                report['status']='awaiting_local_prescreen';break
             for sel in selected:
                 row=next(x for x in report['records'] if x['pmid']==sel['pmid'])
                 if row['access']!='not_requested_after_checkpoint_stop': continue
                 m = metadata[sel['pmid']]
                 row['license_prescreen']=license_prescreen(m['pmcid']) if m['pmcid'] else None
-                if not m['pmcid']: row['access']='no_pmcid_in_pubmed'
+                pre=definite_type_exclusion(m) if cycle2 else None
+                agent=row.get('s5_pilot',{}).get('scientific_review',{})
+                if cycle2 and (pre or agent.get('status')=='excluded'):
+                    row.update(access='prescreen_scientific_exclusion',prescreen_reason=pre or agent['reason_code'])
+                elif not m['pmcid']: row['access']='no_pmcid_in_pubmed'
                 elif row['license_prescreen']['label']=='conditional_cc':row['access']='deferred_noncore_historical_index'
                 else:
                     raw=client.get('oai',dict(pmcid=m['pmcid']))
@@ -342,7 +372,9 @@ def run():
                 s['batches'][-1]['completed']=True
                 report['batches']=[dict(b) for b in s['batches']]
             print(json.dumps(dict(batch=len(report['batches']),candidates=len(report['records']),requests=report['batches'][-1]['requests'],bytes=report['batches'][-1]['bytes'])),flush=True)
-        report['status']='S4_checkpoint_complete'
+            if one_batch:
+                report['status']='batch_complete_pending_QC';break
+        else:report['status']='S4_checkpoint_complete'
         report.pop('stop_reason',None)
     except PolicyStop as error:
         report['status']='stopped'; report['stop_reason']=str(error)
@@ -361,4 +393,7 @@ def run():
     print(json.dumps(dict(status=report['status'],candidates=len(report['records']),stop_reason=report.get('stop_reason'))))
 
 
-if __name__=='__main__': run()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--cycle2',action='store_true');parser.add_argument('--metadata-only',action='store_true');parser.add_argument('--one-batch',action='store_true');args=parser.parse_args()
+    run(args.cycle2,args.metadata_only,args.one_batch)

@@ -50,24 +50,39 @@
     "results/feasibility/plan003_development_exposure.json"
   ],
   "acquisition": {
-    "status": "S4_checkpoint_complete_100_candidates_pending_S5",
+    "status": "second_100_cycle_complete_200_candidates_pending_review",
     "batch_max_unique_candidates": 25,
     "batch_max_http_attempts_including_retries": 30,
     "batch_max_wire_bytes": 52428800,
     "batch_max_uncompressed_bytes": 52428800,
     "max_retries_per_request": 1,
-    "cumulative_max_unique_candidates": 100,
-    "cumulative_max_http_attempts_including_retries": 120,
+    "cumulative_max_unique_candidates": 200,
+    "cumulative_max_http_attempts_including_retries": 185,
     "daytime_checkpoint_http_ceiling": 100,
-    "cumulative_max_wire_bytes": 209715200,
-    "cumulative_max_uncompressed_bytes": 209715200,
-    "evidence": "results/feasibility/plan003_acquisition.json"
+    "cumulative_max_wire_bytes": 211977010,
+    "cumulative_max_uncompressed_bytes": 219800751,
+    "evidence": "results/feasibility/plan003_acquisition.json",
+    "cycle2": {
+      "additional_candidates": 100,
+      "additional_http_attempts": 120,
+      "additional_wire_bytes": 209715200,
+      "additional_xml_bytes": 209715200,
+      "baseline_requests": 65,
+      "baseline_wire_bytes": 2261810,
+      "baseline_xml_bytes": 10085551,
+      "daytime_operational_http_ceiling": 100
+    }
   },
   "quality_pilot": {
     "scope": "existing_100_candidates_offline_only",
-    "status": "delivered_pending_researcher_review_not_full_S5",
+    "status": "accepted_historical_100",
     "new_network_requests": 0,
     "main_size_decision": "D-006 remains open",
     "evidence": "results/feasibility/plan003_acquisition.json#s5_pilot"
+  },
+  "quality_current": {
+    "scope": "second_100_metadata_prescreen_then_iterative_local_S5",
+    "status": "delivered_pending_researcher_review_not_full_S5",
+    "evidence": "results/feasibility/plan003_acquisition.json#cycle2_delivery"
   }
 }

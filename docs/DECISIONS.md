@@ -144,6 +144,8 @@
 
 ## D-015 — Parkinson korpusu: ampirik araştırma ve karşılaştırmalı kohort kapsamı
 
+- **Güncel uygulama yetkisi / 10 Aralık 2026:** Araştırmacı ilk 100 adaylık S4 ve S5 pilot QC'yi kabul etti; 100 yeni aday için dört 25'lik S4/S5 batch'i, ek 120 HTTP denemesi ve 200 MiB onayladı. Eski sayaçlar korunur; batch 30 deneme/50 MiB değişmez. İkinci döngü tamamlandı, toplam 200 adayda inceleme beklenir. Operasyonel hedef 300 ana + 10 bağımsız pilot; D-006 nihai N değildir. Aynı veri tabanı veya UK Biobank kaynağı tek başına study-family/katılımcı örtüşmesi kanıtı değildir; gerçek kohort/çalışma bağı aranır. İlk pilot sayıları tarihsel korunur, bu açıklamayla somut reassessment ayrı kaydedilir. Aşağıdaki S0 yetki sınırı tarihsel kayıttır; güncel onay bu paragraf ve aktif plan kapsamındadır. D-004/D-006/D-011 açık, S6/model/eğitim/split/merge yetkisi yok.
+
 - **Tarih / durum:** 9 Aralık 2026 / Araştırmacı onaylı Plan 003 S0–S2 kapsamı; nihai N ve eğitim kararları açık.
 - **Karar:** 2023-01-01–2026-11-08 ve mevcut Parkinson sorgusu korunur; operasyonel hedef 300 uygun ana makale ve ayrı 10 uygun pilot, minimum 200 ve D-006 nihai büyüklük kapısı değişmez. Yıl tabakalı seed kontrollü rastgele seçim; katı yıl/tema/tasarım kotası yok, 400–500 deterministik rezerv seçenekleri koşullu.
 - **Bilimsel eligibility:** A/B çekirdeğinde özgün ampirik araştırma; review/meta-analysis, vaka raporu, protokol, editorial/opinion, retracted veya ampirik sonuçsuz makale dışlanır. Case series sistematik özgün sonuç varsa koşullu. Bu dışlama metodolojik kaynak arşivine uygulanmaz.

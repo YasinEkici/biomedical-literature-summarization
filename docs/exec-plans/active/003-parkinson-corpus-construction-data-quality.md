@@ -1,7 +1,7 @@
 # Plan 003 — Parkinson Corpus Construction and Data Quality
 
-**Durum / tarih:** S0–S4 checkpoint kabul edildi; mevcut 100 aday üzerinde S5 yerel pilot QC teslimi araştırmacı incelemesinde. S5 bütünü ve S6 tamamlanmadı / 10 Aralık 2026.
-**Araştırmacı onayı:** S5 yalnız yerel pilot QC için onaylandı. 100 aday tavanı doldu; sonraki edinim, S5 nihai kabulü ve S6 için araştırmacı değerlendirmesinde durulur. D-006 ve öğretim üyesi onayı açık; nihai korpus kabulü yoktur.
+**Durum / tarih:** İlk 100 adaylık S4/S5 pilot kabul edildi. İkinci 100 adaylık dört S4/S5 batch'i tamamlandı; toplam 200 adaylık teslim incelemede. S5 nihai kabulü ve S6 tamamlanmadı / 10 Aralık 2026.
+**Araştırmacı onayı:** İkinci döngü ek 120 HTTP/200 MiB; batch 25 aday/30 HTTP/50 MiB. Eski sayaçlar korunarak tamamlandı; 200 aday tavanında durulur. Operasyonel 300+10 hedefi sürer; D-006, D-004 ve öğretim üyesi onayı açık, main merge yoktur.
 **Önerilen uygulama dalı:** `plan/003-parkinson-corpus-construction-data-quality`, onay sonrasında güncel main'den.
 **Guide aşaması:** P0 sonrası korpus/QC; temsil pilotu ayrı.
 
@@ -133,6 +133,45 @@ Gözlenen geçici verim 28/100'dür; popülasyon uygunluk oranı değildir. Taba
 | 500 + 10 | 1722 / 2179 / 2941 | 1120 / 1400 | 37,14 / 165,63 |
 
 %20/%40 senaryolarının HTTP ve veri değerleri de manifestte saklıdır; bunlar bir defada indirme önerisi değildir. 200 alt sınır, 250–300 tercih ve D-006 aynen açık kalır. Öneri: önce TD-004 ve geçici adayların aile kapılarını değerlendir; sonra ayrıca onaylanacak **100 yeni aday / 25'lik batch / 100 HTTP denemesi / 50 MiB wire ve 50 MiB XML** checkpoint'iyle S4→S5 döngüsü yap. Her 25'lik batch sonrası aynı QC'yi uygula, dahil/dışla/belirsiz sayımlarını güncelle; iki checkpoint sonunda geçici verim ve iş yükünü yeniden hesapla. Yeni lisans indeks sorguları düşünülürse aynı aday muhasebesinde bir toplu ön tarama önerilebilir; mevcut evreni filtreleyerek değiştirme veya yalnız kolay/kısa makalelere geçme uygulaması yapılmadı. Onaylı 100 tavanı bu tur aşılmadı. Düzeltme/izin belgesi için TD-004'te en çok 4 deneme/1 MiB hedefli ayrı erişim önerisi var; henüz ağ yetkisi değildir. S5/S6 nihai kabul, model veya eğitim için araştırmacı değerlendirmesinde durulur.
+
+## İkinci 100 aday: metadata ön taraması + iteratif S4/S5 / 10 Aralık 2026
+
+**Kapsam/karşılaştırılabilirlik:** 101–200 sırası aynı dört hash-doğrulamalı yıl havuzunun seed 1729 ile karıştırılmış devamıdır; ilk 100 prefix ve eski selection dosya hash'i değişmedi. Her 25'lik metadata batch'i sonrası agent title/abstract taraması, sonra OAI, ardından mevcut yerel S5 kontrolleri yapıldı. Yeni batch'e geçiş önceki batch'in QC bayrağına bağlıdır; dört checkpoint `cycle2_qc_checkpoints` içinde. Yeni sampling evreni, kolay/kısa seçim veya dışlanan aday yerine opportunistic replacement yok. Metadata dışlamaları da aday paydasında ve yıl muhasebesinde tutulur. İlk grubun scientific/rights/access sonuçları aynıdır. İlk pilot A=28 tarihsel saklandı; yalnız UK Biobank ortaklığından kaynaklanan PMID 41618357 ve 38233432 bekletmeleri, araştırmacının açıklamasıyla provisional oldu (güncel ilk grup 30). Aynı katılımcılar/çalışma henüz gösterilmedi; aile ipuçları silinmedi veya aynı-family olarak kesinlenmedi.
+
+**Küçük edinim optimizasyonu:** Mevcut client/parser reuse edildi; yeni mimari veya bağımlılık yok. Komut sırası `uv --cache-dir .cache/uv run --locked --offline python -m src.corpus_acquisition --cycle2 --metadata-only` → agent manifestte kaynaklı bilimsel ön tarama → aynı komutun `--one-batch` biçimi → `python -m src.corpus_quality` (aynı uv ortamı). Son komut başarılı yerel kontroller ve kaydedilmiş agent taramasından sonra QC bayrağını kalıcı yazar; scratch helper zorunlu runtime bağımlılığı değildir. Kesin publication-type dışlamaları uygulanır; Case Reports etiketi sistematik case series için otomatik ret değildir. Açık scope dışı kararları agent, PubMed title/abstract kanıtıyla manifestte tam metinden önce kaydeder; belirsiz cohort/abstract'lar indirmeye açık kalır. 10 yeni bilimsel dışlamadan 7'si PMCID'li ve başka lisans deferral'ı olmayan kayıttı; **7 OAI denemesi önlendi**, 7 başarılı tam metin iddiası değildir. PMCID'siz diğer 3 dışlama savings sayılmadı. Bu örnekte kazanç esasen agent scope taramasındandır; tamamen otomatik bilimsel eligibility iddia edilmez. Mevcut lisans cache'i kullanıldı, eksik eşleşme ret olmadı. Href/ALI lisans doğrulaması yine makale bazındadır.
+
+| Sonuç | İlk 100 (güncel) | İkinci 100 | Kümülatif |
+|---|---:|---:|---:|
+| Metadata adayı / PMCID | 100 / 61 | 100 / 73 | 200 / 134 |
+| Alınan tam metin | 55 | 63 | 118 |
+| Core lisans | 39 | 45 | 84 |
+| Noncore / conflicting / unknown (tam metinde) | 11 / 1 / 4 | 14 / 0 / 4 | 25 / 1 / 8 |
+| Bilimsel ön uygun / dışlama / belirsiz | 69 / 17 / 14 | 72 / 10 / 18 | 141 / 27 / 32 |
+| A/B ortak provisional | 30 (onaylı pilot 28) | 36 | 66 |
+| Nihai kabul / split | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Görev B için içerik ön uygunluğu 69/72/141 abstract'tır; bunlar ayrı B-only korpusu veya tamamlanmış kullanım izni sayılmaz. Ortak çekirdek provisional 30/36/66'dır. İkinci grubun dışlamaları 7 PD-secondary + 1 protokol + 1 tek vaka + 1 review. Bilimsel belirsiz 18 zorla elenmedi (iRBD, genel α-syn biyofizik, karma klinik/methodoloji vb.). Tam metin erişilemezliği ilk grupta 5, yeni grupta 3 `cannotDisseminateFormat`; yeni bir belirsiz erişim engeli, 403/429 veya sistematik parser hatası gözlenmedi. 118 metinde 50 parsed + 68 parsed_with_warnings, 0 karantina; kaynak metin/sıra ve tablo sayıları eşleşti. Metadata zorunlu alan kontrollerinde eksik gözlenmedi. Eşlenmeyen/olmayan izinler core'a taşınmadı; üçüncü taraf izinleri ayrıca değerlendirilir.
+
+| Yeni batch | Ek HTTP | Wire baytı | Açılmış XML baytı | Retry / cache hit |
+|---|---:|---:|---:|---:|
+| 5 | 19 | 735.174 | 3.368.420 | 0 / 1 |
+| 6 | 17 | 607.114 | 2.695.651 | 0 / 1 |
+| 7 | 15 | 497.649 | 2.223.024 | 0 / 1 |
+| 8 | 19 | 620.788 | 2.771.249 | 0 / 1 |
+| Ek döngü | 70 | 2.460.725 | 11.058.344 | 0 / 4 |
+| Eski + yeni | 135 | 4.722.535 | 21.143.895 | 0 / 6 |
+
+Ek 120 deneme/200 MiB ve her batch 30 deneme/50 MiB tavanı aşılmadı. Eski 65/2.261.810/10.085.551 muhasebesi sıfırlanmadı. Gündüz için daha dar döngü başına 100 HTTP çalışma sınırı korunur; gerçek ek kullanım 70. Tanılama/correction için yeni ağ denemesi yapılmadı; sayım sadece başarılı XML değil bütün HTTP girişimlerini içerir. 100 yeni metadata adayı tavanı doldu, yeni edinim durdu. Raw/cache private contact içerikleri Git dışında; eski 63 yanıtın SHA-256'ları değişmedi, tüm 133 cache yanıtı doğrulandı.
+
+**Açık kayıtlar ve kalite kapıları:** Çelişkili eski vaka lisansı ve 8 bilinmeyen text-mining/fair-use/izin kaydı beklemede; core'a alınmadı. İki eski erratuma yeni PMID 41664511 → ErratumIn 43068878 eklendi; metinler yerelde yok, zorla kapatılmadı. PMID 40764619 iki `UpdateOf` kenarı (38948850/40297688) taşır, eski PMID 39088390 sürüm bağı korunur. NCT01141023/PPMI paylaşımı PMID 41730900 ile 38837664 arasında görüldü; ortak kayıt/protokol, aynı katılımcı/çalışma üyeliğini tek başına ispatlamaz. UK Biobank/PPMI/NHANES gibi kaynak adları tek başına dışlama değildir. Exposure PMIDs/PMCID/DOI izolasyonu ve gerçek aile bağları ön koşul olarak kalır; yeni fold/grup ataması yapılmadı.
+
+Yeni B=1, C=17, D=229 sinyali; toplam B=2, C=69, D=373. Yeni B, PMID 39441987 Significance statement kutusudur; gelecekte `/article[1]/body[1]/boxed-text[1]` ayrılacak, çevre Introduction silinmeyecek. PMID 38162943'te C+overlap girişte fizik tedavi değerlendirmesi gerekçesidir; doğal tekrar olarak korunur. Eski B/C kararları onaylı bağlamıyla taşındı. Güçlü sinyaller ground truth sayılmadı; D tek başına ret değil. PubMed/JATS 8 yeni biçim/sürüm farkı yerel karşılaştırmayla çözümlendi; PMID 38989954'ün PubMed abstract'ındaki media-path prefix'i ve PMID 39964544'ün TeX/MathML hedef gösterimi bekler (TD-005). XML veya abstract değiştirilmedi, model girdisi üretilmedi. Parser genişletilmedi.
+
+**İlk 28 adayın kapıları:** 28 onaylı provisional kaydın listesi ve corpus/downstream kapıları `cycle2_delivery.original28_acceptance_gates` içindedir. Kayıt bazlı correction/retraction, kanıtlı aile/exposure bağı ve kullanılan component istisnaları corpus kapılarıdır; hedef benzeri alanların ayrımı ve math/table-faithful serialization downstream input kapılarıdır. Bunların tümüne aynı veri tabanı kullanımından ret eklenmez. Source-preserving veri edinimi, nihai model girdisi veya S6 final veri sürümü değildir.
+
+**İş yükü/yorum:** Yeni 100 agent metadata kartı, 63 makale düzeyinde izin/kimlik/structural kontrol, 13 parser review-required kaydı ve 18 bilimsel scope belirsizliği var. B/C kuyrukları hedefli yerel bağlamla değerlendirildi; tüm karmaşık tabloların/MathML'in semantik uzman incelemesi yapıldı denmez. Ölçülmüş insan dakika maliyeti yok. İlk pilot 28%, açıklama sonrası güncel ilk grup 30%, yeni grup 36% provisional verimdir; ilk grubun daha az PMCID içermesi (61 vs73) ve farklı konular nedeniyle artışın optimizasyondan kaynaklandığı iddia edilmez. Her iki grubun tam metindeki core oranı yaklaşık %71'dir, popülasyona genellenmez. Kanonik count/reason/QC snapshot'ları mevcut acquisition manifestindedir; ayrı rapor/indeks yok. **69 test geçti, skip yok**; yeni cycle bütçe muhasebesi, 200 tavanı, case-series/belirsiz koruması ve batch-QC kapısı sınanır.
+
+**Sonraki öneri:** Operasyonel hedef hâlâ 300 ana + 10 bağımsız pilot, D-006 açık. Mevcut 66 provisionalın hepsi kalsa 244 ek uygun kayıt gerekir. Yeni grubun %36 veya kümülatif %33 geçici verimiyle yaklaşık 678–740 ek metadata adayı tarama senaryosu çıkar; bunlar kesin nihai sayı/maliyet değildir, correction/family/izin kayıpları artırabilir. Kümülatif ve %20/%40 ek kayıp senaryoları manifestte güncellendi. Bir kerede bu hacim yerine, ayrıca onaylanacak **100 yeni aday / dört 25'lik batch / ek120 HTTP / 200 MiB** S4→S5 döngüsünü sürdürmek önerilir. İlk 28'i veya tüm açık kayıtları kusursuz çözmek için yeni edinim bekletilmez; belirsizler pending kalır. Her döngüde gerçek accepted/provisional/pending akışı yeniden hesaplanır; yeni erişim tavanı kendiliğinden artırılmaz. S5 nihai kabulü/S6, model/tokenizer/eğitim ve main merge yapılmadı; araştırmacı incelemesinde durulur.
 
 ## Slice'lar ve kabul kriterleri
 

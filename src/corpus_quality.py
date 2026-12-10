@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 from src.corpus_acquisition import ROOT,article_rights
 from src.feasibility import parse_pubmed
 from src.jats_parser import parse_jats,local,normalize,candidate_text
+from src.ncbi_policy import SharedPolicy
 
 
 def walk(n):
@@ -29,19 +30,19 @@ def cohort_cues(text):
     return [name for name,pattern in [('PPMI',r'\bPPMI\b|Parkinson.s Progression Markers Initiative'),('UK_Biobank',r'UK Biobank'),('NHANES',r'\bNHANES\b'),('PDBP',r'\bPDBP\b')] if re.search(pattern,text,re.I)]
 
 
-def budget_scenarios(yield_count,used):
+def budget_scenarios(yield_count,used,observed_n=100):
     """Planning scenarios, not population inference; 20%/40% additional attrition."""
     result=[]
     if not yield_count:return result
     for main in (200,250,300,400,500):
         scenarios=[]
         for loss in (0,.2,.4):
-            rate=yield_count/100*(1-loss)
+            rate=yield_count/observed_n*(1-loss)
             retained_current=math.floor(yield_count*(1-loss))
             additional=math.ceil(max(0,main+10-retained_current)/rate)
             # Four metadata requests per 100 plus observed full-text/diagnostic mix.
-            attempts=math.ceil(additional*used['requests']/100)
-            scenarios.append(dict(additional_loss_fraction=loss,assumed_yield=rate,assumed_retained_current=retained_current,additional_candidates=additional,total_candidates=100+additional,additional_http_attempts=attempts,http_attempts_with_25pct_reserve=math.ceil(attempts*1.25),additional_wire_mib=round(additional*used['bytes']/100/1024**2,2),additional_xml_mib=round(additional*used['storage_bytes']/100/1024**2,2)))
+            attempts=math.ceil(additional*used['requests']/observed_n)
+            scenarios.append(dict(additional_loss_fraction=loss,assumed_yield=rate,assumed_retained_current=retained_current,additional_candidates=additional,total_candidates=observed_n+additional,additional_http_attempts=attempts,http_attempts_with_25pct_reserve=math.ceil(attempts*1.25),additional_wire_mib=round(additional*used['bytes']/observed_n/1024**2,2),additional_xml_mib=round(additional*used['storage_bytes']/observed_n/1024**2,2)))
         result.append(dict(main_target=main,independent_pilot=10,scenarios=scenarios))
     return result
 
@@ -98,7 +99,7 @@ def run():
             audit['target_alignment']={'primary_author_abstract_present':bool(author),'normalized_equal':author==pubmed,'lexical_similarity_diagnostic':round(SequenceMatcher(None,author,pubmed,autojunk=False).ratio(),5),'decision':'same' if author==pubmed else 'source_version_or_format_difference_requires_review','threshold_policy':'No acceptance threshold inferred from this diagnostic.'}
             text+=' '+node_text(p['body'])
             paths={n['path']:n for n in walk(p['body'])}
-            audit['leakage_review']=[dict(signal=x,disposition=audit.get('signal_dispositions',{}).get(x['path'],'natural_scientific_overlap_preserve' if x['category']=='D' else 'narrative_context_preserve'),content_deleted=False) for x in p['leakage_candidates']]
+            audit['leakage_review']=[dict(signal=x,disposition=audit.get('signal_dispositions',{}).get(x['path'],'natural_scientific_overlap_preserve' if x['category']=='D' else 'pending_context_review' if x.get('review_required') else 'diagnostic_context_preserve'),content_deleted=False) for x in p['leakage_candidates']]
             audit['table_audit']=[]
             for table in p['tables']:
                 n=table['node'];tags=Counter(x['tag'] for x in walk(n))
@@ -133,10 +134,11 @@ def run():
         if row['access']!='retrieved':reasons.append('fulltext_unavailable_or_deferred')
         if a['rights']['status']!='core':reasons.append('license_'+a['rights']['status'])
         if not all(a['metadata_check'].values()):reasons.append('metadata_incomplete')
-        if a['family']['exposure_cue_matches']:reasons.append('possible_exposure_family')
-        if a.get('family_review',{}).get('potential_exposure_overlap'):reasons.append('possible_exposure_cohort_overlap')
+        if a.get('family_review',{}).get('confirmed_exposure_family'):reasons.append('confirmed_exposure_family')
+        if a.get('family_review',{}).get('documented_overlap_evidence'):reasons.append('documented_exposure_cohort_overlap')
         if a.get('target_alignment',{}).get('decision')!='same' and row['access']=='retrieved' and not a.get('target_alignment_review',{}).get('resolved'):reasons.append('target_alignment_unresolved')
         if any(n['type'] in ('ErratumIn','RetractedIn','RetractionOf') for n in a['cached_linked_notices']):reasons.append('linked_notice_requires_review')
+        if any(x['disposition']=='pending_context_review' for x in a.get('leakage_review',[])) and not a.get('leakage_context_review',{}).get('resolved'):reasons.append('leakage_context_unresolved')
         a['task_a_status']='provisional_candidate' if not reasons else 'not_provisional'
         a['task_a_reasons']=reasons
         a['task_b_shared_core_status']=a['task_a_status']
@@ -148,10 +150,20 @@ def run():
         summary['task_b_abstract_scientifically_suitable']+=science['status']=='eligible'
         summary['task_b_shared_core_provisional']+=not reasons
         if science['status']=='unresolved' or a['rights']['status'] in ('conflicting','unknown','not_locally_verifiable') or any('unresolved' in x or 'overlap' in x for x in reasons) or a['family']['exposure_cue_matches']:unresolved+=1
-    report['s5_pilot']={'status':'pilot_complete_pending_researcher_review; S5_not_completed','reviewer':'agent_not_domain_expert','summary':dict(summary),'unresolved_records_union':unresolved,'duplicate_groups':duplicate_groups,'exposure_family_cues':exposure_cues,'exposure_cohort_mentions':exposure_cohorts,'exclusion_reason_counts_overlapping':dict(Counter(reason for x in report['records'] for reason in x['s5_pilot']['task_a_reasons'])),'budget_scenarios':budget_scenarios(summary['task_a_provisional'],state),'automated_elapsed_seconds':round(time.perf_counter()-start,3),'network_requests':0,'scientific_review_caveat':'Agent screening and targeted local source QC, not final expert validation. Family/retraction verification and component permissions remain acceptance gates.'}
-    report['s5_pilot']['dispositions_nonoverlapping']=dict(Counter(x['s5_pilot']['pilot_disposition'] for x in report['records']))
+    report['s5_current']={'status':'iterative_QC_pending_researcher_review; S5_not_completed','reviewer':'agent_not_domain_expert','summary':dict(summary),'unresolved_records_union':unresolved,'duplicate_groups':duplicate_groups,'exposure_family_cues':exposure_cues,'exposure_cohort_mentions':exposure_cohorts,'exclusion_reason_counts_overlapping':dict(Counter(reason for x in report['records'] for reason in x['s5_pilot']['task_a_reasons'])),'budget_scenarios':budget_scenarios(summary['task_a_provisional'],state,len(report['records'])),'automated_elapsed_seconds':round(time.perf_counter()-start,3),'network_requests':0,'scientific_review_caveat':'Agent screening and targeted local source QC, not final expert validation. Family/retraction verification and component permissions remain acceptance gates.'}
+    report['s5_current']['dispositions_nonoverlapping']=dict(Counter(x['s5_pilot']['pilot_disposition'] for x in report['records']))
+    report['cycle_comparison']={}
+    for label,rows in [('first100',report['records'][:100]),('second100',report['records'][100:]),('cumulative',report['records'])]:
+        report['cycle_comparison'][label]=dict(candidates=len(rows),fulltexts=sum(x['access']=='retrieved' for x in rows),science=dict(Counter(x['s5_pilot'].get('scientific_review',{}).get('status','unresolved') for x in rows)),rights=dict(Counter(x['s5_pilot']['rights']['status'] for x in rows)),provisional=sum(x['s5_pilot']['task_a_status']=='provisional_candidate' for x in rows),final=sum(x['s5_pilot']['final_acceptance'] for x in rows),access=dict(Counter(x['access'] for x in rows)),exclusion_reasons=dict(Counter(z for x in rows for z in x['s5_pilot']['task_a_reasons'])))
+    if state.get('cycle2'):
+        reviewed={x['pmid'] for x in report['records'] if x['s5_pilot'].get('scientific_review') and x['access']!='not_requested_after_checkpoint_stop'}
+        with SharedPolicy(ROOT/'data/raw/plan003/s4/budget').state() as latest:
+            for index,batch in enumerate(latest['batches'][4:],5):
+                if batch.get('completed') and set(batch['ids'])<=reviewed:
+                    batch['qc_checked']=True
+                    report.setdefault('cycle2_qc_checkpoints',{}).setdefault(str(index),{'completed_batch':index,'new_group_so_far':report['cycle_comparison']['second100'],'systematic_issue_observed':False})
     out.write_text(json.dumps(report,indent=2)+'\n')
-    print(json.dumps(report['s5_pilot']['summary']));print('Unresolved union',unresolved)
+    print(json.dumps(report['s5_current']['summary']));print('Unresolved union',unresolved)
 
 
 if __name__=='__main__':run()

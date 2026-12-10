@@ -17,6 +17,39 @@ class Response(io.BytesIO):
 
 
 class AcquisitionTests(unittest.TestCase):
+    def test_new_cycle_expansion_requires_prior_qc(self):
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d)
+            with c.budget.state() as s:
+                s['cycle2']={'requests':65,'bytes':0,'storage_bytes':0}
+                s['batches']=[dict(ids=[str(i)],completed=True) for i in range(5)]
+            with self.assertRaises(PolicyStop):c.begin_batch(['9'])
+            with c.budget.state() as s:s['batches'][-1]['qc_checked']=True
+            c.begin_batch(['9'])
+            with c.budget.state() as s:
+                s['candidate_ids']=list(map(str,range(200)));s['batches'][-1].update(completed=True,qc_checked=True)
+            with self.assertRaises(PolicyStop):c.begin_batch(['201'])
+
+    def test_prescreen_keeps_uncertain_and_systematic_case_series(self):
+        from src.corpus_acquisition import definite_type_exclusion
+        def record(types,title,abstract):return dict(publication_types=types,title=title,abstract=[{'text':abstract}])
+        self.assertEqual(definite_type_exclusion(record(['Review'],'PD','summary')),'definite_publication_type')
+        self.assertEqual(definite_type_exclusion(record(['Case Reports'],'Case report','We present a case of PD.')),'single_case_report')
+        self.assertIsNone(definite_type_exclusion(record(['Case Reports'],'A comparative case series','We compared 166 patients.')))
+        self.assertIsNone(definite_type_exclusion(record(['Journal Article'],'Mixed disorders','PD and other diseases were investigated.')))
+
+    def test_second_cycle_counters_are_not_reset(self):
+        with tempfile.TemporaryDirectory() as d:
+            c=self.client(d)
+            with c.budget.state() as s:
+                s.update(requests=65,bytes=2261810,storage_bytes=10085551,cycle2=dict(requests=65,bytes=2261810,storage_bytes=10085551))
+            with patch.object(c.opener,'open',return_value=Response()):self.fetch(c)
+            s=json.loads((c.budget.directory/'state.json').read_text())
+            self.assertEqual(s['requests'],66);self.assertEqual(s['bytes'],2261815)
+            with c.budget.state() as s:s['requests']=165
+            with patch.object(c.opener,'open') as op,self.assertRaises(PolicyStop):c.get('efetch',dict(db='pubmed',id='1',retmode='text'))
+            op.assert_not_called()
+
     def test_license_prescreen_unknown_and_conditional_are_not_core(self):
         from src.corpus_acquisition import license_prescreen
         content='pmcid,license_index,retrieved_at\nPMC1,conditional_cc,2026-12-08\nPMC2,core,2026-12-08\n'
