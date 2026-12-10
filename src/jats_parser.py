@@ -8,31 +8,52 @@ def local(tag):
     return tag.rsplit('}', 1)[-1] if isinstance(tag, str) else '#non-element'
 
 
+def normalize(value):
+    return ' '.join(re.findall(r'[^\W_]+', value.casefold(), flags=re.UNICODE))
+
+
+def candidate_text(node):
+    """Exclude citation labels from matching while preserving source text untouched."""
+    return (node.text or '') + ''.join(('' if local(c.tag) == 'xref' else candidate_text(c)) + (c.tail or '') for c in node)
+
+
 def parse_jats(payload, expected=None):
     """Return structured source nodes and warnings; malformed/ambiguous input is quarantined."""
     digest = hashlib.sha256(payload).hexdigest()
     result = {'source_sha256': digest, 'status': 'quarantine', 'warnings': [], 'ids': {},
               'article_permissions': [], 'front': None, 'body': None, 'targets': [], 'back_matter': [], 'other_article_content': [],
-              'tables': [], 'figures': [], 'leakage_candidates': []}
+              'tables': [], 'figures': [], 'leakage_candidates': [], 'review_required': True, 'review_reasons': ['quarantine']}
     if b'<!--' in payload or re.search(br'<\?(?!xml\s)', payload, re.I):
-        result['warnings'].append({'code': 'xml_comments_or_processing_instructions',
+        result['warnings'].append({'code': 'xml_comments_or_processing_instructions', 'region':'document', 'impact':'informational',
                                    'detail': 'Not represented in tree; preserved in original bytes.'})
+    # Removing NULs also catches UTF-16/32 encodings before ElementTree expands entities.
+    if re.search(br'<!ENTITY\s', payload.replace(b'\x00', b''), re.I):
+        result['warnings'].append({'code':'entity_declaration_blocked','region':'document','impact':'quarantine'})
+        return result
     try:
         root = ET.fromstring(payload)
     except ET.ParseError as exc:
-        result['warnings'].append({'code': 'malformed_xml', 'detail': str(exc)})
+        result['warnings'].append({'code': 'malformed_xml', 'region':'document', 'impact':'quarantine', 'detail': str(exc)})
         return result
+    stack=[(root,0)]
+    while stack:
+        node,depth=stack.pop()
+        if depth>200:
+            result['warnings'].append({'code':'maximum_depth_exceeded','region':'document','impact':'quarantine','depth':depth})
+            return result
+        stack.extend((c,depth+1) for c in node)
     articles = [n for n in root.iter() if local(n.tag) == 'article']
     if len(articles) != 1:
-        result['warnings'].append({'code': 'article_count', 'count': len(articles)})
+        result['warnings'].append({'code': 'article_count', 'region':'document', 'impact':'quarantine', 'count': len(articles)})
         return result
     article = articles[0]
-    paths = {}
+    paths = {}; parents={}
     def index(n, path):
         paths[id(n)] = path
         counts = {}
         for child in n:
             name = local(child.tag); counts[name] = counts.get(name, 0) + 1
+            parents[id(child)]=n
             index(child, f'{path}/{name}[{counts[name]}]')
     index(article, '/article[1]')
     def txt(n): return ''.join(n.itertext())
@@ -54,15 +75,25 @@ def parse_jats(payload, expected=None):
                   'issn','publisher','title-group','pub-date','pub-history','history','volume-id','issue-id',
                   'funding-statement','license_ref','app-group','app','processing-meta','restricted-by',
                   'article-categories','subj-group','subject','email','institution-wrap','institution-id'})
-    target_names = {'abstract','trans-abstract','kwd-group','keywords','author-summary','author_summary',
-                    'highlights','plain-language-summary','plain language summary','author summary'}
+    known.update({'role','comment','citation-alternatives','notes','elocation-id','address','city','alt-text',
+                  'date-in-citation','fig-count','table-count','sc','word-count','state','ref-count','front-stub',
+                  'degrees','open-access','equation-count','mspace','conf-loc','conf-date','edition','msubsup',
+                  'glossary','article-version-alternatives','principal-award-recipient'})
+    known.update({'event','self-uri','article-version','on-behalf-of','author-notes','corresp','related-article','counts','page-count',
+                  'kwd-group','abstract','trans-abstract','sub-article','response','subj-id','funding-statement','license_ref',
+                  'processing-meta','restricted-by','processing-event','processing-date','processing-instruction'})
+    target_names = {'abstract','trans abstract','kwd group','keywords','author summary','highlights','plain language summary',
+                    'graphical abstract','lay summary','significance statement','key points','research in context'}
+    def heading(value):return ' '.join(re.findall(r'[^\W_]+',value.casefold()))
     def is_target(n):
-        typ=(n.get('sec-type') or '').lower().replace('_','-')
-        title=next((txt(c).strip().lower().rstrip(':') for c in n if local(c.tag)=='title'),'')
-        return local(n.tag) in target_names or typ in target_names or title in target_names
+        typ=heading(n.get('sec-type') or '')
+        title=next((heading(txt(c)) for c in n if local(c.tag)=='title'),'')
+        short_bold=local(n.tag)=='p' and len(txt(n).split())<=8 and any(local(c.tag) in ('bold','italic') for c in n)
+        text_heading=heading(txt(n)) if short_bold else ''
+        return heading(local(n.tag)) in target_names or typ in target_names or title in target_names or text_heading in target_names
     def tree(n):
         tag=local(n.tag)
-        if tag not in known and tag not in target_names:
+        if tag not in known and heading(tag) not in target_names:
             result['warnings'].append({'code':'unknown_node','path':paths[id(n)],'tag':tag})
         attrs={k:v for k,v in n.attrib.items()}
         return {'tag':tag,'qualified_tag':n.tag,'path':paths[id(n)],'id':n.get('id'),'attributes':attrs,
@@ -74,16 +105,23 @@ def parse_jats(payload, expected=None):
     else:
         for n in meta:
             tag=local(n.tag)
-            if tag=='article-id': result['ids'][n.get('pub-id-type','unknown')]=txt(n).strip()
+            if tag=='article-id':
+                kind=n.get('pub-id-type','unknown');value=txt(n).strip()
+                if kind in result['ids'] and result['ids'][kind]!=value:
+                    result['warnings'].append({'code':'conflicting_article_id','path':paths[id(n)],'field':kind})
+                else:result['ids'][kind]=value
             if tag in ('abstract','trans-abstract','kwd-group'):
                 result['targets'].append({'kind':tag,'abstract_type':n.get('abstract-type'),'node':tree(n)})
             if tag=='permissions':result['article_permissions'].append(tree(n))
+        if not any(local(n.tag)=='abstract' and (n.get('abstract-type') or '').lower() in ('','structured','unstructured') for n in meta):
+            result['warnings'].append({'code':'missing_primary_abstract','path':paths[id(meta)]})
     pmc=result['ids'].get('pmcid') or result['ids'].get('pmc')
     result['ids']['normalized_pmcid']=('PMC'+pmc.removeprefix('PMC')) if pmc else None
     if expected:
         for k,v in expected.items():
+            if v is None:continue
             actual=result['ids'].get('normalized_pmcid' if k=='pmcid' else k)
-            if not actual or actual.lower()!=v.lower():result['warnings'].append({'code':'identifier_mismatch','field':k})
+            if not actual or actual.lower()!=str(v).lower():result['warnings'].append({'code':'identifier_mismatch','field':k})
     body=child(article,'body')
     if body is None:result['warnings'].append({'code':'missing_body'})
     else:
@@ -96,35 +134,111 @@ def parse_jats(payload, expected=None):
     for n in article:
         if local(n.tag) not in ('front','body','back'):
             result['other_article_content'].append(tree(n))
-            if local(n.tag) not in ('floats-group',):
+            if local(n.tag) not in ('floats-group','processing-meta'):
                 result['warnings'].append({'code':'unclassified_article_content','path':paths[id(n)]})
     # Direct text comparison is diagnostic only; never remove legitimate repetitions.
-    target_texts=[' '.join(txt(n).split()) for n in meta if local(n.tag)=='abstract'] if meta is not None else []
+    target_units=[]
+    if meta is not None:
+        for abstract in meta:
+            if local(abstract.tag)!='abstract':continue
+            paras=[n for n in abstract.iter() if local(n.tag)=='p']
+            for para in paras or [abstract]:
+                for sentence in re.split(r'(?<=[.!?])\s+', candidate_text(para)):
+                    norm=normalize(sentence)
+                    if len(norm.split())>=8:target_units.append((paths[id(para)],norm))
     if body is not None:
         for n in body.iter():
             if local(n.tag)=='p':
-                value=' '.join(txt(n).split())
-                if len(value)>=40 and any(value in target or target in value for target in target_texts if len(target)>=40):
-                    result['leakage_candidates'].append({'kind':'text_overlap_review','path':paths[id(n)]})
+                value=normalize(candidate_text(n)); words=value.split()
+                for target_path,target in target_units:
+                    tw=target.split(); grams={' '.join(tw[i:i+8]) for i in range(max(0,len(tw)-7))}
+                    if len(words)>=8 and any(' '.join(words[i:i+8]) in grams for i in range(len(words)-7)):
+                        kind='exact_target_sentence_review' if value==target else 'partial_text_overlap_review'
+                        result['leakage_candidates'].append({'kind':kind,'path':paths[id(n)],'target_path':target_path,'method':'normalized_8_token_exact'});break
     refs={}
     if body is not None:
         for n in body.iter():
             if local(n.tag)=='xref':
                 for rid in (n.get('rid') or '').split():refs.setdefault(rid,[]).append(paths[id(n)])
+    all_ids={}
+    for n in article.iter():
+        if n.get('id'):all_ids.setdefault(n.get('id'),[]).append(n)
+    for rid,items in all_ids.items():
+        if len(items)>1:result['warnings'].append({'code':'duplicate_id','path':paths[id(items[1])],'id':rid,'paths':[paths[id(x)] for x in items]})
+    # Only attach references whose target type and article scope are unambiguous.
+    refs={}
+    for x in (body.iter() if body is not None else []):
+        if local(x.tag)!='xref':continue
+        for rid in (x.get('rid') or '').split():
+            candidates=all_ids.get(rid,[]);wanted={'table':'table-wrap','fig':'fig'}.get(x.get('ref-type'))
+            if len(candidates)!=1 or not wanted:continue
+            scope=lambda n:next((id(z) for z in ancestors(n,parents) if local(z.tag)=='sub-article'),None)
+            target=candidates[0]
+            if scope(x)!=scope(target):continue
+            if local(target.tag)==wanted:refs.setdefault(rid,[]).append(paths[id(x)])
+            elif typ_is_table_group(x,target):
+                for member in target.iter():
+                    if local(member.tag)=='table-wrap' and member.get('id'):
+                        refs.setdefault(member.get('id'),[]).append(paths[id(x)])
     seen=set()
     for n in article.iter():
         tag=local(n.tag)
         if tag not in ('table-wrap','fig'):continue
         key=n.get('id') or paths[id(n)]
         if (tag,key) in seen:
-            result['warnings'].append({'code':'duplicate_id','path':paths[id(n)],'id':key});continue
+            continue
         seen.add((tag,key))
         info={'id':n.get('id'),'path':paths[id(n)],'node':tree(n),'xref_paths':refs.get(n.get('id'),[]),
               'component_rights':'unverified','third_party_exceptions':'review_required',
-              'image_content_extracted':False}
+              'image_content_extracted':False,
+              'image_only':tag=='table-wrap' and not any(local(x.tag) in ('td','th') for x in n.iter()) and any(local(x.tag) in ('graphic','inline-graphic') for x in n.iter()),
+              'scope':'sub_article' if any(local(x.tag)=='sub-article' for x in ancestors(n,parents)) else 'main_article',
+              'table_group_path':next((paths[id(x)] for x in ancestors(n,parents) if local(x.tag)=='table-wrap-group'),None)}
         result['tables' if tag=='table-wrap' else 'figures'].append(info)
-    for rid,locs in refs.items():
-        if not any(n.get('id')==rid for n in article.iter()):result['warnings'].append({'code':'unresolved_xref','rid':rid,'paths':locs})
-    if meta is not None and body is not None and not any(w['code'] in ('identifier_mismatch','duplicate_id') for w in result['warnings']):
+    for x in (body.iter() if body is not None else []):
+        if local(x.tag)!='xref':continue
+        for rid in (x.get('rid') or '').split():
+            candidates=all_ids.get(rid,[]);typ=x.get('ref-type');wanted={'table':'table-wrap','fig':'fig'}.get(typ)
+            if not candidates:result['warnings'].append({'code':'unresolved_xref','path':paths[id(x)],'rid':rid})
+            elif wanted and not any(local(n.tag)==wanted or typ_is_table_group(x,n) for n in candidates):result['warnings'].append({'code':'xref_type_mismatch','path':paths[id(x)],'rid':rid,'expected':wanted})
+            elif candidates and next((id(z) for z in ancestors(candidates[0],parents) if local(z.tag)=='sub-article'),None) != next((id(z) for z in ancestors(x,parents) if local(z.tag)=='sub-article'),None):
+                result['warnings'].append({'code':'xref_scope_mismatch','path':paths[id(x)],'rid':rid})
+    unique=[];seen_warnings=set()
+    for w in result['warnings']:
+        key=(w['code'],w.get('path'),w.get('field'))
+        if key in seen_warnings:continue
+        seen_warnings.add(key);path=w.get('path','');w.setdefault('region',next((x for x in ('body','front','back','floats-group') if '/'+x+'[' in path),'document'))
+        w.setdefault('impact','review' if w['region'] in ('body','floats-group') or w['code'] in ('identifier_mismatch','duplicate_id','conflicting_article_id','xref_type_mismatch','xref_scope_mismatch','missing_primary_abstract') else 'informational');unique.append(w)
+    result['warnings']=unique
+    result['review_reasons']=[]
+    if result['leakage_candidates']:result['review_reasons'].append('target_leakage_candidates')
+    if any(w['impact']=='review' for w in unique):result['review_reasons'].append('structural_warnings')
+    result['review_required']=bool(result['review_reasons'])
+    if meta is not None and body is not None and not any(w['code'] in ('identifier_mismatch','duplicate_id','conflicting_article_id') for w in result['warnings']):
         result['status']='parsed_with_warnings' if result['warnings'] else 'parsed'
+    else:
+        result['review_required']=True
+        if 'quarantine' not in result['review_reasons']:result['review_reasons'].append('quarantine')
     return result
+
+
+def ancestors(node, parents):
+    while id(node) in parents:
+        node=parents[id(node)]
+        yield node
+
+
+def typ_is_table_group(xref, target):
+    return xref.get('ref-type')=='table' and local(target.tag)=='table-wrap-group'
+
+
+def parse_jats_batch(payloads, max_consecutive_quarantine=3):
+    """Isolate expected record failures; stop after a run of quarantined inputs."""
+    if max_consecutive_quarantine < 1:raise ValueError('Invalid quarantine threshold')
+    outputs=[];consecutive=0
+    for payload in payloads:
+        item=parse_jats(payload);outputs.append(item)
+        consecutive=consecutive+1 if item['status']=='quarantine' else 0
+        if consecutive>=max_consecutive_quarantine:
+            return {'records':outputs,'stopped':True,'reason':'consecutive_quarantine_limit'}
+    return {'records':outputs,'stopped':False,'reason':None}
