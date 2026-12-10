@@ -22,7 +22,7 @@ def parse_jats(payload, expected=None):
     digest = hashlib.sha256(payload).hexdigest()
     result = {'source_sha256': digest, 'status': 'quarantine', 'warnings': [], 'ids': {},
               'article_permissions': [], 'front': None, 'body': None, 'targets': [], 'back_matter': [], 'other_article_content': [],
-              'tables': [], 'figures': [], 'leakage_candidates': [], 'review_required': True, 'review_reasons': ['quarantine']}
+              'tables': [], 'figures': [], 'leakage_candidates': [], 'isolated_targets': [], 'review_required': True, 'review_reasons': ['quarantine']}
     if b'<!--' in payload or re.search(br'<\?(?!xml\s)', payload, re.I):
         result['warnings'].append({'code': 'xml_comments_or_processing_instructions', 'region':'document', 'impact':'informational',
                                    'detail': 'Not represented in tree; preserved in original bytes.'})
@@ -110,8 +110,9 @@ def parse_jats(payload, expected=None):
                 if kind in result['ids'] and result['ids'][kind]!=value:
                     result['warnings'].append({'code':'conflicting_article_id','path':paths[id(n)],'field':kind})
                 else:result['ids'][kind]=value
-            if tag in ('abstract','trans-abstract','kwd-group'):
+            if tag in ('abstract','trans-abstract','kwd-group') or is_target(n):
                 result['targets'].append({'kind':tag,'abstract_type':n.get('abstract-type'),'node':tree(n)})
+                result['isolated_targets'].append({'category':'A','path':paths[id(n)],'kind':tag,'action':'exclude_from_future_input'})
             if tag=='permissions':result['article_permissions'].append(tree(n))
         if not any(local(n.tag)=='abstract' and (n.get('abstract-type') or '').lower() in ('','structured','unstructured') for n in meta):
             result['warnings'].append({'code':'missing_primary_abstract','path':paths[id(meta)]})
@@ -127,8 +128,12 @@ def parse_jats(payload, expected=None):
     else:
         result['body']=tree(body)
         for n in body.iter():
+            if any(local(parent.tag)=='sub-article' for parent in ancestors(n,parents)):continue
             if n is not body and is_target(n):
-                result['leakage_candidates'].append({'kind':'target_named_node','path':paths[id(n)]})
+                tag=local(n.tag);category='C' if tag=='p' else 'B'
+                result['leakage_candidates'].append({'kind':'target_named_node','path':paths[id(n)],'category':category,'review_required':category=='B'})
+            elif local(n.tag)=='sec' and any(local(c.tag)=='title' and heading(txt(c))=='summary' for c in n):
+                result['leakage_candidates'].append({'kind':'generic_summary_heading','path':paths[id(n)],'category':'C','review_required':False})
     back=child(article,'back')
     if back is not None:result['back_matter'].append(tree(back))
     for n in article:
@@ -136,25 +141,59 @@ def parse_jats(payload, expected=None):
             result['other_article_content'].append(tree(n))
             if local(n.tag) not in ('floats-group','processing-meta'):
                 result['warnings'].append({'code':'unclassified_article_content','path':paths[id(n)]})
+    for n in article.iter():
+        if any(local(parent.tag)=='sub-article' for parent in ancestors(n,parents)) and is_target(n):
+            result['isolated_targets'].append({'category':'A','path':paths[id(n)],'kind':local(n.tag),'action':'exclude_from_future_input'})
     # Direct text comparison is diagnostic only; never remove legitimate repetitions.
-    target_units=[]
+    target_units=[];full_targets=[]
     if meta is not None:
         for abstract in meta:
             if local(abstract.tag)!='abstract':continue
             paras=[n for n in abstract.iter() if local(n.tag)=='p']
+            full=normalize(' '.join(candidate_text(p) for p in paras) if paras else candidate_text(abstract))
+            # A single sentence can be a natural scientific repeat; lexical equality
+            # alone must not upgrade it to a full-abstract structural suspicion.
+            sentences=[z for z in re.split(r'(?<=[.!?])\s+', ' '.join(candidate_text(p) for p in paras)) if z.strip()]
+            if len(full.split())>=8 and len(sentences)>=2:full_targets.append(full)
             for para in paras or [abstract]:
                 for sentence in re.split(r'(?<=[.!?])\s+', candidate_text(para)):
                     norm=normalize(sentence)
                     if len(norm.split())>=8:target_units.append((paths[id(para)],norm))
     if body is not None:
+        # A top-level untitled block before the first section is context, not proof.
+        for n in body:
+            if local(n.tag)=='sec':break
+            if local(n.tag) in ('p','boxed-text') and len(normalize(candidate_text(n)).split())>=8:
+                result['leakage_candidates'].append({'kind':'pre_section_untitled_block','path':paths[id(n)],'category':'C','review_required':False})
         for n in body.iter():
             if local(n.tag)=='p':
+                if any(local(parent.tag)=='sub-article' for parent in ancestors(n,parents)):continue
                 value=normalize(candidate_text(n)); words=value.split()
                 for target_path,target in target_units:
                     tw=target.split(); grams={' '.join(tw[i:i+8]) for i in range(max(0,len(tw)-7))}
                     if len(words)>=8 and any(' '.join(words[i:i+8]) in grams for i in range(len(words)-7)):
                         kind='exact_target_sentence_review' if value==target else 'partial_text_overlap_review'
-                        result['leakage_candidates'].append({'kind':kind,'path':paths[id(n)],'target_path':target_path,'method':'normalized_8_token_exact'});break
+                        result['leakage_candidates'].append({'kind':kind,'path':paths[id(n)],'target_path':target_path,'method':'normalized_8_token_exact','category':'D','review_required':False});break
+        for n in body.iter():
+            if local(n.tag) not in ('p','boxed-text','sec'):continue
+            if any(local(parent.tag)=='sub-article' for parent in ancestors(n,parents)):continue
+            paragraphs=[p for p in n.iter() if local(p.tag)=='p']
+            value=normalize(' '.join(candidate_text(p) for p in paragraphs) if paragraphs else candidate_text(n))
+            if any(target in value for target in full_targets):
+                result['leakage_candidates'].append({'kind':'full_abstract_in_body','path':paths[id(n)],'category':'B','review_required':True})
+            elif local(n.tag)=='boxed-text':
+                ordered=target_units
+                def abstract_scope(path):
+                    return re.split(r'/p\[\d+\]',path,1)[0].split('/sec[',1)[0]
+                if any(abstract_scope(ordered[i][0])==abstract_scope(ordered[i+1][0]) and (ordered[i][1]+' '+ordered[i+1][1]) in value for i in range(len(ordered)-1)):
+                    result['leakage_candidates'].append({'kind':'contiguous_summary_block','path':paths[id(n)],'category':'B','review_required':True})
+        # An ambiguous heading needs an additional local overlap signal to trigger review.
+        diagnostics=[x for x in result['leakage_candidates'] if x.get('category')=='D']
+        for signal in result['leakage_candidates']:
+            if signal.get('category')!='C':continue
+            prefix=signal['path'] if signal['kind'] in ('generic_summary_heading','pre_section_untitled_block') else signal['path'].rsplit('/',1)[0]
+            if prefix != paths[id(body)] and any(x['path']==prefix or x['path'].startswith(prefix+'/') for x in diagnostics):
+                signal['review_required']=True;signal['combined_signals']=['ambiguous_heading','local_overlap']
     refs={}
     if body is not None:
         for n in body.iter():
@@ -211,7 +250,7 @@ def parse_jats(payload, expected=None):
         w.setdefault('impact','review' if w['region'] in ('body','floats-group') or w['code'] in ('identifier_mismatch','duplicate_id','conflicting_article_id','xref_type_mismatch','xref_scope_mismatch','missing_primary_abstract') else 'informational');unique.append(w)
     result['warnings']=unique
     result['review_reasons']=[]
-    if result['leakage_candidates']:result['review_reasons'].append('target_leakage_candidates')
+    if any(x.get('review_required') for x in result['leakage_candidates']):result['review_reasons'].append('target_leakage_candidates')
     if any(w['impact']=='review' for w in unique):result['review_reasons'].append('structural_warnings')
     result['review_required']=bool(result['review_reasons'])
     if meta is not None and body is not None and not any(w['code'] in ('identifier_mismatch','duplicate_id','conflicting_article_id') for w in result['warnings']):

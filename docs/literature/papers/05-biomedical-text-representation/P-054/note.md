@@ -49,3 +49,5 @@ Aşağıdakiler ad/kimlik eşleşmesidir; rapordaki sonuçlar doğrulanmış kab
 - **Doğrulanan kaynak yöntemi:** Gupta ve arkadaşları, §2, basılı s. 293 (PDF s. 2): SumPubMed BMC makalelerinde front abstract'ı hedef, body'yi kaynak alır. Ön işleme sayıları ve atıfları yer tutucularla değiştirir; tablo, şekil ve açıklamalarını çıkarır. Noun-phrase varyantı kaynak/hedef ortak isim öbeklerinden yararlanır.
 - **Projeye çıkarım:** Bu işlemler bilimsel sayıları/kanıtı kaybettirebilir ve hedefe dayalı varyant test girdisine taşınırsa sızıntı oluşturabilir; ham JATS, tablo kanıtı ve hedef ayrı korunmalı. SumPubMed kendi Parkinson korpusumuz değildir.
 - **Durum:** Yalnız bu veri kurulum açıklaması doğrulandı; kaynakların tüm deney sonuçları ve P-054-C01'in tam benchmark karşılaştırması pending kalır.
+
+**DR7 ilişkisi:** §2'deki noun-phrase ortak hedef/kaynak işleme, hedefe bağlı temsil oluşturmanın değerlendirme sızıntısı riski bakımından incelenir. Bu, makalenin tüm sürümlerinin veya sonuçlarının geçersiz olduğu iddiası değildir; Plan 003 ham içeriği ve hedefi ayrı korur.

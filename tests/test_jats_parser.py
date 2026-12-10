@@ -106,5 +106,33 @@ class JATSTests(unittest.TestCase):
         processing=parse_jats(XML.replace(b'<back>',b'<processing-meta><event/></processing-meta><back>'))
         self.assertNotIn('unclassified_article_content',{x['code'] for x in processing['warnings']})
 
+    def test_natural_scientific_overlap_is_diagnostic_only(self):
+        xml=XML.replace(b'<sec sec-type="author-summary"><title>Author summary</title><p>Target-like material</p></sec>',b'')
+        r=parse_jats(xml)
+        self.assertTrue(any(c['category']=='D' for c in r['leakage_candidates']))
+        self.assertFalse(any(c['review_required'] for c in r['leakage_candidates']))
+        self.assertNotIn('target_leakage_candidates',r['review_reasons'])
+
+    def test_full_abstract_structural_and_ambiguous_combined_triage(self):
+        one=b'The treatment improved motor function in patients with Parkinson disease.'
+        two=b'This study found meaningful effects across the observed clinical groups.'
+        xml=XML.replace(b'Results showed a meaningful effect on patient health and disease severity.',one+b' '+two,1)
+        xml=xml.replace(b'<body>',b'<body><boxed-text><p>'+one+b' '+two+b'</p></boxed-text>')
+        r=parse_jats(xml);self.assertTrue(any(c['kind']=='full_abstract_in_body' and c['category']=='B' and c['review_required'] for c in r['leakage_candidates']))
+        self.assertTrue(any(c['category']=='A' for c in r['isolated_targets']))
+        xml2=XML.replace(b'<body>',b'<body><sec><title>Summary</title><p>Results showed a meaningful effect on patient health and disease severity.</p></sec>')
+        r2=parse_jats(xml2);self.assertTrue(any(c['kind']=='generic_summary_heading' and c['review_required'] for c in r2['leakage_candidates']))
+
+
+    def test_multiparagraph_abstract_copy_and_isolated_alternates(self):
+        first=b'Patients with Parkinson disease were studied over a substantial follow up period.'
+        second=b'The measured outcomes showed significant differences across multiple clinical subgroups.'
+        xml=XML.replace(b'Results showed a meaningful effect on patient health and disease severity.',first+b'</p><p>'+second,1)
+        xml=xml.replace(b'<body>',b'<body><sec><title>Copied</title><p>'+first+b'</p><p>'+second+b'</p></sec>')
+        r=parse_jats(xml)
+        self.assertTrue(any(c['kind']=='full_abstract_in_body' and c['category']=='B' for c in r['leakage_candidates']))
+        self.assertTrue(any(c['kind']=='abstract' and c['category']=='A' for c in r['isolated_targets']))
+        self.assertTrue(r['review_required'])
+
 
 if __name__=='__main__':unittest.main()
