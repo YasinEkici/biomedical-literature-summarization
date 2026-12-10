@@ -3,7 +3,8 @@
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif: [003 — Parkinson Corpus Construction and Data Quality](docs/exec-plans/active/003-parkinson-corpus-construction-data-quality.md).
    S0–S3 kabul edildi. S4 onaylı 100 adaylık checkpoint tamamlandı; TD-002/TD-003 çözüldü.
-   S5–S6 başlamaz; 100 aday tavanı doldu, yeni edinim ayrı onay gerektirir. D-013–D-016 geçerli.
+   S5 yerel pilot QC teslimi incelemede; S5 bütünü ve S6 tamamlanmadı. 100 aday tavanı doldu;
+   yeni edinim ayrı onay gerektirir. D-013–D-016 geçerli.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);

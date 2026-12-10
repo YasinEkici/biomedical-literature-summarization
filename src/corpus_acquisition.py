@@ -245,13 +245,33 @@ def qc(metadata, raw):
     r = parse_jats(raw, {k: metadata.get(k) for k in ('pmid','pmcid','doi')})
     root = ET.fromstring(raw)
     meta = next((n for n in root.iter() if local(n.tag)=='article-meta'), None)
-    permissions = next((n for n in meta if local(n.tag)=='permissions'), None) if meta is not None else None
-    uris = [v for n in permissions.iter() for k,v in n.attrib.items() if k.endswith('href')] if permissions is not None else []
-    licenses = [u for u in uris if 'creativecommons.org/' in u]
-    core = any(re.fullmatch(r'https?://creativecommons.org/(licenses/by|publicdomain/zero)/[0-9.]+/?', u, re.I) for u in licenses)
+    rights=article_rights(meta) if meta is not None else {'status':'unknown','license_uris':[]}
+    licenses=rights['license_uris'];core=rights['status']=='core'
     sets = [n.text for n in root.iter() if local(n.tag)=='setSpec']
     def body_text(n): return n['text'] + ''.join(body_text(c)+c['tail'] for c in n['children'])
     return dict(parser_status=r['status'], review_required=r['review_required'], review_reasons=r['review_reasons'], warnings=r['warnings'], risk_categories=dict(Counter(x['category'] for x in r['leakage_candidates'])), isolated_targets=len(r['isolated_targets']), license_uris=licenses, core_license=core, pmc_open='pmc-open' in sets, component_rights='unverified; S5 review', body_words=len(body_text(r['body']).split()) if r['body'] else None, abstract_words=sum(len(x['text'].split()) for x in metadata['abstract']), raw_sha256=r['source_sha256'])
+
+
+def article_rights(meta):
+    """Read article permissions, including ALI text license_ref; never component grants."""
+    permissions=[n for n in meta if local(n.tag)=='permissions']
+    uris=[];evidence=[];prose=[]
+    for p in permissions:
+        for n in p.iter():
+            values=[v for k,v in n.attrib.items() if k.endswith('href')]
+            if local(n.tag)=='license_ref':values.append(''.join(n.itertext()).strip())
+            if local(n.tag)=='license-p':
+                t=' '.join(''.join(n.itertext()).split());prose.append(t)
+                values.extend(re.findall(r'https?://creativecommons\.org/[^\s<>)]+',t))
+            for v in values:
+                if re.fullmatch(r'https?://creativecommons.org/(?:licenses/[a-z-]+|publicdomain/zero)/[0-9.]+/?',v,re.I):
+                    uris.append(v);evidence.append({'node':local(n.tag),'uri':v})
+    uris=list(dict.fromkeys(uris))
+    families={'core' if re.fullmatch(r'https?://creativecommons.org/(licenses/by|publicdomain/zero)/[0-9.]+/?',v,re.I) else 'noncore' for v in uris}
+    plain_core=any(re.search(r'Attribution (?:[0-9.]+ )?International License \(CC BY\)|under (?:the |a )?CC[- ]BY (?:license|[0-9])',t,re.I) and not re.search(r'CC[- ]BY[- ](?:NC|ND|SA)',t,re.I) for t in prose)
+    conflict=len(families)>1 or ('noncore' in families and plain_core)
+    status='conflicting' if conflict else next(iter(families)) if families else 'unknown'
+    return dict(status=status,license_uris=uris,evidence=evidence,permissions_present=bool(permissions),prose_sha256=hashlib.sha256('\n'.join(prose).encode()).hexdigest(),third_party_grants='not_inferred; component-level terms require separate assessment')
 
 
 def metadata_row(sel, m):

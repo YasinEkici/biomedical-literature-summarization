@@ -62,5 +62,12 @@
     "cumulative_max_wire_bytes": 209715200,
     "cumulative_max_uncompressed_bytes": 209715200,
     "evidence": "results/feasibility/plan003_acquisition.json"
+  },
+  "quality_pilot": {
+    "scope": "existing_100_candidates_offline_only",
+    "status": "delivered_pending_researcher_review_not_full_S5",
+    "new_network_requests": 0,
+    "main_size_decision": "D-006 remains open",
+    "evidence": "results/feasibility/plan003_acquisition.json#s5_pilot"
   }
 }

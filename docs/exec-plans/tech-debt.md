@@ -1,5 +1,12 @@
 # Tech Debt
 
+## TD-004 — S5 yerel izin çelişkisi ve erişilemeyen düzeltme metinleri
+
+- **Tarih / durum:** 10 Aralık 2026 / Açık, nihai kabul öncesinde çözülmeli.
+- **Kanıt:** PMID 37901127 / PMC10601670 JATS `license_ref` CC BY-NC, izin paragrafı CC BY bildiriyor. Çelişki çekirdeğe kabul edilmedi; kayıt ayrıca tek vaka nedeniyle bilimsel olarak dışarıda. Dört başka tam metinde yalnız text-mining/fair-use beyanı var; bunlardan CC BY/CC0 izni çıkarılmadı.
+- **Düzeltme bağlantıları:** PMID 39178731 → ErratumIn 39242277; PMID 37719154 → ErratumIn 40822239. Yerel metadata bağlantıları gerçek, düzeltme metinleri cache'de yok. İlk kayıt noncore; ikinci kayıt provisional kabul havuzundan beklemeye alındı. Düzeltme bulundu diye retracted sayılmadı.
+- **Sonraki eylem / bütçe:** Bu tur sıfır ağ. Önce tek PubMed EFetch metadata batch'i ile iki erratumun içeriği, gerekirse çelişkili izin için resmî yayıncı izin kaydı önerilir: iki ilk deneme, en fazla iki retry, toplam 4 HTTP denemesi ve 1 MiB tavan, ayrıca onay gerekir. Eksik lisansları zorla çözmek için ağ/izin sınırı aşılmaz. Bilimsel vaka dışlaması nedeniyle izin çelişkisinin çözümü öncelikli korpus büyütme blokeri değildir; düzeltme kaydı ve olası aile ilişkileri S5 kabul kapılarıdır.
+
 ## TD-002 — Yardımcı article-id çokluğu nedeniyle S4 karantinası
 
 - **Tarih / durum:** 10 Aralık 2026 / Çözüldü; parser çok değerli yardımcı kimlikleri koruyor. Makale lisans/eligibility kabulü ayrı ve açık.
