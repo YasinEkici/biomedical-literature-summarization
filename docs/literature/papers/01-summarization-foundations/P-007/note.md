@@ -51,3 +51,11 @@ Bölüm yapısının PubMed baseline karşılaştırmasındaki etkisi; kaynak/he
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 003 hazırlığı — sınırlandırılmış kaynak kontrolü
+
+- **Doğrulanan kaynak yöntemi:** Cohan ve arkadaşları, §5, basılı s. 618 (PDF s. 4): PubMed ve arXiv bilimsel makalelerini kaynak, abstract'larını hedef olarak kullanır; aşırı kısa/uzun veya abstractsız/yapısız belgeleri eler. Bölüm başlıkları korunurken şekil/tablo çıkarılır, matematik ve atıflar normalize edilir. Bu, veri hazırlama yöntemidir; model üstünlüğü claim'i burada denetlenmedi.
+- **Projeye çıkarım:** Aynı belge/hedef eşleşmesi ve yapı izlenebilir olmalı; fakat tabloları ve sayıları çıkaran benchmark ön işlemesi Parkinson arşivine otomatik aktarılmamalı. Kaynak korpusu ve seçim koşulları farklıdır.
+- **Durum:** Bu dar veri-kurulum claim'i kaynakta doğrulandı; P-007-C01'in model karşılaştırması kısmı ve diğer iddialar pending kalır, bütün makale doğrulanmadı.
+
+**DR7 karşılaştırması:** [BIGPATENT](https://aclanthology.org/P19-1212.pdf) Tablo 1, basılı s.2205 / PDF s.2, Cohan PubMed benchmark'ı için ortalama extractive fragment density 5,8 raporlar. Bu değer Parkinson örneklemi veya leakage oranı değildir. Cohan §5'te `summary` sonuç bölümü adı olarak geçer; bu nedenle tek başına başlık otomatik hedef etiketi sayılmaz.

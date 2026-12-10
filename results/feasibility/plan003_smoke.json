@@ -1,0 +1,45 @@
+{
+  "pmid": "39074992",
+  "pmcid": "PMC11292896",
+  "doi": "10.1093/brain/awae142",
+  "pmc_open_set": true,
+  "metadata_fields": {
+    "title": true,
+    "abstract": true,
+    "authors": true,
+    "journal": true,
+    "date": true,
+    "publication_type": true,
+    "doi": true,
+    "pmcid": true
+  },
+  "license_uris": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "third_party_exception_mentioned": false,
+  "jats_body_present": true,
+  "status": "passed",
+  "network_requests": 2,
+  "network_bytes": 167818,
+  "repeat_cache_hits": [
+    true,
+    true
+  ],
+  "unique_articles": 1,
+  "maximums": {
+    "requests": 6,
+    "bytes": 10485760,
+    "retries_per_request": 1,
+    "unique_articles": 1
+  },
+  "response_sha256": {
+    "pubmed_sha256": "c77ed536b6e65d501d3ed855bbf82e9a36284dd92fbaa57d20456094ae8278d0",
+    "oai_sha256": "24af3cc9918c107d2ee3775f13c1af8aa920193f49d85b4afab6c4a7c5d6e35d"
+  },
+  "observed_at_utc": "2026-12-09T20:36:38.397480+00:00",
+  "previous_parser_issue": "OAI pub-id-type pmcid differed from fixture pmc; corrected and revalidated offline",
+  "fulltext_raw_gitignored": true,
+  "development_exposure_source": "results/feasibility/s3_sample.json",
+  "scientific_eligibility": "not_assessed",
+  "license_scope": "article CC BY 4.0 URI observed; third-party content requires separate review"
+}

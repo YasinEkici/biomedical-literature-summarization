@@ -1,0 +1,8 @@
+{
+  "plan": "003",
+  "description": "Records whose article contents were inspected during Plan 003 development; exclude from all main OOF corpus and resolve related study families.",
+  "records": [
+    {"pmid": "40094699", "pmcid": "PMC11915115", "doi": "10.1001/jamaneurol.2025.0112", "reason": "Researcher-provided comparative cohort example inspected on PMC during S0; not selected for corpus or pilot.", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915115/", "family_status": "unresolved", "inspected_at_utc": "2026-12-09"}
+  ],
+  "unverified_example": {"pmid": "42157002", "status": "browser challenge; article content not accessed; not selected; conservatively exclude until exposure status resolved"}
+}

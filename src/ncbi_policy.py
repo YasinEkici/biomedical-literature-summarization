@@ -6,7 +6,7 @@ import os
 import threading
 import time
 
-_THREAD_LOCK = threading.Lock()
+_THREAD_LOCK = threading.RLock()
 DEFAULT_STATE = Path(__file__).resolve().parents[1] / '.cache/ncbi-policy'
 
 

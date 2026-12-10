@@ -12,9 +12,9 @@ Bu belge agent'a *eğitimi nasıl yürüteceğini* söyler. Bilimsel kapsam içi
 
 ## 1. Hedef ve kapsam sınırı
 
-- Araştırmacı Görev A/B için Parkinson hastalığını seçti (D-011). Ders sorumlusu konu onayı takiptedir; nihai N D-006 kapsamında açık kalır. Plan 002 tamamlandı; S0–S2 kabul edildi, geniş S3/S4 bilimsel incelemeleri gerçekleştirilmeden ilgili gelecek planların hazırlığına devredildi (D-014). Aktif plan yok; Plan 003 başlamadı. Korpus/parser/temsil/runtime işleri ayrıca onay gerektirir. Arşiv kopyası veya açık erişim, model eğitiminde yeniden kullanım izni değildir.
+- Araştırmacı Görev A/B için Parkinson hastalığını seçti (D-011). Ders sorumlusu konu onayı takiptedir; D-006, Plan 003 S6 kabulüyle 300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv olarak kapandı. Plan 002 tamamlandı; S0–S2 kabul edildi, geniş S3/S4 bilimsel incelemeleri gerçekleştirilmeden ilgili gelecek planların hazırlığına devredildi (D-014). Plan 003 S6 dahil tamamlandı ve araştırmacı tarafından kabul edildi; kaynak korpus hazır, model girdileri hazır değil. Araştırma türü etiketleri ve temsil hazırlıkları sonraki plana devredildi; yeni plan başlamadı. Korpus/parser/temsil/runtime işleri ayrıca onay gerektirir. Arşiv kopyası veya açık erişim, model eğitiminde yeniden kullanım izni değildir.
 - Genel ve biyomedikal temsil karşılaştırması ileride incelenebilecek araştırma sorusudur: aynı gövde, aynı üretici-token bütçesi, aynı abstract üreticisi, split/training/decoding/metric koşulları; selector eğitimi ve maliyeti ayrıca izlenir. Test/validation referansından selector etiketi türetilmez; etiket yalnız ilgili train'de, ayar seçimi yalnız validation'dadır. Domain modelinin ilan edilen bağlamı, o uzunlukta başarılı özetleme/FT veya Colab fizibilitesi kanıtı değildir. Bu madde yeni koşu veya model seçimi değildir.
-- Tek hastalık; 200 uygun PMC gövdesi–yazar abstract'ı çifti zorunlu alt sınırdır, kesin N değildir. D-006 uyarınca tercih 250–300, kalite yeterliyse 300; fizibilitede 200/250/300 ve zorlama olmadan 500 uygun çift potansiyeli incelenir. Nihai N kalite/lisans, temsil pilotu ve ölçülen Colab eğitim maliyetiyle ana deneylerden önce belirlenir. Sayı için düşük kaliteli veya konu dışı makale eklenmez. Ana korpustan bağımsız 10 pilot hedefi korunur.
+- Tek hastalık; 200 uygun PMC gövdesi–yazar abstract'ı çifti zorunlu alt sınırdır, kesin N değildir. D-006 artık kapalıdır: 300 ana, bağımsız 10 pilot ve 7 kabul edilmiş rezerv. Sayı için düşük kaliteli veya konu dışı makale eklenmez. Kaynak kabulü model girdisi/temsil veya Colab maliyeti doğrulaması değildir; bunlar sonraki planlarda ele alınır.
 - Görev A: İngilizce temiz bilimsel makale gövdesi → İngilizce yazar abstract'ına benzer üretim. Yazar abstract'ı hedef etikettir; üretici/seçici girdisi, prompt örneği veya retrieval sorgusu yapılmaz. Üretici eğitim hedefi olarak kullanılması normaldir; supervised selector etiketi türetmek gerekirse yalnız ilgili train fold'unun referansları kullanılabilir (D-012), validation/test referansları seçiciye verilmez.
 - Küçük model: FLAN-T5-base aday checkpoint. Büyük model: 7–8B instruction model adayı, Colab pilotu ile fizibilite; gerektiğinde belgelenmiş 3B geri dönüş.
 - Görev B, orijinal abstract'lardan izlenebilir PMID sentezidir. A'nın sonuçları B'nin kanıtı değildir; B0/B1 akışında başlangıçta ek model eğitimi planlanmaz. Bu belge B'ye yeni fine-tuning yükümlülüğü getirmez.
@@ -41,7 +41,7 @@ D-005 başlangıcı için asgari **45 ana neural eğitim koşusu**: G1/G2/R1 × 
 
 | Kapı | Kabul kriteri |
 |---|---|
-| T0 — Veri fizibilitesi | 200/250/300/500 uygun çift potansiyeli; kalite/lisans/dışlama ve bağımsız 10 pilot hedefi. Tercih 250–300/kalite varsa 300; 500 zorunlu değil. Pilot öncesi ana N'nin tamamının indirilmesi gerekmez; nihai N ve ≥200 uygun çift ana deney öncesi doğrulanır. |
+| T0 — Veri fizibilitesi | Plan 003 S6 ve D-006 kapalı: kalite/lisans kontrolleriyle 300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv. Kaynak veriler hazır; temsil/tokenizer/model girdisi ve Colab maliyeti sonraki onaylı planlarda doğrulanır. |
 | T1 — Veri temsili | Ham JATS XML, temiz body, referans abstract ve pasajlar ayrı; hedef sızıntısı ve tablo/ünite testleri; kaynak token uzunlukları kaydedilmiş. |
 | T2 — Pilot | 10 ayrı makalede baştan kırpma vs bölüm kotalı temsil; sabit G0 checkpoint/decoding; kanıt zinciri, süre, VRAM. Gerekirse kısa eşit ayarlı adaptasyon kontrolü. |
 | T3 — Fold ve protokol | Sabit 5 dış grup fold'u ve iç train/validation; training seed'leri 23/42/7; manifest hash'leri; temsil, validation HPO/early stopping ve karşılaştırma/seçim kuralları mevcut plan/config'te kayıtlı. |
@@ -171,7 +171,7 @@ Agent kullanıcıdan yalnız küçük loglar, manifest, registry, gerektiğinde 
 
 ## 11. Ana deney öncesi açık kararlar
 
-- Hastalık, data_version, koşullu lisansların tekil kullanım onayı ve nihai N: Plan 001 tarih/lisans çerçevesi D-008'de kesinleşti. 200 zorunlu alt sınır, tercih 250–300/kalite varsa 300; daha büyük sayılar yalnız zorlama olmadan fizibilite seçeneği. Nihai N kalite/lisans/temsil pilotu ve ölçülen Colab maliyetiyle ana deney öncesi belirlenir.
+- Hastalık, data_version, koşullu lisansların tekil kullanım onayı ve nihai N: Plan 001 tarih/lisans çerçevesi D-008'de kesinleşti. 200 zorunlu alt sınırdır; D-006 Plan 003 kapanışında 300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv ile kapandı. Korpus sayısı açık karar değildir; koşullu lisanslar ve ölçülmemiş Colab maliyeti ayrı konulardır.
 - Final küçük model/büyük model/tokenizer revision; 7–8B fizibilitesi ve fallback.
 - R-main, R-alt, E0, R1 adaptasyonu ve final input/target limitleri.
 - Full FT/LoRA optimizer, HPO alanı/yöntemi ve aday/eğitim bütçesi, rank/alpha/dropout/target modules, batch, steps/epochs, early-stopping metriği/patience/min_delta/eval sıklığı; pilot sonrasında kesinleştirilir. Optuna zorunlu değildir.

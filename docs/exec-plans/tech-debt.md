@@ -1,5 +1,43 @@
 # Tech Debt
 
+## TD-006 — Araştırma türü etiketlerinin tamamlanması
+
+- **Tarih / durum / önem:** 11 Aralık 2026 / Açık, sonraki temsil ve veri analizi planına devredildi / Düşük; Plan 003 kapanış blokeri değil.
+- **Kanıt / etki:** Kabul edilmiş 300 ana makalenin 64'ünde standart `study_class` var (42 klinik, 19 preklinik/temel, 2 hesaplamalı, 1 karma); 236 ana, 8 pilot ve 7 kabul edilmiş rezervde bu etiket eksik. Bilimsel eligibility kabulü bu ek sınıflamadan ayrıdır. Mevcut alt kümeden tüm korpusun klinik/preklinik oranı çıkarılmaz.
+- **Sonraki eylem / kapı:** İlgili sonraki planın veri analizi hazırlığında mevcut metadata/QC kanıtıyla gerekli sınıfları tamamla; belirsizleri açık tut. Bu kapanışta yeniden makale incelemesi veya yeni edinim yapılmaz. Kaynak metinler, kabul kararları ve JSONL dosyaları korunur.
+
+## TD-005 — Kaynak abstract artefaktı ve matematiksel hedef gösterimi
+
+- **Tarih / durum:** 10 Aralık 2026 / Açık, model girdisi/hedef gösterimi planına devredildi; MathML dönüşümü tek başına korpus kabul kapısı değildir (D-017).
+- **Kanıt:** PMID 38989954 PubMed AbstractText başında `JOURNAL/.../image-tiff` medya yolu var; JATS author abstract'ı bu öneki taşımıyor. PMID 39964544 JATS abstract'ında MathML/TeX alternatiflerini basit itertext birleştirmek preamble/tekrarlı gösterim üretiyor. Eski PMID 40065217 de TeX farkıyla bekler, ayrıca bilimsel NMA dışlaması vardır.
+- **Etki / eylem:** Orijinal kaynaklar korunur, otomatik prefix silinmedi ve model hedefi oluşturulmadı. Kaynak seçimi/non-author not ayrımı ile math-aware serialization ilgili hedef hazırlığında kayda özgü çözümlenmeli. Bu iki yeni kayıt genel parser mimarisi veya yeni leakage araştırma döngüsü açmak için gerekçe değildir; diğer edinim devam edebilir.
+- **S6 sınırı:** PMID 38989954 ayrıca noncore lisanslı, PMID 39964544 ayrıca D-015 bilimsel kapsamı belirsizdir; korpusa alınmadılar. Bunlar salt matematik serialization nedeniyle reddedilmiş kayıtlar değildir. Yeterli açık uygun kayıt bulunduğu için rezerv sorunlarını zorla çözme gerekmez.
+- **11 Aralık kapanış devri:** Seçilmiş korpusta B kaynak yollarının ve açık üçüncü taraf bileşen dışlamalarının uygulanması, tablo/MathML/caption serialization, tokenizer ve model girdisi hazırlığı sonraki onaylı temsil planına aittir. Kaynak korpus kabul edildi; bu işler tamamlanmış gösterilmez. Veri edinimi durdu.
+
+## TD-004 — S5 yerel izin çelişkisi ve erişilemeyen düzeltme metinleri
+
+- **Tarih / durum:** 10 Aralık 2026 / İlgili rezerv kayıtları için açık; seçilmiş 300+10 korpusun kapanış blokeri değil. Belirsizler kabul edilmedi.
+- **Kanıt:** PMID 37901127 / PMC10601670 JATS `license_ref` CC BY-NC, izin paragrafı CC BY bildiriyor. Çelişki çekirdeğe kabul edilmedi; kayıt ayrıca tek vaka nedeniyle bilimsel olarak dışarıda. Dört başka tam metinde yalnız text-mining/fair-use beyanı var; bunlardan CC BY/CC0 izni çıkarılmadı.
+- **Düzeltme bağlantıları:** PMID 39178731 → ErratumIn 39242277; PMID 37719154 → ErratumIn 40822239. Yerel metadata bağlantıları gerçek, düzeltme metinleri cache'de yok. İlk kayıt noncore; ikinci kayıt provisional kabul havuzundan beklemeye alındı. Düzeltme bulundu diye retracted sayılmadı.
+- **İkinci döngü güncellemesi:** PMID 41664511 → ErratumIn 43068878 yerel metadata'da bulundu; metin yok ve kayıt pending. Tam metindeki bilinmeyen izin sayısı toplam 8'e çıktı; çelişki 1 aynı vaka kaydı. Bunları çözmek için ek correction/diagnostic isteği yapılmadı. UK Biobank veya aynı veri tabanı tek başına aile kanıtı sayılmıyor; gerçek çalışma/katılımcı örtüşmesi gösterilmeden bu gerekçeyle ret uygulanmaz.
+- **Sonraki eylem / bütçe:** Bu tur sıfır ağ. Önce tek PubMed EFetch metadata batch'i ile iki erratumun içeriği, gerekirse çelişkili izin için resmî yayıncı izin kaydı önerilir: iki ilk deneme, en fazla iki retry, toplam 4 HTTP denemesi ve 1 MiB tavan, ayrıca onay gerekir. Eksik lisansları zorla çözmek için ağ/izin sınırı aşılmaz. Bilimsel vaka dışlaması nedeniyle izin çelişkisinin çözümü öncelikli korpus büyütme blokeri değildir; düzeltme kaydı ve olası aile ilişkileri S5 kabul kapılarıdır.
+- **S6 güncellemesi:** D-017 güncel PubMed kontrolünde core/ampirik adaylardan beşinde ErratumIn bağlantısı var: 37719154, 41664511, 40383932, 38182602, 37481569. Düzeltmenin maddi etkisi kanıtlanmadığından beşi de rezervde; erratum geri çekilme veya kesin ret sayılmadı. Çelişkili bir ve bilinmeyen sekiz JATS lisansı çekirdeğe alınmadı. Eski sıfır-ağ/ayrı bütçe satırı tarihsel öneridir; gerçekleşen güncel kontrol ana acquisition manifestindedir. Tüm rezervleri çözme zorunluluğu kaldırıldı.
+
+## TD-002 — Yardımcı article-id çokluğu nedeniyle S4 karantinası
+
+- **Tarih / durum:** 10 Aralık 2026 / Çözüldü; parser çok değerli yardımcı kimlikleri koruyor. Makale lisans/eligibility kabulü ayrı ve açık.
+- **Kanıt:** PMID 41386553 / PMC12965335 ilk OAI yanıtında aynı türde farklı `manuscript-id-alternative` değerleri var. Mevcut F7 politikası `conflicting_article_id` ve quarantine üretti. PMID/PMCID/DOI mismatch uyarısı yok; yardımcı kimlik çokluğu ile ana kimlik çelişkisi ayrımı incelenmeli. Ham yanıt hash'i ve warning yolları `results/feasibility/plan003_acquisition.json` içindedir.
+- **Etki / sonraki adım:** İlk yerel durma koşulu tek kayıtta gereğinden katıydı; mevcut üç ardışık karantina politikasına uyumlanıp sayaçlar sıfırlanmadan devam edildi. Parser değişmedi, kaydın karantinası korunur. Makale ayrıca CC BY-NC-ND 4.0; çekirdek yeniden kullanım lisansı yok, otomatik kabul edilemez. Yardımcı kimliklerin çok değerli korunması S5 öncesinde hedefli olarak değerlendirilebilir; yeni parser araştırma döngüsü değildir.
+- **Sorumlu / kapı:** Coding agent + araştırmacı; S5 kabulünden önce kayıt bazlı çözüm. Tek örnekten sistematik hata oranı çıkarılmaz.
+- **Kapanış kanıtı:** Araştırmacının recovery onayıyla `article_identifiers` kaynak konumlu tüm değerleri, `auxiliary_ids` yardımcı listeleri korur. Primary ID/alias ve XML ID collision korumaları test edildi. 32 XML'de source tree/hash aynı; yalnız PMC12965335 quarantine → parsed_with_warnings. 62 test geçti; CC BY-NC-ND çekirdeğe alınmadı. Önceki satırlar durma geçmişidir; bu düzeltme yeni parser mimarisi oluşturmadı.
+
+## TD-003 — S4 ikinci OAI isteğinde HTTP 400
+
+- **Tarih / durum:** 10 Aralık 2026 / Recovery engeli çözüldü; kayıt istenen formatta erişilemez olarak korunuyor. İlk kayıp yanıtın kesin içeriği bilinmiyor.
+- **Kanıt:** PMID 37187951 / PMC10172433 için OAI GetRecord HTTP 400 döndürdü. İlk başka makale OAI isteği başarılıydı. Hata gövdesi elde tutulmadı; erişim yasağı, lisans engeli veya kalıcı servis arızası olduğu varsayılmaz. Tekrar istek yapılmadı. Bütçe state'i kalıcı stopped durumunda; toplam üç HTTP denemesi.
+- **Sonraki eylem / kapı:** Araştırmacı durma değerlendirmesi; gerekirse mevcut onaylı bütçe içinde tek hedefli hata incelemesi. Alternatif endpoint/proxy veya sınır aşımı yok. Gelecekte hata denemelerinin de UTC timestamp/endpoint/sanitized parametre/HTTP status ledger'ı kalıcıdır; geçmiş hata zamanı uydurulmadı.
+- **Kapanış kanıtı:** Onaylı tek tanılamada HTTP 400 + OAI `cannotDisseminateFormat` gözlendi; resmî OAI §4.1 ve PMC format erişimiyle eşleştirildi. Sunucunun eksik request echo'su yalnız yönlendirmesiz allowlist isteğine ve resmî base URL'ye yerel bağla çözüldü; belirsiz 400/403/limit politikası değişmedi. Hata gövdesi sınırlandırılmış/redakte; status/code/time/params/classification ledger'da. Orijinal 3 + recovery/devam 62 = 65 deneme; 100 aday sınırında duruldu. Teknik hata loglama düzeldi; bu kaydın lisans veya bilimsel uygunluğu doğrulanmış sayılmaz.
+
 Colab/Drive teknik kontrolleri gerçek raporla geçti. Aşağıdaki kullanım gözlemi açık takip maddesidir; altyapı kapanışı için bloker değildir.
 
 Somut eksik için TD-001 biçiminde kayıt: tarih, sorun, bilim/yeniden üretilebilirlik etkisi, önem, çözülmesi gereken aşama, sonraki eylem/sorumlu, durum, ilgili plan/run ve kapanış kanıtı. Blokeri kapatmadan ilgili kapı tamamlandı sayılmaz. Gelecekteki her iş borç kaydı değildir.

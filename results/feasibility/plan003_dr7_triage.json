@@ -1,0 +1,308 @@
+{
+  "xml_responses": 31,
+  "unique_articles": 30,
+  "previous_candidates": 109,
+  "previous_review_responses": 28,
+  "previous_warnings": 26,
+  "category_counts": {
+    "D": 109,
+    "A": 64
+  },
+  "review_unique_articles": 2,
+  "low_overlap_unique_articles": 26,
+  "high_risk_unique_articles": 0,
+  "status_counts": {
+    "parsed_with_warnings": 9,
+    "parsed": 22
+  },
+  "warning_counts": {
+    "unknown_node": 20,
+    "unclassified_article_content": 6
+  },
+  "low_risk_sample_seed": 23,
+  "low_risk_sample_pmcids": [
+    "PMC9916952",
+    "PMC11447157",
+    "PMC10688096",
+    "PMC10634419",
+    "PMC12909314"
+  ],
+  "sample_check": "automated structural diagnostic; no expert annotation; no absence-of-leakage guarantee",
+  "records": [
+    {
+      "pmcid": "PMC12685229",
+      "response_sha256": "fddb4dfa1e6c33bb6fd70aba8afefd61d0dac00418a7ec82be21c84f95382b9d",
+      "categories": {
+        "D": 6
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC12909314",
+      "response_sha256": "5ab91347b6e11aea2f9f55dc63f8145ac72b8b522664b55a0369e821bb693c7c",
+      "categories": {
+        "D": 2
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC9808972",
+      "response_sha256": "e0b0fea66855a7526e4ca9f8f58b8e55b367a25d81fd1d4fe594a1ccceef09dc",
+      "categories": {
+        "D": 13
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC10291903",
+      "response_sha256": "280ff98daeabd77ae82e910a773447545823a883a22155e9ba1680d0e6f1ae47",
+      "categories": {},
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC12861879",
+      "response_sha256": "95e5dbc692bd8ebcf1dff60fbe5b0f55f66438abaeeb31e92ae103aaddb90ee4",
+      "categories": {
+        "D": 4
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC13645758",
+      "response_sha256": "18c12b14b7ad16e1f029fd5d934f5742bca16b3c9d461841682202209d20371a",
+      "categories": {},
+      "review_required": true,
+      "review_reasons": [
+        "structural_warnings"
+      ]
+    },
+    {
+      "pmcid": "PMC12488755",
+      "response_sha256": "5e634854d448be4784fd7f96f0ec18520d11ac3e776b0a7d76b0a2f54a519ddf",
+      "categories": {
+        "D": 3
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC10634419",
+      "response_sha256": "8881df5ccaf4c56b42c27e4f5190ba519248d461a5b46a2ac3c8fe623d049ec9",
+      "categories": {
+        "D": 4
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11280168",
+      "response_sha256": "0bb049990e07f30aabdb3c16877677be978510bef0b7abcbd387f4b80394b6f9",
+      "categories": {
+        "D": 2
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC10688096",
+      "response_sha256": "4598d13f47c138a674a463518bfb90844859826cede5b7ef1939ccb1de9488a1",
+      "categories": {
+        "D": 8
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11802808",
+      "response_sha256": "b48c0cc2e65039b3fae5efb45ff459a77c72b58dd251793df2fc92cc880c14c6",
+      "categories": {
+        "D": 5
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11447157",
+      "response_sha256": "d8570dfee1fd5db711963f3b0bb1244d3e091dc4ca15f768f551083691ab26d9",
+      "categories": {
+        "D": 2
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11147928",
+      "response_sha256": "c40fed60f4cc208f0608a98c70e4e31c4222d26c86470fc1157f34a74284c3d1",
+      "categories": {
+        "D": 7
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11927310",
+      "response_sha256": "6c03e567276b166542e373a0bfd3720f1b6fe4482ac05760d7211f5c56ff66bd",
+      "categories": {
+        "D": 7
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC10788238",
+      "response_sha256": "8e93c1702bc8d4671d367721d34f56b61b85d3ab5417f0e8585c3d033e7e7638",
+      "categories": {
+        "D": 6
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC9903539",
+      "response_sha256": "f1f1d85aa76a3e701a9e2e47afee17ace628137be14fe6ab2a923323cddb9a8c",
+      "categories": {
+        "D": 1
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC10500827",
+      "response_sha256": "cbf3cb8da989de9362c12b35be7a4fedc80aedb865a8bc800bd84de80a4a0f70",
+      "categories": {},
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC13743858",
+      "response_sha256": "762943a4b705bcea9bf0e1cbd5e979f02c088c51fbd4f7731d5b816bb6875652",
+      "categories": {
+        "D": 1
+      },
+      "review_required": true,
+      "review_reasons": [
+        "structural_warnings"
+      ]
+    },
+    {
+      "pmcid": "PMC11120685",
+      "response_sha256": "f21202b5283e0bbf363ca2e715d3685de00b493cac808a9685727138cc7e96cc",
+      "categories": {
+        "D": 3
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC12037322",
+      "response_sha256": "65f7c3d69dc769f2b65a8177573e3f3ba3ea7b372e5974a5fd373c3f5da59aec",
+      "categories": {
+        "D": 2
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC13544220",
+      "response_sha256": "60dd9e859a57f999c33dc04b2f11dbc8a44363ae57a42289009e79232776e30d",
+      "categories": {
+        "D": 1
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11204255",
+      "response_sha256": "4c2ac2f43b610951d5e4e030636efac856d5dfd9c7d403e36c478300cf70eadb",
+      "categories": {
+        "D": 9
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC13558399",
+      "response_sha256": "b296162959784759ad07893db6fb7ccbded892a66a5f575ef43d0b27223dc7a7",
+      "categories": {
+        "D": 3
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11292896",
+      "response_sha256": "a512fd97321c2d91126df2663a8f4e4b4d0721235b029c2d2b374c284f7799d4",
+      "categories": {
+        "D": 3
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC10658151",
+      "response_sha256": "3c603fedae6914e0797a7cc5bf264f613c48f6bc3550216fb792978771a9457f",
+      "categories": {
+        "D": 2
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11509651",
+      "response_sha256": "6e912e83de9823a403c4a9792f9f05b56193703d0432a073d24ab5895013c13b",
+      "categories": {
+        "D": 5
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC13030830",
+      "response_sha256": "00985c7671504b41f3cde5acaef6709479b2413129bc193cfc061dbfdf85d9c3",
+      "categories": {
+        "D": 2
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC9916952",
+      "response_sha256": "f464b4e073e9945de35c21f3e46e036f3b6e9df115fa3c49219977bf77a7902d",
+      "categories": {
+        "D": 1
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC12056365",
+      "response_sha256": "62667e296bf512a25aed2e9797f6222229e4a8ca5770419151936872b290a9da",
+      "categories": {
+        "D": 4
+      },
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11086859",
+      "response_sha256": "72ead62a4f26e65b8a41007d516e218c0af4438587f95df0e16d6a62de57a8ed",
+      "categories": {},
+      "review_required": false,
+      "review_reasons": []
+    },
+    {
+      "pmcid": "PMC11292896",
+      "response_sha256": "24af3cc9918c107d2ee3775f13c1af8aa920193f49d85b4afab6c4a7c5d6e35d",
+      "categories": {
+        "D": 3
+      },
+      "review_required": false,
+      "review_reasons": []
+    }
+  ]
+}
