@@ -81,6 +81,98 @@ class PilotTests(unittest.TestCase):
         obj.torch=SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:False))
         with self.assertRaisesRegex(RuntimeError,'real Colab'):obj.run()
 
+    def test_interrupted_session_charges_to_heartbeat_plus_capped_gap(self):
+        from src.pilot_resources import UNOBSERVED_GAP_CAP_SECONDS
+        limits=dict(self.limits,gpu_seconds=10**6)
+        with patch('src.pilot_resources.time.time',return_value=100):Budget(self.root,limits).start_gpu()
+        with patch('src.pilot_resources.time.time',return_value=160):Budget(self.root,limits).beat()
+        # Session lost; the researcher resumes a day later. Idle wall time is not GPU use.
+        with patch('src.pilot_resources.time.time',return_value=100+86400):b=Budget(self.root,limits);b.start_gpu()
+        self.assertEqual(b.state['gpu_seconds'],60+UNOBSERVED_GAP_CAP_SECONDS)
+        self.assertEqual(b.state['interrupted_observed_seconds'],60)
+        self.assertEqual(b.state['unobserved_resume_charge_seconds'],UNOBSERVED_GAP_CAP_SECONDS)
+
+    def _serve_asset(self,payload):
+        import io
+        model={'repo':'official/test','revision':'b'*40,'license':'apache-2.0'}
+        def fresh_workspace(root):
+            base=Path(root)/'assets'/'official--test'/('b'*40);base.mkdir(parents=True,exist_ok=True)
+            write_json(base/'inventory.json',[{'name':'model.safetensors','bytes':len(payload),'expected_sha256':None}])
+            return base
+        return model,fresh_workspace,lambda *a,**k:io.BytesIO(payload)
+
+    def test_lost_ephemeral_disk_redownload_not_charged_as_new_asset(self):
+        payload=b'w'*40;model,fresh,serve=self._serve_asset(payload)
+        ledger=self.root/'drive'/'budget.json'
+        with patch('urllib.request.urlopen',side_effect=serve):
+            b=Budget(self.root/'vm1',self.limits,ledger);fresh(self.root/'vm1');acquire_model(model,b,weights=True)
+            self.assertEqual(b.state['asset_bytes'],40)
+            # New Colab VM: workspace empty, durable ledger kept.
+            b=Budget(self.root/'vm2',self.limits,ledger);fresh(self.root/'vm2');acquire_model(model,b,weights=True)
+        self.assertEqual(b.state['asset_bytes'],40);self.assertEqual(b.state['repeat_asset_bytes'],40)
+        self.assertTrue((self.root/'vm2'/'assets'/'official--test'/('b'*40)/'model.safetensors').exists())
+
+    def test_transient_network_error_retries_once_with_conservative_charge(self):
+        import io
+        payload=b'w'*30;model,fresh,_=self._serve_asset(payload)
+        b=Budget(self.root,self.limits);fresh(self.root)
+        with patch('src.pilot_resources.time.sleep'),patch('urllib.request.urlopen',side_effect=[ConnectionResetError('reset'),io.BytesIO(payload)]):
+            acquire_model(model,b,weights=True)
+        self.assertEqual(b.state['asset_bytes'],60)
+        b2=Budget(self.root/'other',self.limits);fresh(self.root/'other')
+        with patch('src.pilot_resources.time.sleep'),patch('urllib.request.urlopen',side_effect=ConnectionResetError('reset')):
+            with self.assertRaisesRegex(RuntimeError,'after retry'):acquire_model(model,b2,weights=True)
+
+    def test_hard_linked_files_count_once_in_workspace(self):
+        import os
+        (self.root/'cache').mkdir();(self.root/'venv').mkdir()
+        (self.root/'cache'/'lib.so').write_bytes(b'x'*1000);os.link(self.root/'cache'/'lib.so',self.root/'venv'/'lib.so')
+        self.assertLess(Budget(self.root,self.limits).workspace_size(),2000)
+
+    def test_stale_lock_is_archived_but_live_lock_refuses(self):
+        from src.representation_pilot import acquire_lock,boot_id
+        import os
+        lock=self.root/'runner.lock'
+        lock.write_text(json.dumps({'pid':12345,'boot_id':'previous-colab-vm'}),encoding='utf8')
+        self.assertEqual(acquire_lock(lock)['pid'],os.getpid())
+        stale=[json.loads(x) for x in (self.root/'stale_locks.jsonl').read_text(encoding='utf8').splitlines()]
+        self.assertEqual(stale[0]['reason'],'previous VM')
+        lock.write_text(json.dumps({'pid':os.getpid(),'boot_id':boot_id()}),encoding='utf8')
+        with self.assertRaisesRegex(RuntimeError,'Another runner'):acquire_lock(lock)
+        with patch('src.representation_pilot.pid_alive',return_value=False):
+            acquire_lock(lock)
+        self.assertEqual(len((self.root/'stale_locks.jsonl').read_text(encoding='utf8').splitlines()),2)
+
+    def _pilot_stub(self,report,done):
+        from types import SimpleNamespace
+        pilot=[{'pmid':str(i),'blocks':[{'text':'x'*i}]} for i in range(1,11)]
+        obj=Pilot.__new__(Pilot);obj.pilot=pilot;obj.done=done;obj.report=report;obj.config={'seed':42}
+        obj.durable=self.root;obj.report_path=self.root/'run.json'
+        obj.budget=SimpleNamespace(state={'generation_calls':0,'gpu_seconds':0,'asset_bytes':0},start_gpu=lambda:None,end_gpu=lambda:None)
+        props=SimpleNamespace(total_memory=1)
+        obj.torch=SimpleNamespace(__version__='test',version=SimpleNamespace(cuda='test'),
+            cuda=SimpleNamespace(is_available=lambda:True,get_device_name=lambda i:'TestGPU',get_device_properties=lambda i:props,empty_cache=lambda:None))
+        obj.load=lambda key:(_ for _ in ()).throw(AssertionError('completed group reloaded '+key))
+        return obj
+
+    def test_completed_groups_are_skipped_without_model_load(self):
+        gen={'status':'generated','priority':'P1','cap_reached':False};pmids=[str(i) for i in range(1,11)]
+        done={p+':'+m:gen for p in pmids for m in ('R0','R1','R2','R3','R4','L0','L1')}
+        report={'flan:full:smoke':{'status':'passed'},'flan:lora:smoke':{'status':'passed'},'P2_status':'complete','P3_status':'complete','P4_status':'complete','tasks':{}}
+        obj=self._pilot_stub(report,done);obj.run()
+        self.assertEqual(obj.report['status'],'pilot_executed_pending_researcher_review')
+        self.assertEqual(obj.report['P1_status'],'complete')
+        self.assertTrue(json.loads((self.root/'summary.json').read_text())['groups_done']['qwen'])
+
+    def test_hierarchy_and_optional_arms_never_precede_core(self):
+        obj=self._pilot_stub({'tasks':{}},{})
+        for group in ('p3','biobart'):
+            with self.assertRaisesRegex(BudgetStop,'requires completed P1 and P2'):obj.run([group])
+        obj=self._pilot_stub({'tasks':{},'qwen_blocker':{'type':'OutOfMemoryError'},'flan:full:smoke':{'status':'passed'},'flan:lora:smoke':{'status':'passed'}},
+                             {str(i)+':'+m:{'status':'generated','priority':'P1','cap_reached':False} for i in range(1,11) for m in ('R0','R1','R2','R3','R4')})
+        obj.update_p1()
+        self.assertEqual(obj.report['P1_status'],'complete_with_recorded_large_model_blocker')
+
     def test_scientific_notebook_fingerprint_and_empty_outputs(self):
         import ast,hashlib,re
         root=Path(__file__).resolve().parents[1]
@@ -93,7 +185,11 @@ class PilotTests(unittest.TestCase):
             s='' if c['id']=='settings' else re.sub(r'(?m)^BOOTSTRAP_FINGERPRINT = "[^"]+"$','BOOTSTRAP_FINGERPRINT = "__BOOTSTRAP_FINGERPRINT__"',s)
             values.append({'id':c['id'],'cell_type':c['cell_type'],'source':s})
         self.assertEqual(hashlib.sha256(json.dumps(values,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),expected)
-        self.assertIn('--stage', ''.join(next(c for c in nb['cells'] if c['id']=='pilot')['source']))
+        cell=lambda i:''.join(next(c for c in nb['cells'] if c['id']==i)['source'])
+        self.assertIn('--stage',cell('pilot'));self.assertIn('--groups',cell('pilot'));self.assertIn('logs',cell('pilot'))
+        # Plan 004 must refuse CPU runtimes and accept GPU ones (the Plan 000 CPU-only guard is gone).
+        self.assertNotIn('None/CPU',cell('preflight'));self.assertIn('gerçek GPU ister',cell('preflight'))
+        self.assertIn('RUN_GROUPS',cell('settings'));self.assertIn('logs',cell('delivery'))
 
 
 if __name__=='__main__':unittest.main()

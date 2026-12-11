@@ -21,6 +21,10 @@ from statistics import median
 from src.document_representation import (ROOT,digest,load_json,write_json,prepare,passages,select,semantic_rank)
 from src.pilot_resources import Budget,BudgetStop,AccessStop,acquire_model,resolve_models,utc
 
+# Runnable experiment groups in D-018 priority order. P3/P4 never run before P1 and P2.
+GROUPS=('flan','smoke','qwen','native','p3','biobart')
+STRICT_IMPLEMENTATION={'src/document_representation.py','uv.lock'}
+
 
 def records(path):
     with Path(path).open(encoding='utf8') as f:
@@ -151,14 +155,20 @@ class Pilot:
         self.report.update(config_sha256=config_hash,preparation_sha256=prep_hash)
         for name,h in load_json(self.data/'preparation.json')['artifact_hashes'].items():
             if digest(self.data/name)!=h:raise ValueError('Prepared artifact hash mismatch')
-        for name,h in load_json(self.data/'preparation.json')['implementation_sha256'].items():
-            if digest(ROOT/name)!=h:raise ValueError('Prepared implementation differs from checkout')
+        # Prepared artifacts are verified by their own hashes above. Source serialization/selection
+        # code and the dependency lock must equal the preparation; runner/resource fixes after
+        # preparation are allowed but both hashes are recorded for provenance.
+        prepared=load_json(self.data/'preparation.json')['implementation_sha256'];runtime={}
+        for name,h in prepared.items():
+            runtime[name]=digest(ROOT/name)
+            if name in STRICT_IMPLEMENTATION and runtime[name]!=h:raise ValueError('Prepared implementation differs from checkout: '+name)
+        self.report['implementation_sha256']={'prepared':prepared,'runtime':runtime}
 
     def save(self):
         self.report['budget']=self.budget.state;write_json(self.report_path,self.report)
 
     def guard(self):
-        self.budget.check()
+        self.budget.check();self.budget.beat()
         if self.budget.elapsed_gpu()>=self.config['budget']['gpu_seconds']:raise BudgetStop('GPU time ceiling')
 
     def load(self,key):
@@ -177,8 +187,17 @@ class Pilot:
           'load_seconds':time.perf_counter()-start,'logical_parameters':model.num_parameters(),
           'stored_tensor_elements':sum(p.numel() for p in model.parameters()),
           'dtype':str(next(model.parameters()).dtype),'quantization':'NF4' if key=='qwen' else None,
-          'allocated_gpu_bytes':self.torch.cuda.memory_allocated()}
+          'allocated_gpu_bytes':self.torch.cuda.memory_allocated(),
+          # Checkpoint defaults (e.g. Qwen repetition_penalty) stay active under the explicit
+          # beam/do_sample/length settings; record them rather than silently overriding.
+          'checkpoint_generation_defaults':model.generation_config.to_diff_dict(),
+          'explicit_decoding':{'num_beams':self.config['generation']['num_beams'],'do_sample':False}}
         self.save();return model,tok
+
+    def tokenizer(self,key):
+        from transformers import AutoTokenizer
+        path=acquire_model(self.config['models'][key],self.budget,weights=False)
+        return AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
 
     def generate(self,task,priority,pmid,model,tok,text,input_ids=None,limit=512,output_cap=None,intermediate=False,passage_ids=None,warmup=False):
         if task in self.done:
@@ -364,25 +383,47 @@ class Pilot:
             summaries=next_summaries
         self.report['tasks'][r['pmid']+':H']={'status':'bounded_incomplete','reason':'reduce_depth_cap'};self.save()
 
-    def run(self):
-        t=self.torch
-        if not t.cuda.is_available():raise RuntimeError('S3 requires a real Colab CUDA GPU; no CPU substitute')
-        self.budget.start_gpu()
-        self.report.update(status='running',started_utc=utc(),gpu=t.cuda.get_device_name(0),gpu_total_bytes=t.cuda.get_device_properties(0).total_memory,
-                           torch=str(t.__version__),cuda=t.version.cuda,python=platform.python_version(),training_seed=self.config['seed'],
-                           code_commit=os.environ.get('PLAN004_CODE_COMMIT','not_supplied'))
-        session=int(self.report.get('session_number',0))+1;self.report['session_number']=session
+    def generated(self,task):
+        return self.done.get(task,{}).get('status')=='generated'
+
+    def group_done(self,group):
+        three=select_three(self.pilot)
+        if group=='flan':return all(self.generated(r['pmid']+':'+m) for r in self.pilot for m in ('R0','R1','R2','R3','R4'))
+        if group=='smoke':return all(self.report.get('flan:'+m+':smoke',{}).get('status')=='passed' for m in ('full','lora'))
+        if group=='qwen':return all(self.generated(r['pmid']+':'+n) for r in self.pilot for n in ('L0','L1'))
+        if group=='native':return self.report.get('P2_status')=='complete'
+        if group=='p3':return self.report.get('P3_status')=='complete'
+        if group=='biobart':return self.report.get('P4_status')=='complete' or all(self.generated(r['pmid']+':BioBART') for r in three)
+        raise ValueError('Unknown group '+group)
+
+    def update_p1(self):
+        if self.group_done('flan') and self.group_done('smoke'):
+            if self.group_done('qwen'):self.report['P1_status']='complete';self.report.pop('qwen_blocker',None)
+            elif self.report.get('qwen_blocker'):self.report['P1_status']='complete_with_recorded_large_model_blocker'
+        self.save()
+
+    def require_core(self,group):
+        # Expensive/optional arms never run ahead of the P1/P2 core (D-018).
+        if self.report.get('P1_status') not in ('complete','complete_with_recorded_large_model_blocker') or self.report.get('P2_status')!='complete':
+            raise BudgetStop(f'{group} requires completed P1 and P2; run groups flan,smoke,qwen,native first')
+
+    def release(self,*objects):
+        del objects;gc.collect();self.torch.cuda.empty_cache()
+
+    def run_flan(self,session):
+        model,self.flan_tok=self.load('flan')
+        warm=self.reps[(self.pilot[0]['pmid'],'R1')]
+        self.generate(f'warmup:flan:{session}','P1',self.pilot[0]['pmid'],model,self.flan_tok,warm['input_text'],warm['input_ids'],warmup=True)
+        for r in self.pilot:
+            for method in ('R0','R1','R2','R3','R4'):
+                rep=self.reps[(r['pmid'],method)]
+                out=self.generate(r['pmid']+':'+method,'P1',r['pmid'],model,self.flan_tok,rep['input_text'],rep['input_ids'],passage_ids=rep['passage_ids'])
+                if out['status']!='generated':raise RuntimeError('Core generation failed')
+        del model;self.release()
+
+    def run_qwen(self,session):
+        model=None
         try:
-            model,self.flan_tok=self.load('flan')
-            warm=self.reps[(self.pilot[0]['pmid'],'R1')]
-            self.generate(f'warmup:flan:{session}','P1',self.pilot[0]['pmid'],model,self.flan_tok,warm['input_text'],warm['input_ids'],warmup=True)
-            for r in self.pilot:
-                for method in ('R0','R1','R2','R3','R4'):
-                    rep=self.reps[(r['pmid'],method)]
-                    out=self.generate(r['pmid']+':'+method,'P1',r['pmid'],model,self.flan_tok,rep['input_text'],rep['input_ids'],passage_ids=rep['passage_ids'])
-                    if out['status']!='generated':raise RuntimeError('Core generation failed')
-            del model;gc.collect();t.cuda.empty_cache()
-            self.smoke('flan','full',steps=self.config['smoke']['optimizer_steps']);self.smoke('flan','lora',steps=self.config['smoke']['optimizer_steps'])
             model,tok=self.load('qwen')
             warm_text,_,_=self.expanded(self.pilot[0],tok,self.config['large_budget'],causal=True)
             self.generate(f'warmup:qwen:{session}','P1',self.pilot[0]['pmid'],model,tok,warm_text,limit=self.config['large_budget'],warmup=True)
@@ -391,92 +432,182 @@ class Pilot:
                 for name,text in [('L0',short),('L1',long)]:
                     evidence=self.reps[(r['pmid'],'R1')]['passage_ids'] if name=='L0' else ids
                     self.generate(r['pmid']+':'+name,'P1',r['pmid'],model,tok,text,limit=self.config['large_budget'],passage_ids=evidence)
-            self.report['P1_status']='complete';self.save();del model;gc.collect();t.cuda.empty_cache()
-            # P2: failure is explicit; LED fallback requires a recorded technical reason.
-            native_key='longt5'
-            try:model,tok=self.load(native_key)
-            except (ImportError,NotImplementedError,t.cuda.OutOfMemoryError) as e:
-                self.report['longt5_failure_type']=type(e).__name__;self.report['native_fallback']='LED due to LongT5 load/compatibility failure';self.save()
-                native_key='led';model=None
-            if model is None:
-                gc.collect();t.cuda.empty_cache();model,tok=self.load(native_key)
-            three=select_three(self.pilot)
-            warm_text,_,_=self.expanded(three[0],tok,self.config['native_budget'])
-            self.generate(f'warmup:native:{session}','P2',three[0]['pmid'],model,tok,warm_text,limit=self.config['native_budget'],warmup=True)
-            for r in three:
-                short,long,ids=self.expanded(r,tok,self.config['native_budget'])
-                self.generate(r['pmid']+':native-short','P2',r['pmid'],model,tok,short,limit=self.config['native_budget'],passage_ids=self.reps[(r['pmid'],'R1')]['passage_ids'])
-                self.generate(r['pmid']+':native-long','P2',r['pmid'],model,tok,long,limit=self.config['native_budget'],passage_ids=ids)
-            model.gradient_checkpointing_enable();model.config.use_cache=False
-            optimizer=t.optim.AdamW(model.parameters(),lr=self.config['smoke']['learning_rate'])
-            t.cuda.reset_peak_memory_stats();start=time.perf_counter();loss=self.train_step(model,tok,three[0],optimizer,self.config['native_budget'])
-            self.report['P2_status']='complete';self.report['native_optimizer_step']={'model':native_key,'loss':loss,'seconds':time.perf_counter()-start,
-             'training_peak_bytes':t.cuda.max_memory_allocated(),'training_peak_reserved_bytes':t.cuda.max_memory_reserved(),
-             'lengths':self.last_training,'scope':'engineering_only'}
-            self.save();del model,optimizer;gc.collect();t.cuda.empty_cache()
-            # P3 is entered only after both P1 and P2, never ahead of core experiments.
-            model,tok=self.load('flan')
-            self.generate(f'warmup:flan-P3:{session}','P3',self.pilot[0]['pmid'],model,tok,warm['input_text'],warm['input_ids'],warmup=True)
-            for r in three:
-                candidates=passages(r,tok,self.config['max_passage_tokens'])
-                for method in ('R0','R1'):
-                    rep=select(candidates,tok,method,1024,section_weights=self.config['selection']['section_quotas'])
-                    self.generate(r['pmid']+':'+method+':1024','P3',r['pmid'],model,tok,rep['input_text'],rep['input_ids'],limit=1024,passage_ids=rep['passage_ids'])
-            capped=[r for r in self.pilot if self.done[r['pmid']+':R1']['cap_reached']]
-            wide=list({r['pmid']:r for r in capped+three}.values())[:2]
-            for r in wide:
-                rep=self.reps[(r['pmid'],'R1')]
-                self.generate(r['pmid']+':R1:300','P3',r['pmid'],model,tok,rep['input_text'],rep['input_ids'],output_cap=300)
-            for r in three:self.hierarchy(r,model,tok)
-            del model;gc.collect();t.cuda.empty_cache()
-            # P4 never displaces P1/P2. Four calls would include a warm-up; here three are needed.
-            if self.config['budget']['generation_calls']-self.budget.state['generation_calls']>=4:
-                model,tok=self.load('biobart')
-                warm_text='Summarize the scientific article as an abstract: '+'\n'.join(self.reps[(three[0]['pmid'],'R1')]['source_passage_texts'])
-                self.generate(f'warmup:biobart:{session}','P4',three[0]['pmid'],model,tok,warm_text,limit=1024,warmup=True)
-                for r in three:
-                    rep=self.reps[(r['pmid'],'R1')];text='Summarize the scientific article as an abstract: '+'\n'.join(rep['source_passage_texts'])
-                    self.generate(r['pmid']+':BioBART','P4',r['pmid'],model,tok,text,limit=1024)
-                del model;gc.collect();t.cuda.empty_cache()
-            else:self.report['P4_status']='deferred_budget'
-            self.report['status']='pilot_executed_pending_researcher_review'
+        except self.torch.cuda.OutOfMemoryError as e:
+            # A measured large-model blocker is an S3 outcome; completed rows are kept and the
+            # group can be retried later on a larger GPU. No silent 1.5B/8k substitution.
+            self.report['qwen_blocker']={'type':type(e).__name__,'message':str(e)[:300],'gpu':self.report.get('gpu'),
+                                         'completed_rows':sum(self.generated(r['pmid']+':'+n) for r in self.pilot for n in ('L0','L1')),'timestamp_utc':utc()}
+            self.save();print('Qwen blocked by CUDA OOM; recorded as large-model blocker.',flush=True)
+        finally:
+            del model;self.release()
+
+    def run_native(self,session):
+        t=self.torch
+        # P2: failure is explicit; LED fallback requires a recorded technical reason and is sticky on resume.
+        native_key='led' if self.report.get('native_fallback') else 'longt5';model=None
+        try:model,tok=self.load(native_key)
+        except (ImportError,NotImplementedError,t.cuda.OutOfMemoryError) as e:
+            if native_key!='longt5':raise
+            self.report['longt5_failure_type']=type(e).__name__;self.report['native_fallback']='LED due to LongT5 load/compatibility failure';self.save()
+            native_key='led';model=None
+        if model is None:
+            self.release();model,tok=self.load(native_key)
+        three=select_three(self.pilot)
+        warm_text,_,_=self.expanded(three[0],tok,self.config['native_budget'])
+        self.generate(f'warmup:native:{session}','P2',three[0]['pmid'],model,tok,warm_text,limit=self.config['native_budget'],warmup=True)
+        for r in three:
+            short,long,ids=self.expanded(r,tok,self.config['native_budget'])
+            self.generate(r['pmid']+':native-short','P2',r['pmid'],model,tok,short,limit=self.config['native_budget'],passage_ids=self.reps[(r['pmid'],'R1')]['passage_ids'])
+            self.generate(r['pmid']+':native-long','P2',r['pmid'],model,tok,long,limit=self.config['native_budget'],passage_ids=ids)
+        model.gradient_checkpointing_enable();model.config.use_cache=False
+        optimizer=t.optim.AdamW(model.parameters(),lr=self.config['smoke']['learning_rate'])
+        t.cuda.reset_peak_memory_stats();start=time.perf_counter();loss=self.train_step(model,tok,three[0],optimizer,self.config['native_budget'])
+        self.report['P2_status']='complete';self.report['native_optimizer_step']={'model':native_key,'loss':loss,'seconds':time.perf_counter()-start,
+         'training_peak_bytes':t.cuda.max_memory_allocated(),'training_peak_reserved_bytes':t.cuda.max_memory_reserved(),
+         'lengths':self.last_training,'scope':'engineering_only'}
+        self.save();del model,optimizer;self.release()
+
+    def run_p3(self,session):
+        self.require_core('p3')
+        three=select_three(self.pilot)
+        model,tok=self.load('flan');warm=self.reps[(self.pilot[0]['pmid'],'R1')]
+        self.generate(f'warmup:flan-P3:{session}','P3',self.pilot[0]['pmid'],model,tok,warm['input_text'],warm['input_ids'],warmup=True)
+        for r in three:
+            candidates=passages(r,tok,self.config['max_passage_tokens'])
+            for method in ('R0','R1'):
+                rep=select(candidates,tok,method,1024,section_weights=self.config['selection']['section_quotas'])
+                self.generate(r['pmid']+':'+method+':1024','P3',r['pmid'],model,tok,rep['input_text'],rep['input_ids'],limit=1024,passage_ids=rep['passage_ids'])
+        capped=[r for r in self.pilot if self.done[r['pmid']+':R1']['cap_reached']]
+        wide=list({r['pmid']:r for r in capped+three}.values())[:2]
+        for r in wide:
+            rep=self.reps[(r['pmid'],'R1')]
+            self.generate(r['pmid']+':R1:300','P3',r['pmid'],model,tok,rep['input_text'],rep['input_ids'],output_cap=300)
+        for r in three:self.hierarchy(r,model,tok)
+        self.report['P3_status']='complete';self.save()
+        del model;self.release()
+
+    def run_biobart(self,session):
+        self.require_core('biobart')
+        # P4 never displaces P1/P2. Four calls would include a warm-up; here three are needed.
+        if self.config['budget']['generation_calls']-self.budget.state['generation_calls']<4:
+            self.report['P4_status']='deferred_budget';self.save();return
+        three=select_three(self.pilot)
+        model,tok=self.load('biobart')
+        warm_text='Summarize the scientific article as an abstract: '+'\n'.join(self.reps[(three[0]['pmid'],'R1')]['source_passage_texts'])
+        self.generate(f'warmup:biobart:{session}','P4',three[0]['pmid'],model,tok,warm_text,limit=1024,warmup=True)
+        for r in three:
+            rep=self.reps[(r['pmid'],'R1')];text='Summarize the scientific article as an abstract: '+'\n'.join(rep['source_passage_texts'])
+            self.generate(r['pmid']+':BioBART','P4',r['pmid'],model,tok,text,limit=1024)
+        self.report['P4_status']='complete';self.save()
+        del model;self.release()
+
+    def run(self,groups=GROUPS):
+        t=self.torch
+        groups=[g for g in GROUPS if g in set(groups)]
+        if not t.cuda.is_available():raise RuntimeError('S3 requires a real Colab CUDA GPU; no CPU substitute')
+        self.budget.start_gpu()
+        self.report.update(status='running',started_utc=utc(),gpu=t.cuda.get_device_name(0),gpu_total_bytes=t.cuda.get_device_properties(0).total_memory,
+                           torch=str(t.__version__),cuda=t.version.cuda,python=platform.python_version(),training_seed=self.config['seed'],
+                           code_commit=os.environ.get('PLAN004_CODE_COMMIT','not_supplied'),requested_groups=groups)
+        session=int(self.report.get('session_number',0))+1;self.report['session_number']=session
+        self.report.setdefault('sessions',[]).append({'session':session,'started_utc':utc(),'groups':groups,'gpu':self.report['gpu'],
+                                                      'code_commit':self.report['code_commit']})
+        try:
+            self.update_p1()
+            for group in groups:
+                if self.group_done(group):
+                    print('Skipping completed group:',group,flush=True);continue
+                print('Running group:',group,flush=True)
+                if group in ('qwen','native') and not hasattr(self,'flan_tok'):self.flan_tok=self.tokenizer('flan')
+                if group=='flan':self.run_flan(session)
+                elif group=='smoke':
+                    self.smoke('flan','full',steps=self.config['smoke']['optimizer_steps']);self.smoke('flan','lora',steps=self.config['smoke']['optimizer_steps'])
+                elif group=='qwen':self.run_qwen(session)
+                elif group=='native':self.run_native(session)
+                elif group=='p3':self.run_p3(session)
+                elif group=='biobart':self.run_biobart(session)
+                self.update_p1()
+            core=self.report.get('P1_status') in ('complete','complete_with_recorded_large_model_blocker') and self.report.get('P2_status')=='complete'
+            finished=core and self.report.get('P3_status')=='complete' and self.report.get('P4_status') in ('complete','deferred_budget')
+            self.report['status']='pilot_executed_pending_researcher_review' if finished else 'requested_groups_executed_pilot_incomplete'
         except (BudgetStop,RuntimeError,ValueError,OSError) as e:
-            self.report.update(status='partial_or_blocked',failure_type=type(e).__name__,stop_reason=str(e)[:300] if isinstance(e,(BudgetStop,ValueError)) else 'Runtime/access failure; inspect local Colab traceback without secrets')
+            self.report.update(status='partial_or_blocked',failure_type=type(e).__name__,stop_reason=str(e)[:300] if isinstance(e,(BudgetStop,ValueError)) else 'Runtime/access failure; see logs/ session log traceback')
             self.save();raise
+        except KeyboardInterrupt:
+            self.report.update(status='interrupted_resumable',failure_type='KeyboardInterrupt',stop_reason='Stopped by user or GPU-time deadline; completed rows kept');self.save();raise
         except Exception as e:
             self.report.update(status='failed_unexpected',failure_type=type(e).__name__);self.save();raise
         finally:
-            self.budget.end_gpu();self.save();self.export()
+            self.budget.end_gpu();self.report['sessions'][-1]['ended_utc']=utc();self.save();self.export()
 
     def export(self):
         rows=list(self.done.values());summary={'status':self.report['status'],'P1_status':self.report.get('P1_status','incomplete'),
-          'P2_status':self.report.get('P2_status','incomplete'),'outputs':len(rows),'cap_reached':dict(Counter(r['priority'] for r in rows if r['cap_reached'])),
+          'P2_status':self.report.get('P2_status','incomplete'),'P3_status':self.report.get('P3_status','incomplete'),
+          'P4_status':self.report.get('P4_status','incomplete'),'qwen_blocker':self.report.get('qwen_blocker'),
+          'groups_done':{g:self.group_done(g) for g in GROUPS},'outputs':len(rows),'cap_reached':dict(Counter(r['priority'] for r in rows if r['cap_reached'])),
           'calls_charged':self.budget.state['generation_calls'],'gpu_seconds_charged':self.budget.state['gpu_seconds'],
           'gpu_seconds_observed':self.budget.state['gpu_seconds']-self.budget.state.get('unobserved_resume_charge_seconds',0),
           'gpu_seconds_unobserved_conservative_reservation':self.budget.state.get('unobserved_resume_charge_seconds',0),
           'new_asset_bytes_reserved':self.budget.state['asset_bytes'],'scope':'pilot_only_not_model_superiority','report_sha256':digest(self.report_path)}
         write_json(self.durable/'summary.json',summary)
         with zipfile.ZipFile(self.durable/'plan004-delivery.zip','w',zipfile.ZIP_DEFLATED) as z:
-            for name in ('summary.json','run.json','predictions.jsonl','budget.json'):
+            for name in ('summary.json','run.json','predictions.jsonl','budget.json','stale_locks.jsonl'):
                 if (self.durable/name).exists():z.write(self.durable/name,name)
+            for log in sorted((self.durable/'logs').glob('*.log')):z.write(log,'logs/'+log.name)
         return summary
+
+
+def boot_id():
+    try:return Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    except OSError:return 'node:'+platform.node()
+
+
+def pid_alive(pid):
+    if os.name!='posix':return True # cannot probe safely; treat as alive (conservative)
+    try:os.kill(int(pid),0)
+    except ProcessLookupError:return False
+    except (PermissionError,ValueError,TypeError):return True
+    return True
+
+
+def acquire_lock(lock):
+    """Exclusive runner lock that survives on Drive. A lock left by a dead process or by a
+    previous (disconnected) Colab VM is stale: it is archived and replaced, never ignored silently."""
+    ident={'pid':os.getpid(),'boot_id':boot_id(),'created_utc':utc()}
+    for _ in range(2):
+        try:
+            with lock.open('x',encoding='utf8') as f:f.write(json.dumps(ident))
+            return ident
+        except FileExistsError:
+            raw=lock.read_text(encoding='utf8').strip()
+            try:old=json.loads(raw)
+            except ValueError:old={'pid':raw}
+            if not isinstance(old,dict):old={'pid':raw}
+            same_host=old.get('boot_id',ident['boot_id'])==ident['boot_id']
+            if same_host and pid_alive(old.get('pid')):
+                raise RuntimeError('Another runner holds the lock on this machine; wait for it or stop it first') from None
+            with (lock.parent/'stale_locks.jsonl').open('a',encoding='utf8') as f:
+                f.write(json.dumps({'stale_lock':old,'retired_by':ident,'reason':'previous VM' if not same_host else 'dead process'})+'\n')
+            lock.unlink(missing_ok=True)
+    raise RuntimeError('Could not acquire runner lock')
 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--config',default='configs/plan004_representation_pilot.json');p.add_argument('--data-dir',default='data/processed/plan004');p.add_argument('--workspace',default='runs/plan004/workspace');p.add_argument('--durable-dir');p.add_argument('--offline',action='store_true');p.add_argument('--stage',choices=['resolve','local','pilot'],required=True)
+    p.add_argument('--groups',default='all',help='Comma list of '+','.join(GROUPS)+' or all; completed groups are skipped')
     a=p.parse_args();config=load_json(a.config);data=Path(a.data_dir);workspace=Path(a.workspace)
+    groups=GROUPS if a.groups.strip()=='all' else tuple(g.strip() for g in a.groups.split(',') if g.strip())
+    if not groups or set(groups)-set(GROUPS):p.error('--groups must be all or a comma list of '+','.join(GROUPS))
     if a.stage=='resolve':write_json(a.config,resolve_models(config))
     else:
         workspace.mkdir(parents=True,exist_ok=True)
         lock=(Path(a.durable_dir) if a.stage=='pilot' and a.durable_dir else workspace)/'runner.lock'
         lock.parent.mkdir(parents=True,exist_ok=True)
-        try:
-            with lock.open('x',encoding='utf8') as f:f.write(str(os.getpid()))
-        except FileExistsError:raise RuntimeError('Existing runner lock: verify stopped process before manually retiring lock') from None
+        acquire_lock(lock)
         try:
             if a.stage=='local':local_prepare(config,data,workspace,a.offline)
-            else:Pilot(config,data,workspace,a.durable_dir).run()
-        finally:lock.unlink()
+            else:Pilot(config,data,workspace,a.durable_dir).run(groups)
+        finally:lock.unlink(missing_ok=True)
 
 
 if __name__=='__main__':main()
