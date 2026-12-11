@@ -181,6 +181,47 @@ class PilotTests(unittest.TestCase):
         obj.run(['flan'])
         self.assertEqual(len(obj.report['earlier_unattributed_stops']),1) # attributed stops are not re-filed
 
+    def _qwen_stub(self,gpu_bytes,oom_stage='L1'):
+        class OOM(RuntimeError):pass
+        gen={'status':'generated','priority':'P1','cap_reached':False}
+        done={str(i)+':'+m:dict(gen) for i in range(1,11) for m in ('R0','R1','R2','R3','R4')}
+        obj=self._pilot_stub({'tasks':{},'flan:full:smoke':{'status':'passed'},'flan:lora:smoke':{'status':'passed'},
+                              'gpu':'Tesla T4' if gpu_bytes<2*10**10 else 'NVIDIA L4','gpu_total_bytes':gpu_bytes},done)
+        obj.torch.cuda.OutOfMemoryError=OOM;obj.config={'seed':42,'large_budget':4096};obj.calls=[]
+        obj.reps={(r['pmid'],'R1'):{'passage_ids':['p']} for r in obj.pilot}
+        obj.load=lambda key:(object(),object())
+        obj.expanded=lambda r,tok,limit,causal=False:('short','long',['p','q'])
+        def fake_generate(task,priority,pmid,model,tok,text,limit=512,passage_ids=None,warmup=False,**k):
+            obj.calls.append(task)
+            if oom_stage and task.endswith(':'+oom_stage):raise OOM('CUDA out of memory')
+            obj.done[task]=dict(gen)
+        obj.generate=fake_generate
+        return obj
+
+    def test_qwen_long_context_oom_keeps_all_feasible_compact_runs(self):
+        obj=self._qwen_stub(15637086208);obj.run_qwen(1)
+        self.assertTrue(obj.qwen_rows_done(('L0',)))
+        self.assertEqual(obj.report['qwen_blocker']['stage'],'L1')
+        self.assertTrue(obj.group_done('qwen')) # nothing runnable left on this GPU size
+        obj.update_p1();self.assertEqual(obj.report['P1_status'],'complete_with_recorded_large_model_blocker')
+        self.assertIn('qwen_blocker',obj.report)
+        obj.calls.clear();obj.run_qwen(2)
+        self.assertFalse(any(c.endswith(':L1') for c in obj.calls)) # same GPU: no repeated OOM
+        # A larger GPU retries L1; success clears the blocker and completes P1.
+        big=self._qwen_stub(23*10**9,oom_stage=None);big.done=obj.done;big.report=obj.report
+        big.report.update(gpu='NVIDIA L4',gpu_total_bytes=23*10**9)
+        self.assertFalse(big.group_done('qwen'))
+        big.run_qwen(3);big.update_p1()
+        self.assertTrue(big.qwen_rows_done());self.assertNotIn('qwen_blocker',big.report);self.assertEqual(big.report['P1_status'],'complete')
+
+    def test_legacy_interleaved_qwen_blocker_is_read_as_long_context(self):
+        obj=self._qwen_stub(15637086208)
+        obj.done[obj.pilot[0]['pmid']+':L0']={'status':'generated','priority':'P1','cap_reached':True}
+        obj.report['qwen_blocker']={'type':'OutOfMemoryError','gpu':'Tesla T4','completed_rows':1}
+        self.assertTrue(obj.qwen_l1_blocked_here())
+        obj.run_qwen(3)
+        self.assertTrue(obj.qwen_rows_done(('L0',)));self.assertFalse(any(c.endswith(':L1') for c in obj.calls))
+
     def test_hierarchy_and_optional_arms_never_precede_core(self):
         obj=self._pilot_stub({'tasks':{}},{})
         for group in ('p3','biobart'):

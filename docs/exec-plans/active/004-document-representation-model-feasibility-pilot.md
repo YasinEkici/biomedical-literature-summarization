@@ -272,6 +272,18 @@ Hedefli Colab çalışabilirlik incelemesinde gerçek koşuyu engelleyen sorunla
 
 **Düzeltme:** Önceki oturumun durma alanı sonraki başarılı oturumun üst düzey `run.json` kaydında kalıyordu; artık her oturum kendi durum/durma kaydını tutar, eski atfedilmemiş durma ayrı alanda korunur. Her model yüklemesi ayrı kaydedilir; indirme/doğrulama ile GPU'ya yükleme süresi ayrılır (ilk FLAN yüklemesinin süresi eski kodda üzerine yazıldı, geri üretilmedi). Notebook değişmedi. 103 test geçti. **S3 tamamlanmadı:** qwen, native, p3 ve biobart grupları bekliyor.
 
+## S3 ikinci Colab koşusu: Qwen + LongT5 — 11 Aralık 2026
+
+**Koşu:** Tesla T4, kod `2f61737`, `RUN_GROUPS=qwen,native`, tek oturum, temiz bitiş. Önceki 53 çıktı satırı bayt düzeyinde korunmuş, smoke kayıtları aynı; config/preparation/kod hash'leri ve 8 LFS indirmesi resmi envanterle eşleşti. `run.json` hash'i registry'de.
+
+**Qwen 7B (NF4, fp16 compute):** İlk yükleme 244,6 sn (15,24 GB indirme+doğrulama 166,3 sn, GPU'ya yükleme 78,3 sn), 5,56 GB. Warm-up ve `37941369:L0` (543 token, R1 ile aynı pasajlar) 29,8–30,9 sn, tepe 6,19 GB; ikisi de 150 token tavanında EOS'suz. İlk L1 (4.096 token, 4 beam) çağrısında **CUDA OOM**: 13,55 GiB ayrılmışken 7,00 GiB istendi (4 beam × 28 head × 4.096² fp32 dikkat matrisi boyutuyla aynı). Bu T4'te ölçülmüş L1 blocker'ıdır; çağrı bütçeden düşüldü (63 çağrı / 62 satır). Eski döngü L0 ve L1'i pilot sırasıyla iç içe denediği için OOM kalan 9 L0'ı da denemeden bitirdi.
+
+**LongT5 (fp32):** Fallback yok. Yükleme 17,5 sn. Kısa girdiler (511–512 token, R1 pasajları) 2,7–3,5 sn, tepe 1,40 GB, EOS ile bitti; geniş girdiler (4.095–4.096 token, R1 pasajlarını koruyor) 5,1–5,6 sn, tepe 2,56 GB, üçü de tavanda. 4.096 token girdi / 461 hedef ile bir gerçek optimizer adımı: loss 3,28, gradyanlar sonlu, 2,8 sn, tepe 5,58 GB (ayrılmış 7,11 GB). 8k probe runner'da yok; planda koşullu ("uygunsa"). Mühendislik ölçümüdür.
+
+**Düzeltme:** Qwen önce bütün L0'ları, sonra L1'leri dener; OOM aşamasıyla (`stage`) ve GPU belleğiyle kaydedilir. Aynı ya da daha küçük GPU'da bloke olmuş L1 yeniden denenmez; eski blocker kaydı L1 olarak okunur. Daha büyük GPU'da L1 denenir ve başarıda blocker kalkar. Bütün L0 + bloke L1 durumunda grup yeniden yüklenmez; P1 blocker'ı silinmeden "blocker kaydıyla tamam" kalır. 105 test geçti.
+
+**Bütçe (gözlenen / tahmini kesinti payı):** 839,6 sn / 0 sn; 63/200 çağrı; yeni indirme 18,12/26,84 GB; tekrar indirme 3,2 MB (yeni VM'de FLAN tokenizer'ı). Tekrar sayacı bir Qwen yeniden indirmesine daha yeter; ikinci bir tekrar tavanı aşar. **S3 tamamlanmadı:** Qwen L0 (9), L1 kararı, P3 ve P4 bekliyor.
+
 ## Kapanış
 
 **Kesinti sonrası S0–S2 yeniden doğrulama / 11 Aralık 2026:** 95 test tekrar geçti; `uv lock --check --offline` ve pilot ortamının dependency kontrolü geçti. Kaynaklardan salt okunur yeniden hesaplanan 300 ana +10 pilot temiz kayıt mevcut artifact'lerle eşleşti; 83 ham response hash'i, 2 B/7 üçüncü taraf dışlaması ve 300/10/7 ayrımı korundu. 50 temsil cached encoder sıralaması ve input/model-revision imzalarıyla yeniden hesaplandı (511–512 token); encoder inference tekrar yapılmadı. 29 asset dosyasının hash'i, 930 token-profile kaydı, sonuç indeksi/provenance ve ZIP CRC/tüm üyelerinin diskle eşitliği doğrulandı. Yeni model/veri indirme, training/GPU koşusu veya veri artifact'inde değişiklik yok; S3 hâlâ not_run. Yalnız bu doğrulama notu eklenmiştir; `424f325` Colab bağlantısı ve config'teki mevcut ZIP hash'i geçerlidir.

@@ -398,15 +398,19 @@ class Pilot:
         three=select_three(self.pilot)
         if group=='flan':return all(self.generated(r['pmid']+':'+m) for r in self.pilot for m in ('R0','R1','R2','R3','R4'))
         if group=='smoke':return all(self.report.get('flan:'+m+':smoke',{}).get('status')=='passed' for m in ('full','lora'))
-        if group=='qwen':return all(self.generated(r['pmid']+':'+n) for r in self.pilot for n in ('L0','L1'))
+        # Nothing runnable left: all rows, or all L0 with L1 already OOM-blocked on this GPU size.
+        if group=='qwen':return self.qwen_rows_done() or (self.qwen_rows_done(('L0',)) and self.qwen_l1_blocked_here())
         if group=='native':return self.report.get('P2_status')=='complete'
         if group=='p3':return self.report.get('P3_status')=='complete'
         if group=='biobart':return self.report.get('P4_status')=='complete' or all(self.generated(r['pmid']+':BioBART') for r in three)
         raise ValueError('Unknown group '+group)
 
+    def qwen_rows_done(self,stages=('L0','L1')):
+        return all(self.generated(r['pmid']+':'+n) for r in self.pilot for n in stages)
+
     def update_p1(self):
         if self.group_done('flan') and self.group_done('smoke'):
-            if self.group_done('qwen'):self.report['P1_status']='complete';self.report.pop('qwen_blocker',None)
+            if self.qwen_rows_done():self.report['P1_status']='complete';self.report.pop('qwen_blocker',None)
             elif self.report.get('qwen_blocker'):self.report['P1_status']='complete_with_recorded_large_model_blocker'
         self.save()
 
@@ -429,23 +433,39 @@ class Pilot:
                 if out['status']!='generated':raise RuntimeError('Core generation failed')
         del model;self.release()
 
+    def qwen_l1_blocked_here(self):
+        """True if L1 already hit CUDA OOM on a GPU no larger than this one (do not re-OOM)."""
+        b=self.report.get('qwen_blocker') or {}
+        stage=b.get('stage')
+        if stage is None and b:
+            # Legacy record (interleaved order): first pilot's L0 done and its L1 missing => L1 failed.
+            p=self.pilot[0]['pmid'];stage='L1' if self.generated(p+':L0') and not self.generated(p+':L1') else None
+        if stage!='L1':return False
+        if b.get('gpu_total_bytes'):return self.report.get('gpu_total_bytes',0)<=b['gpu_total_bytes']
+        return self.report.get('gpu')==b.get('gpu')
+
     def run_qwen(self,session):
-        model=None
+        model=None;stage='load';skip_l1=self.qwen_l1_blocked_here()
         try:
             model,tok=self.load('qwen')
             warm_text,_,_=self.expanded(self.pilot[0],tok,self.config['large_budget'],causal=True)
             self.generate(f'warmup:qwen:{session}','P1',self.pilot[0]['pmid'],model,tok,warm_text,limit=self.config['large_budget'],warmup=True)
-            for r in self.pilot:
-                short,long,ids=self.expanded(r,tok,self.config['large_budget'],causal=True)
-                for name,text in [('L0',short),('L1',long)]:
-                    evidence=self.reps[(r['pmid'],'R1')]['passage_ids'] if name=='L0' else ids
-                    self.generate(r['pmid']+':'+name,'P1',r['pmid'],model,tok,text,limit=self.config['large_budget'],passage_ids=evidence)
+            # All compact L0 conditions first: an L1 (long-context) OOM must not discard feasible L0 runs.
+            for stage in ('L0','L1'):
+                if stage=='L1' and skip_l1:
+                    print('Skipping Qwen L1: already CUDA OOM on this GPU size; blocker kept.',flush=True);break
+                for r in self.pilot:
+                    short,long,ids=self.expanded(r,tok,self.config['large_budget'],causal=True)
+                    text,evidence=(short,self.reps[(r['pmid'],'R1')]['passage_ids']) if stage=='L0' else (long,ids)
+                    self.generate(r['pmid']+':'+stage,'P1',r['pmid'],model,tok,text,limit=self.config['large_budget'],passage_ids=evidence)
+            if not skip_l1:self.report.pop('qwen_blocker',None)
         except self.torch.cuda.OutOfMemoryError as e:
             # A measured large-model blocker is an S3 outcome; completed rows are kept and the
             # group can be retried later on a larger GPU. No silent 1.5B/8k substitution.
-            self.report['qwen_blocker']={'type':type(e).__name__,'message':str(e)[:300],'gpu':self.report.get('gpu'),
+            self.report['qwen_blocker']={'type':type(e).__name__,'stage':stage,'message':str(e)[:300],'gpu':self.report.get('gpu'),
+                                         'gpu_total_bytes':self.report.get('gpu_total_bytes'),
                                          'completed_rows':sum(self.generated(r['pmid']+':'+n) for r in self.pilot for n in ('L0','L1')),'timestamp_utc':utc()}
-            self.save();print('Qwen blocked by CUDA OOM; recorded as large-model blocker.',flush=True)
+            self.save();print(f'Qwen {stage} blocked by CUDA OOM; recorded as large-model blocker.',flush=True)
         finally:
             del model;self.release()
 
@@ -559,6 +579,7 @@ class Pilot:
         rows=list(self.done.values());summary={'status':self.report['status'],'P1_status':self.report.get('P1_status','incomplete'),
           'P2_status':self.report.get('P2_status','incomplete'),'P3_status':self.report.get('P3_status','incomplete'),
           'P4_status':self.report.get('P4_status','incomplete'),'qwen_blocker':self.report.get('qwen_blocker'),
+          'qwen_rows':{n:sum(self.generated(r['pmid']+':'+n) for r in self.pilot) for n in ('L0','L1')},
           'groups_done':{g:self.group_done(g) for g in GROUPS},'outputs':len(rows),'cap_reached':dict(Counter(r['priority'] for r in rows if r['cap_reached'])),
           'calls_charged':self.budget.state['generation_calls'],'gpu_seconds_charged':self.budget.state['gpu_seconds'],
           'gpu_seconds_observed':self.budget.state['gpu_seconds']-self.budget.state.get('unobserved_resume_charge_seconds',0),
