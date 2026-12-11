@@ -24,6 +24,48 @@ from src.pilot_resources import Budget,BudgetStop,AccessStop,acquire_model,resol
 # Runnable experiment groups in D-018 priority order. P3/P4 never run before P1 and P2.
 GROUPS=('flan','smoke','qwen','native','p3','biobart')
 STRICT_IMPLEMENTATION={'src/document_representation.py','uv.lock'}
+# Approved mid-run amendments may only touch call ceilings and hierarchy bounds; anything that
+# shapes completed outputs (models, prompts, decoding, selection, data) stays frozen.
+AMENDABLE_CONFIG_KEYS=('budget.generation_calls','hierarchy.')
+# A 64-token intermediate summary re-encodes to <=64 tokens, so >=7 fit one 512-token reduce
+# prompt; 6 keeps the call bound conservative.
+HIERARCHY_MIN_FAN_IN=6
+
+
+def config_sha(config):
+    return hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()
+
+
+def previous_configs(config):
+    """Walk approved amendments back: each entry must reproduce the exact earlier config hash."""
+    import copy
+    cur=copy.deepcopy(config)
+    while cur.get('config_lineage'):
+        entry=cur['config_lineage'][-1];prev=copy.deepcopy(cur);prev['config_lineage']=prev['config_lineage'][:-1]
+        if not prev['config_lineage']:del prev['config_lineage']
+        changed=list(entry['previous_values'])+list(entry.get('added_keys',[]))
+        if any(k!=AMENDABLE_CONFIG_KEYS[0] and not k.startswith(AMENDABLE_CONFIG_KEYS[1]) for k in changed):
+            raise ValueError('Config amendment touches a frozen setting')
+        for dotted,value in entry['previous_values'].items():
+            *path,last=dotted.split('.');node=prev
+            for part in path:node=node[part]
+            node[last]=value
+        for dotted in entry.get('added_keys',[]):
+            *path,last=dotted.split('.');node=prev
+            for part in path:node=node[part]
+            del node[last]
+        if config_sha(prev)!=entry['previous_sha256']:raise ValueError('Config lineage does not reproduce the earlier config hash')
+        yield entry['previous_sha256'],entry
+        cur=prev
+
+
+def hierarchy_call_bound(leaves,max_levels,fan_in=HIERARCHY_MIN_FAN_IN):
+    """Leaf + reduce + final calls at worst-case fan-in; None if levels cannot reach one abstract."""
+    calls=n=leaves
+    for _ in range(1,max_levels):
+        if n<=fan_in:return calls+1
+        n=-(-n//fan_in);calls+=n
+    return None
 
 
 def records(path):
@@ -148,9 +190,17 @@ class Pilot:
         if set(self.targets)!={r['pmid'] for r in self.pilot}:raise ValueError('Reference IDs differ from independent pilot')
         self.done={r['task_id']:r for r in records(self.log)} if self.log.exists() else {}
         self.report=load_json(self.report_path) if self.report_path.exists() else {'stage':'S3','status':'not_run','models':{},'tasks':{},'limitations':[]}
-        config_hash=hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()
+        config_hash=config_sha(config)
         prep_hash=digest(self.data/'preparation.json')
-        if self.report.get('config_sha256',config_hash)!=config_hash or self.report.get('preparation_sha256',prep_hash)!=prep_hash:
+        old=self.report.get('config_sha256',config_hash)
+        if old!=config_hash:
+            # Completed rows stay valid only under an approved, hash-verified amendment chain.
+            approved={h:e for h,e in previous_configs(config)}
+            if old not in approved:raise ValueError('Resume config/data mismatch; retain old run and use a new durable directory')
+            self.report.setdefault('config_history',[]).append({'from_sha256':old,'to_sha256':config_hash,
+                'decision':approved[old].get('decision'),'changed':sorted(list(approved[old]['previous_values'])+list(approved[old].get('added_keys',[]))),
+                'rows_before_amendment':len(self.done),'recorded_utc':utc()})
+        if self.report.get('preparation_sha256',prep_hash)!=prep_hash:
             raise ValueError('Resume config/data mismatch; retain old run and use a new durable directory')
         self.report.update(config_sha256=config_hash,preparation_sha256=prep_hash)
         for name,h in load_json(self.data/'preparation.json')['artifact_hashes'].items():
@@ -363,13 +413,17 @@ class Pilot:
                 chunks.append(current);chunk_ids.append(current_ids);current=[];current_ids=[]
             current.append(p['text']);current_ids.append(p['id'])
         if current:chunks.append(current);chunk_ids.append(current_ids)
-        if len(chunks)>conf['max_leaf_chunks']:
-            self.report['tasks'][r['pmid']+':H']={'status':'not_feasible','reason':'leaf_chunk_cap','leaves':len(chunks)};self.save();return
-        # Reserve worst-case calls before starting this optional article.
-        if self.budget.state['generation_calls']+conf['max_calls_per_article']>self.config['budget']['generation_calls']:
-            self.report['tasks'][r['pmid']+':H']={'status':'deferred_budget'};self.save();return
+        bound=hierarchy_call_bound(len(chunks),conf['max_levels'])
+        if len(chunks)>conf['max_leaf_chunks'] or bound is None or bound>conf['max_calls_per_article']:
+            self.report['tasks'][r['pmid']+':H']={'status':'not_feasible','reason':'leaf_chunk_or_call_cap','leaves':len(chunks),'call_bound':bound};self.save();return
+        # Reserve this article's worst-case remaining calls (actual leaves) before starting it.
+        done_here=sum(1 for t in self.done if t.startswith(r['pmid']+':H:'));done_all=sum(1 for t in self.done if ':H:' in t)
+        remaining=max(0,bound-done_here)
+        if done_all+remaining>conf['max_total_calls'] or self.budget.state['generation_calls']+remaining>self.config['budget']['generation_calls']:
+            self.report['tasks'][r['pmid']+':H']={'status':'deferred_budget','call_bound':bound,'remaining_reserved':remaining};self.save();return
         calls=0;summaries=[]
-        self.report.setdefault('hierarchy',{})[r['pmid']]={'leaf_chunks':len(chunks),'source_passages':len(items),'all_source_assigned_to_leaves':True,'final_complete':False}
+        self.report.setdefault('hierarchy',{})[r['pmid']]={'leaf_chunks':len(chunks),'source_passages':len(items),'all_source_assigned_to_leaves':True,
+            'call_bound':bound,'min_fan_in_assumed':HIERARCHY_MIN_FAN_IN,'max_levels':conf['max_levels'],'final_complete':False}
         for i,c in enumerate(chunks):
             out=self.generate(f'{r["pmid"]}:H:leaf:{i}','P3',r['pmid'],model,tok,'Summarize this scientific source chunk: '+'\n'.join(c),output_cap=conf['intermediate_tokens'],intermediate=True,passage_ids=chunk_ids[i])
             summaries.append(out['text']);calls+=1
@@ -377,15 +431,18 @@ class Pilot:
             text='Summarize the following source-derived summaries as a scientific abstract: '+'\n'.join(summaries)
             if len(tok.encode(text))<=512:
                 self.generate(r['pmid']+':H:final','P3',r['pmid'],model,tok,text)
-                self.report['hierarchy'][r['pmid']]['final_complete']=True;self.save();return
+                self.report['hierarchy'][r['pmid']]['final_complete']=True
+                self.report['tasks'][r['pmid']+':H']={'status':'complete_full_source','calls':calls+1,'call_bound':bound,'levels_used':level+1};self.save();return
             groups=[];cur=[]
             for s in summaries:
                 if len(tok.encode('Summarize: '+'\n'.join(cur+[s])))>512 and cur:groups.append(cur);cur=[]
                 cur.append(s)
             if cur:groups.append(cur)
             next_summaries=[]
+            if calls+len(groups)+1>conf['max_calls_per_article']:
+                # Never drop chunks silently: the article is recorded as incomplete, not full coverage.
+                self.report['tasks'][r['pmid']+':H']={'status':'bounded_incomplete','reason':'per_article_call_cap','calls':calls};self.save();return
             for i,g in enumerate(groups):
-                if calls>=conf['max_calls_per_article']-1:raise BudgetStop('Hierarchy per-article cap')
                 out=self.generate(f'{r["pmid"]}:H:reduce:{level}:{i}','P3',r['pmid'],model,tok,'Summarize: '+'\n'.join(g),output_cap=conf['intermediate_tokens'],intermediate=True)
                 next_summaries.append(out['text']);calls+=1
             summaries=next_summaries

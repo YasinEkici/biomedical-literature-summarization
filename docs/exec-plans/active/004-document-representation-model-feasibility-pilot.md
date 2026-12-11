@@ -284,6 +284,10 @@ Hedefli Colab çalışabilirlik incelemesinde gerçek koşuyu engelleyen sorunla
 
 **Bütçe (gözlenen / tahmini kesinti payı):** 839,6 sn / 0 sn; 63/200 çağrı; yeni indirme 18,12/26,84 GB; tekrar indirme 3,2 MB (yeni VM'de FLAN tokenizer'ı). Tekrar sayacı bir Qwen yeniden indirmesine daha yeter; ikinci bir tekrar tavanı aşar. **S3 tamamlanmadı:** Qwen L0 (9), L1 kararı, P3 ve P4 bekliyor.
 
+## D-018 bütçe değişikliği ve son koşu hazırlığı — 12 Aralık 2026
+
+Araştırmacı onayıyla generation tavanı 300, hiyerarşi yaprak tavanı 48; makale başına 59 ve toplam 127 hiyerarşi çağrısı ölçülmüş yapraklardan türetildi (D-018). Hiyerarşi her makale için gerçek yaprak sayısından kalan en kötü çağrı ihtiyacını ayırır; sınır aşılırsa `not_feasible`/`bounded_incomplete` yazar, tam kaynak tamamlanınca `complete_full_source` kaydeder, chunk atmaz. Gerçek FLAN tokenizer'ı ve en kötü 63 token ara özetle CPU simülasyonunda üç makale de 25/41/55 çağrı, 3 seviyede tam kaynakla tamamlandı; her prompt ≤512 token. Config hash'i `fa5714d0…`; `config_lineage` önceki `b05b224b…` hash'ini yeniden üretir ve run kaydına `config_history` yazılır. Gerçek teslim kopyasında 62 satır geçerli kaldı. 107 test geçti. Notebook metni 300 çağrıya güncellendi. **S3 tamamlanmadı.**
+
 ## Kapanış
 
 **Kesinti sonrası S0–S2 yeniden doğrulama / 11 Aralık 2026:** 95 test tekrar geçti; `uv lock --check --offline` ve pilot ortamının dependency kontrolü geçti. Kaynaklardan salt okunur yeniden hesaplanan 300 ana +10 pilot temiz kayıt mevcut artifact'lerle eşleşti; 83 ham response hash'i, 2 B/7 üçüncü taraf dışlaması ve 300/10/7 ayrımı korundu. 50 temsil cached encoder sıralaması ve input/model-revision imzalarıyla yeniden hesaplandı (511–512 token); encoder inference tekrar yapılmadı. 29 asset dosyasının hash'i, 930 token-profile kaydı, sonuç indeksi/provenance ve ZIP CRC/tüm üyelerinin diskle eşitliği doğrulandı. Yeni model/veri indirme, training/GPU koşusu veya veri artifact'inde değişiklik yok; S3 hâlâ not_run. Yalnız bu doğrulama notu eklenmiştir; `424f325` Colab bağlantısı ve config'teki mevcut ZIP hash'i geçerlidir.

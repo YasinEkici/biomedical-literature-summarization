@@ -222,6 +222,27 @@ class PilotTests(unittest.TestCase):
         obj.run_qwen(3)
         self.assertTrue(obj.qwen_rows_done(('L0',)));self.assertFalse(any(c.endswith(':L1') for c in obj.calls))
 
+    def test_config_amendment_lineage_reproduces_frozen_hash(self):
+        import copy
+        from src.representation_pilot import previous_configs,config_sha
+        root=Path(__file__).resolve().parents[1]
+        config=json.loads((root/'configs/plan004_representation_pilot.json').read_text(encoding='utf8'))
+        # The hash under which FLAN/smoke/LongT5 rows were produced must be reproducible.
+        self.assertIn('b05b224bc1ad4b15afa424fc1361642737634b8f9263c3ef69fd5f530e071b00',[h for h,_ in previous_configs(config)])
+        drifted=copy.deepcopy(config);drifted['generation']['num_beams']=2
+        with self.assertRaisesRegex(ValueError,'reproduce'):list(previous_configs(drifted))
+        frozen=copy.deepcopy(config);frozen['config_lineage'][-1]['previous_values']['generation.num_beams']=4
+        with self.assertRaisesRegex(ValueError,'frozen'):list(previous_configs(frozen))
+        self.assertNotEqual(config_sha(config),'b05b224bc1ad4b15afa424fc1361642737634b8f9263c3ef69fd5f530e071b00')
+
+    def test_hierarchy_call_bound_from_measured_leaves(self):
+        from src.representation_pilot import hierarchy_call_bound
+        self.assertEqual([hierarchy_call_bound(n,4) for n in (21,35,48)],[26,42,59])
+        root=Path(__file__).resolve().parents[1]
+        h=json.loads((root/'configs/plan004_representation_pilot.json').read_text(encoding='utf8'))['hierarchy']
+        self.assertEqual((h['max_leaf_chunks'],h['max_levels'],h['max_calls_per_article'],h['max_total_calls']),(48,4,59,127))
+        self.assertIsNone(hierarchy_call_bound(10**4,2)) # cannot reach one abstract: reported, never truncated
+
     def test_hierarchy_and_optional_arms_never_precede_core(self):
         obj=self._pilot_stub({'tasks':{}},{})
         for group in ('p3','biobart'):

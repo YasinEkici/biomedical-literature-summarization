@@ -14,7 +14,7 @@
   },
   "budget": {
     "gpu_seconds": 14400,
-    "generation_calls": 200,
+    "generation_calls": 300,
     "new_asset_bytes": 26843545600,
     "workspace_bytes": 42949672960
   },
@@ -88,10 +88,11 @@
   "native_budget": 4096,
   "large_budget": 4096,
   "hierarchy": {
-    "max_leaf_chunks": 24,
+    "max_leaf_chunks": 48,
     "max_levels": 4,
-    "max_calls_per_article": 35,
-    "intermediate_tokens": 64
+    "max_calls_per_article": 59,
+    "intermediate_tokens": 64,
+    "max_total_calls": 127
   },
   "smoke": {
     "optimizer_steps": 10,
@@ -115,5 +116,19 @@
     "filename": "plan004-colab-input.zip",
     "sha256": "7d397cdf5c9ad4ec3c2558a3a44dc75b53c459cd99e57684cc9943550f468928",
     "bytes": 4958382
-  }
+  },
+  "config_lineage": [
+    {
+      "previous_sha256": "b05b224bc1ad4b15afa424fc1361642737634b8f9263c3ef69fd5f530e071b00",
+      "decision": "D-018 amendment 2026-12-12: generation ceiling 300; hierarchy leaves 48, call bounds from measured leaves (21/35/48) at fan-in>=6, 4 levels",
+      "previous_values": {
+        "budget.generation_calls": 200,
+        "hierarchy.max_leaf_chunks": 24,
+        "hierarchy.max_calls_per_article": 35
+      },
+      "added_keys": [
+        "hierarchy.max_total_calls"
+      ]
+    }
+  ]
 }
