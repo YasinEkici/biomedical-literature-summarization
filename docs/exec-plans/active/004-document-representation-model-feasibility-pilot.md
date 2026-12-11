@@ -255,4 +255,6 @@ Yerel `data/processed/plan004/plan004-colab-input.zip` yaklaşık **4,73 MiB**; 
 
 ## Kapanış
 
+**Git teslimi:** S0–S2 kod/config/notebook ve 12 kaynak notu `a3e65b0` ile plan dalında kaydedildi. Commit'teki source/uv.lock blob hash'leri gerçek CPU hazırlık artifact'indeki implementation hash'leriyle eşleşti. Küçük CPU sonuç indeksi `results/registry.csv` içindedir; execution-base `0883fde`, çalışma ağacı o sırada değişikti ve sonradan yakalanan code commit'i ayrıca kayıtlıdır. Bu CPU girdileri GPU/özetleme metrikleri değildir. Aktif dal push edilir; main'e merge yapılmaz. S3 gerçek sonuç beklemeye devam eder.
+
 Bu plan araştırmacı tarafından S0–S2 ve S3 çalıştırıcı hazırlığı için onaylandı. Gerçek Colab sonuçları bekleniyor. Gerçek temiz kaynak/temsil ve Colab çıktıları, tests/hash/izolasyon kontrolleri ve sınırlı Plan 005 devri olmadan tamamlandı yazılmaz. Araştırmacı kapanış onayından sonra completed taşıması/merge yapılır; sonraki plan ayrıca incelenir.
