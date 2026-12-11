@@ -174,7 +174,10 @@ class Pilot:
     def load(self,key):
         from transformers import AutoTokenizer,AutoModelForSeq2SeqLM,AutoModelForCausalLM,BitsAndBytesConfig
         self.guard();start=time.perf_counter();model_config=self.config['models'][key]
+        fetched=self.budget.state['asset_bytes']+self.budget.state.get('repeat_asset_bytes',0)
         path=acquire_model(model_config,self.budget,weights=True)
+        acquire_seconds=time.perf_counter()-start
+        fetched=self.budget.state['asset_bytes']+self.budget.state.get('repeat_asset_bytes',0)-fetched
         tok=AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
         if key=='qwen':
             quant=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_compute_dtype=self.torch.float16,bnb_4bit_use_double_quant=True)
@@ -192,6 +195,11 @@ class Pilot:
           # beam/do_sample/length settings; record them rather than silently overriding.
           'checkpoint_generation_defaults':model.generation_config.to_diff_dict(),
           'explicit_decoding':{'num_beams':self.config['generation']['num_beams'],'do_sample':False}}
+        # Every load is kept: first (downloading) vs cached loads, download vs load time apart.
+        self.report.setdefault('model_loads',[]).append({'model':key,'session':self.report.get('session_number'),
+          'total_seconds':self.report['models'][key]['load_seconds'],'acquire_and_verify_seconds':acquire_seconds,
+          'load_to_gpu_seconds':self.report['models'][key]['load_seconds']-acquire_seconds,
+          'fetched_bytes_reserved':fetched,'timestamp_utc':utc()})
         self.save();return model,tok
 
     def tokenizer(self,key):
@@ -510,6 +518,10 @@ class Pilot:
                            torch=str(t.__version__),cuda=t.version.cuda,python=platform.python_version(),training_seed=self.config['seed'],
                            code_commit=os.environ.get('PLAN004_CODE_COMMIT','not_supplied'),requested_groups=groups)
         session=int(self.report.get('session_number',0))+1;self.report['session_number']=session
+        # A stop belongs to the session that raised it; never let it describe a later session.
+        stale={k:self.report.pop(k) for k in ('failure_type','stop_reason') if k in self.report}
+        if stale and 'status' not in (self.report.get('sessions') or [{}])[-1]:
+            self.report.setdefault('earlier_unattributed_stops',[]).append(dict(stale,cleared_at_session=session))
         self.report.setdefault('sessions',[]).append({'session':session,'started_utc':utc(),'groups':groups,'gpu':self.report['gpu'],
                                                       'code_commit':self.report['code_commit']})
         try:
@@ -538,7 +550,10 @@ class Pilot:
         except Exception as e:
             self.report.update(status='failed_unexpected',failure_type=type(e).__name__);self.save();raise
         finally:
-            self.budget.end_gpu();self.report['sessions'][-1]['ended_utc']=utc();self.save();self.export()
+            self.budget.end_gpu()
+            self.report['sessions'][-1].update(ended_utc=utc(),status=self.report['status'],
+                **{k:self.report[k] for k in ('failure_type','stop_reason') if k in self.report})
+            self.save();self.export()
 
     def export(self):
         rows=list(self.done.values());summary={'status':self.report['status'],'P1_status':self.report.get('P1_status','incomplete'),

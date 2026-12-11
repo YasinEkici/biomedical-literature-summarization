@@ -164,6 +164,23 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(obj.report['P1_status'],'complete')
         self.assertTrue(json.loads((self.root/'summary.json').read_text())['groups_done']['qwen'])
 
+    def test_earlier_stop_does_not_describe_later_successful_session(self):
+        # Mirrors the real S3 run: session 1 interrupted (legacy record), session 2 succeeded.
+        gen={'status':'generated','priority':'P1','cap_reached':False}
+        done={str(i)+':'+m:gen for i in range(1,11) for m in ('R0','R1','R2','R3','R4')}
+        report={'tasks':{},'flan:full:smoke':{'status':'passed'},'flan:lora:smoke':{'status':'passed'},
+                'failure_type':'KeyboardInterrupt','stop_reason':'old stop','session_number':1,
+                'sessions':[{'session':1,'groups':['flan','smoke']}]}
+        obj=self._pilot_stub(report,done);obj.run(['flan','smoke'])
+        self.assertNotIn('failure_type',obj.report);self.assertNotIn('stop_reason',obj.report)
+        self.assertEqual(obj.report['earlier_unattributed_stops'][0]['failure_type'],'KeyboardInterrupt')
+        self.assertEqual(obj.report['sessions'][-1]['status'],'requested_groups_executed_pilot_incomplete')
+        self.assertNotIn('failure_type',obj.report['sessions'][-1])
+        with self.assertRaises(BudgetStop):obj.run(['p3'])
+        self.assertEqual(obj.report['sessions'][-1]['failure_type'],'BudgetStop')
+        obj.run(['flan'])
+        self.assertEqual(len(obj.report['earlier_unattributed_stops']),1) # attributed stops are not re-filed
+
     def test_hierarchy_and_optional_arms_never_precede_core(self):
         obj=self._pilot_stub({'tasks':{}},{})
         for group in ('p3','biobart'):
