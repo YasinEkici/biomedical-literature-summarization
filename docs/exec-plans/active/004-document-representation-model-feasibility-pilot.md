@@ -1,0 +1,258 @@
+# Plan 004 — Document Representation & Model Feasibility Pilot
+
+**Durum / tarih:** S0–S2 tamamlandı; çalıştırılabilir Colab teslimi hazır; S3 gerçek GPU sonucu bekliyor / 11 Aralık 2026.
+
+**Araştırmacı onayı:** S0–S2 uygulaması, onaylı erişim/indirmeler ve tek Colab runner hazırlığı yetkili. Gerçek GPU koşusu araştırmacının Colab ortamında; sonuç olmadan S3 tamamlanmaz.
+
+**Uygulama dalı:** `plan/004-document-representation-model-feasibility-pilot`, güncel main `0883fde` üzerinden açıldı.
+
+**Guide aşaması:** Veri temsili + P2 pilot; MODEL_TRAINING_PROTOCOL T1/T2 ve sınırlı T4 çalışabilirlik kontrolü. Ana deney T3/T5 ve Plan 005 kapsamındadır.
+
+## Amaç, kapsam ve kapsam dışı
+
+Uzun Parkinson makalelerinin sınırlı bütçeli üreticilere hangi kaynak bilgisiyle verileceğini, domain encoder seçiminin katkısını ve daha uzun bağlamın gerçek maliyetini ölçmek. Teslim, temiz kaynak ve temsil kodunun yanında **gerçek Colab üretim çıktıları, ölçülen süre/VRAM ve eğitim-adımı kanıtını** içerir. Preprocessing veya çalıştırılmamış notebook tek başına tamamlanma değildir.
+
+300 ana, 10 bağımsız pilot ve 7 kabul edilmiş rezerv korunur; **D-006 kapalıdır**. Ham XML, Plan 003 JSONL ve kabul/kimlik ayrımları değişmez. Pilot yöntem geliştirmeye açıktır; ana 300 kayıt üzerinde yalnız hedeften bağımsız kaynak profili ve sabit kurallı dönüşüm yapılabilir. Ana referans abstract'ları, metrikleri veya bunlardan türetilmiş oracle pasajlar yöntem/model/çıktı bütçesi seçmek için kullanılmaz. Rezervler gizli ek geliştirme verisi değildir.
+
+Kapsam: ortak temiz kaynak; tablo/MathML/caption gösterimi; kısa temsil yöntemleri; tokenizer profili; küçük/büyük model inference; native uzun bağlam ve sınırlı hiyerarşi pilotu; kısa full-FT/LoRA teknik smoke. Kapsam dışı: yeni korpus edinimi, parser yeniden tasarımı, ana korpusta eğitim, dış CV fold'ları, tam HPO/early-stopping araması, 5-fold × 3 seed ana eğitim, büyük model fine-tuning/QLoRA ve Görev B sentezi. Ana deneyde validation HPO, early stopping ve seed 23/42/7 zorunluluğu D-005 uyarınca Plan 005'e devredilir.
+
+## Girdiler ve kayıt bağlantıları
+
+- [AGENTS](../../../AGENTS.md), [Workflow](../../AGENT_WORKFLOW.md) §4/§6/§7; [Guide](../../ULTIMATE_PROJECT_GUIDE_v1.1.md), [Training Protocol](../../MODEL_TRAINING_PROTOCOL.md), yerel güncel v4 yönergesi §3–5/7–8.
+- [Kararlar](../../DECISIONS.md): D-002/004/005/006/009/011–017; [CLAIMS](../../CLAIMS.md) C-003; [tech debt](../tech-debt.md) TD-005/006.
+- [Plan 003](../completed/003-parkinson-corpus-construction-data-quality.md), [korpus manifesti](../../../results/feasibility/plan003_acquisition.json); `data/processed/plan003/{main,pilot}.jsonl`, ham response hash/provenance, exposure ve güçlü aile ilişkileri.
+- `src/jats_parser.py`, `src/corpus_quality.py`, mevcut testler ve `notebooks/000_colab_bootstrap.ipynb`; D-002: `pyproject.toml` + tek `uv.lock`.
+- Registry'deki ilgili mevcut kaynaklar: P-007–017, P-031/032, P-035–047/049/052/054/055/057–060. DR4–6 birleşik raporları ve ilgili ham bölüm izleri; DR7'nin D-016'ya alınmış ayrımı. Tüm envanter yeniden denetlenmedi.
+
+### Plan öncesi hedefli doğrulama: bulgu, çıkarım ve hipotez
+
+Bu kontrollerin ayrıntı ve kaynak konumları ilgili mevcut `note.md` ve [registry](../../literature/registry.yaml) kayıtlarındadır; bağımsız literatür raporu yoktur. On iki kayıtta dar `P-xxx-C02` bulgusu kaydedildi; eski geniş `pending_S3` soruları topluca kapanmadı.
+
+| Birincil kaynak / kontrol | Kaynağın desteklediği | Bu plana çıkarım / aktarım sınırı |
+|---|---|---|
+| P-015 Manakul & Gales, Tablo 11 | PubMed BART(1k) eğitim girdisi sabitken test truncation → MCS seçimi R1 45.06 → 46.46; +1.40. | Eşit üretici bütçesinde seçim karşılaştırması anlamlı; ek seçici maliyeti de sayılmalı. Bu sayı bizim beklenen kazancımız değildir. |
+| P-011 LongT5, Ek A Tablo 8 | Eğitilmiş LongT5-large PubMed 4k/8k/16k R1 48.38/49.81/49.98. | Uzun bağlam adayı için gerekçe; donmuş checkpointte saf inference-length etkisi veya Colab ölçümü değildir. |
+| P-012 LED, §7 ve resmi kart | Encoder-only Longformer'dan ayrı BART başlangıçlı encoder-decoder; makaledeki özetleme arXiv'dedir. | LED yedek uzun model; PubMed üstünlüğü veya 16k GPU fizibilitesi varsayılmaz. |
+| P-008 TextRank, §4 | Hedefsiz cümle grafı sıralaması, kaynak sırasında çıktı; haber verisi. | Düşük maliyetli lexical kontrol; biyomedikal kazancı pilot hipotezidir. |
+| P-043 BioBERT, §3.2–3.3 | BERT sözlüğünü kullanan biomedical pretraining; NER/RE/QA deneyleri. | Eşleşen genel/domain encoder kontrolü kurulabilir; iyi sentence embedding veya pasaj seçimi başarısı gösterilmiş değildir. |
+| P-032 DANCER §III; P-017 SummN §3, Tablo 7 | DANCER bölüm hedeflerini train abstract'ından eşler; SummN kademeli özetler, AMI ablation hedefi her parçaya kopyalamanın farklılığını gösterir. | Hiyerarşi ayrı maliyet koşulu; bütün author abstract her chunka hedef yapılmaz. Pilot eğitim replikasyonu değildir. |
+| P-038 SciFive §4–5; P-039 BioBART §5.1–5.2 | SciFive QA/NLU; BioBART diyalog/soru/cevap özetleme. BioBART ön eğitim uzunluğu 512, mimari sınır 1024. | Kompakt domain üretici adayı var; doğrudan uzun makale → abstract üstünlüğü yok. |
+| P-010 FLAN §5; P-031 resmi Qwen kartı | Instruction adaptasyonu ve checkpoint rolleri; Qwen kartında 32,768 config ile daha yüksek ilan edilen bağlam ayrımı. | Hazır talimat üreticisiyle base denoising modeli ayrı yorumlanır. 4k/8k GPU deneyi gerçek ölçüm ister. |
+| P-037 MedGemma 2 resmi kartı | Klinik kayıt özetleme ve toplam/aktif parametre ayrımı. | Klinik başarı full-text-to-abstract kanıtı değildir; düşük aktif parametre düşük ağırlık belleği demek değildir. |
+
+P-007/P-054 corpus işlemleri ve P-058–060 doğal extractiveness/faithfulness ayrımı önceki dar doğrulamalardan kullanılır; yeni evrensel leakage eşiği çıkarılmaz. P-049 Xia tam metni hâlâ eksik; okunmamış sonuçlar dayanak yapılmaz, eksiklik bu planı durdurmaz. P-044/045/046/047/052/055/057 alternatif domain kaynakları envanterde korunur; hepsinin uygulanması veya yeniden ayrıntılı denetlenmesi gerekmez. Bu taslak BioBERT'in seçici üstünlüğünü kanıtlanmış varsaymaz.
+
+### Gerçek kaynak korpusunun tasarıma etkisi
+
+Plan 003'ün kaynak düzeyindeki özetinde ana makale gövdesi medyanı yaklaşık 5.254 kelime; 43/300 makale 8.000 kelimeyi aşar. Bunlar tokenizer veya temiz model girdisi uzunluğu değildir. 226/300 makalede tablo, 289/300 makalede figür bulunduğu kaydı tablo/caption işlemini gerekli kılar; görüntü yorumlama yetkisi vermez. Kesin token dağılımı S2'de ölçülecek.
+
+Pilot kimlikleri manifestten aynen yüklenir; daha kolay/kısa makalelerle değiştirilmez. Yıl dağılımı 6×2023, 2×2024, 0×2025, 2×2026 olduğundan on makalenin tüm korpusu temsil ettiği varsayılmaz. Ana korpusun iki örnekleme evreninden oluşması, OA/lisans/yıl/yayıncı seçilimi sınırlılığı korunur. D-004 ve ders sorumlusu konu onayı açık kalır; alınmış onay veya gözlenmemiş GPU koşusu yazılmaz.
+
+## Bilimsel ve teknik tasarım
+
+### 1. Tek ortak temiz kaynak, ayrı hedef
+
+Plan 003 `plan003-source-v1` kayıtları **salt okunur girdidir**. Yeni türev kayıt `pmid`, kaynak JSONL/XML hash'i, kaynak node yolu ve paragraf/bileşen kimlikleriyle bağlanır. Gövde, hedef ve model prompt'u ayrı artifact/erişim yollarındadır; seçici API'si author abstract almaz. Orijinal PubMed/JATS abstract ve hizalama kanıtı korunur; referans hedefin kaynağı kayda geçirilir, yeni hedef yazılmaz.
+
+Ortak kaynak kuralları bütün yöntemlere aynı uygulanır:
+
+- Front/alternate/translated abstract, author/lay summary, highlights, graphical abstract ve keywords; sub-article hedefleri; references, acknowledgments, funding ve ikincil back matter girdi dışında. Hedeflerin varlığı hash/konumla izlenir; kaynak veri silinmez.
+- `future_input_exclusions.B_source_paths` ve açık üçüncü taraf bileşen yolları zorunlu dışlanır. İlgili node'un kendi içeriği ile çevre bilimsel `tail` metni ayrılır. B temizliği uygulanmadan artifact `model_input_ready` olamaz. C/D lexical örtüşmeleri yüzünden meşru Results cümlesi silinmez; yeni eşik kalibrasyonu ana hedeflerle yapılmaz.
+- Bölüm/alt bölüm, başlık, paragraf/liste sırası, bilimsel Unicode, sayılar, birimler, negasyon ve kaynak yolları korunur. Alt bölüm başlıkları ortak sınırlı biçimde gösterilir; bunların token maliyeti sayılır.
+- Body içi/dışı aynı tablo tek kaynak kimliğiyle gösterilir. Caption + başlık/hücre/rowspan/colspan + birim/dipnot ilişkileri basit etiketli metne çevrilir. Birleştirilmiş hücreler açık işaretlenir; eksik hücre değeri uydurulmaz. Xref tabloya bağlanır; her xref'te tablo çoğaltılmaz. Karmaşık düzen güvenilir gösterilemiyorsa kayıp/uyarı açıkça yazılır, ileri semantik linearization/OCR yapılmaz.
+- Figure caption ayrı metinsel kanıt; image bytes/OCR veya görseldeki sonucun çıkarımı yok. Açık üçüncü taraf istisnası metinsel captionı da kapsıyorsa ilgili bileşen dışlanır; tüm makale için otomatik hak varsayımı yapılmaz.
+- MathML/TeX alternatiflerinden tek gösterim seçilir; basit kesir, alt/üst indis, sembol ve birim deterministik korunur. Güvenilmez karmaşık formülün kaynak konumlu gösterimi/uyarısı saklanır; bütün alternatifler art arda yapıştırılmaz, TeX çalıştırılmaz. Araç gerektiriyorsa önce mevcut stdlib yaklaşımı; zorunlu ihtiyaç yoksa yeni dönüşüm framework'ü yok.
+
+Hedefle benzerlikten yeni maske üretilmez. Ana kaynakta güvenli dönüşemeyen ciddi bir durum çıkarsa kayıt ve sorun işaretlenir; D-006'yı veya 300+10 kimliklerini sessizce değiştirme. Yalnız model girdisi hazır durumu ayrı tutulur.
+
+TD-006 için mevcut metadata/QC ve hedeften bağımsız Methods kanıtı yeterliyse `clinical`, `preclinical_basic`, `computational`, `mixed` etiketi ve gerekçesi ek türev metadata'da tamamlanır. Belirsizler `unknown`; bütün makaleleri yeniden tam okumak veya zorla tek sınıfa atamak yok. Etiket kapsamı ve eksik payda raporlanır; pilot yöntem seçimi için ana abstract kullanılmaz.
+
+### 2. Temsil kısa listesi
+
+İlk karşılaştırma **aynı FLAN checkpoint + aynı prompt/decoding + en fazla 512 encoder tokenı** (prompt, başlık/etiket ve özel tokenlar dahil). Bu 512 mimarinin evrensel sınırı değildir. Seçici tüm temiz gövdeyi tarayabilir; bu maliyet ayrıca ölçülür. Uzun tek cümle/tablo sığmadığında önceden belirlenmiş konumlu bölme/taşma kuralı görünürdür; gizli tokenizer truncation yok.
+
+| ID / yöntem | Pilot uygulaması ve gerekçe |
+|---|---|
+| R0 — Head truncation | Temiz kaynak sırasının başlangıcı, kalan token bütçesine kadar. Her yöntem için aynı temel kaynak; hangi bölüm/kanıtın kesildiği ölçülür. |
+| R1 — Section selection | Başlangıç önerisi giriş/amaç %15, yöntem %25, bulgular %40, tartışma/sonuç %20; başlık/boşluk bütçe içinde. Eksik/kısa bölümün kotası deterministik yeniden dağıtılır. Eşleşmeyen bölümler kaybolmaz; `other` havuzuna ve açıklanan fallback'e girer. Bu oranlar proje hipotezidir; yalnız pilotta gerekçeli değişiklik olabilir. |
+| R2 — Lexical TextRank | Belge içi sözcük örtüşmesi grafı; eğitimsiz, sabit sıralama ve eşit token bütçesi. Bir cümlenin çok tekrarı yerine çeşitlilik kontrolü; seçilen cümleler kaynak sırasına döner. Çıktı doğrudan extractive baseline olarak da saklanır. |
+| R3 — Genel encoder | `google-bert/bert-base-cased`: attention-mask mean pooling, normalize embedding, belge-içi centroid benzerliği + sabit MMR çeşitliliği. Kaliteli sentence embedding olduğu varsayılmaz. |
+| R4 — Biyomedikal encoder | `dmis-lab/biobert-base-cased-v1.2`: R3 ile aynı cümleler, pooling, centroid, MMR katsayısı, sıralama ve üretici token bütçesi; yalnız encoder değişir. Config/sözlük/erişim koşulları önce doğrulanır. |
+| H — Hiyerarşi | Aynı FLAN ile kaynak sıralı chunk → ara özetler → gerekirse kademeli reduce → tek abstract. Üç pilot makalede sınırlı kol; R0/R1 gibi tek çağrı ile toplam çağrı/token/süre ve kanıt kaybı üzerinden karşılaştırılır. |
+| N — Native long context | Aynı uzun-model checkpointinde kompakt kaynak ve daha geniş kaynak; gerçek encoder bütçesi önce 2.048/4.096, uygunsa 8.192. Daha uzun destek sayısı başarı kanıtı sayılmaz. |
+
+R3/R4 cümleleri encoder sınırında aynı segmentasyonla işler; uzun cümlelerde aynı pencere/pooling uygulanır ve gerçek encoder maliyeti yazılır. Genel/domain karşılaştırması yalnız corpus→abstract üretimindeki katkıyı sınar; model kendi başına üretici değildir. BioBERT devam eğitimi miktarı da değiştiğinden saf domain bilgisinin nedensel etkisi iddia edilmez.
+
+PubMedBERT/BiomedBERT, SciBERT ve BioLinkBERT sonraki alternatiflerdir; sözlük/başlangıç/ön eğitim değişimleri ayrıca karıştırıcıdır. BioSentVec/MedCPT/MeSH/UMLS/knowledge-graph sistemleri ilk pilotun zorunlu kolları değildir. Özellikle MeSH/keywords veya test abstract'ından çıkarılan query girdi seçimine sokulmaz. Supervised BioBERTSum/KeBioSum eğitimi 004'e eklenmez; gerekirse Plan 005 hazırlığında train-fold sınırıyla değerlendirilir.
+
+TF-IDF gibi fit gereken istatistikler bütün 300 makalede fit edilmez: R2 belge-içi ve eğitimsizdir. Gelecekte korpus-geneli öğrenme gerekirse yalnız ilgili train fold. Pilot değerlendirme kartı/reference abstract seçiciye veya chunk eşleştirmeye verilmez.
+
+### 3. Model kısa listesi ve rol ayrımı
+
+| Aday / rol | Planlanan pilot | Sınır ve gerekçe |
+|---|---|---|
+| `google/flan-t5-base` — ana küçük üretici (P-009/010) | R0–R4, başlangıç 512; prefix/section için üç kayıtta 1024 duyarlılık kontrolü; full-FT/LoRA teknik smoke. | Yaklaşık 250M encoder-decoder; instruction başlangıcı. Birincil kontrollü temsil karşılaştırması. |
+| `google/long-t5-tglobal-base` — native uzun aday (P-011) | Üç pilotta aynı checkpoint ile kompakt kaynak / 4k; gerekirse 2k fallback, uygun GPUda 8k. En az bir eğitim adımı fizibilitesi ayrıca. | Base denoising başlangıcı, özetlemeye fine-tune edilmiş değildir. Çıktı teknik kapasite kanıtıdır; eğitimsiz kaliteyle LongT5 elenmez. |
+| `Qwen/Qwen2.5-7B-Instruct` — tek büyük instruction (P-031) | 4-bit, aynı modelde L0 aynı kısa kaynak pasajları / L1 genişletilmiş 4k, uygunsa 8k; eğitim yok. | Apache-2.0 kartı, görev talimatı kullanılabilir. Tam ağırlık indirme, KV cache ve quantization maliyeti ölçülür; T4'e sığacağı garanti edilmez. 128k/32k azami değerleri pilot hedefi değildir. |
+| `allenai/led-base-16384` — alternatif (P-012) | LongT5 ortam/uygulama açısından uygulanamazsa aynı üç kayıtta **yerine**; otomatik ek tam matris yok. | Apache-2.0; BART başlangıçlı encoder-decoder. Global attention maskesi ve gerçek giriş sınırı gerekir; donmuş base kalite kıyası kısıtlıdır. |
+| `GanjinZero/biobart-base` — koşullu domain probe (P-039) | Bütçe kalırsa aynı üç pilotta R1/512 ile tek sınırlı probe; ana karşılaştırma ön koşulu değil. | Apache-2.0; küçük encoder-decoder; kaynak makalede doğrudan bilimsel full-text→abstract kanıtı yok. FLAN'dan farkı yalnız domain etkisi değildir. |
+
+SciFive (P-038) kompakt domain alternatifidir; QA/NLU kanıtı ve kesin weight izin/revision kontrolüyle ileride değerlendirilebilir. BioMistral/PMC-LLaMA/MedGemma–1.5–2 envanteri korunur; QA/klinik kayıt başarıları bizim görevimize otomatik aktarılmaz. Clinical-Longformer encoder-only'dir. Bütün domain modellerini koşmak ana hedefi ve bütçeyi dağıtır; varsayılan matrise eklenmezler.
+
+Qwen 7B uygun GPUda çalışmazsa önce 8k→4k kaynak ve batch=1; bu da olmazsa `Qwen/Qwen2.5-1.5B-Instruct` açıkça farklı fallback sistem olarak denenebilir. Bu, 7B fizibilitesinin başarılı sayılması veya büyük model karşılaştırmasının tamamlanması değildir. Gerekirse erişilebilir donanım için tek somut maliyet/çalıştırma önerisi raporlanır; ücretli kaynak kendiliğinden açılmaz. Kesin revision, toplam/trainable parametre ve weight/model lisansı uygulama öncesinde kaydedilir; kart okumak weight indirmek değildir.
+
+### 4. Deney matrisi: hangi farkı ölçüyoruz?
+
+| Soru | Eşleştirilmiş kontrol | Yorum sınırı |
+|---|---|---|
+| Kısa bütçede temsil | 10 pilot × FLAN × R0–R4, 512; aynı checkpoint, prompt, decoding ve çıktı tavanı. | Maksimum bütçe eşit; fiilî token ve seçici tarama maliyeti de raporlanır. Tam cümle seçimiyle kalan küçük boşluk gizlenmez. |
+| Domain encoder katkısı | R3/R4 aynı genel algoritma, kaynak cümle havuzu ve FLAN; encoder değişir. | Retrieval/embedding kalitesi bilinmeyen deneysel hipotez. Generative domain model karşılaştırmasından ayrı tutulur. |
+| Bütçe duyarlılığı | Kaynak uzunluğuna göre seçilmiş aynı üç pilotta FLAN R0/R1 512→1024. | Temsil yöntemi ve kaynak miktarı ayrı faktördür; 1024 kazancı seçim kazancı diye yazılmaz. |
+| Küçük/büyük sistem | FLAN R1'in **birebir aynı kaynak pasaj metni/sırası** Qwen L0'da. Prompt şablonu aileye uygun, anlamı sabit. | Farklı tokenizerlarda aynı token sayısı dayatılmaz; görünür kanıt eşit, gerçek token sayıları ayrı. Mimari, büyüklük, ön eğitim ve quantization birlikte değişir. |
+| Aynı büyük modelde ek kaynak | Qwen L0 vs L1, aynı revision/quantization/prompt/decoding/çıktı sınırı. L1, L0 pasajlarını koruyarak kaynak sırasına göre ek pasajlarla genişler. | L1 bütün body sığmıyorsa açık kapsam/tavanla raporlanır; tam metin gördü denmez. |
+| Native uzun model | Aynı LongT5 checkpointte aynı üç pilotun kompakt pasajları vs geniş kaynak. | FLAN karşısında yalnız context etkisi iddia edilmez. Base model ve varsa smoke-adapted model farklı run/config'tir. |
+| Hiyerarşi | Üç pilotta aynı FLAN ve son çıktı sınırı: tek sefer R1 / çok aşamalı H; kaynak kapsamı ve toplam compute görünür. | Eşit son prompt uzunluğu eşit toplam maliyet değildir. Kalite–kapsam–maliyet tablosu; uygun eş toplam kaynak/call bütçesi alt karşılaştırması varsa ayrıca. |
+
+Kaynak uzunluğuna göre kısa/orta/uzun üç makale **yalnız mevcut 10 pilot içinden**, hedef metin/skor kullanılmadan seçilir; seçim yöntemi ve kimlikleri config'te kayıtlıdır. R1 başlangıç temsilidir, pilot sonunda R-main/R-alt önerisi getirir; en yüksek pilot ROUGE tek başına seçim ölçütü değildir. Ayrım net değilse R0/R1 kontrollü karşılaştırması korunur. MODEL_TRAINING_PROTOCOL G0/G1/G2/R1/L0/L1 ana matrisi sessizce değiştirilmez; tüm pilot kolları Plan 005'e taşınmak zorunda değildir.
+
+H kolunda her çağrının gerçek input sınırı prompt dahil 512; başlangıç ara çıktı tavanı 64 token, son çıktı diğer FLAN koşullarıyla aynı. Reduce fan-in token ölçümüyle hesaplanır. En fazla 24 yaprak chunk, 4 üretim seviyesi ve makale başına 35, üç makalede toplam 105 çağrı; tam kaynak bu sınıra sığmıyorsa makale için `bounded_incomplete/not_feasible` yazılır, chunk atıp tam-kapsam denmez. Ara özetlerin hata biriktirme ve sayısal bulgu kaybı örnekleri incelenir; test hedefinden chunk/ara hedef üretilmez.
+
+### 5. Colab pilotu ve ölçümler
+
+Tek GPU; aynı anda tek üretici. İlk kısa denemede gerçek GPU/VRAM/CUDA/Python, model/tokenizer revision, precision/quantization, context ve decoding kaydedilir. T4/BF16 veya FlashAttention varsayılmaz. Model yükleme ilk/önbellekli süreleri, disk alanı ve weight-download boyutu ayrı; CPU offload varsa GPUya tam sığdı denmez.
+
+Pilotun varsayılan decoding'i beam=4, `do_sample=False`; seq2seq `max_length=150`, decoder-only karşılaştırmada `max_new_tokens=150`, API farkı ve gerçek çıktı token/kelime sayısı kayıtlı. Korpusun tarihsel abstract medyanı 241 kelimedir; bu bilgi 150 tokenın yeterli olduğunu göstermez. Pilotlarda tavan/EOS ayrı ölçülür, iki pilotta 150 ve 300 koşulu ayrı raporlanır. Ana abstractlar yeni ayar seçimi için okunmaz. Bunlar pilot sabitleri; Plan 005'in v4 `max_length=50/100/150`, beam=2/4/6 ve sampling validation seçimi kaldırılmaz. Tavan/EOS nedeniyle kesilen çıktılar işaretlenir. Aynı iki pilotta 300 tokena kadar ek tanı koşulu ancak aşağıdaki toplam bütçe içinde, ayrı run olarak yapılabilir; 150-token sonuçlarıyla birleştirilmez. Training hedefinin token sınırı generation cap değildir; pilot hedeflerinde kesilme açık ölçülür, eğitim smoke'da kayıtsız hedef kesilmez.
+
+Her run/config için en az:
+
+- Tokenizer ve effective input/output sınırı; prompt/özel-token maliyeti; benzersiz kaynak tokenı/temiz gövde tokenı kapsamı, bölüm/pasaj kapsamı. Hiyerarşide toplam işlenen token ile benzersiz kaynak kapsamı ayrı.
+- Temsil oluşturma süresi; encoder/graph tarama maliyeti; model load, GPU-synchronize edilmiş inference süresi, warm-up ayrı ve gerçek tekrar sayısı; peak allocated/reserved GPU memory ve sistem RAM. Median/range, n ve OOM/başarısızlıklar gösterilir.
+- Makale/chunk/reduce başına çağrı sayısı, toplam input/output tokenı ve toplam wall time; çıktı metni, durma nedeni, eksik veya tekrar üretim durumu.
+- FLAN full-FT ve LoRA için aynı kaynak/hedef uzunluğunda teknik smoke: yalnız pilot içinden güçlü aileleri ayrık iki smoke-train + bir debug-validation kayıt; seed=42, en fazla 10 optimizer step/yöntem. Finite loss/gradient, beklenen trainable parametre ve ağırlık güncellemesi; adapter base freeze, save/load; optimizer/scheduler/RNG durumlu checkpoint resume sonrası en az bir adım. Ana korpus train/val/test ayrılmaz, HPO yapılmaz. Donmuş ve smoke-adapted generation sonuçları farklı run'lardır; bilimsel kalite kıyası değildir.
+- LongT5'te 2k/4k için en az bir gerçek optimizer step; uygunsa aynı ayarda 8k teknik probe. OOM durumunda bir sonraki daha düşük tavan, precision ve checkpointing etkisi açık loglanır; sonsuz ayar araması yok. Bu adım ayrı mimarinin teknik maliyetini inceler; kalite adaptasyonunu kanıtlamaz.
+
+**Onaylı başlangıç pilot bütçesi:** En fazla 4 gerçek GPU saati, 200 generation çağrısı (ara özet/warm-up/tekrar dahil), 25 GiB yeni model/encoder ağırlığı indirme ve 40 GiB yerel çalışma diski. Sayılar beklenen maliyet veya harcanacak kota değildir; D-018 ile tavan olarak uygulanır. Öncelik P0: temiz kaynak/izolasyon/tokenizer; P1: FLAN R0–R4 + Qwen L0/L1 + full-FT/LoRA smoke; P2: LongT5 native/gerçek optimizer; P3: bounded hierarchy +1024 duyarlılık + iki makalede 150/300 çıktı tavanı; P4: opsiyonel BioBART. LED yalnız gerekçeli LongT5 fallback. Bütün generation/warm-up/teknik çağrılar ortak 200 tavanındadır; pahalı hiyerarşi P1/P2'den önce çalışmaz. Çekirdek kollar bitmeden tavan dolarsa eksikler ve ek ihtiyaç bildirilir. Teknik sorun varsa tamamlanmış sonuçları koru, erişim reddinde dur; bütçeyi veya ücretli GPU kullanımını kendiliğinden genişletme. Qwen 7B ağırlığının 4-bit yüklenmesi indirme dosyalarının mutlaka 4-bit olacağı anlamına gelmez.
+
+Yerel görev kod/test/config; Colab GPU çalıştırıcı; Drive kaynak/veri ve büyük çıktı deposudur. `000_colab_bootstrap.ipynb` CPU erişim testi olarak korunur; aynı commit/uv/preflight mantığını kullanan **tek ince `004_representation_pilot.ipynb`** bilimsel runner olur. Bilimsel mantık `src/` içinde, notebookta kopya pipeline yok. Araştırmacının Colab'da çalıştırdığı gerçek log/artifact alınmadan S3/slice tamamlandı denmez; bu ortamda GPU erişimi varsayılmaz.
+
+Bağımlılıklar yalnız ihtiyaç kadar, `pyproject.toml` + tek `uv.lock`; yerel ve Colab aynı kilidi kullanır. Muhtemel paketler torch, transformers, sentencepiece, accelerate, peft, rouge-score; GPU 4-bit için destekleniyorsa bitsandbytes. Uygulamada uyumlu sürüm/Python/CUDA kombinasyonu doğrulanıp lock'a girer; şimdi sürüm veya kurulum yapılmaz. Colab kernel'ini körlemesine değiştirmek yerine uv ortamının Python'ıyla runner çalışır. Ayrı requirements/pip listesi, deney framework'ü veya eğitim servisi yok. BERTScore/MiniCheck gibi ek metric model indirmeleri çekirdek fizibilite koşulu değildir; ana değerlendirme için Plan 005 hazırlığına devredilir.
+
+## Değerlendirme ve seçim kuralı
+
+Pilot için ROUGE-1/2/L F1, gerçek çıktı uzunluğu ve truncation/EOS durumu tanısaldır; paket/stemming/split ayarı kaydedilir. ROUGE kaynak yerine **referans abstract'a** karşı; factual destek **kaynak gövdeye** karşı kontrol edilir. ROUGE artışı kaynak sadakati garantisi değildir. Aynı makalelerin eşleştirilmiş farkları ve başarısızlık örnekleri raporlanır; n=10 üzerinden anlamlı üstünlük/genellenebilir model sıralaması çıkarılmaz.
+
+Pilot başına 1–3 önemli kaynak bilgi birimi için XML → ortak temiz kaynak → gerçek tokenized temsil → çıktı zinciri tutulur. Kartlar değerlendirme tarafında kalır. Özellikle kohort/tür, örneklem/etki sayısı, sonuç yönü, belirsizlik ve negasyon; ilgili veri varsa tablo/formül kanıtı izlenir. Kanıt kaynakta yoksa, temizlemede kaybolduysa, seçimde yoksa veya görülüp yanlış üretildiyse ayrı hata türüdür. Bütün kolların bütün çıktıları üzerinde kapsamlı uzman anotasyonu şartı yok; R0/R1 çekirdeği ve diğer kolların seçilmiş başarısız örnekleri önceliklidir. İnsan süresi ölçülür, uydurulmaz; 20 pilot çıktı otomatik 20 başarısız özet sayılmaz (D-009).
+
+Temsil önerisinde güvenli hedef izolasyonu zorunlu; ardından pilotta kanıtı koruma, üretim başarısızlıkları ve gerçek Colab maliyeti birlikte değerlendirilir. Tek keyfi toplam puan yok. Önceden belirlenmiş defaultlar ve pilotta değişen parametrelerin tarihçesi config/run kaydında tutulur. Ana abstraktlara, OOF sonuçlarına veya gelecekteki test fold'una bakarak ayar yapılmaz. Extractiveness ölçüleri kullanılırsa yalnız pilot betimleyicisidir; leakage ground truth değildir (D-016).
+
+## Çıktılar ve bilgi sahipliği
+
+Mevcut düzeni genişlet; dizinleri ihtiyaç olduğunda oluştur:
+
+- Bu dosya amaç/slice/uygulama kanıtının tek sahibi; literatür registry/notları kaynak bulgusunun sahibi. Ayrı pilot raporu/protokol yok.
+- `configs/plan004_representation_pilot.json`: kimlik/hash referansları, temizleme/temsil kuralları, model revisions, bütçeler, pilot mini-smoke ve matris. Şimdiden ikinci veri manifestiyle Plan 003 kaydı çoğaltılmaz.
+- `src/document_representation.py` ve `src/representation_pilot.py`: ortak serializer/seçim ve küçük CLI/runner; mevcut parser çıktısını tüketir. Ayrı framework yok; gerekirse düşük maliyetli fonksiyonlara bölünür.
+- `data/processed/plan004/`: ortak temiz kaynak, **ayrı referans hedefleri**, temsil/pasaj ve source-map kayıtları; ignored. Ana hedefler seçim runner'ına yüklenmez. Çıktı türevlerinde source hash/config hash eksiksiz.
+- `runs/plan004/<run_id>/`: predictions, ölçümler, config/env ve sınırlı checkpoint; ignored, Drive'da tek mantıksal konumla saklanır. Sonuçların küçük sayısal/kimlik/hash indeksi Training Protocol'deki `results/registry.csv` içinde; uzun kaynak metinleri Git'e girmez.
+- `tests/test_document_representation.py` / `tests/test_representation_pilot.py`; gerekli notebook, pyproject/uv.lock; mevcut CLAIMS/DECISIONS/TD kayıtları yalnız gerçek kanıt/karar gerektirdiğinde güncellenir. Uygulama başlamadan taslak model önerisi kalıcı kesin karar yapılmaz.
+
+Yerelden Drive'a kaynak JSONL ve gerekliyse ilgili XML bir kez hash'le aktarılır; tüm ham cache kopyalanmaz. Colab gereken türevi yerel diske alır; I/O süresi compute'dan ayrılır. Ağırlık cache'i tek konumda, her notebookta yeniden indirme yok. Drive erişimi/transferi gerçekleşmiş varsayılmaz. Ham metin, hedef ve büyük tahmin/weight/checkpoint Git dışında; yalnız küçük güvenli özetler izlenir.
+
+## Slice'lar ve kabul kriterleri
+
+### S0 — Pilot sözleşmesi ve girdilerin doğrulanması
+
+**Amaç / yöntem:** Bu taslağın onayıyla 300/10/7, baseline, bütçe ve deney izolasyonunu tek config'te kur; araştırmacı model/temsil değişikliği istemezse taslaktaki defaultlarla ilerle. Yeni literatür turu yok.
+
+**Değişecek dosyalar / bağımlılık:** Bu plan, yeni config; onay sonrası AGENTS/PROJECT_CONTEXT aktif bağlantıları. Mevcut manifest ve kapanmış kararlar okunur; D-011 Parkinson seçimi kapalıdır; D-004 ve öğretim üyesi konu onayı açık kalır.
+
+**Kabul:** Plan 003 kimlik ayrımı ve iki JSONL hash'i manifestle eşleşir; 10 pilot ID'si sabit, exposure/aile bilgisi taşınır; model-input ve target erişimi ayrı config/API sözleşmesidir. Henüz gerçekleşmemiş test/GPU alanları `not_run`; veri veya dependency indirmeden önce kabul edilen pilot tavanı makine tarafından okunabilirdir.
+
+### S1 — Ortak temiz kaynak ve sadık serialization
+
+**Amaç / yöntem:** Mevcut JATS ağacını modelden bağımsız dönüştür; hedef/B/üçüncü taraf dışlamaları, tablo/MathML/caption ve kaynak sırasını uygula. Önce sentetik + mevcut development exposure, sonra 10 pilotta kaynak karşılaştırması; ana korpusa aynı kuralı uygula. TD-006 etiketlerini mevcut kanıtla pragmatik tamamla, unknownları koru.
+
+**Dosyalar / bağımlılık:** `document_representation.py`, ilgili testler/config ve ignored türevler; S0. Parser ancak somut yeniden üretilebilir hata varsa hedefli düzeltilir.
+
+**Kabul:** Ham ve iki kaynak JSONL hash'i değişmez. Her türev blok özgün yol/hash'e bağlanır; A alanları, zorunlu B yolları ve açık üçüncü taraf yolları temsil havuzunda yoktur. Pilotlarda B bulunmaması başarı testi sayılmaz: gerçek development/sentetik B fixture'ları ve ana iki B kaydında sabit yolun otomatik dışlandığı kontrol edilir; ana abstract okunarak yeni maske bulunmaz. Inline tail/Unicode/sayı/birim/negasyon, body dışı tablo tekilleştirme, merged hücre/dipnot ve MathML alternatifleri testlenir. En az üç pilotta (mevcutsa tablo/formül içerenler dahil) kaynak→temiz blok karşılaştırması; eksik yapı varsa açıkça rapor. 300 ana/10 pilot için dönüşüm ve warning/ready/failed sayıları eksiksiz; bilinmeyenler başarıya çevrilmez. Referans hizalaması orijinal kayda bağlı, runtime selection hedeften bağımsızdır.
+
+### S2 — Token profili ve temsil implementasyonu
+
+**Amaç / yöntem:** Onaylı tokenizer/encoder dosyalarıyla kaynak profili; R0–R4 ve bounded H; kaynak kimlikleriyle deterministic seçim. Ana korpusta kaynak-only uzunluk/section/table profili, pilotta hedef uzunluğu ve tanı kartları.
+
+**Dosyalar / bağımlılık:** Aynı serializer/runner/config, tests, pyproject/uv.lock ve küçük sonuç indeksi; S1. Model download bu slice uygulama onayından sonra; şimdi yapılmadı.
+
+**Kabul:** R0–R4 her pilotta aynı 512 üst sınırında, son tokenization sonrası sessiz kesme yok; kaynak pasajları tekrar çalıştırmada aynı. R3/R4 aynı aday/segmentasyon/algoritma; yalnız encoder farkı görünür. Hedef alanını değiştiren/permutasyon yapan negatif testte seçim/temsil değişmez; yasak yollar geri giremez. Overlong cümle, eksik bölüm, boş/çok uzun tablo ve bütçe testleri; hedeften bağımsız ana profilinde n/payda ve tokenizer revision var. Seçici maliyeti generation maliyetinden ayrı. Hiyerarşi hiçbir chunkı sessiz kaybetmez; aşan kayıt açık not_feasible. Kod ve bağımlılıklar tek lock ile yerel CPU kontrolünden geçer; GPU fizibilitesi henüz iddia edilmez.
+
+### S3 — Gerçek Colab üretimi ve eğitim çalışabilirliği
+
+**Amaç / yöntem:** Tek notebookla önce çekirdek FLAN R0/R1, ardından aynı pilotlarda kalan kısa kollar ve Qwen L0/L1; üç makalede native uzun/hiyerarşi. Teknik full-FT/LoRA ve native optimizer smoke; parametre taraması yok. Bütçe içinde rutin alt koşullarda ayrıca onay bekleme; tavan veya gerçek erişim/altyapı engelinde dur.
+
+**Dosyalar / bağımlılık:** `004_representation_pilot.ipynb`, runner/tests/config, uv.lock ve run kayıtları; S2. Araştırmacının gerçek Colab runtime'ı gereklidir.
+
+**Kabul:** En az 10 pilot×2 FLAN koşulunda 20 gerçek çıktı, aynı 10 pilotta büyük model L0/L1 çıktıları veya büyük model kolunu açık eksik bırakan gerçek blocker; yalnız model yükleme başarı sayılmaz. Tamamlanan kolların her PMID/config'inde output veya açık hata satırı, GPU/runtime/env, gerçek süre/VRAM/token/download/call sayısı ve artifact hash var. FLAN full-FT/LoRA smoke finite loss, beklenen trainable/frozen ağırlık, save/load/resume ve üretimle doğrulanmış. Native modelin gerçek inference ve training-adımı sonuçları; H'de ara çağrı/final ve kapsam hesabı mevcut. CPU/sentetik ölçüm gerçek GPU yerine geçmez. OOM/fallback/partial saklanır; başarısız büyük model koşulu temiz kapanış gibi sunulmaz. Minimum gerçek üretim ve eğitim smoke teslimi yoksa plan tamamlanmış işaretlenmez; kalan kollar için ölçülmüş engel/araştırmacı kararı gerekir.
+
+### S4 — Bulgular ve Plan 005'e deney devri
+
+**Amaç / yöntem:** Eşleştirilmiş pilot sonuçlarını, kanıt kaybını ve Colab maliyetini birleştir; uygulanabilir R-main/R-alt, küçük/büyük model ve native/hiyerarşi rolünü gerekçeli öner. Değişen değişkenleri açık tut, kesin yöntem seçimi araştırmacı incelemesine sunulur.
+
+**Dosyalar / bağımlılık:** Bu planın uygulama kanıtı, mevcut results registry/CLAIMS/DECISIONS/TD ve gerektiğinde Guide/Training Protocol güncel hedefli düzeltmeleri; S3. Yeni kapsamlı yöntem raporu yok.
+
+**Kabul:** Makale bazlı eşleştirilmiş ölçüm + sayısal özet; kaynak→temsil→çıktı hata örnekleri; encoder çiftinin fayda/maliyet/negatif sonucu; uzun/hiyerarşinin toplam maliyeti; bütün gerçekleşmeyen kollar ve nedenleri. Eğitim süresi tahmini ölçülen warm-up/step/checkpoint maliyeti ve group-aware train/validation boyut varsayımıyla aralık olarak verilir; 45 ana eğitim + ayrıca HPO/early stop/seed/inference maliyeti dikkate alınır, 10 step'ten kesin epoch saati üretilmez. D-006 açılmaz, ana hedefler/test sonuçlarıyla seçim yapılmaz. Grouped CV için aile bilgisi, seçici train-fold fit kuralı, final target/generation sınırları, factuality/MiniCheck ve ana HPO planı devirde açık kalır. Plan 005 henüz başlamaz.
+
+### Test yaklaşımı / kontrol komutları
+
+Uygulamada mevcut unittest paketine hedefli yapısal testler eklenir; sahte `str(dict)` kontrolleri yerine yollar/bileşenler/token dizileri ve negatif hedef izolasyonu assertionları. Offline CPU kontrolleri, lisanslı/development fixture kaynak karşılaştırmaları ve gerçek GPU smoke ayrı raporlanır. Parser değişmedikçe her matris satırında tüm eski XML regresyonu tekrar çalıştırılmaz; kod değişikliği sonunda ilgili ve tam test paketi yeterlidir.
+
+Planlanan komutlar: `uv run --locked --group pilot --python 3.12 python -m unittest discover -s tests -v`; `uv run --locked --group pilot --python 3.12 python -m src.document_representation --config configs/plan004_representation_pilot.json --check`; Colab'da `uv run --locked --group pilot --python 3.12 python -m src.representation_pilot --config configs/plan004_representation_pilot.json --stage pilot`. CLI mevcut; ilk iki kontrol yerelde çalıştırıldı, GPU pilot komutu yalnız Colab içindir ve henüz çalıştırılmadı. Git test executable gerektiriyorsa mevcut `BIOMED_TEST_GIT` yöntemi kullanılır, skip gerekçesi gizlenmez.
+
+## Dal ve yetki kuralları
+
+- Use a dedicated branch from updated main for every execution plan.
+- Merge completed plans only after researcher approval.
+- Follow the branch policy in docs/AGENT_WORKFLOW.md.
+- Taslak hazırlığında branch/commit/push yapılmadı. Uygulama onayıyla güncel main → yukarıdaki plan dalı; rutin selective stage/commit/push ve stage incelemesi D-007/Workflow §7 ile. Araştırmacının Git yazarlığı değişmez; AI co-author/collaborator eklenmez. Merge yalnız açık kapanış onayıyla.
+- S0–S4 arasında her küçük iş için ayrı onay kapısı yok; kapsam/bütçe/erişim veya bilimsel tasarımın anlamlı değişiminde durumu araştırmacıya sun. Ham veri/target/weight/secret Git'e girmez, yeni NCBI erişimi bu planın kapsamında değildir.
+
+## Riskler ve açık kararlar
+
+- **Pilot bağımsızlığı / n=10:** Küçük, yılları tam kapsamayan geliştirme seti; model üstünlüğü kanıtı değildir. Ana hedefler optimize edilmez. Study-family/exposure bağları gelecekte grouped CV'ye taşınır; burada ana fold yok.
+- **D-004 / öğretim üyesi konu onayı:** Açık; D-011 hastalık seçimi kapalıdır. D-006 300+10+7 kapalı; Guide/Training Protocol/Plan 003'ün tarihsel açık-N cümleleri yeni N seçimi talimatı değildir.
+- **Zero-shot/adaptasyon karışımı:** Temsil kararı yalnız adaptasyonsuz ROUGE'a dayanmaz; gerekirse aynı kısa adaptasyon kontrolü pilot sınırında önerilir. 10-step smoke kalite öğrenildiğinin kanıtı değildir. Ana full-FT/LoRA üstünlüğü Plan 005'tir.
+- **Donanım / erişim:** Colab tipi ve süre tahmini ölçülmedi; 7B 4-bit veya 8k başarısı garanti değil. Şimdi ücretli kaynak veya model hesabı açılmaz. Kesin revision/lisans izin sorunu varsa ilgili model kolu durur, erişim engeli aşılmaz.
+- **Hedef ve bilimsel içerik kaybı:** Serializer kayıpları ölçülür; güvenilmez tablo/formül ve B/üçüncü taraf ayrımı görmezden gelinmez. Basit serialization veri dışlama veya parser yeniden tasarım projesine dönüşmez.
+- **Etkilerin yorumu:** Eşit token üst sınırı eşit compute/kanıt kapsamı değildir. Domain encoder, farklı model ailesi ve context genişletme etkileri ayrı; doğal extractiveness leakage/factuality ground truth değildir.
+- **Kaynak eksiği:** Xia P-049 pending; bu hipotezi doğrulanmış saymadan mevcut kaynaklarla pilot yapılabilir. Tek eksik PDF plan blokeri değildir. Yeni kapsamlı literatür taraması yok.
+- **Ana deney açıkları:** Kesin R-main/R-alt ve model revisions, HPO alanı/yöntemi/bütçesi, early stopping, seed paylaşımı ve grouped split kuralları Plan 005 hazırlığında literatür + pilot maliyetiyle onaya sunulur; burada sessizce dondurulmaz.
+
+## Uygulama kanıtı
+
+**Hazırlık:** Main `0883fde`, başlangıç çalışma ağacı temiz. Proje belgeleri, kaynak şeması/manifesti, bootstrap ve ilgili DR/notlar incelendi; 12 mevcut kaynak notunda dar birincil kanıt ve registry bağlantısı güncellendi. Ana referans abstract'ları optimize edilmedi. Uygulama kodu, dependency değişikliği, model/tokenizer indirme, Colab koşusu, branch, commit ve push **yapılmadı**. Bu bölüm uygulama onayından sonra gerçek komut/run/artifact kanıtıyla güncellenir.
+
+## S0–S2 teslim kanıtı — 11 Aralık 2026
+
+**S0:** `fetch origin` ve `main...origin/main = 0/0` sonrası main `0883fde` üzerinden onaylı dal açıldı. D-018 öncelik/bütçeyi, D-011 Parkinson seçimi kapalı / öğretim üyesi onayı açık ayrımını kaydeder. Model/temsil kısa listesi korunur; kesin ana deney kararı verilmedi. Plan öncesi 12 dar birincil kaynak notu bu dalda korunur; yeni literatür araştırması yapılmadı.
+
+**S1:** `src/document_representation.py` mevcut JATS çıktısını kullanır; parser değişmedi. 300 ana ve 10 pilot ortak temiz kaynak hazır; 7 kabul edilmiş rezerv kimliği değişmedi, rezerv geliştirme verisi yapılmadı. Ortak kaynak hazır durumu ile model-spesifik input hazır durumu ayrı alanlardır. **2 B kaynak yolu ve 7 açık üçüncü taraf bileşen yolu** dışlandı. Tüm 310 kaydın mandatory yolları ve source map kontrol edildi. Ham kaynakların **83 benzersiz response hash'i** ile iki dondurulmuş JSONL hash'i eşleşti; yazılmadılar.
+
+Üç gerçek pilotun orijinal XML'iyle karşılaştırma: PMID 37312046, 41811427, 41618357. Toplam 24 düz paragrafta tam metin, 119 mixed-inline paragrafta sıralı özgün text/tail parçaları, 375 yapraksı tablo hücresi ve 14 figure caption kontrol edildi. Bu kapsamlı matematiksel/klinik doğruluk denetimi veya uzman anotasyonu değildir. Sentetik testler nested sections, bilimsel Unicode, fraksiyon/MathML, alternatif gösterim, body dışı tablolar, hücre spans/dipnot, paragraph içi float sırası, B sonrasındaki meşru tail ve target negatif kontrollerini kapsar. Uzun pasajlar token decode ile yeniden yazılmaz; özgün karakter aralıklarından alınır.
+
+**S2:** Resmi model kayıtlarından yedi adayın revision/erişim/lisans bilgisi sabitlendi; BioBERT'in eksik kart lisansı resmi DMIS Apache 2.0 metni/hash'iyle desteklendi. Beş tokenizer/metadata paketi ve yalnız BERT/BioBERT encoder ağırlıkları yerelde edinildi: **889.338.532 bayt** rezerv edilmiş asset indirmesi; cache tekrarında yeni dosya indirme yok. İki encoder aynı sözlük, aday pasajlar, masked mean pooling, centroid/MMR 0.7 ve aynı generator bütçesiyle kullanıldı. 10 pilot × R0–R4 = **50 gerçek CPU temsil girdisi**, tamamı **511–512 token**. Bu üretici abstract çıktısı veya model kalitesi sonucu değildir. Cache ile offline tekrar doğrulandı; kaynak ve implementation hash'leri `data/processed/plan004/preparation.json` içindedir.
+
+Hedefsiz tüm kaynak profili: ana 300 makalede FLAN/LongT5 token medyanı **12.867,5**, Qwen medyanı **11.498**; pilot medyanları **14.410,5 / 12.871,5**. Bunlar tablo/caption gösterimini de içeren ortak temiz kaynak tokenlarıdır; literatürdeki farklı preprocessing sayılarıyla eşdeğer değildir. Yalnız pilot referansları tokenize edildi: FLAN ile **347–770**, medyan **462,5 token**. 150/300 output koşulları gerçek GPU koşusunda ayrı değerlendirilecek; v4 ana uzunluk deneyleri korunur. Ana abstractlar seçim/optimizasyon için kullanılmadı.
+
+Araştırma türü: ana 300 içinde mevcut QC'den 64 etiket korunup Methods ipuçlarıyla 140 **geçici** etiket eklendi; 96 unknown. Dağılım 120 clinical, 71 preclinical_basic, 12 computational, 1 mixed, 96 unknown; bunlar uzman denetimli prevalans değildir. Pilotta 2 eski +5 geçici etiket, 3 unknown; rezervler yeniden incelenmedi. TD-006 açık kalır.
+
+**Sınırlılıklar:** 310 kaynakta 1.379 kaynak konumlu karmaşık MathML gösterim uyarısı, 30 render edilmemiş TeX gösterimi ve 8 makinece okunur hücresi olmayan tablo var. Bunlar article sayısı veya yeni parser karantinası değildir. Ham kaynak değişmez; basit matematik ve metinsel tablo içeriği desteklenir, ileri MathML semantiği/OCR çözülmüş gösterilmez (TD-005). Caption/gösterim desteklenmesi görüntünün okunduğu anlamına gelmez. Eski genel Summary/C/D sinyalleri nedeniyle doğal bilimsel cümleler silinmedi.
+
+**Çalıştırılan kontroller:** Python 3.12.13, torch 2.8.0+cpu, transformers 4.57.6; yerel CUDA yok. `.venv-pilot/Scripts/python -m unittest discover -s tests -v` (BIOMED_TEST_GIT tanımlı) → **95 test geçti, skip yok**. `compileall`, `uv lock --check --offline`, `uv pip check` ve kaynak hash/ID kontrolü geçti. Mevcut bootstrap testleri korunur; yeni notebook AST/fingerprint/boş-output kontrolü geçti. Generation/HTTP erişim reddi, byte/disk/GPU zamanı/cache limitleri kodda testlidir; gerçek GPU üzerinde doğrulandığı iddia edilmez.
+
+**Colab teslimi:** `notebooks/004_representation_pilot.ipynb`, `src/representation_pilot.py`, `src/pilot_resources.py`; mevcut bootstrap üzerinden tek bilimsel notebook. **S3 not_run**, generation **0**, gözlenen GPU saniyesi **0**. Runner P1→P2→P3→P4 sırasındadır; ara/warm-up/teknik çağrılar aynı sayaçta. LED yalnız teknik LongT5 fallback; erişim reddi fallback ile aşılmaz. Her warm-up yeniden başlatmada da sayılır; tahminler task/config/model kimliğiyle tekrar kullanılabilir. Açık GPU intervaliyle kesilen koşuda bilinmeyen süre muhafazakâr bütçe rezervi olarak ayrıca gösterilir, gözlenen GPU süresi diye sunulmaz.
+
+Yerel `data/processed/plan004/plan004-colab-input.zip` yaklaşık **4,73 MiB**; kesin boyut/hash config'te. Drive proje klasöründe `artifacts/plan004/` altına **bu tek ZIP** yüklenir. Notebook'a aynı commit SHA ve Drive proje yolu girilir, GPU runtime'da hücreler sırayla çalıştırılır. Ham XML/Plan 003 dosyaları veya encoder ağırlıklarını ayrıca taşımak gerekmez. Sonuçlar Drive `artifacts/plan004/pilot-delivery/` altında, son hücreden `plan004-delivery.zip` olarak alınır. Bütçe ledger'ı silinmez/sıfırlanmaz; kısmi sonuçlar da korunur. Drive aktarımı ve Colab koşusu bu yerel teslimde gerçekleşmedi. P1/P2 eksik kalırsa gerçek stop nedeni ve eksik görevler raporlanır; yeni bütçe kendiliğinden verilmez.
+
+**Kalan:** Gerçek Colab yükleme/4-bit/GPU bellek ve süre doğrulaması, full-FT/LoRA/native optimizer smoke, üretimler ve 150/300 tanısı S3'tedir; S4 yöntem kararı ve Plan 005 henüz başlamadı. Ana kaynaklar/7 rezerv ve aile/exposure izolasyonu değişmedi. D-004 ve öğretim üyesi konu onayı açık.
+
+## Kapanış
+
+Bu plan araştırmacı tarafından S0–S2 ve S3 çalıştırıcı hazırlığı için onaylandı. Gerçek Colab sonuçları bekleniyor. Gerçek temiz kaynak/temsil ve Colab çıktıları, tests/hash/izolasyon kontrolleri ve sınırlı Plan 005 devri olmadan tamamlandı yazılmaz. Araştırmacı kapanış onayından sonra completed taşıması/merge yapılır; sonraki plan ayrıca incelenir.

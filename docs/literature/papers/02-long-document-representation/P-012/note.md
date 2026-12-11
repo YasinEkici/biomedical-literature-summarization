@@ -51,3 +51,11 @@ Encoder Longformer ile üretici LED'in sürüm ve deney ayrımı.
 - **Kimlik/sürüm:** arXiv 2004.05150v2; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-012-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://arxiv.org/pdf/2004.05150v2); **konum:** arXiv v2 §7, PDF s.9–10; resmi LED kartı/config. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** LED, Longformer encoder-only modelinden ayrı encoder-decoder uzantısıdır; BART başlangıcını kullanır ve makaledeki summarization deneyi arXiv korpusundadır. §7 encoder için yerel ve ilk <s> üzerinde global attention tanımlar; PubMed üstünlüğü bu deneyden çıkarılamaz.
+- **Proje çıkarımı / sınanmamış hipotez:** allenai/led-base-16384 Apache-2.0 alternatifidir; resmi kart pozisyon embeddinglerinin BART-base üzerinden genişletildiğini belirtir. Plan 004 varsayılanında LongT5 ile birlikte zorunlu ikinci uzun model değildir; alternatif olarak tutulur. Ön eğitim checkpointi özetlemeye hazır instruction modeli sayılmaz.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

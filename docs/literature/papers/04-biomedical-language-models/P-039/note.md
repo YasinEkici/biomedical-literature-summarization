@@ -55,3 +55,11 @@ Aşağıdakiler ad/kimlik eşleşmesidir; rapordaki sonuçlar doğrulanmış kab
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-039-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://aclanthology.org/2022.bionlp-1.9.pdf); **konum:** §5.1, §5.2.2, Tablo 1/3; PDF s.4–6 / basılı s.100–102. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** BioBART, BARTı PubMed abstractları üzerinde devam ön eğitimine alır; §5.1 mimari giriş sınırı 1024 iken ön eğitim metinlerinin 512 tokenda kesildiğini açıklar. Summarization görevleri hasta-doktor diyalogu, sağlık sorusu veya cevap özetleri içerir; Tablo 3 bütün veri setlerinde domain model kazancı göstermez.
+- **Proje çıkarımı / sınanmamış hipotez:** GanjinZero/biobart-base (resmi kart Apache-2.0) kompakt alan modeli için tek koşullu probe adayıdır. Bu, uzun makaleden abstract üretimi için doğrudan üstünlük veya native long-context kanıtı değildir. FLAN ile fark yalnız biomedical pretraining etkisi olarak adlandırılamaz.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

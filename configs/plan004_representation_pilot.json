@@ -1,0 +1,119 @@
+{
+  "schema_version": "plan004-pilot-v1",
+  "source_manifest": "results/feasibility/plan003_acquisition.json",
+  "prepared_dir": "data/processed/plan004",
+  "run_root": "runs/plan004",
+  "seed": 42,
+  "encoder_budget": 512,
+  "max_passage_tokens": 96,
+  "generation": {
+    "num_beams": 4,
+    "do_sample": false,
+    "seq2seq_max_length": 150,
+    "causal_max_new_tokens": 150
+  },
+  "budget": {
+    "gpu_seconds": 14400,
+    "generation_calls": 200,
+    "new_asset_bytes": 26843545600,
+    "workspace_bytes": 42949672960
+  },
+  "priority": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "models": {
+    "flan": {
+      "repo": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "license": "apache-2.0",
+      "role": "primary_seq2seq",
+      "access_checked_utc": "2026-12-10T22:52:18.386445+00:00",
+      "license_evidence": "model_card"
+    },
+    "bert": {
+      "repo": "google-bert/bert-base-cased",
+      "revision": "cd5ef92a9fb2f889e972770a36d4ed042daf221e",
+      "license": "apache-2.0",
+      "role": "selector",
+      "access_checked_utc": "2026-12-10T22:52:18.579503+00:00",
+      "license_evidence": "model_card"
+    },
+    "biobert": {
+      "repo": "dmis-lab/biobert-base-cased-v1.2",
+      "revision": "67c9c25b46986521ca33df05d8540da1210b3256",
+      "license": "apache-2.0",
+      "role": "selector",
+      "license_url": "https://raw.githubusercontent.com/dmis-lab/biobert/master/LICENSE",
+      "access_checked_utc": "2026-12-10T22:52:19.045511+00:00",
+      "license_evidence": "https://raw.githubusercontent.com/dmis-lab/biobert/master/LICENSE",
+      "license_evidence_sha256": "295161ad7f16a2e181e505e346c817d903bca27237801cd469742690d877e8e3"
+    },
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "license": "apache-2.0",
+      "role": "large_inference",
+      "access_checked_utc": "2026-12-10T22:52:19.227555+00:00",
+      "license_evidence": "model_card"
+    },
+    "longt5": {
+      "repo": "google/long-t5-tglobal-base",
+      "revision": "aecb1376e5bd78db32ebc5c9deb257449b9e2b21",
+      "license": "apache-2.0",
+      "role": "native_seq2seq",
+      "access_checked_utc": "2026-12-10T22:52:19.436272+00:00",
+      "license_evidence": "model_card"
+    },
+    "led": {
+      "repo": "allenai/led-base-16384",
+      "revision": "38335783885b338d93791936c54bb4be46bebed9",
+      "license": "apache-2.0",
+      "role": "longt5_fallback_only",
+      "access_checked_utc": "2026-12-10T22:52:19.640091+00:00",
+      "license_evidence": "model_card"
+    },
+    "biobart": {
+      "repo": "GanjinZero/biobart-base",
+      "revision": "5e85794b3826842a73d7abacf5e2b1b64dbfdcb1",
+      "license": "apache-2.0",
+      "role": "optional_domain_probe",
+      "access_checked_utc": "2026-12-10T22:52:19.852634+00:00",
+      "license_evidence": "model_card"
+    }
+  },
+  "native_budget": 4096,
+  "large_budget": 4096,
+  "hierarchy": {
+    "max_leaf_chunks": 24,
+    "max_levels": 4,
+    "max_calls_per_article": 35,
+    "intermediate_tokens": 64
+  },
+  "smoke": {
+    "optimizer_steps": 10,
+    "learning_rate": 0.0001,
+    "lora_rank": 8,
+    "lora_alpha": 16
+  },
+  "main_targets_for_selection": false,
+  "S3_status": "not_run_requires_real_Colab",
+  "selection": {
+    "mmr_weight": 0.7,
+    "section_quotas": {
+      "introduction": 0.15,
+      "methods": 0.25,
+      "results": 0.4,
+      "discussion": 0.2,
+      "other": 0
+    }
+  },
+  "colab_input_bundle": {
+    "filename": "plan004-colab-input.zip",
+    "sha256": "7d397cdf5c9ad4ec3c2558a3a44dc75b53c459cd99e57684cc9943550f468928",
+    "bytes": 4958382
+  }
+}

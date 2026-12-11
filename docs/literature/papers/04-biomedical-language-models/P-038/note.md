@@ -55,3 +55,11 @@ Aşağıdakiler ad/kimlik eşleşmesidir; rapordaki sonuçlar doğrulanmış kab
 - **Kimlik/sürüm:** arXiv 2106.03598v1; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-038-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://arxiv.org/pdf/2106.03598); **konum:** arXiv v1 §4–5, özellikle Tablo 2, PDF s.4. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** SciFive T5 tabanlı biyomedikal üretici mimaridir. İncelenen görevler NER, relation extraction, classification, inference ve BioASQ factoid QA içerir; Tablo 2 input uzunlukları 256/512 gibi görev ayarlarıdır. Çalışmada doğrudan bilimsel tam gövdeden author abstract üretimi sonucu doğrulanmadı.
+- **Proje çıkarımı / sınanmamış hipotez:** Kompakt biyomedikal üretici alternatifi olarak kalır; QA sonucu full-text summarization üstünlüğü değildir. Weight revision/izin ve gerçek uzunluk uygulamada ayrıca kontrol edilir. Plan 004 bütün domain modellerini koşmak zorunda değildir.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

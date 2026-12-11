@@ -49,3 +49,11 @@ Eğitim sabit tutulurken yalnız testte seçim değişimi; +1,40/+1,43 ayrımı.
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-015-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://aclanthology.org/2021.acl-long.470.pdf); **konum:** Ek C Tablo 11, PDF s.15 / basılı s.6040; §3 içerik seçimi. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** PubMed BART(1k), CS-train=truncate sabitken CS-test truncate için R1/R2/RL=45.06/18.27/40.84; MCS için 46.46/19.54/41.91. Fark +1.40/+1.27/+1.07. ORC eğitimli MCS satırı 46.49/19.45/42.04 olup +1.43 R1 farklı, iki bileşeni değiştiren karşılaştırmadır. ORC eğitim etiketinde hedef kullanır; test MCS gövdeden çalışır.
+- **Proje çıkarımı / sınanmamış hipotez:** Sabit üretici ve üst token bütçesiyle seçim karşılaştırmasına doğrudan gerekçe vardır. MCS ek selector eğitimi ve bütün gövde taraması içerir; toplam maliyet eşit değildir. Bu farklar 512-token FLAN, bölüm kotası veya Parkinson için beklenen kazanç değildir.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

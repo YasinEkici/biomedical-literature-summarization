@@ -50,3 +50,11 @@ Base/instruct ayrımı ve raporun açık model ailesiyle eşleşmesi.
 - **Kimlik/sürüm:** arXiv 2412.15115v2; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-031-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct); **konum:** resmi Qwen2.5-7B-Instruct kartı: Model Details / Processing Long Texts. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** Kart Apache-2.0 lisansını ve uzun bağlam kabiliyetini bildirir; Processing Long Texts bölümü güncel configin 32,768 token olduğunu, bunun ötesinde YaRN gerektiğini açıklar. Kartın azami bağlam beyanı Parkinson abstract üretimi veya tek Colab GPU belleği deneyi değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** 7B-Instruct 4-bit tek büyük sistem adayıdır; pilot 4k, uygunsa 8k ile sınırlandırılır ve L0/L1 aynı quantization/revision kullanır. 1.5B-Instruct resmi kartı da Apache-2.0 bildirir; küçük fallback farklı sistem olarak etiketlenir, 7B koşusu tamamlanmış sayılmaz.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

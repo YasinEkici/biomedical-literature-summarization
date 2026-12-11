@@ -51,3 +51,11 @@ Instruction tuning'in kapsamı; FLAN-T5 başlangıç modeliyle bizim adaptasyonu
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-010-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://arxiv.org/html/2210.11416v5); **konum:** arXiv v5 §5, Tablo 5; resmi FLAN-T5-base model kartı. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** FLAN çalışması instruction fine-tuning uygulanan encoder-decoder T5 ailesini de inceler. §5/Tablo 5 görevleri MMLU, BBH, TyDiQA ve MGSM gibi benchmarklardır; Parkinson full-text-to-abstract deneyi değildir. Bu dar kontrol arşivlenmiş JMLR sürümünü bütünüyle denetlemek anlamına gelmez.
+- **Proje çıkarımı / sınanmamış hipotez:** google/flan-t5-base kısa bağlamlı instruction başlangıcı olarak önerilir; resmi kart Apache-2.0 bildirir. Zero-shot pilot, bizim verimizde fine-tuning sonrası kaliteyi veya temsil sıralamasını ispatlamaz.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

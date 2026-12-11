@@ -6,6 +6,8 @@
 - **Kanıt / etki:** Kabul edilmiş 300 ana makalenin 64'ünde standart `study_class` var (42 klinik, 19 preklinik/temel, 2 hesaplamalı, 1 karma); 236 ana, 8 pilot ve 7 kabul edilmiş rezervde bu etiket eksik. Bilimsel eligibility kabulü bu ek sınıflamadan ayrıdır. Mevcut alt kümeden tüm korpusun klinik/preklinik oranı çıkarılmaz.
 - **Sonraki eylem / kapı:** İlgili sonraki planın veri analizi hazırlığında mevcut metadata/QC kanıtıyla gerekli sınıfları tamamla; belirsizleri açık tut. Bu kapanışta yeniden makale incelemesi veya yeni edinim yapılmaz. Kaynak metinler, kabul kararları ve JSONL dosyaları korunur.
 
+- **Plan 004 S0–S2:** Kaynak JSONL değiştirilmeden türev metadata'da eski 64 ana etiket korundu; Methods ipuçlarıyla 140 geçici etiket, 96 unknown. Pilotta 2 eski +5 geçici etiket, 3 unknown. Bu otomatik ipuçları uzman etiketi değildir; 7 rezerv yeniden incelenmedi. Açık kalır, her bilinmeyeni çözmek bu pilotun kabul şartı değildir.
+
 ## TD-005 — Kaynak abstract artefaktı ve matematiksel hedef gösterimi
 
 - **Tarih / durum:** 10 Aralık 2026 / Açık, model girdisi/hedef gösterimi planına devredildi; MathML dönüşümü tek başına korpus kabul kapısı değildir (D-017).
@@ -13,6 +15,8 @@
 - **Etki / eylem:** Orijinal kaynaklar korunur, otomatik prefix silinmedi ve model hedefi oluşturulmadı. Kaynak seçimi/non-author not ayrımı ile math-aware serialization ilgili hedef hazırlığında kayda özgü çözümlenmeli. Bu iki yeni kayıt genel parser mimarisi veya yeni leakage araştırma döngüsü açmak için gerekçe değildir; diğer edinim devam edebilir.
 - **S6 sınırı:** PMID 38989954 ayrıca noncore lisanslı, PMID 39964544 ayrıca D-015 bilimsel kapsamı belirsizdir; korpusa alınmadılar. Bunlar salt matematik serialization nedeniyle reddedilmiş kayıtlar değildir. Yeterli açık uygun kayıt bulunduğu için rezerv sorunlarını zorla çözme gerekmez.
 - **11 Aralık kapanış devri:** Seçilmiş korpusta B kaynak yollarının ve açık üçüncü taraf bileşen dışlamalarının uygulanması, tablo/MathML/caption serialization, tokenizer ve model girdisi hazırlığı sonraki onaylı temsil planına aittir. Kaynak korpus kabul edildi; bu işler tamamlanmış gösterilmez. Veri edinimi durdu.
+
+- **Plan 004 S1 kısmi çözüm:** Basit fraksiyon/alt-üst indis, tek MathML/TeX alternatif gösterimi ve tablo/caption serialization uygulandı. Seçilmiş 310 kayıtta 1.379 karmaşık MathML gösterim uyarısı ve 30 korunmuş TeX işareti var; 8 tabloda makinece okunur hücre yok. Kaynak yolları/ham XML korunur; ileri matematik semantiği ve OCR çözülmüş değildir. Somut model/pilot hatası gerekmedikçe yeni parser geliştirme turu açılmaz.
 
 ## TD-004 — S5 yerel izin çelişkisi ve erişilemeyen düzeltme metinleri
 

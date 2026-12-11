@@ -52,3 +52,11 @@ Mevcut current/legacy Markdown raporlarında bu kaynağın ad/kimlik anahtarlar�
 - **Kimlik/sürüm:** Official MedGemma 2 model card HTML snapshot; immutable source revision unavailable. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-037-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card); **konum:** resmi kart Model information / Medical record evaluations. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** MedGemma 2 kartı E4B için yaklaşık 8B toplam/4.5B effective, MoE için 25.2B toplam/3.8B active parametre ayırır. Medical record evaluations klinik kayıt/epikriz özetleme içerir; bu görev bilimsel tam makaleden author abstract üretimiyle aynı değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** Aktif parametreyi GPUda taşınan toplam ağırlıkla karıştırma. MedGemma/1.5/2 envanteri korunur; erişim koşulları, görev aktarımı ve ek indirme maliyeti nedeniyle varsayılan pilot matrisine eklenmez. İlan edilen uzun bağlam ve klinik başarı bizim görevimizin kanıtı değildir; diğer deneyler incelenmedi.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.
