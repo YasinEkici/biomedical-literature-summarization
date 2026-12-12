@@ -1,5 +1,9 @@
 # Tech Debt
 
+## TD-008 — R1 pasaj sınırları ve bağlam
+
+- **12 Aralık 2026 / açık.** Plan 004 S4 kapanış denetimindeki numara ve atıf parçaları, ROT tanımı ve tremor öncülü için ana deney öncesi sürümlü R-main temizliği ve sınırlı komşu kontrolü gerekiyor. Bilimsel başlık ve sonuçlar korunmalı. Eski girdiler değişmeyecek.
+
 ## TD-007 — Üretim sınırında EOS ve uzunluk sayımı
 
 - **12 Aralık 2026 / açık.** Plan 004 S4, C-005. BioBART 3/3 finalde forced EOS ayarı ile tavanda. `possible_truncation=false` tek başına güvenilir bir tamamlanma ölçüsü değil. H ara çıktılarında iki doğal sınır/EOS çakışması da var.

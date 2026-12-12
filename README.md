@@ -2,7 +2,7 @@
 
 Araştırma konusu Parkinson hastalığıdır; en az 200 geçerli kayıt hedefiyle makale özetleme ve PMID bağlantılı literatür sentezi projesi. Nihai korpus büyüklüğü ve ders sorumlusu konu onayı takibi [DECISIONS](docs/DECISIONS.md) içindedir; kaynak haritası [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) dosyasındadır.
 
-Son tamamlanan [Plan 003](docs/exec-plans/completed/003-parkinson-corpus-construction-data-quality.md); D-006: **300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv**. Aktif [Plan 004 — Document Representation & Model Feasibility Pilot](docs/exec-plans/active/004-document-representation-model-feasibility-pilot.md) temiz kaynak, temsil ve Colab pilotunu kapsar. Kaynak korpus değişmez; S3 Colab koşuları ve S4 bilimsel değerlendirme tamamlandı. Kapanış onayı bekleniyor. D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. Agent girişleri: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md).
+Tamamlanan [Plan 003](docs/exec-plans/completed/003-parkinson-corpus-construction-data-quality.md); D-006: **300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv**. Tamamlanan [Plan 004 — Document Representation & Model Feasibility Pilot](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md) temiz kaynak, temsil ve Colab pilotunu kapsar. Kaynak korpus değişmez; S3 Colab koşuları ve S4 bilimsel değerlendirme tamamlandı. Plan 004 kapandı. Plan 005 başlamadı. D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. Agent girişleri: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md).
 
 Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; araştırmacı kapanışı onayladı. Kanıt ve sonraki aşamalara devredilen takip maddeleri tamamlanan plandadır.
 
@@ -28,7 +28,7 @@ uv pip check --python .venv/Scripts/python.exe
 
 Notebook GPU eğitimi, model indirme veya bilimsel deney içermez. Araştırmacının sunduğu gerçek Colab/Drive raporu ve doğrulaması tamamlanan Plan 000 içinde kayıtlıdır.
 
-[Plan 004 bilimsel notebook'u](notebooks/004_representation_pilot.ipynb) GPU runtime içindir; aynı bootstrap mantığını kullanır. Yerel `data/processed/plan004/plan004-colab-input.zip` dosyasını Drive proje klasöründe `artifacts/plan004/` altına yükleyin. Notebook'ta commit SHA ve Drive proje yolunu girip hücreleri sırayla çalıştırın; çıktı `pilot-delivery/` altında korunur ve son hücreden ZIP olarak alınır. Detay, bütçe ve gerçek koşu durumu aktif plandadır.
+[Plan 004 bilimsel notebook'u](notebooks/004_representation_pilot.ipynb) GPU runtime içindir; aynı bootstrap mantığını kullanır. Yerel `data/processed/plan004/plan004-colab-input.zip` dosyasını Drive proje klasöründe `artifacts/plan004/` altına yükleyin. Notebook'ta commit SHA ve Drive proje yolunu girip hücreleri sırayla çalıştırın; çıktı `pilot-delivery/` altında korunur ve son hücreden ZIP olarak alınır. Detay, bütçe ve gerçek koşu durumu tamamlanan Plan 004 içindedir.
 
 ## Dosyalar ve Git
 

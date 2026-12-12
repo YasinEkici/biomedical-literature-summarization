@@ -1,8 +1,8 @@
 # Plan 004 — Document Representation & Model Feasibility Pilot
 
-**Durum / tarih:** S0–S4 tamamlandı, kapanış onayı bekleniyor / 12 Aralık 2026.
+**Durum / tarih:** S0–S4 tamamlandı ve plan kapatıldı / 12 Aralık 2026.
 
-**Araştırmacı onayı:** S3 gerçek Colab teslimi kabul edildi. S4 bilimsel değerlendirme yetkili. Plan kapanışı ve Plan 005 ayrıca onaylanacak.
+**Araştırmacı onayı:** S3 gerçek Colab teslimi kabul edildi. S4 bilimsel değerlendirme yetkili. Kapanış onaylandı. Plan 005 ayrı yetki gerektirir.
 
 **Uygulama dalı:** `plan/004-document-representation-model-feasibility-pilot`, güncel main `0883fde` üzerinden açıldı.
 
@@ -372,12 +372,12 @@ Tepe VRAM: T4'te full-FT eğitimi 8,18 GB (ayrılmış 8,81), L4'te Qwen L1 8,85
 | Kol | Girdide yöntem + sonuç | Doğru aktarım / görülen | Uçtan uca | İlk çeyrekteki pasaj payı | I/M/R/D kelime % |
 |---|---:|---:|---:|---:|---|
 | R0 |1+0|0/1|0/20|100%|100/0/0/0|
-| R1 |8+2|5/10|5/20|48%|13/27/39/21|
+| R1 |9+2|5/11|5/20|48%|13/27/39/21|
 | R2 |6+4|4/10|4/20|32%|13/9/45/25|
 | R3 |8+4|4/12|4/20|30%|5/30/42/16|
-| R4 |6+3|3/9|3/20|33%|15/26/35/21|
-| L0 |8+2|6/10|6/20|R1|R1|
-| L1 |10+5|3/15|3/20|—|—|
+| R4 |6+4|3/10|3/20|33%|15/26/35/21|
+| L0 |9+2|6/11|6/20|R1|R1|
+| L1 |10+6|3/16|3/20|—|—|
 
 - R0–R4 ortalama kaynak token payı %3,66–3,67. Pasaj payı sırasıyla %4,0/10,3/2,9/3,4/3,4. R1 daha fazla kısa parça ve başlık alıyor. Bölümler mevcut heuristikle, kalan pay diğer. R2'nin sayısal sonuç ipuçları ortalama 5,5, R1'in 2,4. R2'de tekrarlı üçlü payı %11,9, R1'de %2,9. Sayılar ve örneklem kalıpları tablo işaretlerini veya atıfları da yakalayabilir. R3/R4 pasaj Jaccard ortalaması .151 (0–.278). Seçimler ayrışıyor. R4'ün F1 avantajı dört makalede, R3'ün koruduğu bilgi daha çok. İkisi de seçilen sonuçları doğru aktarmadı. Domain üstünlüğü açık hipotez. 39337061:R3 app-group/sec[2]/fig[5] eğitim doğruluğu/kayıp açıklaması izinli ana makale caption'ı, hedef değil. F1 değerini taşımıyor, otomatik dışlama önerilmedi.
 - 37312046 OR 4,11 R1'de seçilmedi. R2/R3/L1'de seçildi ama aktarılmadı. R1 buna rağmen 13 nadir varyant, iki olası patojenik ve 11 belirsiz sınıflamasını doğru verdi. 37373475:R1 farelerde motor iyileşmeyi aktardı. 37547135:R2 T2 ile T3 karşılaştırmasını karıştırarak anlamlı farkı düşürdü. 36677744:L0 ROT kimliğini yanlış genişletti. 37373475:R4 önceki TBI çalışmasını öne çıkarıp uyarım türünü değiştirdi.
@@ -411,4 +411,14 @@ Tek makale ortalamaları. FLAN R0–R4 sırasıyla CPU seçim .014/.233/.213/16.
 
 ## Kapanış
 
-S0–S4 tamamlandı. Plan 004 araştırmacı kapanış incelemesine hazır ve aktif. Kapanış, taşıma ve main merge için onay bekleniyor. Plan 005 başlamadı. D-004 ve öğretim üyesi konu onayı açık.
+**12 Aralık 2026 · Etiket kontrolü.** Birim için özne, koşul ve yön seçilmiş parçalardan anlaşılabilmeli. Tam cümle şartı yok. 38732120 L1'de striatal vGAT değişimi anlamsız ve erken GABA terminallerinin korunduğu açık. R4'te 25. gün karşılaştırmasında DAT ve vGluT1 azalırken veziküler GABA taşıma belirtecinin istisna olduğu, son sözcük kesilse de anlaşılabiliyor (daha düşük güven). İkisi de mr. 37229140 R1 ve aynı L0 pasajlarında sözcük/sözde sözcük okuma gecikmeleri, artikülasyon ve ses kaydı birlikte sesli okuma görevini destekliyor (m). Tek başına okumadan söz eden R1 çıktısı yeterli değil. Diğer L1/R4 girdilerinde ek düzeltme yapılmadı. Örneğin 37229140 R4'te STG→STN yönü ve konuşma öncesi zamanlama aynı etkiye açıkça bağlanmıyor. Yöntem/sonuç ayrımı retention.csv'de. Çıktı sayımları değişmedi.
+
+**R1 bağlamı.** 36677744:L0'da gövde blok 4'teki rotenone açılımı yok, üretim ROT ile MPTP'yi karıştırıyor. 41811427:L0'da blok 1'deki tremor öncülü atlanıp “It is characterized” ile başlanınca özellik hastalığa genelleniyor. Eksik bağlam zemin hazırlayabilir, kontrollü karşılaştırma olmadan neden ayrıştırılamaz. 307 kayıtlı pasajda yalnız bölüm numarası 62 (105 token), en çok üç kelimelik heading 132 (292), kaynakta doğrulanan kısa atıf ve çapraz başvuru kırıntısı 7 (50). Birleşim 150 pasaj, gerçek FLAN ofsetleriyle 360/5117 token (%7,04, paydada prompt ve EOS dahil). Kategoriler örtüşür. Bilimsel başlıklar da sayıldığı için bu oran geri kazanılabilir bütçe değildir.
+
+**Duyarlılık.** On eşleştirilmiş PMID'de R4−R3 ROUGE-L F1 ×100 ortalama +1,349, medyan −0,688. En büyük iki artış 39337061 (+10,275) ve 38732120 (+7,806), ikisi de tavanlı R4 tekrarları (%76 ve %59). Bunlar ve R3 tavanlı 37229140 çıkarıldığında n=7 ortalama +0,175. Bu yalnız post-hoc duyarlılık, çıktı üzerinden seçim yanlılığı taşır. Ana sonuç on çifttir. BioBERT üstünlüğü veya başarısızlığı kanıtlanmadı. Qwen 20/20 tavanda. L1 37312046 arka plandan çalışma amacına geçerken, 37373475 deneysel model tanımında kesildi. L1'de 3/16 aktarım kesilmeden etkilenmiş olabilir. Geniş bağlam zararı veya tek neden çıkarılamaz.
+
+**İddialar.** Araştırmacının bildirdiği Claude Code ikinci kontrolü 52 birim ve beş H çelişkisini kapsıyor. Uzman veya tam kör anotasyon değil. claims.csv sıfır tabanlı 18 ve 46'da tremor özelliğinin PD'ye ve nöronopatik alt tipin ağır seyrinin tüm Gaucher olgularına genellenmesi desteksiz, açık karşıt önerme yok (U korunur). Bir tabanlı 18 ve 46 olan algoritma ve GlcCer ifadeleri de yeniden kontrol edildi, gövdede destekli. H sonuçları yalnız bu donmuş FLAN, prompt, 64 token ara tavanı ve mevcut üç seviyeli birleştirmeyi bağlar.
+
+**Devir, uygulama yetkisi yok.** Pilot R1 sürümünü koru. R-main ve R-alt temsil adlarını deney kodlarından ayır. Ana deney öncesi numara/atıf kırıntılarını temizleyip anlamlı başlıkları koruyan sürümde kısaltma ve zamir öncüllerini denetle, gerekirse aynı bütçede sınırlı komşu ekle. Referans bölüm etiketleri için ortak hedef ve puanlama politikası belirle. Training target uzunluğu generation tavanından bağımsız, yalnız her fold'un train dağılımından belirlensin. Aynı Qwen ve kaynak politikasıyla geniş max_new_tokens kontrolüne öncelik ver. Checkpoint repetition_penalty=1.05 açık config ve provenance'a taşınmalı. V4 uzunluk ve beam deneyleri korunur. Temperature yalnız do_sample=True ve beam=1, sabit sampling seed ile. Yukarıdaki grup ayrımı iç validation için de geçerli. 45 eğitim ve ek HPO senaryosu ölçüm değil. Tek adım süreleri, dağılım, padding, erken durma, validation, uzun üretim ve yeniden yükleme gerçek ortamda ayrı ölçülmeden toplam saat çıkarılmamalı. Eğitim seed'leri 23/42/7 ve en az 20 başarısız özet incelemesi korunur.
+
+111 test ve tekrar üretim kontrolü geçti. Plan 004 araştırmacı onayıyla kapandı. Plan 005 başlamadı. D-004 ve öğretim üyesi konu onayı açık.

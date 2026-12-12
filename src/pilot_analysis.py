@@ -237,6 +237,44 @@ def length_check(rows, outputs, refs, scorer):
     return out
 
 
+def sensitivity(results, reps, docs, tok):
+    pair = {(v['pmid'],v['arm']): v for v in results}
+    differences, uncapped = [], []
+    counts = Counter()
+    for p,doc in docs.items():
+        a,b = pair[p,'R3'],pair[p,'R4']
+        delta = 100*(b['rougeL_f']-a['rougeL_f'])
+        differences.append(delta)
+        if not (a['cap'] or b['cap']):
+            uncapped.append(delta)
+        else:
+            print(p, 'capped pair', delta, a['repeat3'], b['repeat3'])
+        rep = reps[p,'R1']
+        kinds = {v['block_id']:v['kind'] for v in doc['blocks']}
+        enc = tok(rep['input_text'],return_offsets_mapping=True)
+        assert enc['input_ids']==rep['input_ids']
+        counts['input_tokens'] += len(rep['input_ids'])
+        start = len(PROMPT)
+        for pid,text in zip(rep['passage_ids'],rep['source_passage_texts'],strict=True):
+            end = start+len(text)
+            assert rep['input_text'][start:end]==text
+            size = sum(start <= j-1 < end for _,j in enc['offset_mapping'])
+            value = text.strip()
+            flags = {'all':True,
+                     'number':bool(re.fullmatch(r'(?:\d+\.)+',value)),
+                     'short':kinds[pid.split('#')[0]]=='heading' and len(value.split())<=3,
+                     'citation':len(value.split())<=5 and ('et al.' in value or value in {']).','S8).','Pseudowords]).'})}
+            flags['union'] = any(flags[k] for k in ('number','short','citation'))
+            for k,yes in flags.items():
+                if yes:
+                    counts[k] += 1
+                    counts[k+'_tokens'] += size
+            start = end+1
+    print('R1', counts)
+    print('R4-R3 mean, median, uncapped n, mean', st.mean(differences), st.median(differences),
+          len(uncapped), st.mean(uncapped))
+
+
 def analyze():
     from transformers import AutoTokenizer
     from rouge_score.rouge_scorer import RougeScorer
@@ -330,6 +368,7 @@ def analyze():
         for x in selected:
             if x['pmid']==p:
                 x['encoder_jaccard'] = len(left&right)/len(left|right) if x['arm']=='R4' else None
+    sensitivity(results,reps,docs,tok)
     save('pred_metrics.csv',results)
     save('selection.csv',selected)
     save('hierarchy.csv',hierarchy)
