@@ -1,8 +1,8 @@
 # Plan 004 — Document Representation & Model Feasibility Pilot
 
-**Durum / tarih:** S0–S2 tamamlandı; çalıştırılabilir Colab teslimi hazır; S3 gerçek GPU sonucu bekliyor / 11 Aralık 2026.
+**Durum / tarih:** S0–S4 tamamlandı, kapanış onayı bekleniyor / 12 Aralık 2026.
 
-**Araştırmacı onayı:** S0–S2 uygulaması, onaylı erişim/indirmeler ve tek Colab runner hazırlığı yetkili. Gerçek GPU koşusu araştırmacının Colab ortamında; sonuç olmadan S3 tamamlanmaz.
+**Araştırmacı onayı:** S3 gerçek Colab teslimi kabul edildi. S4 bilimsel değerlendirme yetkili. Plan kapanışı ve Plan 005 ayrıca onaylanacak.
 
 **Uygulama dalı:** `plan/004-document-representation-model-feasibility-pilot`, güncel main `0883fde` üzerinden açıldı.
 
@@ -324,10 +324,91 @@ Tepe VRAM: T4'te full-FT eğitimi 8,18 GB (ayrılmış 8,81), L4'te Qwen L1 8,85
 
 **S3 tamamlandı; S4 bilimsel değerlendirmesine hazır.** Bilimsel karşılaştırma, ROUGE yorumu, factuality ve Plan 005 seçimi S4'tedir. Plan 004 kapanmadı.
 
-## Kapanış
+## Tarihsel S0–S2 kontrolleri
 
 **Kesinti sonrası S0–S2 yeniden doğrulama / 11 Aralık 2026:** 95 test tekrar geçti; `uv lock --check --offline` ve pilot ortamının dependency kontrolü geçti. Kaynaklardan salt okunur yeniden hesaplanan 300 ana +10 pilot temiz kayıt mevcut artifact'lerle eşleşti; 83 ham response hash'i, 2 B/7 üçüncü taraf dışlaması ve 300/10/7 ayrımı korundu. 50 temsil cached encoder sıralaması ve input/model-revision imzalarıyla yeniden hesaplandı (511–512 token); encoder inference tekrar yapılmadı. 29 asset dosyasının hash'i, 930 token-profile kaydı, sonuç indeksi/provenance ve ZIP CRC/tüm üyelerinin diskle eşitliği doğrulandı. Yeni model/veri indirme, training/GPU koşusu veya veri artifact'inde değişiklik yok; S3 hâlâ not_run. Yalnız bu doğrulama notu eklenmiştir; `424f325` Colab bağlantısı ve config'teki mevcut ZIP hash'i geçerlidir.
 
 **Git teslimi:** S0–S2 kod/config/notebook ve 12 kaynak notu `a3e65b0` ile plan dalında kaydedildi. Commit'teki source/uv.lock blob hash'leri gerçek CPU hazırlık artifact'indeki implementation hash'leriyle eşleşti. Küçük CPU sonuç indeksi `results/registry.csv` içindedir; execution-base `0883fde`, çalışma ağacı o sırada değişikti ve sonradan yakalanan code commit'i ayrıca kayıtlıdır. Bu CPU girdileri GPU/özetleme metrikleri değildir. Aktif dal push edilir; main'e merge yapılmaz. S3 gerçek sonuç beklemeye devam eder.
 
-Bu plan araştırmacı tarafından S0–S2 ve S3 çalıştırıcı hazırlığı için onaylandı. S3 gerçek Colab sonuçlarıyla teknik olarak tamamlandı (12 Aralık 2026); S4 bekliyor. Gerçek temiz kaynak/temsil ve Colab çıktıları, tests/hash/izolasyon kontrolleri ve sınırlı Plan 005 devri olmadan tamamlandı yazılmaz. Araştırmacı kapanış onayından sonra completed taşıması/merge yapılır; sonraki plan ayrıca incelenir.
+## S4 — Pilot kanıtı ve deney devri · 12 Aralık 2026
+
+**Kapsam.** S3 teknik teslimi araştırmacı tarafından kabul edildi. S4 analizi `0c61bf2`, S3 kaydı `e0e31bd`. On bağımsız pilot makalede keşifsel, eşleştirilmiş değerlendirme. Aynı PMID tekrarları bağımsız gözlem sayılmadı. 214 deneme içindeki tek T4 OOM için tahmin yok. 213 satırdan 6 warm-up, 2 eğitim debug ve 115 H ara üretimi çıkarılınca **90 nihai metin** kalıyor. Kesilmişler dahil. Ana 300 hedef, rezerv, yeni inference, eğitim ve fold yok.
+
+**Yeniden üretim.** Yerel hazırlık, tokenizer cache ve S3 teslimi korunarak kilitli pilot ortamında `python -m src.pilot_analysis`. S3 config geçmişinde 62. satırdan sonra yalnız D-018 sınır değişimi var. Run/prediction, config ve hazırlık hash'leri, pilot rol/ID, ortak pasajlar, tokenizer erişimi olan modellerin son girdi hash'leri ve 20 XML dayanağı kontrol edildi. BioBART kaynak tarafı runner'ın R1 metninden yeniden kuruldu, tokenizer cache'i olmadığı için token hash'i ve referans token sayımı tekrarlanmadı. R0'da son pasajın erişilmeyen kısmı ofsetle ayrıldı. S3 günlüğü ve kayıtlar salt okunur. 111 test, uv lock ve bağımlılık kontrolü geçti.
+
+[Sonuçlar](../../../results/plan004/) içinde `pred_metrics.csv` PMID × kol, `summary.csv` makro ortalama, medyan, örneklem SD, min ve maks (tek gözlem SD'si boş), `paired.csv` aynı PMID üzerinde ilk kol eksi karşılaştırıcı ve kazanma/beraberlik/kaybetme. `selection.csv` üretimden bağımsız seçimler, `length.csv` eşit kelime önekleri, `hierarchy.csv` ara maliyet ve tam kaynakla örtüşme. `units.csv` ve `claims.csv` gözleme dayalı değerlendirme girdileri, diğerleri kodla yeniden hesaplanır. Boş değer uygulanamaz veya ölçülemedi anlamındadır.
+
+### Örtüşme, uzunluk ve aynı makalede değişim
+
+`rouge-score==0.1.2` ile etiketleri korunmuş yapılandırılmış referansa karşı ham metin. Küçük harf, ASCII [a-z0-9] dışı ayraç, üç karakterden uzun tokenlarda NLTK Porter stemming. Noktalama, eksi işareti, Yunan harfi ve ondalık ayraç anlamı korunmayabilir. R1/R2 n-gram, L tüm özet LCS, cümle birleşimli Lsum yok. P/R/F ayrı hesaplandı. 90 × 3 F1 kayıtla 1e-10 içinde aynı. P-021 Tablo 1–2 gereği başka paketle özdeşlik varsayılmadı. Aşağıdaki oranlar 0–1, kelime boşlukla ayrılan birim, uzunluk oranı makale oranlarının ortalaması.
+
+| Kol | n | R-1 / R-2 / L F1 | L P / R | kelime | çıktı/ref | tavan | L farkı ve G/B/M |
+|---|---:|---|---|---:|---:|---:|---|
+| FLAN R0 |10|.093/.040/.068|.608/.036|15.5|.060|0|baz|
+| R1 |10|.127/.037/.083|.469/.047|26.5|.108|0|R0 +.0153 5/0/5|
+| R2 |10|.125/.035/.083|.516/.048|27.1|.112|0|R1 −.0003 6/0/4|
+| R3 |10|.101/.024/.072|.456/.041|25.8|.102|1|R1 −.0110 3/0/7|
+| R4 |10|.113/.026/.086|.501/.050|32.2|.123|2|R3 +.0135 4/0/6|
+| Qwen L0 |10|.251/.081/.151|.298/.102|90.2|.344|10|R1 +.0674 9/0/1|
+| Qwen L1 |10|.313/.131/.180|.365/.121|88.9|.340|10|L0 +.0298 6/0/4|
+| LongT5 kısa |3|.137/.028/.077|.284/.044|44.0|.151|0|baz|
+| LongT5 uzun |3|.148/.043/.105|.299/.064|55.0|.191|3|kısa +.0282 2/0/1|
+| FLAN H final |3|.186/.054/.110|.316/.068|54.0|.193|1|R1 +.0363 2/0/1|
+| R0 1024 |3|.066/.020/.045|.522/.024|14.0|.047|0|R0 −.0047 0/0/3|
+| R1 1024 |3|.093/.031/.062|.523/.033|19.0|.064|0|R1 −.0117 2/0/1|
+| R1 300 |2|.119/.043/.076|.524/.042|20.0|.078|0|R1 aynı iki metin|
+| BioBART |3|.185/.041/.100|.256/.062|72.7|.252|3|R1 +.0258 3/0/0|
+
+- **Sayım düzeltmesi.** On referansta FLAN medyanı **454,5** (448 ve 461 ortası, 347–770), Qwen 433,5 ve ortak kelime 256,5. Önceki 462/462,5 ifadesi preparation içindeki on sayı ve tekrar sayımla uyuşmuyor. FLAN 50 çıktıda decoder başlangıcı hariç 35, dahil 36. Seq2seq max_length başlangıcı içerir, Qwen max_new_tokens içermez. R1 150/300 her ikisinde EOS ile 48 ve 24 yeni token. Bu deney Qwen veya adapte modelde geniş tavanı sınamadı.
+- 90 finalin 30'u tavanda. 27 EOS'suz, üç BioBART zorlanmış EOS ayarıyla sınırda. 28 metinde son noktalama yok (Qwen 18/20), bu yalnız yaklaşık belirti. Yarım sayı ve kelimeler ayrıca gözlendi. Ara aşamada 45/115 tavanda, ikisi tam sınırda EOS, **43 EOS'suz**. Qwen 18 başlığı kaldırılınca L0/L1 L-F1 .1508/.1808. Kesilmeyi geri almaz.
+- Kol içi kelime–L Pearson r (n=10) R0–R4 .68/.89/.91/.94/.75, L0/L1 .22/.02. P-062 Tablo 1 uzunluk duyarlılığına gerekçe sağlar. Başlığı kaldırıp ikili kısa çıktının kelime sayısına iki metni de indirince L0−R1 +.0674'ten −.0113'e, R1−R0 +.0153'ten −.0061'e ve L1−L0 +.0298'den +.0372'ye değişti. Sıra ve içerik de değişir. Bu yapay kırpma nedensel düzeltme veya yeni decoding değildir. L0 ve R1 pasajları aynı olsa da mimari, tokenizer, prompt, ön eğitim, instruction tuning, NF4 ve decoding farklı. L1 aynı Qwen'de R1 üstüne kaynak başından ekler, kapsam ve konum birlikte değişir. R1 1024'te kotalar yeniden seçilir, 512'nin üst kümesi garanti değil.
+
+### Kanıt nerede kayboluyor?
+
+Üretim metinlerini açmadan önce pilot referansları ve gövde üzerinden bir yöntem/örneklem ve bir sonuç seçildi. Önceki teknik özet biliniyordu, kör uzman çalışması yapılmadı. `units.csv` sıfır tabanlı temiz blok → source_node_path → PMCID/ham XML bağlantısını kullanır. 20/20 için kaynak ve temiz metin desteği görüldü. XML hash, makale ID ve blok sözcük örtüşmesi otomatik destek kontrolüdür, anlamsal değerlendirme agent yorumudur. Dahil edilen anlam tanınabilir olmalı. Yalnız ilgili kelime, farklı bir çalışma, yönsüz ilişki veya eksik koşul yeterli sayılmadı. Örneğin 37547135'te yüksek DII ile PD birlikteliği yönü yeterli, nedensellik veya düzeltilmiş etki iddiası aranmadı. Bu örnekler tüm önemli bulguları kapsamaz.
+
+`m/r` girdi yöntem/sonuç desteği, büyük harf aynı bilginin doğru aktarımı, tire ikisi de yok. Bir birimin aktarımı metnin kalanını doğrulamaz. `retention.csv` girdide bulunan / kaynakta doğrulanan, doğru taşınan / girdide bulunan (sıfır paydada boş), doğru taşınan / kaynakta doğrulanan değerlerini verir. Bunlar yerel kontrol sayımlarıdır.
+
+| Kol | Girdide yöntem + sonuç | Doğru aktarım / görülen | Uçtan uca | İlk çeyrekteki pasaj payı | I/M/R/D kelime % |
+|---|---:|---:|---:|---:|---|
+| R0 |1+0|0/1|0/20|100%|100/0/0/0|
+| R1 |8+2|5/10|5/20|48%|13/27/39/21|
+| R2 |6+4|4/10|4/20|32%|13/9/45/25|
+| R3 |8+4|4/12|4/20|30%|5/30/42/16|
+| R4 |6+3|3/9|3/20|33%|15/26/35/21|
+| L0 |8+2|6/10|6/20|R1|R1|
+| L1 |10+5|3/15|3/20|—|—|
+
+- R0–R4 ortalama kaynak token payı %3,66–3,67. Pasaj payı sırasıyla %4,0/10,3/2,9/3,4/3,4. R1 daha fazla kısa parça ve başlık alıyor. Bölümler mevcut heuristikle, kalan pay diğer. R2'nin sayısal sonuç ipuçları ortalama 5,5, R1'in 2,4. R2'de tekrarlı üçlü payı %11,9, R1'de %2,9. Sayılar ve örneklem kalıpları tablo işaretlerini veya atıfları da yakalayabilir. R3/R4 pasaj Jaccard ortalaması .151 (0–.278). Seçimler ayrışıyor. R4'ün F1 avantajı dört makalede, R3'ün koruduğu bilgi daha çok. İkisi de seçilen sonuçları doğru aktarmadı. Domain üstünlüğü açık hipotez. 39337061:R3 app-group/sec[2]/fig[5] eğitim doğruluğu/kayıp açıklaması izinli ana makale caption'ı, hedef değil. F1 değerini taşımıyor, otomatik dışlama önerilmedi.
+- 37312046 OR 4,11 R1'de seçilmedi. R2/R3/L1'de seçildi ama aktarılmadı. R1 buna rağmen 13 nadir varyant, iki olası patojenik ve 11 belirsiz sınıflamasını doğru verdi. 37373475:R1 farelerde motor iyileşmeyi aktardı. 37547135:R2 T2 ile T3 karşılaştırmasını karıştırarak anlamlı farkı düşürdü. 36677744:L0 ROT kimliğini yanlış genişletti. 37373475:R4 önceki TBI çalışmasını öne çıkarıp uyarım türünü değiştirdi.
+- LongT5 kısa/uzun girdide 3/6 ve 4/6, doğru taşınan 3 ve 1. Uzun örnekte tablo biçim kodları da kopyalandı. H yaprak girdileri 6/6, yaprak çıktıları 2/6, son modele verilen ara özetler ve final 1/6. 41618357'de myriocin adının geçmesi retinal etkinin taşındığı anlamına gelmiyor. R0/R1 1024'te 2/6 ve 3/6 korunup 0 ve 1 aktarıldı. R1 300'de 2/4 korunup 0 aktarıldı. BioBART 3/6 girdiden 1 aktardı (GBA1 yazımı bölündü). Bu dar seçimlerin dışında kalan doğru iddialar da var.
+
+### İddia doğruluğu ve kopyalama
+
+P-061 Tablo 3'ün küçük anlam birimlerinden ve P-063 §2.2'nin popülasyon, karşılaştırma ve sonuç ayrımından yararlanıldı. Klinik olmayan çalışmaya PICO zorlanmadı. `claims.csv` ilk üç önceden seçilmiş uzunluk örneğini (37312046, 41811427, 41618357) R1/L0/L1/H ile eşleştirir. Son üç satır başka PMID'lerden seçilmiş hata örnekleridir, ortak paydaya girmez. Aynı iddia tekrarları bir kez. S destek, C çelişki, U yetersiz veya belirtilmemiş, N tamamlanmamış/değerlendirilemez. Referansta yokluk hata sayılmaz.
+
+| Dayanak | S | C | U | N |
+|---|---:|---:|---:|---:|
+| Gerçek son girdi |45|0|3|4|
+| Temiz gövde |40|5|3|4|
+| Referans |16|1|31|4|
+
+52 seçili birim 12 metinden gelir. Gövdede R1 6/7, L0 15/17, L1 13/16, H 6/12 destekli. Kolların iddia türü ve yoğunluğu farklı. Bu oranlar insan değerlendirmesi veya popülasyon hata oranı değildir. H'deki beş çelişki iki makalede yoğunlaştı. 41811427 yaprak 14'te logaritmik dönüşüm var, reduce 1 ve finalde yok. Aynı makalede kontrol eşikleri ve hasta çapraz tablosu karıştı. 41618357 yaprak 3'te klonlama vektörleri birleştirildi, yaprak 10'da iki antikorun konak türü değişti. Son adım hatalı girdiye sadık kalabiliyor. 41618357:R1 kısmi işlev kaybı koşulunu, L1 ise şiddetli seyir için alt türü düşürdü. Bunlar U olarak kaldı. İncelenen grupta diğer sayı, yön, negasyon, nedensellik veya hayvandan insana aktarım hatalarının yokluğu kanıtlanmadı.
+
+P-059 §4.1 ve P-060 doğrultusunda prompt çıkarılmış girdiyle en uzun bitişik eşleşmeler, Unicode kelime tokenları (casefold), örtüşen n-gramlarda tekrar payı 1−benzersiz/toplam, yenilik kaynakta bulunmayan oluşum payı. Özgün tokenizer replikasyonu değil. Çıktıdaki komut yankısı korundu. Coverage/density ortalamaları R1 .980/14.78, L0 .853/6.40, L1 .939/5.74, native kısa 1/48.33, uzun .978/48.47, BioBART .916/41.65 (3/3 komut yankısı). H final ara metinlere karşı .994/50.07, gövdeye karşı .978/5.09. BioBART'ın yüksek kopyalaması, FLAN'ın kısa metinde yüksek precision'ı ve H'nin tekrarları bilimsel tamlık göstermiyor. R3/R4 üç tavan örneğinde üçlü tekrar %59–81. Bu kayıtlar puanlarda tutuldu.
+
+### Maliyet ve araştırmacıya öneri
+
+Tek makale ortalamaları. FLAN R0–R4 sırasıyla CPU seçim .014/.233/.213/16.136/16.351 sn, T4 üretim .85/1.18/1.27/1.16/1.56 sn. Bileşen toplamı yaklaşık .86/1.41/1.49/17.29/17.91 sn, farklı ortamlar ve ortak ön hazırlık hariç. Tekrarlı koşuda seçim cache edilebilir. T4 LongT5 3.10→5.43 sn. L4 H toplam 40.29 sn/makale (118 çağrı, 120.86 sn toplam, 113.88 ara), BioBART 1.26 sn. L4 Qwen 20.47/27.68 sn, T4 L0 tek 29.75 sn ve L1 OOM. L1 genişletmenin ayrı CPU süresi ölçülmedi. T4/L4 yükleme ve VRAM S3 tablosu ve run.model_loads içinde. S3'teki 1.912,5 sn tüm oturumların toplamı. Yükleme, doğrulama ve kesintiler adım süresi değildir.
+
+- P-015 aynı BART eğitimi altında seçim etkisini incelemek için emsal. P-011 uzun bağlam kazanımları adapte edilmiş koşullardan. P-017 ve P-032 aşama/bölüm hedeflerini öğrenen sistemler, burada H donmuş ve eğitimsiz. DR4–7 kanıt yerine kullanılmadı. Hipotezler: adaptasyonla sonuç aktarımı artabilir, temsil farkı değişebilir ve ek bağlam ancak çıktı alanı yeterliyse kullanılabilir.
+- **Ortak zorunlu çekirdek.** E0 Lead-3, G0 donmuş FLAN, G1 full ve G2 LoRA aynı bölüm kotalı R1 ile, protokolün alternatif temsil kolu R-alt = R0 + G2. R-alt'ı G2 ile aynı ayar, adım bütçesi, durdurma kuralı ve decoding ile sıfırdan eğit. İlk hipotez bölüm kotası ile baştan kesmenin farkı. R1 temel seçim çünkü kaynak çeşitliliği, iyi yöntem kapsamı ve düşük maliyet birlikte var. R3'te daha yüksek gözlenen kapsamı dışlamaz. L0 aynı R1 pasajları ve L1 geniş Qwen 7B NF4 sabit, L4. Ortak decoding kuralı ve çıktı duyarlılığı önceden kayıtlı olsun. T4'e sessiz daraltma yok.
+- **Dengeli tercih.** 45 ana eğitim korunur. R2'yi ek extractive baseline ve seçici tanısı olarak, R3/R4'ü aynı adaylarla hedef-kör kapsam karşılaştırması olarak tut. Sonuç bilgisi ve iddia denetimine bütçe ayır. Bu kapsam R3/R4'ün adapte modelde etkisini çözmez.
+- **Genişletilmiş.** Önce tek ek hipotez seç. LongT5 adapte kısa/uzun çifti veya R3/R4 eşlenmiş LoRA çifti (+30 eğitim). BioBART için önce görev adaptasyonu ve kopyalama kontrolü. H ancak yön/koşul/sayı kaybına karşı aşama denetimiyle. 8k, LED ve Qwen 1.5B koşulmadı. Kesin model kararı yok.
+- **İzolasyon.** D-006 sabit. Aynı study-family gruplarıyla sabit 5 dış fold, eğitim seed'leri 23/42/7. Tek hastalıkta etiket sabit, grup bütünlüğü öncelikli. Her fold orijinal checkpoint, öğrenilen seçici yalnız iç train, aynı validasyon, eşit full/LoRA HPO bütçesi. Validation early stopping, en iyi checkpoint ve decoding seçimi. Fold kararlarını başka fold'a taşımadan tek test. Ana hedeflerle bu pilotu optimize etme. Tam hedef uzunluklarını her train'de incele, seçilen kapsam yüzdeliğini, EOS ve bellek sınırını kaydet. Sessiz kesme yok. 512 ana aday, 1024 ancak maliyet ve yeni seçimle. Validation max_length 50/100/150, sonra beam 2/4/6 ve sampling sıcaklık .3/.7/1.0 protokole göre. Ayrı geniş tavanı train dağılımı ve validation kesilmesine göre önceden tanımla. Qwen için aynı kaynak/decoding ile iki bağlamda ayrıca max_new_tokens duyarlılığı önerilir. OOF'ta seçim yapılmaz.
+- **Değerlendirme.** Validation L-F1, eşitlikte R-1 ve süre. Ana raporda v4 ROUGE-1/2/L ve BERTScore (pencere/kesilme, sürüm ve checkpoint bildir), fold ortalama/SD, seed değişimi ve aile düzeyinde eşleştirilmiş bootstrap GA. Seed tekrarlarını bağımsız kabul etme. En az 20 gerçek başarısız özetin hata analizi ayrıca yapılacak. P-022 Tablo 3 LongDocFACTScore için gerekçe, P-033 Tablo 2 MiniCheck için aday kanıtı. En fazla biri, kanıt getirme hatası ve yerel küçük kontrol kümesiyle kalibre edilirse yardımcı. İkisi de bu pilotta çalıştırılmadı.
+- **Bütçe senaryosu, süre taahhüdü yok.** 300 → yaklaşık 60 dış test, 24 validation, 216 train (gruplar değiştirir). 45 koşu × 2–4 gerçekleşen epoch × 216 = 19.440–38.880 örnek geçişi. G1 ve G2 için fold başına ikişer ek kısa aday, tek sabit arama seed'i ve 1–2 epoch varsayımı +4.320–8.640. Batch 1 varsayımında toplam 23.760–47.520 adım. T4'te 10 adımlık paket 41,22/28,22 sn, yalnız save 13,33/5,41 sn. Reload, debug üretim ve ısınma ayrıştırılamıyor. Duyarlılık için 1–3 sn/adım varsayımıyla **6,6–39,6 saat** (yalnız eğitim), tek kayıt/koşu için 25 full + 40 LoRA yaklaşık 549 sn save. Native tek adımdan epoch çıkarılmadı. Validation'da 8 benzersiz decoding × 24 × 45 en çok 8.640, OOF 2.700, ayrıca checkpoint izlemesi, G0, HPO ve ek tavan kontrolleri. İlk 11.340 üretim 1–4 sn varsayımıyla 3,2–12,6 saat. Erken durdurmada her epoch 24 validation üretimi seçilirse 110–220 epoch için +2.640–5.280 üretim (yeniden kullanım öncesi). Qwen L4 300 × iki kol sabit 150 tavanında yaklaşık 4 saat, daha geniş çıktı dahil değil. 4 saatlik pilot tavanı gelecek eğitimi yetkilendirmez. Önce gerçek train/validation süresi ve kesintiden dönüş ölçülmeli.
+
+## Kapanış
+
+S0–S4 tamamlandı. Plan 004 araştırmacı kapanış incelemesine hazır ve aktif. Kapanış, taşıma ve main merge için onay bekleniyor. Plan 005 başlamadı. D-004 ve öğretim üyesi konu onayı açık.

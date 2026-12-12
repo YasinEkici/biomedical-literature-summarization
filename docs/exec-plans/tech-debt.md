@@ -1,5 +1,10 @@
 # Tech Debt
 
+## TD-007 — Üretim sınırında EOS ve uzunluk sayımı
+
+- **12 Aralık 2026 / açık.** Plan 004 S4, C-005. BioBART 3/3 finalde forced EOS ayarı ile tavanda. `possible_truncation=false` tek başına güvenilir bir tamamlanma ölçüsü değil. H ara çıktılarında iki doğal sınır/EOS çakışması da var.
+- **Sonraki üretim öncesi.** Başlangıç hariç token, tavan, EOS, checkpoint zorlama ayarı ve bitiş belirsizliğini ayrı tut. Zorlanmış ve doğal bitişi salt son token üzerinden ayırt etme. Referans medyanını kayıtlı token listesinden üret. Pilotun özgün kayıtları değiştirilmedi.
+
 ## TD-006 — Araştırma türü etiketlerinin tamamlanması
 
 - **Tarih / durum / önem:** 11 Aralık 2026 / Açık, sonraki temsil ve veri analizi planına devredildi / Düşük; Plan 003 kapanış blokeri değil.
