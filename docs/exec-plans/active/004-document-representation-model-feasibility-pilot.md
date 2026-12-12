@@ -288,10 +288,46 @@ Hedefli Colab çalışabilirlik incelemesinde gerçek koşuyu engelleyen sorunla
 
 Araştırmacı onayıyla generation tavanı 300, hiyerarşi yaprak tavanı 48; makale başına 59 ve toplam 127 hiyerarşi çağrısı ölçülmüş yapraklardan türetildi (D-018). Hiyerarşi her makale için gerçek yaprak sayısından kalan en kötü çağrı ihtiyacını ayırır; sınır aşılırsa `not_feasible`/`bounded_incomplete` yazar, tam kaynak tamamlanınca `complete_full_source` kaydeder, chunk atmaz. Gerçek FLAN tokenizer'ı ve en kötü 63 token ara özetle CPU simülasyonunda üç makale de 25/41/55 çağrı, 3 seviyede tam kaynakla tamamlandı; her prompt ≤512 token. Config hash'i `fa5714d0…`; `config_lineage` önceki `b05b224b…` hash'ini yeniden üretir ve run kaydına `config_history` yazılır. Gerçek teslim kopyasında 62 satır geçerli kaldı. 107 test geçti. Notebook metni 300 çağrıya güncellendi. **S3 tamamlanmadı.**
 
+## S3 üçüncü Colab koşusu (L4) ve nihai teknik doğrulama — 12 Aralık 2026
+
+**Koşu:** NVIDIA L4 23 GiB, kod `1429749`, `RUN_GROUPS=qwen,p3,biobart`, tek oturum, `exit_code=0`. Kümülatif teslim: 4 runner oturumu + 1 argüman hatası; `run.json` `370fe473…`, `predictions.jsonl` `49d5e24c…`, `plan004-share.zip` `1f45a6f1…` (Drive `artifacts/plan004/pilot-delivery/`, yerel ignored kopya). Ham dosyalar değiştirilmedi; doğrulama salt okunurdur.
+
+**Bütünlük:** 213 satır, mükerrer/boş/`partial_stop` yok; 214. çağrı T4'teki L1 OOM denemesi. İlk 53 satır ilk koşunun doğrulanmış hash'iyle (`232d3a4e…`) bayt düzeyinde aynı; 54–62. satırlar oturum-3 loguyla birebir ve L4 oturumundan önce; yeni 151 satır L4 oturumu içinde. Smoke/LongT5 kayıtları (loss 2,4512 / 3,1965 / 3,2804, checkpoint/adapter hash'leri) aynı. Config `fa5714d0…` canlı config'le, `config_lineage` önceki `b05b224b…` hash'ini yeniden üretiyor; `config_history` değişikliği 62 satır üzerinde kaydetmiş. Preparation hash'i, `1429749` commit'inin dört implementation blob'u, dört model revision'ı ve 8 LFS indirmesinin resmi envanter hash'i eşleşti (BioBART için yerel envanter yok; dosya hash'leri ledger'da).
+
+**Qwen 7B NF4:** L0 10/10 (1 T4, 9 L4), L1 10/10 (L4); T4 OOM'u L4'te çözüldü, blocker kalktı, 4 beam/model/context değişmedi. L0 girdileri 471–564 token ve 10 pilotun hepsinde R1 pasajlarıyla birebir; L1 4.092–4.096 token, R1 pasajlarının tamamını korur, kaynak sırasıyla 62–110 ek pasaj. Ölçüm: L0 T4 29,8 sn / L4 20,3–20,6 sn (medyan 20,5), tepe 6,07–6,19 GB; L1 L4 27,6–27,7 sn, tepe 8,85 GB (ayrılmış 10,25 GB). Aynı warm-up girdisi T4 ve L4'te aynı metni üretti. 20 çıktının tamamı 150 token tavanında EOS'suz (`possible_truncation`); 18'i "**Abstract**" başlığıyla başlıyor; tekrarlanan trigram oranı ≤0,058. Yükleme: T4 244,6 sn (indirme+doğrulama 166,3), L4 151,9 sn (129,7). Not: T4 OOM ayrıntısı (7,00 GiB istek) `run.json`'dan başarı sonrası kalktı; bu planda ve oturum-3 logunda korunur.
+
+**Hiyerarşi (FLAN, üç pilot):** Üçü de `complete_full_source`, 3 seviye (yaprak → bir reduce → final). Yaprak/reduce/final: 21/2/1 = 24 çağrı (sınır 26), 35/4/1 = 40 (42), 48/5/1 = 54 (59); toplam 118/127. Yerelde aynı FLAN tokenizer'ıyla bütün yaprak, reduce ve final girdileri token düzeyinde yeniden üretildi (input hash eşleşmesi); yaprak pasaj kimlikleri sırasıyla makalenin 210/322/553 pasajının tamamı, tekrar yok, sessiz chunk kaybı yok. En büyük girdi 512 token. Benzersiz kaynak tokenı 9.627/16.135/22.661; işlenen toplam girdi 54.560, çıktı 5.733 token, 120,9 sn (22,2/42,7/55,9), tepe 1,18 GB. Karşılaştırma için R1 tek geçiş 511–512 token ve pasajların %12,9/%9,0/%3,8'i, 0,6–1,35 sn. 115 ara özetin 43'ü 64 token tavanında EOS'suz; `41618357:H:final` 150 tavanında EOS'suz. Ara özet kesilmesi kapsam kaybı değil, S4'te incelenecek içerik kaybı riskidir.
+
+**1024 / 150–300 / BioBART:** 1024 koşulu 6/6, girdiler 1.023–1.024, hepsi EOS ile bitti. R0'da 512 pasajları 1024'ün alt kümesi; R1'de değil, çünkü seçim bütçeyle yeniden yapılıyor (iki faktör birlikte değişir). 300 tavanı iki pilotta (37312046, 41811427; 150'de tavana ulaşan R1 olmadığından üç pilotun ilk ikisi) R1-150 ile aynı girdiyi kullandı ve **aynı metni** üretti (48/24 token, EOS); tavan bu iki pilotta bağlayıcı değildi. BioBART-base 3/3 + warm-up: 462–514 token girdi, 1,25–1,27 sn, 0,68 GB. Çıktılar prompt dahil girdinin kopyasına yakın; satır sonları NBSP dizilerine dönüşmüş. 149 token + checkpoint'in `forced_eos_token_id`'si nedeniyle `ended_with_eos=true` görünür, fiilen 150 tavanında kesiktir; `possible_truncation=false` bu satırlarda yorumlanmamalı. Kod değişmedi.
+
+**Kümülatif bütçe (D-018, 300 çağrı):**
+
+| Kalem | Kullanım | Tavan |
+|---|---|---|
+| GPU süresi (kurulum dahil) | **1.912,5 sn gözlenen** (T4 839,6 + L4 1.072,9); tahmini kesinti payı **0** | 14.400 sn (%13,3) |
+| Generation çağrısı | **214**: P1 76 (1 başarısız OOM dahil), P2 7, P3 127, P4 4. Bunların 6'sı warm-up, 115'i ara özet | 300 |
+| Hiyerarşi çağrısı | 118 | 127 |
+| Yeni indirme | 18.398.685.872 B | 26.843.545.600 B (%68,5) |
+| Tekrar indirme | 16.239.621.584 B (yeni VM'lerde Qwen + FLAN) | 26.843.545.600 B (%60,5) |
+
+Tepe VRAM: T4'te full-FT eğitimi 8,18 GB (ayrılmış 8,81), L4'te Qwen L1 8,85 GB (10,25). Disk: tavan yazma öncesi kontrollerle uygulandı, hiç durdurmadı; tepe disk ve sistem RAM'i runner tarafından ölçülmedi.
+
+**S3 kabul kontrolü:** FLAN R0–R4 50/50; Qwen L0/L1 20/20; full-FT/LoRA smoke (finite loss, trainable/frozen, save/load/resume, üretim) geçti; LongT5 6 inference + 4.096 token optimizer adımı; hiyerarşide ara/final çağrılar ve kapsam hesabı; 1024 duyarlılığı, 150/300 ve BioBART tamam. Her PMID/config'te çıktı, GPU/env, süre/VRAM/token/indirme/çağrı ve artifact hash'i var; OOM geçmişi saklı.
+
+Çalıştırılmayanlar kapanış engeli değildir:
+- LongT5 8k probe: planda koşullu ("uygunsa").
+- LED / Qwen 1.5B: koşullu fallback; gerek kalmadı.
+
+Ölçülmeyen alanlar da engel değildir; yeniden koşu gerekmez:
+- Sistem RAM ve tepe disk.
+- İlk FLAN yükleme süresi.
+
+**S3 tamamlandı; S4 bilimsel değerlendirmesine hazır.** Bilimsel karşılaştırma, ROUGE yorumu, factuality ve Plan 005 seçimi S4'tedir. Plan 004 kapanmadı.
+
 ## Kapanış
 
 **Kesinti sonrası S0–S2 yeniden doğrulama / 11 Aralık 2026:** 95 test tekrar geçti; `uv lock --check --offline` ve pilot ortamının dependency kontrolü geçti. Kaynaklardan salt okunur yeniden hesaplanan 300 ana +10 pilot temiz kayıt mevcut artifact'lerle eşleşti; 83 ham response hash'i, 2 B/7 üçüncü taraf dışlaması ve 300/10/7 ayrımı korundu. 50 temsil cached encoder sıralaması ve input/model-revision imzalarıyla yeniden hesaplandı (511–512 token); encoder inference tekrar yapılmadı. 29 asset dosyasının hash'i, 930 token-profile kaydı, sonuç indeksi/provenance ve ZIP CRC/tüm üyelerinin diskle eşitliği doğrulandı. Yeni model/veri indirme, training/GPU koşusu veya veri artifact'inde değişiklik yok; S3 hâlâ not_run. Yalnız bu doğrulama notu eklenmiştir; `424f325` Colab bağlantısı ve config'teki mevcut ZIP hash'i geçerlidir.
 
 **Git teslimi:** S0–S2 kod/config/notebook ve 12 kaynak notu `a3e65b0` ile plan dalında kaydedildi. Commit'teki source/uv.lock blob hash'leri gerçek CPU hazırlık artifact'indeki implementation hash'leriyle eşleşti. Küçük CPU sonuç indeksi `results/registry.csv` içindedir; execution-base `0883fde`, çalışma ağacı o sırada değişikti ve sonradan yakalanan code commit'i ayrıca kayıtlıdır. Bu CPU girdileri GPU/özetleme metrikleri değildir. Aktif dal push edilir; main'e merge yapılmaz. S3 gerçek sonuç beklemeye devam eder.
 
-Bu plan araştırmacı tarafından S0–S2 ve S3 çalıştırıcı hazırlığı için onaylandı. Gerçek Colab sonuçları bekleniyor. Gerçek temiz kaynak/temsil ve Colab çıktıları, tests/hash/izolasyon kontrolleri ve sınırlı Plan 005 devri olmadan tamamlandı yazılmaz. Araştırmacı kapanış onayından sonra completed taşıması/merge yapılır; sonraki plan ayrıca incelenir.
+Bu plan araştırmacı tarafından S0–S2 ve S3 çalıştırıcı hazırlığı için onaylandı. S3 gerçek Colab sonuçlarıyla teknik olarak tamamlandı (12 Aralık 2026); S4 bekliyor. Gerçek temiz kaynak/temsil ve Colab çıktıları, tests/hash/izolasyon kontrolleri ve sınırlı Plan 005 devri olmadan tamamlandı yazılmaz. Araştırmacı kapanış onayından sonra completed taşıması/merge yapılır; sonraki plan ayrıca incelenir.

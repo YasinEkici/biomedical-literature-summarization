@@ -2,7 +2,7 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif: [004 — Document Representation & Model Feasibility Pilot](docs/exec-plans/active/004-document-representation-model-feasibility-pilot.md).
-   S0–S2 teslimi ve Colab runner hazır; gerçek GPU sonucu olmadan S3 tamamlanmaz.
+   S0–S3 tamamlandı (gerçek Colab T4/L4 koşuları); sıradaki S4 bilimsel değerlendirme.
    Plan 003 kaynakları salt okunur: 300 ana + 10 bağımsız pilot + 7 rezerv; D-006 kapalı.
    D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. D-013–D-018 geçerli.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
