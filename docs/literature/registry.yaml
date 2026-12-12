@@ -231,7 +231,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "06-model-adaptation"
   - paper_id: "P-015"
     citation: "Manakul & Gales. 2021. Long-Span Summarization via Local Attention and Content Selection. ACL-IJCNLP 2021, 6026–6041."
@@ -317,7 +317,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "01-summarization-foundations"
   - paper_id: "P-019"
     citation: "Chin-Yew Lin. 2004. ROUGE: A Package for Automatic Evaluation of Summaries. Text Summarization Branches Out, 74–81."
@@ -359,7 +359,7 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "08-evaluation-and-factuality"
   - paper_id: "P-021"
     citation: "Max Grusky. 2023. Rogue Scores. ACL 2023, 1914–1934."
@@ -466,7 +466,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "07-training-methodology"
   - paper_id: "P-026"
     citation: "Bengio & Grandvalet. 2004. No Unbiased Estimator of the Variance of K-Fold Cross-Validation. JMLR 5, 1089–1105."
@@ -487,7 +487,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "07-training-methodology"
   - paper_id: "P-027"
     citation: "Cawley & Talbot. 2010. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. JMLR 11(70), 2079–2107."
@@ -508,7 +508,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "07-training-methodology"
   - paper_id: "P-028"
     citation: "DeYoung, Beltagy, van Zuylen, Kuehl & Wang. 2021. MS²: Multi-Document Summarization of Medical Studies. EMNLP 2021, 7494–7513."
@@ -1283,3 +1283,176 @@ papers:
     origin: "Plan 004 S4"
     category: "08-evaluation-and-factuality"
     review_scope: "Only sections in note, C-005"
+  - paper_id: "P-064"
+    citation: "Moro & Ragazzi (2023). Align-then-abstract representation learning for low-resource summarization. Neurocomputing 548, 126356"
+    doi: "10.1016/j.neucom.2023.126356"
+    url: "https://doi.org/10.1016/j.neucom.2023.126356"
+    role: "Az örnekle bilimsel özetleme araştırılabilir. Başka bir veri ve mimariden Parkinson skoru veya hedefe bakarak pasaj seçme gerekçesi çıkarılamaz."
+    priority: "P1"
+    topics: ["representation"]
+    identifier: "10.1016/j.neucom.2023.126356"
+    version: "Neurocomputing published article"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://doi.org/10.1016/j.neucom.2023.126356", "https://cris.unibo.it/bitstream/11585/945352/1/1-s2.0-S0925231223004794-main.pdf"]
+    note_path: "docs/literature/papers/02-long-document-representation/P-064/note.md"
+    access_status: "unavailable"
+    access_precheck: "Public academic reference only, reuse unverified"
+    research_questions: ["RQ-REP"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "02-long-document-representation"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-065"
+    citation: "Whitehouse et al. (2024). Low-Rank Adaptation for Multilingual Summarization: An Empirical Study. Findings NAACL"
+    doi: "10.18653/v1/2024.findings-naacl.77"
+    url: "https://aclanthology.org/2024.findings-naacl.77/"
+    role: "Dil başı örnek sayısı toplam eğitim büyüklüğümüzle eşlenemez. Decoder-only sonuçları FLAN için sıralama sağlamaz."
+    priority: "P1"
+    topics: ["adaptation"]
+    identifier: "2024.findings-naacl.77"
+    version: "ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2024.findings-naacl.77/"]
+    note_path: "docs/literature/papers/06-model-adaptation/P-065/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/06-model-adaptation/P-065/Whitehouse-2024-LoRA.pdf", "sha256": "09153743d9652fe3ae2fc155d8d4044b878648bc700f519a5f4b7964d14e0541", "bytes": 2923029, "source_url": "https://aclanthology.org/2024.findings-naacl.77.pdf", "accessed_utc": "2026-12-12T18:24:28.202597+00:00", "version": "ACL Anthology proceedings", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 27}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "06-model-adaptation"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-066"
+    citation: "He et al. (2022). Towards a Unified View of Parameter-Efficient Transfer Learning. ICLR"
+    doi: null
+    url: "https://arxiv.org/abs/2110.04366"
+    role: "Yerleşim önemli bir değişken. Bu karşılaştırma FLAN q/v LoRA r=16 veya FFN genişletmesi için doğrudan kanıt sağlamaz."
+    priority: "P1"
+    topics: ["adaptation"]
+    identifier: "arXiv:2110.04366v3"
+    version: "ICLR 2022 via arXiv:2110.04366v3"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://arxiv.org/abs/2110.04366"]
+    note_path: "docs/literature/papers/06-model-adaptation/P-066/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/06-model-adaptation/P-066/He-2022-PEFT.pdf", "sha256": "05818ce650eb59227131ef77bf2da1c122996cd4e9293e964a76efe14db2909f", "bytes": 1890160, "source_url": "https://arxiv.org/pdf/2110.04366", "accessed_utc": "2026-12-12T18:24:28.596246+00:00", "version": "ICLR 2022 via arXiv:2110.04366v3", "permission_basis": "Public academic reference only, reuse unverified", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 15}
+    access_precheck: "Public academic reference only, reuse unverified"
+    research_questions: ["RQ-MODEL"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "06-model-adaptation"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-067"
+    citation: "Adams et al. (2022). Learning to Revise References for Faithful Summarization. Findings EMNLP"
+    doi: "10.18653/v1/2022.findings-emnlp.296"
+    url: "https://aclanthology.org/2022.findings-emnlp.296/"
+    role: "Seçimden önceki ve sonraki kaynak desteğini ayır. Yazar abstract’ını değiştirme."
+    priority: "P1"
+    topics: ["faithfulness"]
+    identifier: "2022.findings-emnlp.296"
+    version: "ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2022.findings-emnlp.296/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-067/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-067/Adams-2022-Revise.pdf", "sha256": "639ea68da00c25f3abcb2b22145ff288548a80c765b9fa117dbce05cdc032b5f", "bytes": 711124, "source_url": "https://aclanthology.org/2022.findings-emnlp.296.pdf", "accessed_utc": "2026-12-12T18:24:29.650596+00:00", "version": "ACL Anthology proceedings", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 19}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-068"
+    citation: "Nan et al. (2021). Entity-level Factual Consistency of Abstractive Text Summarization. EACL"
+    doi: "10.18653/v1/2021.eacl-main.235"
+    url: "https://aclanthology.org/2021.eacl-main.235/"
+    role: "Varlık ve sayı uyuşmazlıklarını denetle. Adın metinde bulunması ilişki veya etki yönünü doğrulamaz."
+    priority: "P1"
+    topics: ["faithfulness"]
+    identifier: "2021.eacl-main.235"
+    version: "ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2021.eacl-main.235/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-068/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-068/Nan-2021-Entity.pdf", "sha256": "e9a72aafe2f824c5db6dc33e1685f270ed91336089b1db11a38853874849c730", "bytes": 281465, "source_url": "https://aclanthology.org/2021.eacl-main.235.pdf", "accessed_utc": "2026-12-12T18:24:30.600537+00:00", "version": "ACL Anthology proceedings", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 7}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-069"
+    citation: "Varma & Simon (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics 7:91"
+    doi: "10.1186/1471-2105-7-91"
+    url: "https://pubmed.ncbi.nlm.nih.gov/16504092/"
+    role: "Dış değerlendirmeyi ayır. Tek iç holdout tam iç CV değildir. Etki büyüklüğü özetlemeye taşınmaz."
+    priority: "P1"
+    topics: ["validation"]
+    identifier: "10.1186/1471-2105-7-91"
+    version: "BMC published abstract"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/16504092/"]
+    note_path: "docs/literature/papers/07-training-methodology/P-069/note.md"
+    access_status: "unavailable"
+    access_precheck: "Public academic reference only, reuse unverified"
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "07-training-methodology"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-070"
+    citation: "Flores & Cohan (2024). On the Benefits of Fine-Grained Loss Truncation: A Case Study on Factuality in Summarization. EACL"
+    doi: "10.18653/v1/2024.eacl-short.13"
+    url: "https://aclanthology.org/2024.eacl-short.13/"
+    role: "Yüksek loss ile bilimsel yanlışlığı eşitleme. Hedef veya loss filtreleme yok."
+    priority: "P2"
+    topics: ["training"]
+    identifier: "2024.eacl-short.13"
+    version: "ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2024.eacl-short.13/"]
+    note_path: "docs/literature/papers/07-training-methodology/P-070/note.md"
+    access_status: "unavailable"
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-TRAIN"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "07-training-methodology"
+    review_scope: "Only cited sections in note, no experiment replication"
+  - paper_id: "P-071"
+    citation: "Adams et al. (2023). What are the Desired Characteristics of Calibration Sets? Identifying Correlates on Long Form Scientific Summarization. ACL"
+    doi: "10.18653/v1/2023.acl-long.587"
+    url: "https://aclanthology.org/2023.acl-long.587/"
+    role: "Kalibrasyon amacıyla örnek seçmek, temel eğitimde referans silmekten farklıdır. Kalibrasyon kolu açılmayacak."
+    priority: "P2"
+    topics: ["faithfulness"]
+    identifier: "2023.acl-long.587"
+    version: "ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2023.acl-long.587/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-071/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-071/Adams-2023-Calibration.pdf", "sha256": "9aede3748b02c3d27eb8b65e3a9852838cbbd62912c3cddd7129108adc70023a", "bytes": 1080471, "source_url": "https://aclanthology.org/2023.acl-long.587.pdf", "accessed_utc": "2026-12-12T18:24:33.866323+00:00", "version": "ACL Anthology proceedings", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 23}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-005"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "DR8 / Plan 005 preparation"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only cited sections in note, no experiment replication"

@@ -48,3 +48,7 @@ Validation model seçiminin kendisinde overfitting ve performans yanlılığı.
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 005 hazırlığı · D-014 · 2026-12-12
+
+Özet. Seçim kriterindeki varyans model seçimine aşırı uyum yaratabilir. Bu nedenle adayları iç validation ile sınırla ve dış testi bir kez kullan. Küçük iç setteki seçim oynaklığının büyüklüğü bilinmiyor. Diğer deneyler kapsam dışında.

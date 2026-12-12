@@ -51,3 +51,7 @@ Aynı FLAN-T5-base üzerinde LoRA/full FT ROUGE kıyası ve ayar adaleti.
 - **Kimlik/sürüm:** Publisher-formatted CS & IT 2026 article with DOI 10.5121/csit.2026.160601, served through arXiv; exact arXiv revision not printed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** CC BY notice in PDF. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 005 hazırlığı · D-014 · 2026-12-12
+
+§3.1 ve Tablolar 1–2, s.3–5. PubMed 119.924 eğitim örneği, giriş 512, çıkış 150, üç seed. FLAN-T5-base q/v LoRA r16 α32 ROUGE-L F1 24,52±0,15, Full FT 22,24±0,19. LoRA LR 3e-4 grid ile, Full FT 5e-5 standart seçim. Eşit arama bütçesi kullanacağız. Az veride üstünlük açık bir hipotez. Diğer deneyler kapsam dışında.

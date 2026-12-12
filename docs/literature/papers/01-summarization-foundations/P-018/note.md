@@ -51,3 +51,7 @@ Az örnekli PubMed özetleme tablosunun checkpoint ve örnek sayısı koşullar�
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 005 hazırlığı · D-014 · 2026-12-12
+
+[Geniş sürüm](https://arxiv.org/pdf/1912.08777#page=16) Ek E, Tablo E.1, PubMed PEGASUS-LARGE ROUGE-L F1, 100 örnekte 21,12 ve 1.000 örnekte 24,05. Yerel kısa PMLR dosyası bu eki içermiyor. Küçük veri karşılaştırmasını destekler. Parkinson skoru öngörülmez. Diğer deneyler kapsam dışında.

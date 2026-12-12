@@ -51,3 +51,7 @@ Embedding benzerliği, IDF/rescaling ve model katmanı/uzunluk ayarlarının kap
 - **Kimlik/sürüm:** arXiv 1904.09675v3; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 005 hazırlığı · D-014 · 2026-12-12
+
+Özet ve yöntem. Aday ve referans tokenları bağlamsal benzerlikle eşlenir. Kaynak desteği ölçülmez. [Uygulama sınırı](https://github.com/Tiiiger/bert_score#limitations) nedeniyle iki tarafta kesilme denetimi gerekir. Uzun çiftlerde puan etkisi ölçülmeden bilinmez. Diğer deneyler kapsam dışında.

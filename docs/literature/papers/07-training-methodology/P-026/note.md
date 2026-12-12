@@ -49,3 +49,7 @@
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 005 hazırlığı · D-014 · 2026-12-12
+
+Özet ve ana teorem. Tüm dağılımlarda geçerli yansız bir K-fold CV varyans tahmincisi yoktur. Fold SD betimseldir. Aile bootstrap aralığı da yeni eğitimler arasındaki tüm varyansı kapsama garantisi vermez.

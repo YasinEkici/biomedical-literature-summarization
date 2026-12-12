@@ -48,3 +48,7 @@ Initialization, data order ve early stopping kaynaklarının seçime etkisi.
 - **Kimlik/sürüm:** arXiv 2002.06305v1; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 005 hazırlığı · D-014 · 2026-12-12
+
+Özet. Dört GLUE veri setinde BERT ince ayarında başlatma ve eğitim sırası performans varyansına benzer ölçüde katkı sağlıyor. Ayrı sampler RNG ve eşlenmiş seed kullan. FLAN için katkı büyüklüğü henüz bilinmiyor.
