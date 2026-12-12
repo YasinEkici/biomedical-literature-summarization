@@ -1,0 +1,9 @@
+role,representation,n,tokens_mean,tokens_max,passages_mean,share_results,share_methods,share_discussion,share_introduction,share_other,glossary_entries_mean,docs_with_results_tokens,unresolved_anaphora_total,undefined_abbrev_with_definition_total,explicitly_truncated
+pilot,rmain512,10,505.9,512,11.4,0.486,0.288,0.178,0.048,0.0,2,10,7,6,
+pilot,rmain1024,10,1020.5,1024,23.7,0.468,0.292,0.193,0.048,0.0,2.1,10,15,19,
+pilot,ralt512,10,512,512,10,,,,,,,,,,10
+pilot,ralt1024,10,1024,1024,21.6,,,,,,,,,,10
+main,rmain512,300,509.2,512,12.7,0.453,0.29,0.191,0.06,0.005,2.59,292,253,158,
+main,rmain1024,300,1021.6,1024,25.1,0.439,0.293,0.203,0.059,0.007,2.69,292,411,489,
+main,ralt512,300,512,512,11.6,,,,,,,,,,300
+main,ralt1024,300,1024,1024,22.9,,,,,,,,,,300

@@ -1,0 +1,304 @@
+{
+  "schema_version": "plan005-task-a-v1",
+  "source_manifest": "results/feasibility/plan003_acquisition.json",
+  "clean_source": {
+    "dir": "data/processed/plan004",
+    "sha256": {
+      "main_clean.jsonl": "8733f04b88c9dd11e4117f1cf6d7ccfa1310cc80b9a44a7dd8e1d864da5f9db2",
+      "pilot_clean.jsonl": "827953defb19ad3784b27b89b732604844b522fa904cd0ef7018dd02a52f578a"
+    }
+  },
+  "prepared_dir": "data/processed/plan005",
+  "models": {
+    "flan": {
+      "repo": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "license": "apache-2.0"
+    },
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "license": "apache-2.0"
+    },
+    "bertscore": {
+      "repo": "FacebookAI/roberta-large",
+      "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "license": "mit",
+      "layer": 17,
+      "idf": false,
+      "rescale_with_baseline": false
+    }
+  },
+  "representation": {
+    "version": "rmain-v2",
+    "prompt": "Summarize the scientific article as an abstract: ",
+    "max_passage_tokens": 96,
+    "glossary_reserve_tokens": 40,
+    "section_quotas": {
+      "introduction": 0.15,
+      "methods": 0.25,
+      "results": 0.4,
+      "discussion": 0.2,
+      "other": 0
+    },
+    "alternative": "ralt-lead (equal-budget lead truncation of the same cleaned stream)",
+    "input_tokens_candidates": [
+      512,
+      1024
+    ],
+    "input_tokens_selected": null,
+    "selection_rule_1024": "choose 1024 only if pilot units gain >=2 net units, add result coverage, lose no critical result present in old R1 or v2-512, and pass S3 memory/time; else 512"
+  },
+  "targets": {
+    "policy": "published PubMed abstract sections in order, labels kept once as published ('LABEL: text'), whitespace normalized, exactly one EOS, no truncation",
+    "secondary_scoring": "label-stripped reference and prediction (known published labels, case-insensitive)"
+  },
+  "splits": {
+    "folds": 5,
+    "split_seed": 2026,
+    "inner_seed_rule": "split_seed + fold (folds numbered 1..5)",
+    "inner_validation_size": 24,
+    "near_duplicate": {
+      "title_threshold": 0.8,
+      "abstract_threshold": 0.5
+    },
+    "qwen_subset_per_fold": 10
+  },
+  "training": {
+    "training_seeds": [
+      23,
+      42,
+      7
+    ],
+    "hpo_seed_scope_A": 101,
+    "effective_batch": 8,
+    "micro_batch_candidates": [
+      2,
+      1
+    ],
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "no_decay": [
+      "bias",
+      "layer_norm",
+      "LayerNorm"
+    ],
+    "warmup_fraction": 0.1,
+    "schedule": "linear warmup over the first 10% of planned updates, then constant",
+    "grad_clip_norm": 1.0,
+    "label_smoothing": 0.0,
+    "loss_normalization": "sum of token NLL in an accumulation window / number of non-masked target tokens in that window; last incomplete window kept and normalized by its own tokens",
+    "max_epochs": 15,
+    "patience": 3,
+    "min_delta": 0.0,
+    "early_stopping_metric": "validation NLL per non-masked target token (token-weighted), minimize; ties keep earlier epoch",
+    "hard_target_cap": 1024,
+    "lr_grid": {
+      "full": [
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "lora": [
+        0.0001,
+        0.0003,
+        0.001
+      ]
+    },
+    "lr_grid_scope_C": {
+      "full": [
+        0.0001,
+        0.0003
+      ],
+      "lora": [
+        0.0003,
+        0.001
+      ]
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "bias": "none",
+      "target_modules": [
+        "q",
+        "v"
+      ],
+      "expected_trainable": 884736
+    },
+    "full_ft_expected_trainable": 247577856,
+    "hpo_selection": {
+      "metric": "validation macro ROUGE-L F1 (labels kept)",
+      "decoding": {
+        "name": "hpo-greedy-512",
+        "num_beams": 1,
+        "do_sample": false,
+        "max_new_tokens": 512
+      },
+      "ties": [
+        "rouge1_f1",
+        "lower_lr"
+      ]
+    },
+    "snapshot": {
+      "every_epoch_max_bytes": 268435456,
+      "interval_minutes": 15
+    },
+    "retain_full_ft_weights_after_oof": false
+  },
+  "decoding": {
+    "selection": "per fold, mean validation ROUGE-L F1 of the two HPO winners (G1, G2) on the same PMIDs; ties ROUGE-1 F1, then shorter time, then config order",
+    "fixed": {
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "repetition_penalty": 1.0,
+      "min_length": 0,
+      "early_stopping": false,
+      "top_k": 0,
+      "top_p": 1.0
+    },
+    "blocks": {
+      "A": {
+        "num_beams": 4,
+        "do_sample": false,
+        "max_length": [
+          50,
+          100,
+          150
+        ]
+      },
+      "B": {
+        "num_beams": [
+          2,
+          4,
+          6
+        ],
+        "do_sample": false,
+        "max_length": "winner of A"
+      },
+      "C": {
+        "num_beams": 1,
+        "do_sample": true,
+        "temperature": [
+          0.3,
+          0.7,
+          1.0
+        ],
+        "max_length": "winner of A",
+        "sampling_seed": "31415 + int(PMID)"
+      },
+      "D": {
+        "num_beams": "winner of B",
+        "do_sample": false,
+        "max_length": [
+          384,
+          640
+        ]
+      }
+    },
+    "temperature_diagnostic": {
+      "validation_docs": 8,
+      "extra_sampling_seeds": [
+        27182,
+        16180
+      ],
+      "model": "G2 HPO winner",
+      "role": "diagnostic only, not selection"
+    }
+  },
+  "qwen": {
+    "context_tokens": 4096,
+    "num_beams": 4,
+    "do_sample": false,
+    "repetition_penalty": 1.05,
+    "max_new_tokens_candidates": [
+      512,
+      1024
+    ],
+    "max_new_tokens_selected": null,
+    "pilot": "10 independent pilots x L0/L1 x 512/1024 = 40 outputs",
+    "main_scope_order": [
+      "all_300",
+      "prelocked_50",
+      "pilot_only"
+    ],
+    "selection_rule": "if 512 hits the cap without EOS and 1024 reduces it within budget use 1024 for both arms, else 512 with an explicit risk note"
+  },
+  "evaluation": {
+    "rouge": {
+      "package": "rouge-score 0.1.2",
+      "metrics": [
+        "rouge1",
+        "rouge2",
+        "rougeL",
+        "rougeLsum"
+      ],
+      "use_stemmer": true
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261212,
+      "cluster": "study family / near-duplicate group",
+      "ci": 0.95
+    },
+    "failure_review_min": 20
+  },
+  "budget": {
+    "cu_balance_reference": 600,
+    "project_target_cu": [
+      150,
+      250
+    ],
+    "project_absolute_cu": 350,
+    "reserve_cu": {
+      "task_b": 35,
+      "evaluation": 15,
+      "rerun": 10
+    },
+    "deadline_local": "2026-12-15T12:00:00+03:00",
+    "cu_per_hour_placeholder": {
+      "T4": 1.2,
+      "L4": 2.0,
+      "A100-40GB": 7.0,
+      "A100-80GB": 9.0
+    },
+    "cu_rate_policy": "researcher enters the rate shown in Colab; placeholders only for planning"
+  },
+  "scopes": {
+    "A": {
+      "hpo_seed": 101,
+      "lr_count": 3,
+      "arms": [
+        "G1",
+        "G2",
+        "G2-alt"
+      ],
+      "train_jobs": 75
+    },
+    "B": {
+      "hpo_seed": 23,
+      "lr_count": 3,
+      "arms": [
+        "G1",
+        "G2",
+        "G2-alt"
+      ],
+      "train_jobs": 65
+    },
+    "C": {
+      "hpo_seed": 23,
+      "lr_count": 2,
+      "arms": [
+        "G1",
+        "G2"
+      ],
+      "train_jobs": 40
+    }
+  },
+  "locked_recipe": null,
+  "colab_input_bundle": {
+    "filename": "plan005-colab-input.zip",
+    "sha256": "fbea867916cc918942c2044a6454c9aed56c63eeeba73cd99b0de411c40e9ae6",
+    "bytes": 4569716
+  }
+}
