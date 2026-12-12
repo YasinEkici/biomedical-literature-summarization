@@ -46,7 +46,7 @@
       512,
       1024
     ],
-    "input_tokens_selected": null,
+    "input_tokens_selected": 1024,
     "selection_rule_1024": "choose 1024 only if pilot units gain >=2 net units, add result coverage, lose no critical result present in old R1 or v2-512, and pass S3 memory/time; else 512"
   },
   "targets": {
@@ -141,7 +141,7 @@
       ]
     },
     "snapshot": {
-      "every_epoch_max_bytes": 268435456,
+      "every_epoch_max_bytes": 0,
       "interval_minutes": 15
     },
     "retain_full_ft_weights_after_oof": false
@@ -295,7 +295,25 @@
       "train_jobs": 40
     }
   },
-  "locked_recipe": null,
+  "sanity": {
+    "role": "per-fold technical gate after HPO (validation only, never selection); failure is a safety stop",
+    "max_empty_rate": 0.1,
+    "min_mean_tokens": 20,
+    "min_distinct_rate": 0.5,
+    "min_rougeL_f": 0.1
+  },
+  "locked_recipe": {
+    "locked_local": "2026-12-13",
+    "basis": "S3 profile on NVIDIA L4, commit b68d83bc49d95acfd522fcc73119b056cdab6a22: no OOM at worst case (input L + 995-token target) without gradient checkpointing; bf16 1.4-1.5x faster than fp32; scope A 1024 fits 15 epochs with 25% reserve",
+    "precision": "bf16",
+    "micro_batch": 2,
+    "gradient_checkpointing": false,
+    "input_tokens": 1024,
+    "scope": "A",
+    "qwen_max_new_tokens": null,
+    "qwen_scope": null,
+    "qwen_note": "Qwen pilot not yet run; cap and scope are locked after it, before qwen_main"
+  },
   "colab_input_bundle": {
     "filename": "plan005-colab-input.zip",
     "sha256": "fbea867916cc918942c2044a6454c9aed56c63eeeba73cd99b0de411c40e9ae6",

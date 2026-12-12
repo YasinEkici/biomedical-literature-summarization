@@ -41,8 +41,9 @@ def scenario(profile, scope, L, epochs, qwen_docs=0, gen_fraction=1.0, load_seco
         r = _real(profile, L, method)
         epoch = UPDATES * r['update_seconds_mean'] + VAL * r['val_nll_seconds_per_doc']
         snap = profile['checkpoint'].get(method, {}).get('snapshot_seconds') or 0
-        snaps = epochs if method == 'lora' else max(1, math.ceil(epochs * epoch / 900)) + 1
-        train_h += j[method] * (load_seconds + epochs * epoch + snaps * snap) / 3600
+        snaps = math.ceil(epochs * epoch / 900)  # state snapshots only on the 15-minute interval
+        best = profile['checkpoint'].get(method, {}).get('best_save_seconds', 15 if method == 'full' else 1)
+        train_h += j[method] * (load_seconds + epochs * epoch + snaps * snap + best) / 3600
     parts['training'] = train_h
     g = lambda n: _gen(profile, L, n) * gen_fraction
     parts['hpo_generation'] = j['hpo'] * VAL * g('greedy-new512') / 3600
@@ -51,7 +52,8 @@ def scenario(profile, scope, L, epochs, qwen_docs=0, gen_fraction=1.0, load_seco
     parts['final_generation'] = j['finals'] * (VAL + TEST) * g('beam6-len640') / 3600
     parts['g0_generation'] = FOLDS * (VAL + TEST) * g('beam6-len640') / 3600
     q = profile.get('qwen_seconds_per_doc')
-    parts['qwen'] = (qwen_docs * 2 * q / 3600) if (q and qwen_docs) else 0.0
+    if qwen_docs and not q: raise KeyError('Qwen pilot timing not measured')
+    parts['qwen'] = qwen_docs * 2 * q / 3600 if qwen_docs else 0.0
     parts['evaluation'] = 0.5
     base = sum(parts.values())
     return {'scope': scope, 'input_tokens': L, 'epochs': epochs, 'qwen_docs': qwen_docs, 'gen_fraction': gen_fraction,
@@ -65,7 +67,7 @@ def table(profile, cu_per_hour, hours_available, cu_available, lengths=(512, 102
             for epochs in (5, 10, 15):
                 for qd in qwen_options:
                     try: s = scenario(profile, scope, L, epochs, qd)
-                    except KeyError as e: rows.append({'scope': scope, 'input_tokens': L, 'epochs': epochs, 'error': str(e)}); continue
+                    except KeyError as e: rows.append({'scope': scope, 'input_tokens': L, 'epochs': epochs, 'qwen_docs': qd, 'error': str(e)}); continue
                     s['cu_with_margin'] = s['hours_with_margin'] * cu_per_hour
                     s['fits'] = s['hours_with_margin'] <= hours_available and s['cu_with_margin'] <= cu_available
                     rows.append(s)
@@ -93,7 +95,7 @@ def main():
         hours = (datetime.fromisoformat(a.deadline) - datetime.now().astimezone()).total_seconds() / 3600 - a.reserve_hours
     rows = table(prof, a.cu_per_hour, hours, a.cu_available)
     print(json.dumps({'hours_available': hours, 'cu_available': a.cu_available, 'recommendation': recommend(rows),
-                      'rows': [r for r in rows if r.get('epochs') == 10 or 'error' in r]}, indent=1))
+                      'rows': rows}, indent=1))
 
 
 if __name__ == '__main__':

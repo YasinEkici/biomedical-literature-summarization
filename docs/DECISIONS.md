@@ -220,3 +220,17 @@
   - Qwen önce 10 pilot × L0/L1 × 512/1024 ile ölçülür. Beam 4, repetition_penalty=1,05 açık config'tedir. Ana kapsam 300 → 50 → yalnız pilot sırasıyla bütçeye göre belirlenir.
 - **Bütçe.** Görev A tavanı 190 CU'dur ve Plan 005 öncesi proje tüketimi bundan düşülür. Ledger kesintide son kalp atışı ile en çok 900 sn'lik gözlenmeyen aralığı sayar, sıfırlanmaz. 250 CU üstüne otomatik geçiş yoktur.
 - **Korunanlar.** Test fold'ları seçimde kullanılmaz; test skoru bütün fold'lar kilitlenmeden hesaplanmaz. Seed'ler 23/42/7, ≥20 başarısız özet incelemesi, D-004 ve öğretim üyesi onayı açık. Protokoldeki eski alternatif temsil kodu R1 bu planda G2-alt'tır.
+
+## D-020 — S3 ölçümüyle Görev A reçete kilidi
+
+- **Tarih / durum:** 13 Aralık 2026 / Claude Code, D-019 ve araştırmacının S3 sonrası yetkisi içinde. Kapsam, bütçe veya yöntem değişikliği yok; onaylı A→B→C ve 1024 kuralları uygulandı.
+- **Dayanak.** NVIDIA L4 profili, commit `b68d83b`, 12 Aralık 22.16–22.24 UTC, 0,41 CU (`results/plan005/s3_profile_summary.csv`). En kötü şekilde (girdi + 995 tokenlı hedef) 8 vakanın hiçbirinde OOM yok. Gradient checkpointing gerekmedi. En yüksek ayrılan bellek 1024 full FT BF16'da 13,6 GiB (22 GiB kart). Gerçek resume iki yöntemde de doğrulandı.
+- **Kilit.** BF16 autocast (FP32 ana ağırlık), microbatch 2 (efektif batch 8 = 4 adım birikim), checkpointing kapalı, girdi 1024, kapsam A. BF16, FP32'den 1,4–1,5 kat hızlı ölçüldü.
+  - 1024 seçimi D-019'daki önceden yazılmış kurala dayanır: 20 birimde 16'ya 14 ve kritik kayıp yok. Ölçüme göre 15 epoch ve %25 payla 26,8 saat ve 73 CU, yani tavan içinde.
+  - Seçimde hiçbir model skoru kullanılmadı.
+- **Teknik değişiklikler.**
+  - Her fold'da HPO sonrası teknik sağlık kapısı. Ölçütler: uyarlanmış validation NLL'nin eğitilmemiş FLAN'ın altında olması, boş çıktı en çok %10, ortalama en az 20 token, en az %50 farklı çıktı, kazanan ROUGE-L en az 0,10. Kapı yalnız hata yakalar, seçim yapmaz. Başarısızlık kod 4 ile durur. Geçerse kuyruk kendiliğinden sürer.
+  - Aynı run'da canlı ikinci oturum reddedilir. Ölçüt, 10 dakikadan yeni ve kapanmamış kalp atışı.
+  - Ara durum snapshot'ı yalnız 15 dakikalık aralıkla ve güvenli oturum durmasında yazılır. LoRA için her epoch yazma kaldırıldı: Drive'da silinen sürümler Çöp Kutusu'nda kotayı doldurur. Ani VM kaybında en çok tek iş (~12 dk) yeniden eğitilir.
+  - Ölçülmemiş Qwen süresi kapasite hesabında sıfır sayılmaz.
+- **Açık.** Qwen pilotu koşmadı (ikinci oturum `MODE=profile`). Qwen tavanı ve kapsamı `queue,qwen_pilot` oturumundaki pilottan sonra, `qwen_main` öncesinde kilitlenir. 300 → 50 → yalnız pilot sırası korunur.

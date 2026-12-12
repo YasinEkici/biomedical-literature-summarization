@@ -436,7 +436,7 @@ def train(env, store, spec, train_ex, val_ex, cfg, guard, model_path=None, model
             stop = st['bad'] >= tc['patience']
             if stop: reason = 'patience'; break
             small = timing.get('snapshot_bytes', 0) and timing['snapshot_bytes'] <= tc['snapshot']['every_epoch_max_bytes']
-            if small or spec['method'] == 'lora' or time.time() - last_durable >= tc['snapshot']['interval_minutes'] * 60:
+            if small or time.time() - last_durable >= tc['snapshot']['interval_minutes'] * 60:
                 snapshot('epoch')
     except SessionStop:
         snapshot('session_stop'); env.free(); raise
@@ -520,6 +520,16 @@ def macro(rows, refs):
 
 
 # ============================================================== queue
+def refuse_if_alive(ledger_path, window):
+    """One writer per run directory: refuse while another session's heartbeat is recent and it has not closed."""
+    if not Path(ledger_path).exists(): return
+    sessions = load_json(ledger_path).get('sessions', [])
+    last = sessions[-1] if sessions else None
+    if last and 'ended_utc_epoch' not in last and time.time() - last['last_seen'] < window:
+        raise QueueStop(f'Another session wrote this run {time.time() - last["last_seen"]:.0f} s ago and has not closed; '
+                        f'stop it, or wait {window // 60} minutes if it was disconnected')
+
+
 def lr_key(lr): return f'{lr:.0e}'.replace('e-0', 'e-')
 
 
@@ -529,6 +539,7 @@ class Runner:
         self.bundle = load_bundle(data_dir)
         self.store = Store(durable, local)
         self.durable = Path(durable)
+        refuse_if_alive(self.durable / 'budget.json', settings.get('alive_window_seconds', 600))
         self.ledger = Ledger(self.durable / 'budget.json', settings)
         self.config_sha = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         run_meta = self.durable / 'run.json'
@@ -638,6 +649,7 @@ class Runner:
                 sel['selected'][method] = {'lr': best['lr'], 'job_id': best['job_id']}
             write_json(sel_path, sel)
         winners = {m: s['job_id'] for m, s in sel['selected'].items()}
+        self.sanity(env, fold, f, cand, winners)
         for method, cs in cand.items():  # losing HPO weights: keep scores and hashes, drop weights
             for c in cs:
                 if c['job_id'] != winners[method]: self.store.drop(c['job_id'], 'best')
@@ -668,6 +680,38 @@ class Runner:
             self.predict(env, f'{g0_key}--test--{main_dec["name"]}', model, f['test'], rep, main_dec, self.sampling_seed(main_dec))
             del model; env.free()
         write_json(marker, {'fold': fold, 'scope': r['scope'], 'decoding': main_dec, 'lr': sel['selected'], 'completed_utc': utc()})
+
+    def sanity(self, env, fold, f, cand, winners):
+        """Technical gate (bug detector, not selection): adapted validation NLL below the untrained model,
+        non-degenerate greedy outputs. Failure stops the queue before decoding selection and finals."""
+        path = self.durable / 'folds' / f'f{fold}' / 'sanity.json'
+        if path.exists():
+            chk = load_json(path)
+        else:
+            tc = self.config['training']; r = self.recipe(); rep = 'rmain' + str(r['input_tokens'])
+            model, _ = build_model(env, self.model_path, 'full', 0, tc['lora'], model_factory=self.model_factory)
+            base, _ = evaluate_nll(env, model, examples(self.bundle, f['validation'], rep), self.tok.pad_token_id, r['micro_batch'] * 2)
+            del model; env.free()
+            g = self.config.get('sanity', {}); failures = []; rows_out = {}
+            for method, cs in cand.items():
+                best_nll = min(c['best_val_nll'] for c in cs)
+                rows = records(self.durable / 'predictions' / f"{winners[method]}--val--{tc['hpo_selection']['decoding']['name']}.jsonl")
+                empty = sum(not r_['text'].strip() for r_ in rows) / len(rows)
+                mean_tok = sum(r_['generated_tokens'] for r_ in rows) / len(rows)
+                distinct = len({r_['text'] for r_ in rows}) / len(rows)
+                win = next(c for c in cs if c['job_id'] == winners[method])
+                rows_out[method] = {'best_val_nll': best_nll, 'empty_rate': empty, 'mean_generated_tokens': mean_tok,
+                                    'distinct_rate': distinct, 'winner_rougeL_f': win['rougeL_f']}
+                if g.get('require_nll_below_untrained', True) and not best_nll < base: failures.append(f'{method}: best validation NLL {best_nll:.4f} not below untrained {base:.4f}')
+                if empty > g.get('max_empty_rate', .1): failures.append(f'{method}: {empty:.0%} empty outputs')
+                if mean_tok < g.get('min_mean_tokens', 20): failures.append(f'{method}: mean output {mean_tok:.0f} tokens')
+                if distinct < g.get('min_distinct_rate', .5): failures.append(f'{method}: {distinct:.0%} distinct outputs')
+                if win['rougeL_f'] < g.get('min_rougeL_f', .1): failures.append(f"{method}: winner ROUGE-L F1 {win['rougeL_f']:.3f}")
+            chk = {'fold': fold, 'untrained_val_nll': base, 'methods': rows_out, 'failures': failures, 'checked_utc': utc(),
+                   'role': 'technical gate only; never used for selection'}
+            write_json(path, chk)
+        self.log(f"fold {fold} sanity: " + json.dumps({m: {k: round(v, 4) for k, v in x.items()} for m, x in chk['methods'].items()}))
+        if chk['failures']: raise QueueStop(f'Fold {fold} technical sanity gate failed: ' + '; '.join(chk['failures']))
 
     def sampling_seed(self, dec):
         return 31415 if dec.get('do_sample') else None
@@ -760,7 +804,10 @@ class Runner:
         if mode == 'qwen_pilot':
             pmids = sorted(p for p, m in self.bundle['meta']['records'].items() if m['role'] == 'pilot'); caps = q['max_new_tokens_candidates']
         else:
-            r = self.recipe(); caps = [r['qwen_max_new_tokens']]
+            r = self.recipe()
+            if not r.get('qwen_max_new_tokens') or r.get('qwen_scope') not in ('all_300', 'prelocked_50'):
+                raise QueueStop('Qwen cap/scope not locked: run qwen_pilot, review it and commit them first')
+            caps = [r['qwen_max_new_tokens']]
             folds = self.bundle['splits']['folds']
             pmids = sorted(p for f in folds for p in (f['test'] if r['qwen_scope'] == 'all_300' else f['qwen_subset']))
         gen_cfg = {'num_beams': q['num_beams'], 'do_sample': False, 'repetition_penalty': q['repetition_penalty'],
@@ -849,7 +896,7 @@ def profile(runner, settings):
         for method in ('full', 'lora'):
             c = sorted((c for c in ok if c['input_tokens'] == L and c['method'] == method), key=lambda c: (c['precision'] != 'bf16', -c['micro_batch'], c['gradient_checkpointing']))
             if not c: continue
-            c = c[0]; env = Env(c['precision'], allow_cpu); runner.guard()
+            c = c[0]; env = Env(c['precision'], allow_cpu); runner.guard(); env.reset_peak()
             model, _ = build_model(env, runner.model_path, method, 1, tc['lora'], gradient_checkpointing=c['gradient_checkpointing'], model_factory=factory)
             opt = optimizer_for(torch, model, 1e-4, tc['weight_decay'], tc['no_decay'])
             tr = examples(b, f1['train'], 'rmain' + str(L))

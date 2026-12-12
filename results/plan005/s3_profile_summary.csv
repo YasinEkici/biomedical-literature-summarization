@@ -1,0 +1,31 @@
+kind,input_tokens,method,precision,micro_batch,gradient_checkpointing,detail,status,seconds,peak_allocated_gib,peak_reserved_gib
+worst_case_update,512,full,bf16,2,False,target 995 tokens; effective batch 8,ok,1.396,10.62,11.02
+worst_case_update,512,full,fp32,2,False,target 995 tokens; effective batch 8,ok,2.037,9.83,10.31
+worst_case_update,512,lora,bf16,2,False,target 995 tokens; effective batch 8,ok,1.125,7.12,7.53
+worst_case_update,512,lora,fp32,2,False,target 995 tokens; effective batch 8,ok,1.637,6.36,6.9
+worst_case_update,1024,full,bf16,2,False,target 995 tokens; effective batch 8,ok,2.245,13.61,14.07
+worst_case_update,1024,full,fp32,2,False,target 995 tokens; effective batch 8,ok,3.095,12.24,13.13
+worst_case_update,1024,lora,bf16,2,False,target 995 tokens; effective batch 8,ok,1.839,9.9,10.33
+worst_case_update,1024,lora,fp32,2,False,target 995 tokens; effective batch 8,ok,2.561,8.68,9.09
+real_update_fold1_train,512,full,bf16,2,False,mean of 4 updates; peak memory cumulative per length (not reset in this profiler run),ok,0.829,11.23,12.44
+validation_nll_per_doc,512,full,bf16,4,False,10 pilot documents,ok,0.035,,
+real_update_fold1_train,512,lora,bf16,2,False,mean of 4 updates; peak memory cumulative per length (not reset in this profiler run),ok,0.717,11.23,12.44
+validation_nll_per_doc,512,lora,bf16,4,False,10 pilot documents,ok,0.0363,,
+real_update_fold1_train,1024,full,bf16,2,False,mean of 4 updates; peak memory cumulative per length (not reset in this profiler run),ok,1.624,14.58,15.9
+validation_nll_per_doc,1024,full,bf16,4,False,10 pilot documents,ok,0.0758,,
+real_update_fold1_train,1024,lora,bf16,2,False,mean of 4 updates; peak memory cumulative per length (not reset in this profiler run),ok,1.311,14.58,15.9
+validation_nll_per_doc,1024,lora,bf16,4,False,10 pilot documents,ok,0.0772,,
+generation_worst_per_doc,512,lora,bf16,8,False,greedy-new512; EOS suppressed; 8 pilot docs,ok,1.828,1.33,9.18
+generation_worst_per_doc,512,lora,bf16,8,False,beam4-len150; EOS suppressed; 8 pilot docs,ok,0.677,1.78,9.18
+generation_worst_per_doc,512,lora,bf16,8,False,beam6-len150; EOS suppressed; 8 pilot docs,ok,0.708,2.17,9.18
+generation_worst_per_doc,512,lora,bf16,8,False,beam4-len640; EOS suppressed; 8 pilot docs,ok,3.041,2.32,9.18
+generation_worst_per_doc,512,lora,bf16,8,False,beam6-len640; EOS suppressed; 8 pilot docs,ok,3.333,2.98,9.18
+generation_worst_per_doc,512,lora,bf16,8,False,sample-len150; EOS suppressed; 8 pilot docs,ok,4.135,1.02,9.18
+generation_worst_per_doc,1024,lora,bf16,8,False,greedy-new512; EOS suppressed; 8 pilot docs,ok,1.86,2.36,13.28
+generation_worst_per_doc,1024,lora,bf16,8,False,beam4-len150; EOS suppressed; 8 pilot docs,ok,0.806,2.39,13.28
+generation_worst_per_doc,1024,lora,bf16,8,False,beam6-len150; EOS suppressed; 8 pilot docs,ok,0.895,3.11,13.28
+generation_worst_per_doc,1024,lora,bf16,8,False,beam4-len640; EOS suppressed; 8 pilot docs,ok,3.447,2.93,13.28
+generation_worst_per_doc,1024,lora,bf16,8,False,beam6-len640; EOS suppressed; 8 pilot docs,ok,4.009,3.91,13.28
+generation_worst_per_doc,1024,lora,bf16,8,False,sample-len150; EOS suppressed; 8 pilot docs,ok,4.179,1.13,13.28
+durable_state_snapshot,512,full,bf16,2,False,2.971 GB per snapshot; mean of 2 Drive writes with read-back hash; best weights 990.3 MB; resume_verified=True,ok,34.28,,
+durable_state_snapshot,512,lora,bf16,2,False,0.011 GB per snapshot; mean of 2 Drive writes with read-back hash; best weights 3.6 MB; resume_verified=True,ok,0.19,,

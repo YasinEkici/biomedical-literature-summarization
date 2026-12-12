@@ -1,5 +1,11 @@
 # Tech Debt
 
+## TD-009 — Drive Çöp Kutusu ve checkpoint dönüşümü
+
+- **13 Aralık 2026 / açık, izleniyor.** Colab'da bağlı Drive'dan silinen dosyalar Çöp Kutusu'na gider ve kotaya sayılır. Kapsam A'da full FT en iyi ağırlıkları (30 × 0,99 GB) yazılıp silindiği için koşu boyunca ~30–35 GB çöp birikebilir; S3 profili de ~8 GB bıraktı.
+  - Önlem: LoRA her-epoch snapshot'ı kaldırıldı (D-020). Notebook Drive boş alanını yazar; 8 GB altında başlamaz, 40 GB altında uyarır. `Store.save` yer yetmezse kod 4 ile güvenli durur, önceki sürüm korunur.
+  - Kalan iş: full FT ağırlıklarını yalnız yerel diskte tutup kayıpta yeniden eğitmek çöpü kaldırır, ama kesinti sonrası yeniden eğitilen ağırlık GPU belirlenimsizliğiyle farklılaşır. Teslimden önce gerekmedikçe yapılmayacak.
+
 ## TD-008 — R1 pasaj sınırları ve bağlam
 
 - **12 Aralık 2026 / açık.** Plan 004 S4 kapanış denetimindeki numara ve atıf parçaları, ROT tanımı ve tremor öncülü için ana deney öncesi sürümlü R-main temizliği ve sınırlı komşu kontrolü gerekiyor. Bilimsel başlık ve sonuçlar korunmalı. Eski girdiler değişmeyecek.

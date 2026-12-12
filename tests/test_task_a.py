@@ -292,11 +292,13 @@ class QueueTests(unittest.TestCase):
         cfg['decoding']['blocks']['A']['max_length'] = [4, 6, 8]; cfg['decoding']['blocks']['D']['max_length'] = [10, 12]
         cfg['decoding']['temperature_diagnostic']['validation_docs'] = 2
         cfg['scopes']['B'] = dict(cfg['scopes']['B'], hpo_seed=23)
+        # tiny random models cannot pass the real gate; its trip behaviour is tested separately
+        cfg['sanity'] = {'require_nll_below_untrained': False, 'max_empty_rate': 1.0, 'min_mean_tokens': 0, 'min_distinct_rate': 0, 'min_rougeL_f': 0}
         self.cfg = cfg
 
-    def runner(self, cfg):
+    def runner(self, cfg, alive_window=0):
         s = {'mode': 'queue', 'cu_per_hour': 2, 'cu_used_before': 0, 'cu_cap': 1e9, 'max_session_hours': 1e9, 'tokenizer': self.tok,
-             'model_factory': tiny_t5, 'reserve_seconds': 0}
+             'model_factory': tiny_t5, 'reserve_seconds': 0, 'alive_window_seconds': alive_window}
         return T.Runner(cfg, self.data, self.root / 'durable', self.root / 'local', s, log=lambda *a: None)
 
     def test_queue_refuses_without_locked_recipe(self):
@@ -325,6 +327,22 @@ class QueueTests(unittest.TestCase):
         with patch('src.task_a_train.train', side_effect=AssertionError('retrain')), patch('src.task_a_train.generate', side_effect=AssertionError('regenerate')):
             self.runner(cfg).fold(env, 1)
 
+    def test_sanity_gate_stops_fold_before_decoding_and_finals(self):
+        cfg = dict(self.cfg, sanity={'min_rougeL_f': 2.0}, locked_recipe={'scope': 'B', 'input_tokens': 512, 'precision': 'fp32', 'micro_batch': 2})
+        r = self.runner(cfg); env = T.Env('fp32', allow_cpu=True)
+        with self.assertRaisesRegex(T.QueueStop, 'sanity gate'): r.fold(env, 1)
+        d = self.root / 'durable/folds/f1'
+        self.assertTrue((d / 'sanity.json').exists()); self.assertFalse((d / 'decoding.json').exists())
+        with patch('src.task_a_train.build_model', side_effect=AssertionError('rebuild')):  # restart: stops again, no model rebuilt or retrained
+            with self.assertRaisesRegex(T.QueueStop, 'sanity gate'): self.runner(cfg).fold(env, 1)
+
+    def test_second_live_session_on_same_run_is_refused(self):
+        self.runner(self.cfg)  # leaves an open session with a fresh heartbeat
+        with self.assertRaisesRegex(T.QueueStop, 'Another session'): self.runner(self.cfg, alive_window=600)
+        ledger = self.root / 'durable/budget.json'; st = json.loads(ledger.read_text())
+        st['sessions'][-1]['last_seen'] -= 3600; ledger.write_text(json.dumps(st))
+        self.runner(self.cfg, alive_window=600)  # stale (disconnected) session: allowed and charged as interrupted
+
     def test_predictions_resume_after_truncated_line(self):
         cfg = dict(self.cfg, locked_recipe={'scope': 'B', 'input_tokens': 512, 'precision': 'fp32', 'micro_batch': 2})
         r = self.runner(cfg); env = T.Env('fp32', allow_cpu=True); model = tiny_t5()
@@ -351,7 +369,8 @@ class QueueTests(unittest.TestCase):
         for m in ('full', 'lora'): self.assertTrue(prof['checkpoint'][m]['resume_verified'])
         self.assertTrue((self.root / 'durable/profile/profile.json').exists())
         rows = B.table(dict(prof, qwen_seconds_per_doc=None), 2.0, 100, 100, lengths=(512,))
-        self.assertTrue(all('hours' in x for x in rows))
+        self.assertTrue(all('hours' in x for x in rows if x.get('qwen_docs', 0) == 0))
+        self.assertEqual(len([x for x in rows if 'Qwen' in x.get('error', '')]), 18)  # unmeasured Qwen never counted as free
 
     def test_generation_records_stop_reason_and_sampling_seed(self):
         env = T.Env('fp32', allow_cpu=True); fixed = self.cfg['decoding']['fixed']; model = tiny_t5()
@@ -427,7 +446,7 @@ class ArtifactTests(unittest.TestCase):
             values.append({'id': c['id'], 'cell_type': c['cell_type'], 'source': s})
         self.assertEqual(hashlib.sha256(json.dumps(values, ensure_ascii=False, sort_keys=True).encode()).hexdigest(), expected)
         cell = lambda i: ''.join(next(c for c in nb['cells'] if c['id'] == i)['source'])
-        self.assertIn('MODE = "profile"', cell('settings')); self.assertIn('CU_PER_HOUR', cell('settings'))
+        self.assertIn('MODE = "queue,qwen_pilot"', cell('settings')); self.assertIn('CU_PER_HOUR', cell('settings'))
         self.assertIn('src.task_a_train', cell('run')); self.assertIn('plan005-share.zip', cell('delivery'))
 
 

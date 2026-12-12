@@ -2,7 +2,7 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif plan: [005 — Task A Training and Evaluation](docs/exec-plans/active/005-task-a-training-evaluation.md) (D-019).
-   S0–S2 tamamlandı; S3 gerçek L4 profiler araştırmacıda. `locked_recipe` olmadan ana kuyruk yok. Görev B başlamadı.
+   S0–S3 tamamlandı; reçete kilitli (D-020: BF16, 1024, kapsam A). S4 ana kuyruğu ve Qwen pilotu araştırmacının L4 oturumunda. Görev B başlamadı.
    Son tamamlanan: [004](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md).
    Plan 003 kaynakları salt okunur: 300 ana + 10 bağımsız pilot + 7 rezerv; D-006 kapalı.
    D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. D-013–D-019 geçerli.

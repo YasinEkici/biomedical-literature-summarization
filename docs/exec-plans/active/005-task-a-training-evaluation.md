@@ -1,6 +1,6 @@
 # Plan 005 — Task A Model Training, Hyperparameter Optimization and Experimental Evaluation
 
-**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul. S0–S2 tamamlandı; S3 araştırmacının gerçek L4 profiler koşusunu bekliyor.
+**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul. S0–S3 profiler tamamlandı; reçete kilitlendi (D-020). S4 ana kuyruğu ve Qwen pilotu araştırmacının L4 oturumunu bekliyor.
 
 **Araştırmacı onayı:** 12 Aralık 2026 akşamı taslak genel olarak onaylandı. Bilimsel ve teknik uygulama sorumluluğu Claude Code'a devredildi. S0–S2 ayrıca onay beklemeden yetkili. Colab'ı yalnız araştırmacı çalıştırır. Profiler bitmeden ana kuyruk başlamaz. Main merge ve plan kapanışı ayrı onay ister. Görev B bu planda başlamaz.
 
@@ -227,6 +227,62 @@ Hazırlık tabanı main `a5dad16`, Plan 004 kapanışı `9527838`. DR8 hash, pil
 - Kesin reçete (precision, microbatch, girdi boyu, kapsam, Qwen tavanı ve kapsamı) profil Claude Code ile incelendikten sonra config'te `locked_recipe` olarak commit edilir. Kuyruk ancak o commit'le açılır.
 
 **Henüz yapılmayanlar.** Gerçek GPU koşusu, run ID'li sonuç, `results/registry.csv` satırı, BERTScore hesaplaması ve ana eğitim yok. Sayısal maliyetler hâlâ senaryodur.
+
+### S3 · 13 Aralık 2026 (Claude Code)
+
+**Koşu.** Araştırmacı, L4 (22,5 GiB), commit `b68d83b`, `MODE=profile`. 22.16–22.24 UTC sürdü, 0,41 CU (2,73 CU/sa), çıkış 0. Ham çıktılar Git dışında `runs/plan005/` altında, özet `results/plan005/s3_profile_summary.csv` içinde.
+- İlk oturum (`8d81eb5`) GPU işi başlamadan durdu. Sebep: Windows CRLF / Colab LF hash farkı, `b68d83b` ile düzeltildi. Bu oturum ledger'a girmedi; maliyetini araştırmacının ihtiyatlı 3 CU önceki-harcama tahmini kapsar.
+- Girdi ve split hash'leri koşuda doğrulandı. Split `41f9d7ea…`; altı artifact hash'i yerel paketle aynı.
+
+**Ölçümler.**
+- En kötü şekil (girdi + 995 tokenlı hedef): 8 vakanın hepsi microbatch 2'de checkpointing olmadan sığdı.
+  - En yüksek ayrılan bellek 1024 full BF16'da 13,6 GiB.
+  - En kötü update süresi 512 full için BF16'da 1,40 sn, FP32'de 2,04 sn; 1024 full için 2,25 ve 3,09 sn.
+- Fold-1 train örnekleriyle gerçek update süresi (4 update):
+
+  | Girdi | Full | LoRA |
+  |---|---|---|
+  | 512 | 0,83 sn | 0,72 sn |
+  | 1024 | 1,62 sn | 1,31 sn |
+
+  - Bunlardan epoch süreleri (27 update + validation NLL): 512'de 23 / 20 sn, 1024'te 46 / 37 sn (full / LoRA).
+  - Validation NLL belge başına 0,035 sn (512) ve 0,077 sn (1024).
+- EOS bastırılmış en kötü üretim süresi (1024, belge başına):
+
+  | Ayar | Süre |
+  |---|---|
+  | greedy 512 | 1,86 sn |
+  | beam 4 / 6, len 150 | 0,81 / 0,90 sn |
+  | beam 4 / 6, len 640 | 3,45 / 4,01 sn |
+  | sampling len 150 (belge başına seed, batch 1) | 4,18 sn |
+
+- Drive kayıtları:
+  - Full FT durumu 2,97 GB, yazma + read-back ~34 sn.
+  - En iyi full ağırlık 0,99 GB, ~13 sn.
+  - LoRA durumu 10,8 MB, 0,2 sn.
+- Kesintili resume iki yöntemde de doğrulandı: 1 resume, beklenen 4 update. GPU'da kesintisiz koşuyla bit eşitliği ölçülmedi; bu yalnız CPU testinde gösterildi.
+- Profiler kusuru: gerçek-update satırlarının bellek tepesi aynı girdi boyunda full ve LoRA arasında sıfırlanmadı; değerler o boydaki iki yöntemin en büyüğüdür. Kod düzeltildi.
+
+**Eksik.** Qwen pilotu koşmadı, çünkü ikinci oturum yalnız `profile` idi. Qwen süresi, EOS ve kesilme ölçümü yok; Qwen kapsamı açık.
+
+**Kapasite (ölçülen L4 süreleri, en kötü üretim, Qwen hariç, 2,73 CU/sa).**
+
+| Kapsam / girdi | 5 epoch | 10 epoch | 15 epoch |
+|---|---|---|---|
+| A / 1024 | 12,9 sa | 17,2 sa | 21,4 sa |
+| B / 1024 | 12,2 sa | 15,8 sa | 19,5 sa |
+| C / 1024 | 9,0 sa | 11,3 sa | 13,6 sa |
+| A / 512 | 10,0 sa | 12,2 sa | 14,5 sa |
+
+- %25 payla A/1024 en kötü durumda (15 epoch, erken durma yok) 26,8 sa ve 73 CU. Kalan tavan ~186 CU.
+- Toplam update A'da 10.125 / 20.250 / 30.375 (5 / 10 / 15 epoch).
+
+**Kilit (D-020).** BF16, microbatch 2, checkpointing kapalı, 1024, kapsam A. Qwen tavanı ve kapsamı pilottan sonra kilitlenecek. Eklenen teknik önlemler:
+- Fold başına teknik sağlık kapısı.
+- Canlı ikinci oturumun reddi. Bu önlem, S0–S2 kaydındaki "çift başlatma kilidi" ifadesinin gerçek kuyrukta karşılığı olmayan eksiğini kapatır; o test yalnız Plan 004 kilit fonksiyonunu sınıyordu.
+- Yalnız aralıklı snapshot (TD-009).
+- Qwen'siz kapasite satırlarının ayrı tutulması.
+- Testler: 141 geçti (yeni 3: sağlık kapısı, canlı oturum reddi, ölçülmemiş Qwen).
 
 ## Kapanış
 
