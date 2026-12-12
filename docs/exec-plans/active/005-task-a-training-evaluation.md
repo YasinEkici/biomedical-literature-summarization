@@ -1,10 +1,10 @@
 # Plan 005 — Task A Model Training, Hyperparameter Optimization and Experimental Evaluation
 
-**Durum / tarih:** Taslak / 12 Aralık 2026, İstanbul. Aktif plan yok.
+**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul. S0–S2 tamamlandı; S3 araştırmacının gerçek L4 profiler koşusunu bekliyor.
 
-**Araştırmacı onayı:** Henüz yok. Bu dosya hazırlık önerisidir.
+**Araştırmacı onayı:** 12 Aralık 2026 akşamı taslak genel olarak onaylandı. Bilimsel ve teknik uygulama sorumluluğu Claude Code'a devredildi. S0–S2 ayrıca onay beklemeden yetkili. Colab'ı yalnız araştırmacı çalıştırır. Profiler bitmeden ana kuyruk başlamaz. Main merge ve plan kapanışı ayrı onay ister. Görev B bu planda başlamaz.
 
-**Uygulama dalı:** `plan/005-task-a-training-evaluation` (onaydan sonra)
+**Uygulama dalı:** `plan/005-task-a-training-evaluation` (güncel main `a5dad16` üzerinden açıldı)
 
 **Guide aşaması:** P3–P5, Görev A
 
@@ -120,15 +120,15 @@ S3 kapsamı ve kilitli split ile aynı runner, config ve Drive trial kayıtları
 
 | Ayar | Öneri |
 |---|---|
-| Full FT LR | 1e-5, 5e-5, 1e-4. C’de ilk iki |
-| LoRA LR | 1e-4, 3e-4, 1e-3. C’de ilk iki |
+| Full FT LR | 3e-5, 1e-4, 3e-4. C’de son iki (D-019: en çok 405 update’te 1e-5 eksik uyum riski taşıyor) |
+| LoRA LR | 1e-4, 3e-4, 1e-3. C’de son iki |
 | Ortak | AdamW, decay 0,01 (bias/norm hariç), ilk planlı update’lerin %10’unda doğrusal warmup, ardından sabit LR, clip norm 1,0, smoothing 0, backbone dropout varsayılan |
 | Batch | 2×4 veya 1×8, efektif 8. Maskesiz hedef tokenları üzerinden accumulation boyunca normalize et, son eksik grubu düşürme |
 | LoRA | r=8, α=16, dropout 0,05, bias none, yalnız q/v. Encoder self, decoder self ve cross attention ayrı ayrı 12×2. 72 modül × 2 × 768 × 8 = 884.736 eğitilebilir, diğerleri donmuş. Full FT 247.577.856 kontrolü |
 | Durdurma | En çok 15 epoch. Her epoch sonunda toplam maskesiz validation NLL / hedef token sayısı minimumu. min_delta 0, eşitlikte önceki, 3 ardışık iyileşmesiz epoch’ta dur |
 
 1. A’da HPO seed 101. B/C’de baştan 23. Fold ve adaptasyon başına eşit LR sayısı. En iyi loss checkpoint’ini geri yükle. Loss ile epoch seçimi uzun üretimi her epoch tekrarlamayı önler. Üretim kalitesiyle ayrışmayı logla.
-2. Her adayda sabit beam 4, max_length 150, sampling kapalı ve aynı prompt ile validation makro ROUGE-L F1’i en çoklayan LR. Eşitlikte ROUGE-1 F1, ardından düşük LR. Kısa tavan uzun hedefi dezavantajlı kılabilir. Geniş decoding analizi ayrı, LR’yi yeniden açma. Eksik trial’ı sıfır puanlama.
+2. Her adayın en iyi validation-NLL checkpoint’inden greedy (beam 1, sampling kapalı) ve max_new_tokens=512 ile üretilen validation makro ROUGE-L F1’ini en çoklayan LR (D-019). Pilotta 150 tavanı kesilmeye yol açtığı için kısa tavan kullanılmaz. Eşitlikte ROUGE-1 F1, ardından düşük LR. Geniş decoding analizi ayrı, LR’yi yeniden açma. Eksik trial’ı sıfır puanlama.
 3. Her yöntem 23, 42, 7 ile aynı fold train ve validation üzerinde kendi early stopping’iyle çalışır. Train+validation refit yok. A’da tümü yeni. B/C’de kazanan 23’ün veri, başlatma, precision, optimizer, schedule, epoch sınırı, durdurma, seed ve checkpoint hash’i birebir eşleşirse tek modele iki rol ver. LR seçimi 23’e bağlı olduğundan diğer iki seed’in ortalamasını da duyarlılık olarak göster. Ayrı eğitim gibi tekrar sayma.
 4. G2-alt katılırsa G2’nin LR ve kurallarını alır, bağımsız başlar, kendi loss’u ile durur. Bu sabit reçete karşılaştırmasıdır. Fold’lar arasında LR/epoch aktarılmaz.
 
@@ -138,7 +138,7 @@ S3 kapsamı ve kilitli split ile aynı runner, config ve Drive trial kayıtları
 
 S4 her fold’da tamamlanınca aynı notebook ve değerlendirme kodu. İki HPO kazananının aynı validation PMID’lerindeki ortalama ROUGE-L F1’iyle fold’a ortak decoding seç. Bu eşleştirme G1/G2 farkına farklı decoding eklenmesini önler. G0 ve G2-alt aynı kuralı alır. Her aşamada eşitlikte ROUGE-1 F1, ardından daha kısa süre ve sabit config sırası. Teste geçmeden kilitle.
 
-- A bloğu beam 4, max_length 50/100/150. B bloğu kazanan uzunlukta beam 2/4/6. C bloğu aynı uzunlukta beam 1, do_sample açık, temperature 0,3/0,7/1,0, top_p 1 ve top_k 0, sabit 31415 + PMID ile örnek başına yeniden başlatılan RNG. Tek sampling çekiminin oynaklığını belirt. A/B deterministik.
+- A bloğu beam 4, max_length 50/100/150. B bloğu kazanan uzunlukta beam 2/4/6. C bloğu aynı uzunlukta beam 1, do_sample açık, temperature 0,3/0,7/1,0, top_p 1 ve top_k 0, sabit 31415 + PMID ile örnek başına yeniden başlatılan RNG. Tek sampling çekiminin oynaklığı için G2 kazananında önceden sabit ilk 8 validation PMID’i ve iki ek sampling seed’iyle (27182, 16180) tanısal tekrar yapılır; bu tekrar seçime girmez. A/B deterministik.
 - D bloğu B’nin beam’iyle max_length 384 ve 640. Toplam 3+2+3+2=10 farklı ayar, HPO’daki bir tanesi hazır. Checkpoint, PMID, prompt, decoding ve seed aynıysa cache kullan. Ana ayar bu on aday içinde validation kazananı. Geniş tavan kazanmasa da skor ve kesilme farkını göster. FLAN max_length decoder başlangıcını içerir, encoder girişini içermez. Qwen max_new_tokens yalnız yeni kısmı sınırlar. İki parametreyi aynı çağrıda verme.
 - Qwen için önce bağımsız 10 pilot × L0/L1 × 512/1024 yeni token = 40 çıktı. L0 sıralı R-main metinleriyle birebir. L1 aynı metinleri koruyarak prompt dahil 4096 girdi tokenına kadar genişler. Template, tokenizer, revision, NF4 compute dtype, beam 4, sampling kapalı, repetition_penalty 1,05, EOS ve etkili generation config kaydedilir. Girdi + çıktı mimari sınırı geçemez. Eski 150 koşulunu yalnız birebir eşleşmede eşleştir. Aksi durumda tarihsel 20/20 tavan gözlemidir. 512’de EOS’suz tavan varsa ve 1024 bunu azaltıp bütçeye sığıyorsa iki kola ortak 1024, aksi halde 512 ve açık risk raporu. Bu pilot teknik sınır seçimidir, ana test puanına bakılmaz.
 - L4 eski 150 tavanında L0/L1 20,47/27,68 sn ile 300 çift yaklaşık 4 saat. Tokenla doğrusal ölçeklenirse 512/1024’te 13,7/27,4 saat, 40 pilot üretimi yaklaşık 1,37 saat. Bu stres hesabı erken EOS ve sabit maliyeti modellemez. T4 L1 OOM geçmişi var. Gerçek pilotta çift sürelerini ölç. Kalan saat ve CU’ya %25 payla sığan en geniş 300 → 50 → yalnız pilot. Önceden kilitli 50 PMID için her dış fold’dan 10, yıl ve gövde uzunluk dilimlerine orantılı, sabit seed ve sonuçtan bağımsız seçim. G0/G1/G2 ile yalnız aynı PMID’lerde karşılaştır. Pilot ve OOF havuzlarını karıştırma. Qwen farkı parametre sayısına indirgenemez.
@@ -171,7 +171,62 @@ S5 sonrası `results/plan005/`, results registry, mevcut plan ve gerekli C/D/TD 
 
 ## Uygulama kanıtı
 
-Hazırlık tabanı main `a5dad16`, Plan 004 kapanışı `9527838`. DR8 hash, pilot devir ve hedefli literatür kontrolü yapıldı. Sayısal maliyetler senaryodur. S0–S6 uygulanmadı, run ID yok.
+Hazırlık tabanı main `a5dad16`, Plan 004 kapanışı `9527838`. DR8 hash, pilot devir ve hedefli literatür kontrolü yapıldı. Codex taslağı ve literatür değişiklikleri `670000b` ile değiştirilmeden kaydedildi.
+
+### S0–S2 · 13 Aralık 2026 (Claude Code)
+
+**Bilimsel karar kaydı:** D-019. Pilot gözlemi C-006'da. TD-007 ve TD-008 güncellendi. Protokolde R1 → G2-alt eşlemesi yapıldı.
+
+**Kod.**
+- Tek config: `configs/plan005_task_a.json`.
+- `src/task_a_data.py`: R-main v2, R-alt, hedefler, fold'lar, E0/E1, Qwen girdileri ve paket.
+- `src/task_a_train.py`: eğitim, resume, HPO, decoding, OOF, G0, Qwen ve profiler.
+- `src/task_a_eval.py`: OOF denetimi, ROUGE P/R/F, BERTScore kesilme sayımı, kümeli bootstrap ve başarısız özet sırası.
+- `src/task_a_budget.py`: kapasite hesabı.
+- `notebooks/005_task_a.ipynb` ve `tests/test_task_a.py`.
+- Bağımlılık: `bert-score` tek `uv.lock` içine eklendi; mevcut paket sürümleri değişmedi. BERTScore modeli roberta-large `722cf37b…`, layer 17, IDF ve rescale kapalı.
+
+**Veri ve temsil.**
+- 300 ana + 10 pilot kaynak hash'i Plan 003/004 kayıtlarıyla doğrulandı; 7 rezerv kesişmiyor.
+- Ana referanslar seçicide kullanılmadı.
+- Paket iki bağımsız hazırlıkta birebir aynı hash'leri üretti: `plan005-colab-input.zip` `fbea8679…`, 4.569.716 bayt.
+- R-main v2 ortalama token sayısı 512'de 509, 1024'te 1.022. R-alt'ın 300'ünün tamamı açık baştan kesim.
+- Results payı %45,3. Ortalama sözlük girdisi 2,6. Ayrıntı `results/plan005/representation_summary.csv` içinde.
+- Qwen L0 en çok 632, L1 en çok 4.096 token.
+- 20 birimde eski R1 11, v2-512 14, v2-1024 16 (`results/plan005/pilot_units.csv`). Önceden yazılan 1024 kuralı bilimsel olarak sağlandı; kesin seçim S3 ölçümüne bağlı.
+
+**Bölmeler.**
+- Split `41f9d7ea…`. Beş fold'un her biri 216/24/60; 300 PMID tam bir kez test.
+- Aile kesişimi sıfır. 293 grup, çok üyeli gruplar 7 ve 2. Yakın kopya kenarı yok (en yüksek başlık Jaccard 0,565).
+- Fold yıl, uzunluk ve çalışma sınıfı dağılımları `results/plan005/splits_summary.csv` içinde.
+- Train hedef üst sınırı 927–995 token. Train maksimumundan uzun 2 değerlendirme hedefi kırpılmadan tutulur. Ana hedef medyanı 418,5.
+
+**Testler.**
+- Komut: `UV_PROJECT_ENVIRONMENT=.venv-pilot uv run --locked --group pilot python -m unittest discover -s tests`. 138 test geçti (yeni 27).
+- Kapsananlar:
+  - Kırıntı, başlık ve kısaltma kuralları; 1024 ⊇ 512; R-alt kesimi; tek EOS ve etiket politikası.
+  - Grup ayrıklığı ve belirlenim; yakın kopya gruplama.
+  - Birikimli loss gradyanının tam batch token ortalamasına eşitliği.
+  - Kesintili ve kesintisiz full FT ile LoRA'da aynı NLL geçmişi ve birebir aynı en iyi ağırlık.
+  - Tamamlanan işin tekrar kurulmaması; yarım ve hash'i bozuk snapshot'ın yoksayılması; disk dolunca güvenli durma; farklı spec'in reddi.
+  - Kesinti ücretlendirmesi, CU ve saat tavanı; çift başlatma kilidi; yarım satırdan sonra yalnız eksik PMID'lerin üretilmesi; sampling seed tekrarı ve stop alanları.
+  - Küçük modelle uçtan uca fold (HPO → LR → 10 decoding adayı → 9 final → G0) ve ikinci başlatmada sıfır eğitim/üretim. B kapsamında seed-23 HPO kazananının yeniden kullanımı. Full FT final ağırlığının OOF sonrası silinmesi, adapter'ların korunması.
+  - Kapasite aritmetiği; bootstrap belirlenimi; OOF tekrar/sızıntı denetimi; test skoru kilidi; notebook JSON ve parmak izi.
+  - Notebook'un kapasite ve paylaşım hücreleri sahte run diziniyle yerelde çalıştırıldı.
+- Bu testler bilimsel sonuç veya gerçek GPU başarısı değildir.
+
+**S3 hazırlığı.**
+- Notebook `MODE=profile,qwen_pilot` önerilir.
+- Profiler şunları ölçer:
+  - En uzun train hedefi (995) ile sentetik en kötü şekil; 512/1024 × full/LoRA × BF16/FP32; microbatch 2, gerekirse 1 ve gradient checkpointing.
+  - Fold-1 train örnekleriyle gerçek update süresi ve pilotta validation NLL süresi.
+  - EOS bastırılmış en kötü üretim süreleri: greedy 512, beam 4/6 × 150/640, sampling.
+  - Gerçek Drive kayıt, read-back hash ve resume.
+- Ağırlıklar atılır; seçim yapılmaz.
+- Qwen pilotu 40 çıktı üretir. Ardından kapasite hücresi A/B/C × 5/10/15 epoch × 512/1024 × Qwen 300/50/0 tablosunu ve bir öneri çıkarır.
+- Kesin reçete (precision, microbatch, girdi boyu, kapsam, Qwen tavanı ve kapsamı) profil Claude Code ile incelendikten sonra config'te `locked_recipe` olarak commit edilir. Kuyruk ancak o commit'le açılır.
+
+**Henüz yapılmayanlar.** Gerçek GPU koşusu, run ID'li sonuç, `results/registry.csv` satırı, BERTScore hesaplaması ve ana eğitim yok. Sayısal maliyetler hâlâ senaryodur.
 
 ## Kapanış
 

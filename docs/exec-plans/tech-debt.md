@@ -3,11 +3,17 @@
 ## TD-008 — R1 pasaj sınırları ve bağlam
 
 - **12 Aralık 2026 / açık.** Plan 004 S4 kapanış denetimindeki numara ve atıf parçaları, ROT tanımı ve tremor öncülü için ana deney öncesi sürümlü R-main temizliği ve sınırlı komşu kontrolü gerekiyor. Bilimsel başlık ve sonuçlar korunmalı. Eski girdiler değişmeyecek.
+- **13 Aralık 2026 / uygulandı, izleniyor.** R-main v2 (D-019, `src/task_a_data.py`).
+  - Tek başına kırıntılar aday değil, cümle kırıntıları komşuya eklenir. Uzun cümleler eşit token pencerelerine bölünür; iki pencereye kadar olanlar bütün kalır.
+  - Başlıklar numarasız ve bağlı içerikle verilir. "et al.", "Fig." ve parantez içinde bölme yapılmaz.
+  - 36677744'te `ROT = rotenone` sözlükte. 41811427'de "It is characterized…" öncülsüz seçilmiyor.
+  - Kalan izler: paragrafı zamirle açan cümlelerin önceki paragrafı yok (300'de 253 işaret, yanlış pozitif dahil); 158 tanımlı kısaltma sözlük bütçesine sığmadı. Eski Plan 004 girdileri değişmedi.
 
 ## TD-007 — Üretim sınırında EOS ve uzunluk sayımı
 
 - **12 Aralık 2026 / açık.** Plan 004 S4, C-005. BioBART 3/3 finalde forced EOS ayarı ile tavanda. `possible_truncation=false` tek başına güvenilir bir tamamlanma ölçüsü değil. H ara çıktılarında iki doğal sınır/EOS çakışması da var.
 - **Sonraki üretim öncesi.** Başlangıç hariç token, tavan, EOS, checkpoint zorlama ayarı ve bitiş belirsizliğini ayrı tut. Zorlanmış ve doğal bitişi salt son token üzerinden ayırt etme. Referans medyanını kayıtlı token listesinden üret. Pilotun özgün kayıtları değiştirilmedi.
+- **13 Aralık 2026 / Plan 005 kodunda karşılandı, gerçek üretimde doğrulanacak.** FLAN üretimi `forced_eos_token_id=None`, min_length 0 ve sabit length/repetition ayarlarını açık verir. Her satır decoder başlangıcı hariç token, tavan (max_length−1 veya max_new_tokens), EOS ve `stop_reason` taşır. Qwen satırlarında checkpoint üretim varsayılanları ve açık decoding ayrı kaydedilir. Hedef medyanları kayıtlı token listelerinden hesaplanır (300 ana: 418,5).
 
 ## TD-006 — Araştırma türü etiketlerinin tamamlanması
 

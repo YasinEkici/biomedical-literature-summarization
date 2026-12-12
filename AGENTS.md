@@ -1,10 +1,11 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Son tamamlanan: [004 — Document Representation & Model Feasibility Pilot](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md).
-   S0–S4 tamamlandı. Plan 004 kapandı. Aktif plan yok. Plan 005 başlamadı.
+2. Aktif plan: [005 — Task A Training and Evaluation](docs/exec-plans/active/005-task-a-training-evaluation.md) (D-019).
+   S0–S2 tamamlandı; S3 gerçek L4 profiler araştırmacıda. `locked_recipe` olmadan ana kuyruk yok. Görev B başlamadı.
+   Son tamamlanan: [004](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md).
    Plan 003 kaynakları salt okunur: 300 ana + 10 bağımsız pilot + 7 rezerv; D-006 kapalı.
-   D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. D-013–D-018 geçerli.
+   D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. D-013–D-019 geçerli.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);

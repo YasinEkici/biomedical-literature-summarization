@@ -186,3 +186,37 @@
 - **Değişiklik / 12 Aralık 2026 (araştırmacı onaylı):** Toplam generation tavanı 200 → 300; hiyerarşi yaprak tavanı 24 → 48, en çok 4 üretim seviyesi korunur. Çağrı sınırları ölçülmüş yaprak sayılarından (21/35/48) ve en kötü fan-in 6 varsayımından türetildi: makale başına 59, üç pilotta toplam 127. 4 GPU saati, 25 GiB yeni indirme, tekrar indirme ve 40 GiB disk tavanları ile önceki kullanım değişmez. Config hash'i `b05b224b…` → `fa5714d0…`; `config_lineage` eski hash'i birebir yeniden üretir ve yalnız çağrı/hiyerarşi alanlarına izin verir, tamamlanan çıktılar geçerli kalır. Qwen L1 4 beam ile daha büyük GPU'da yeniden denenir; OOM gerçek blocker olarak kaydedilir, beam/model/bağlam sessizce değişmez.
 - **Korunanlar:** Plan 003 kaynak hash ve 300/10/7 ayrımı değişmez; D-006 kapalı, D-011 Parkinson seçimi kapalı, D-004 ve öğretim üyesi konu onayı açık. Yeni korpus edinimi, ana eğitim/fold ve main merge yetkisi yok. Kanonik uygulama kapsamı tamamlanan Plan 004/config içindedir.
 - **Kapanış / 12 Aralık 2026.** Araştırmacı S4 düzeltmeleriyle Plan 004 kapanışını ve main merge/push işlemini onayladı. Devir önerileri kesin model seçimi değildir. Plan 005 başlamadı.
+
+## D-019 — Plan 005 aktivasyonu ve Görev A ana deney kuralları
+
+- **Tarih / durum:** 13 Aralık 2026 / Araştırmacı onaylı. Codex taslağı 12 Aralık akşamı genel olarak onaylandı, uygulama sorumluluğu Claude Code'a devredildi ve S0–S2 yetkilendirildi. Ana kuyruk, S3 profiler incelemesinden sonra config'e `locked_recipe` commit edilmeden çalışmaz.
+- **Temsil (TD-008).** R-main v2 hedef-kördür, Plan 004 R1'i değiştirmez.
+  - Tek başına kalan numara ve atıf kırıntıları aday olmaz. Cümle kırıntıları komşu cümleye eklenir, bilimsel içerik silinmez.
+  - Başlıklar numarasız ve yalnız bağlı içerikle verilir.
+  - Bölüm kotaları korunur. Bölüm içinde paragraf-başı sırasıyla seçilir. Metin kaynak sırasında paketlenir.
+  - Zamirle başlayan cümle, aynı paragraftaki önceki cümleyle tek birim sayılır.
+  - Tanımsız kısaltmalar için makale içi ilk "uzun ad (KISALTMA)" tanımından tek satırlık sözlük eklenir.
+  - 1024 girdi, 512 seçimini aynen içerir.
+  - R-alt, aynı temizlenmiş akışın eşit bütçeli baştan kesimidir.
+- **1024 kuralı.** Aynı 20 Plan 004 biriminde girdi kapsamı: eski R1 11/20 (9 yöntem, 2 sonuç), v2-512 14/20 (10+4), v2-1024 16/20 (10+6). v2-512, eski R1'deki 37547135 sonucunu kaybeder; 1024 onu geri getirir. Kodlama tek agent'ındır ve kör değildir (C-006). Önceden yazılan ≥2 net birim, daha fazla sonuç ve kritik kayıpsızlık kuralı 1024 lehine sağlandı. Kesin seçim S3 bellek/süre ölçümüne ve kapsam hesabına bağlıdır. 512 seçilirse bu kayıp açık sınırlılıktır.
+- **Bölme.** Plan 003 300/10/7 ayrımı korunur. Aile ve yakın kopya grupları bölünmez (başlık Jaccard ≥0,8 veya abstract 5-gram ≥0,5 ile kenar bulunmadı).
+  - Split seed 2026, fold'lar 1–5, iç seed 2026+fold.
+  - Her fold 216 train / 24 validation / 60 test. Yıl, gövde uzunluğu ve çalışma sınıfı yumuşak dengelenir.
+  - Split hash `41f9d7ea…`. Fold başına 10 PMID'lik Qwen alt kümesi sonuçtan bağımsız olarak önceden kilitlendi.
+- **Hedef.** Yayımlanan PubMed abstract bölümleri sırasıyla ve etiketleri bir kez ("ETİKET: metin") tutulur, tek EOS eklenir, kırpılmaz.
+  - Train hedef üst sınırı 995 FLAN tokenı; sert sınır 1024, aşılırsa durulur.
+  - Etiketsiz referans ve tahmin ikincil puandır.
+  - Hedef uzunluğu yalnız train fold'undan raporlanır. Generation tavanı ayrıdır.
+- **Eğitim.**
+  - Her eğitim orijinal FLAN revizyonundan başlar. AdamW, %10 warmup ve ardından sabit LR, efektif batch 8.
+  - Loss, birikim penceresindeki maskesiz hedef tokenlarına bölünür; son eksik pencere tutulur.
+  - Early stopping ve checkpoint seçimi token ağırlıklı validation NLL ile yapılır (en çok 15 epoch, patience 3). Protokoldeki ROUGE-L varsayılan önerisi buna değişti, çünkü her epoch'ta uzun üretim yapmak maliyetli ve 24 kayıtta gürültülüdür.
+  - LR seçimi her adayın en iyi NLL checkpoint'inden greedy 512 validation makro ROUGE-L ile yapılır.
+  - Full FT LR ızgarası 3e-5/1e-4/3e-4 olarak değişti, LoRA 1e-4/3e-4/1e-3 kaldı. Gerekçe: 216 örnek ve en çok 405 update'te 1e-5 eksik uyum riski taşır. Dayanak P-014 Tablo 1–2 değil, düşük veri deneyimi ve DR8 temkinidir; optimum garantisi yoktur.
+  - LoRA r8/α16, q/v. Kapsamlar A 75, B 65, C 40 eğitimdir. C, 45 finalin 30'a inmesi ve temsil eğitimi karşılaştırmasının kaybı olarak açıkça kaydedilir.
+- **Decoding ve Qwen.**
+  - v4 blokları korunur: max_length 50/100/150, beam 2/4/6, temperature 0,3/0,7/1,0 (do_sample açık, beam 1).
+  - Geniş 384/640 tavanlar validation'da ek adaydır. Fold'un ortak ayarı iki HPO kazananının ortalamasıyla seçilir.
+  - Qwen önce 10 pilot × L0/L1 × 512/1024 ile ölçülür. Beam 4, repetition_penalty=1,05 açık config'tedir. Ana kapsam 300 → 50 → yalnız pilot sırasıyla bütçeye göre belirlenir.
+- **Bütçe.** Görev A tavanı 190 CU'dur ve Plan 005 öncesi proje tüketimi bundan düşülür. Ledger kesintide son kalp atışı ile en çok 900 sn'lik gözlenmeyen aralığı sayar, sıfırlanmaz. 250 CU üstüne otomatik geçiş yoktur.
+- **Korunanlar.** Test fold'ları seçimde kullanılmaz; test skoru bütün fold'lar kilitlenmeden hesaplanmaz. Seed'ler 23/42/7, ≥20 başarısız özet incelemesi, D-004 ve öğretim üyesi onayı açık. Protokoldeki eski alternatif temsil kodu R1 bu planda G2-alt'tır.

@@ -33,6 +33,8 @@ Bu belge agent'a *eğitimi nasıl yürüteceğini* söyler. Bilimsel kapsam içi
 | L0 | R-main ile birebir aynı kaynak pasajları | Seçilen büyük instruction model; ek fine-tuning yok | Inference |
 | L1 | Daha geniş bağlam / sığıyorsa tüm temiz gövde | L0 ile aynı checkpoint ve ayarlar | Inference |
 
+**Plan 005 eşlemesi (D-019):** Bu tablodaki R1 sistemi Plan 005'te G2-alt'tır (R-alt + G2 LoRA reçetesi). Plan 004'teki R1 ise tarihsel bir temsil adıdır. Temsil adları R-main v2 ve R-alt'tır.
+
 E0 seçim yöntemi ve eriştiği gövde kapsamı, R1'in eşleştiği adaptasyon ve temsil bütçeleri önceden kayda alınır. R1'in hangi sistemi eşlediği test sonuçlarına göre seçilemez. R1 baştan alternatif temsil üzerinde eğitilir; yalnız test girdisini değiştirmek farklı deneydir.
 
 D-005 başlangıcı için asgari **45 ana neural eğitim koşusu**: G1/G2/R1 × 5 fold × 3 training seed. HPO aday eğitimleri, pilotlar, başarısız/yeniden başlayan koşular ve baseline/inference bunun dışında ayrıca bütçelenir. G1/G2/R1'in her biri her seed'de N adet OOF test tahmini üretir; bu üç sistem toplam 9N tahmin gerektirir. E0/G0/L0/L1 için training seed tekrarı uydurulmaz; aynı config'e ait deterministik çıktı tekrar kullanılabilir. G0'nun decoding'i fold/seed-bazlı G1 seçiminden etkilenirse farklı config için yeniden inference gerekir; gerçek çıktı sayısı N ve nihai üretim ayarlarından hesaplanır. Bunlar süre/performans tahmini veya gerçekleşmiş sonuç değildir.
