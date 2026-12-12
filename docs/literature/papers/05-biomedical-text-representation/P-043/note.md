@@ -44,3 +44,11 @@ Aşağıdakiler ad/kimlik eşleşmesidir; rapordaki sonuçlar doğrulanmış kab
 - **Kimlik/sürüm:** Bioinformatics published layout with DOI 10.1093/bioinformatics/btz682; exact arXiv revision not printed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** CC BY 4.0 notice in PDF. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-043-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://arxiv.org/pdf/1901.08746); **konum:** §3.2–3.3, PDF s.3; resmi DMIS sürüm açıklaması. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** BioBERT, BERT başlangıcını biomedical pretraining ile genişletir; §3.2 orijinal BERT-base WordPiece sözlüğünün korunduğunu belirtir. §3.3 denetlenen görevler NER, RE ve QA. Encoderdan mean pooling ile iyi sentence embedding veya summarization selector oluştuğu bu deneylerle gösterilmiş değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** BERT-base-cased ile resmi BioBERT-base-cased-v1.2 (DMIS: v1.1 gibi eğitilmiş, LM head ekli) eşleşmesi, aynı pooling/centroid-MMR ve token bütçesinde bir pilot hipotezidir. Sözlük/config eşleşmesi uygulamada doğrulanır. Devam eğitim süresi/verisi de değiştiğinden saf domain bilgisi nedenselliği iddia edilmez; LM head kullanılmaz.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

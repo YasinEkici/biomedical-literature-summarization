@@ -2,7 +2,7 @@
 
 Araştırma konusu Parkinson hastalığıdır; en az 200 geçerli kayıt hedefiyle makale özetleme ve PMID bağlantılı literatür sentezi projesi. Nihai korpus büyüklüğü ve ders sorumlusu konu onayı takibi [DECISIONS](docs/DECISIONS.md) içindedir; kaynak haritası [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) dosyasındadır.
 
-Son tamamlanan: [Plan 003 — Parkinson Corpus Construction and Data Quality](docs/exec-plans/completed/003-parkinson-corpus-construction-data-quality.md), S6 dahil araştırmacı kabulüyle kapandı. D-006: **300 ana makale + 10 bağımsız pilot + 7 kabul edilmiş rezerv**. Kaynak veri ve hash/provenance hazır; model girdileri hazırlanmadı. Eksik araştırma türü etiketleri ve temsil hazırlıkları sonraki onaylı plana devredildi; aktif plan yok. D-004 ve öğretim üyesi konu onayı açık kalır. Agent girişi: [AGENTS.md](AGENTS.md); Claude Code girişi: [CLAUDE.md](CLAUDE.md).
+Tamamlanan [Plan 003](docs/exec-plans/completed/003-parkinson-corpus-construction-data-quality.md); D-006: **300 ana + 10 bağımsız pilot + 7 kabul edilmiş rezerv**. Tamamlanan [Plan 004 — Document Representation & Model Feasibility Pilot](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md) temiz kaynak, temsil ve Colab pilotunu kapsar. Kaynak korpus değişmez; S3 Colab koşuları ve S4 bilimsel değerlendirme tamamlandı. Plan 004 kapandı. Plan 005 başlamadı. D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. Agent girişleri: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md).
 
 Plan 000'ın yerel ve Colab/Drive teknik kontrolleri geçti; araştırmacı kapanışı onayladı. Kanıt ve sonraki aşamalara devredilen takip maddeleri tamamlanan plandadır.
 
@@ -20,13 +20,15 @@ uv run --locked --offline python scripts/check_environment.py
 uv pip check --python .venv/Scripts/python.exe
 ```
 
-İlk kurulum paket gerektiriyorsa internet erişimi gerekir; Plan 000 ortamı harici Python bağımlılığı içermez. Linux/Colab proje yorumlayıcısı `.venv/bin/python` olur. Mevcut notebook çekirdeğine paket kurmak yerine uv'nin proje ortamındaki Python kullanılır. Model/GPU paketleri ilgili sonraki planlarda eklenir.
+İlk kurulum internet gerektirebilir; temel bootstrap bağımlılıksız kalır. Onaylı bilimsel pilot grubu aynı kilitte `uv sync --locked --group pilot --python 3.12` ile kurulur. Notebook kernel'ini değiştirmek yerine uv ortamının Python'ı kullanılır. Windows CPU ve Linux CUDA 12.6 torch kaynakları kilitte platforma göre ayrılır.
 
 ## Colab
 
 [Minimal bootstrap notebook'u](notebooks/000_colab_bootstrap.ipynb) CPU runtime içindir. Araştırmacı plan dalında yayımlanan belirli commit'i seçer; erişim private repo için yetkili credential helper üzerinden sağlanır. Token URL'ye veya hücreye yazılmaz. Notebook uv sürümünü manifestten okur, `uv sync --locked` çalıştırır ve ortam raporunu gösterir. İsteğe bağlı Drive kontrolü yalnız araştırmacının belirlediği geçici alanda sentetik dosya yazıp okur.
 
 Notebook GPU eğitimi, model indirme veya bilimsel deney içermez. Araştırmacının sunduğu gerçek Colab/Drive raporu ve doğrulaması tamamlanan Plan 000 içinde kayıtlıdır.
+
+[Plan 004 bilimsel notebook'u](notebooks/004_representation_pilot.ipynb) GPU runtime içindir; aynı bootstrap mantığını kullanır. Yerel `data/processed/plan004/plan004-colab-input.zip` dosyasını Drive proje klasöründe `artifacts/plan004/` altına yükleyin. Notebook'ta commit SHA ve Drive proje yolunu girip hücreleri sırayla çalıştırın; çıktı `pilot-delivery/` altında korunur ve son hücreden ZIP olarak alınır. Detay, bütçe ve gerçek koşu durumu tamamlanan Plan 004 içindedir.
 
 ## Dosyalar ve Git
 

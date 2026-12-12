@@ -51,3 +51,11 @@ PubMed bağlam uzunluğu/model ölçeği karşılaştırmaları; tokenizer dağ�
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-011-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://aclanthology.org/2022.findings-naacl.55.pdf); **konum:** Ek A Tablo 8, PDF s.13 / basılı s.736. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** PubMed LongT5-large 4k/8k/16k satırlarının ROUGE-1 değerleri 48.38/49.81/49.98, ROUGE-L değerleri 44.93/46.26/46.46. Base-4k R1=47.77, RL=44.38. Bunlar göreve eğitilmiş konfigürasyonlardır; sabit donmuş checkpoint üzerinde yalnız inference uzunluğu değiştirilmiş bir deney değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** Bağlam ve kapasite etkisini tek açıklamaya indirgemeden, aynı LongT5 checkpoint içinde kısa/uzun giriş mühendislik pilotu önerilir. Resmi google/long-t5-tglobal-base kartı supervised fine-tuning amaçlı denoising başlangıcıdır; ham zero-shot çıktı kalitesi mimarinin yetersizliği diye yorumlanamaz. 16k desteği Colab kapasite garantisi değildir.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

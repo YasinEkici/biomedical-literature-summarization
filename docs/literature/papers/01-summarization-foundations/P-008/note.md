@@ -50,3 +50,11 @@ Cümle grafı ve sıralama kuralının extractive baseline olarak tanımı.
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-008-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://aclanthology.org/W04-3252.pdf); **konum:** §4.1–4.2, PDF s.6–7. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** TextRank cümleleri düğüm, sözcük ortaklığını benzerlik kenarı yapar; graf sıralamasından seçilen cümleleri kaynak sırasına geri koyar. Buradaki summarization deneyi haber verisindedir; biyomedikal tam metin–abstract sonucu değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** R2 için hedefsiz, belge-içi lexical TextRank uygun düşük maliyetli kontrol adayıdır. TF-IDF cosine kullanılırsa özgün kenar formülünden farklı bir varyant olduğu açıklanır. Parkinson başarısı veya optimal kota doğrulanmış değildir.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

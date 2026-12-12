@@ -50,3 +50,11 @@ Bölüm bazlı kaynak–hedef eşlemesinde gözetim ve inference; örnek çoğal
 - **Kimlik/sürüm:** arXiv 2004.06190v3; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-032-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://arxiv.org/html/2004.06190v3); **konum:** arXiv v3 §III-A ve §III-D. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** DANCER eğitimde abstract cümlesini en yüksek ROUGE-L precision gösteren kaynak cümlesinin bölümüne atar ve bölüm hedeflerini oluşturur. Inference sırasında bölümleri özetleyip kısmi özetleri birleştirir. Aynı abstractı her parçaya kopyalamakla eşdeğer değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** Bölüm tabanlı yaklaşım için yöntemsel dayanak; bağımsız makale sayısı chunk sayısıyla artmaz. Pilot hiyerarşi bu eğitimi yeniden üretmez; test abstractı bölüm seçimi veya eşleştirmede kullanılamaz. Sayısal sonuçlar ve sonraki yayınla tam sürüm eşdeğerliği bu dar kontrolde denetlenmedi.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

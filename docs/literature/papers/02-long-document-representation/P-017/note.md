@@ -49,3 +49,11 @@ Hiyerarşik özetleme ve parçaya hedef eşleme; tüm hedefi kopyalama ablation'
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 öncesi hedefli doğrulama — 11 Aralık 2026
+
+- **Claim:** `P-017-C02` — yalnız aşağıdaki dar bulgu doğrulandı; önceki geniş `pending_S3` soruları ve ilgisiz deneyler kapanmaz (D-014).
+- **Birincil kanıt:** [kaynak](https://aclanthology.org/2022.acl-long.112.pdf); **konum:** §3.1–3.3; §5.5 Tablo 7, PDF s.8 / basılı s.1599. Yayın/teknik kart sürümleri birbirinin yerine geçirilmez.
+- **Kaynağın bulgusu:** Çok aşamalı split-then-summarize sistemi ara özetlerden son özeti üretir. AMI ablation: stage 2 çıkarılınca R1=48.21; stage 2 ve target segmentation birlikte çıkarılıp hedef her parçaya kopyalanınca 46.24. İlgili deney toplantı verisindedir; bilimsel PubMed abstract deneyi değildir.
+- **Proje çıkarımı / sınanmamış hipotez:** Plan 004 yalnız inference hiyerarşisini maliyet/kanıt kaybıyla keşfeder; SummN eğitim replikasyonu değildir. Bütün author abstract her chunk için eğitim hedefi yapılmaz. Kaynak ve hedef eşleme gerekirse sonraki planda yalnız train fold içinde yapılır.
+- **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.

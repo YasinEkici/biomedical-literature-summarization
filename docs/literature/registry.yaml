@@ -101,8 +101,9 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "01-summarization-foundations"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-008-C02"], "scope": "§4.1–4.2, PDF s.6–7", "primary_source": "https://aclanthology.org/W04-3252.pdf", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-009"
     citation: "Raffel et al.. 2020. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. JMLR 21(140), 1–67."
     doi: null
@@ -143,8 +144,9 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "03-general-language-models"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-010-C02"], "scope": "arXiv v5 §5, Tablo 5; resmi FLAN-T5-base model kartı", "primary_source": "https://arxiv.org/html/2210.11416v5", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-011"
     citation: "Guo et al.. 2022. LongT5: Efficient Text-To-Text Transformer for Long Sequences. Findings of NAACL 2022, 724–736."
     doi: "10.18653/v1/2022.findings-naacl.55"
@@ -164,8 +166,9 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "02-long-document-representation"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-011-C02"], "scope": "Ek A Tablo 8, PDF s.13 / basılı s.736", "primary_source": "https://aclanthology.org/2022.findings-naacl.55.pdf", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-012"
     citation: "Beltagy, Peters & Cohan. 2020. Longformer: The Long-Document Transformer. arXiv preprint."
     doi: "10.48550/arXiv.2004.05150"
@@ -185,8 +188,9 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "02-long-document-representation"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-012-C02"], "scope": "arXiv v2 §7, PDF s.9–10; resmi LED kartı/config", "primary_source": "https://arxiv.org/pdf/2004.05150v2", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-013"
     citation: "Hu et al.. 2021. LoRA: Low-Rank Adaptation of Large Language Models. arXiv preprint; related ICLR 2022 record."
     doi: "10.48550/arXiv.2106.09685"
@@ -248,8 +252,9 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "02-long-document-representation"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-015-C02"], "scope": "Ek C Tablo 11, PDF s.15 / basılı s.6040; §3 içerik seçimi", "primary_source": "https://aclanthology.org/2021.acl-long.470.pdf", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-016"
     citation: "Pilault, Li, Subramanian & Pal. 2020. On Extractive and Abstractive Neural Document Summarization with Transformer Language Models. EMNLP 2020, 9308–9319."
     doi: "10.18653/v1/2020.emnlp-main.748"
@@ -290,8 +295,9 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "02-long-document-representation"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-017-C02"], "scope": "§3.1–3.3; §5.5 Tablo 7, PDF s.8 / basılı s.1599", "primary_source": "https://aclanthology.org/2022.acl-long.112.pdf", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-018"
     citation: "Zhang, Zhao, Saleh & Liu. 2020. PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization. ICML 2020, PMLR 119, 11328–11339."
     doi: null
@@ -374,7 +380,8 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
+    review_scope: "Plan 004 S4, evaluation only. See note for table and limits."
     category: "08-evaluation-and-factuality"
   - paper_id: "P-022"
     citation: "Bishop, Ananiadou & Xie. 2024. LongDocFACTScore: Evaluating the Factuality of Long Document Abstractive Summarisation. LREC-COLING 2024, 10777–10789."
@@ -395,7 +402,8 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
+    review_scope: "Plan 004 S4, evaluation only. See note for table and limits."
     category: "08-evaluation-and-factuality"
   - paper_id: "P-023"
     citation: "Qingyu Chen et al.. 2025. Benchmarking large language models for biomedical natural language processing applications and recommendations. Nature Communications 16, 3280."
@@ -584,8 +592,9 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "03-general-language-models"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-031-C02"], "scope": "resmi Qwen2.5-7B-Instruct kartı: Model Details / Processing Long Texts", "primary_source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-032"
     citation: "Alexios Gidiotis & Grigorios Tsoumakas. 2020. A Divide-and-Conquer Approach to the Summarization of Long Documents. arXiv preprint; related TASLP publication."
     doi: "10.48550/arXiv.2004.06190"
@@ -605,8 +614,9 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "02-long-document-representation"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-032-C02"], "scope": "arXiv v3 §III-A ve §III-D", "primary_source": "https://arxiv.org/html/2004.06190v3", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-033"
     citation: "Liyan Tang, Philippe Laban & Greg Durrett. 2024. MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents. EMNLP 2024, 8818–8847."
     doi: "10.18653/v1/2024.emnlp-main.499"
@@ -626,7 +636,8 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
+    review_scope: "Plan 004 S4, evaluation only. See note for table and limits."
     category: "08-evaluation-and-factuality"
   - paper_id: "P-034"
     citation: "Lutz Prechelt. 1998. Early Stopping - But When?. Neural Networks: Tricks of the Trade, LNCS 1524, 55–69."
@@ -709,10 +720,11 @@ papers:
     access_precheck: "Resmi HAI-DEF terms bağlantısı mevcut; checkpoint erişimi/koşulları kabul edilmedi."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     origin: "DR sonrasındaki resmi sürüm keşfi; model card ayrı provenance."
     record_type: "technical_documentation"
     category: "04-biomedical-language-models"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-037-C02"], "scope": "resmi kart Model information / Medical record evaluations", "primary_source": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-038"
     citation: "Long N. Phan, James T. Anibal et al.. 2021. SciFive: a text-to-text transformer model for biomedical literature."
     doi: "10.48550/arXiv.2106.03598"
@@ -731,9 +743,10 @@ papers:
     access_precheck: "Model card erişilebilir; açık lisans etiketi saptanmadı, izin verildi sayılmaz."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     origin: "Legacy DR1'de mevcut; kompakt full-text temsiline aktarım sorusu yeni."
     category: "04-biomedical-language-models"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-038-C02"], "scope": "arXiv v1 §4–5, özellikle Tablo 2, PDF s.4", "primary_source": "https://arxiv.org/pdf/2106.03598", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-039"
     citation: "Hongyi Yuan, Zheng Yuan, Ruyi Gan, Jiaxing Zhang, Yutao Xie, Sheng Yu. 2022. BioBART: Pretraining and Evaluation of A Biomedical Generative Language Model."
     doi: "10.18653/v1/2022.bionlp-1.9"
@@ -752,9 +765,10 @@ papers:
     access_precheck: "Seçili biobart-base kartında Apache-2.0; paper/code/veri lisansı ayrı ve tüm varyantlara aktarılmaz."
     research_questions: ["RQ-MODEL"]
     decision_links: ["D-005", "D-006", "D-012"]
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     origin: "Legacy DR1'de mevcut; genel/Bio aynı-generator kontrollü temsil bağlantısı genişletildi."
     category: "04-biomedical-language-models"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-039-C02"], "scope": "§5.1, §5.2.2, Tablo 1/3; PDF s.4–6 / basılı s.100–102", "primary_source": "https://aclanthology.org/2022.bionlp-1.9.pdf", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-040"
     citation: "Yikuan Li, Ramsey M. Wehbe, Faraz S. Ahmad, Hanyin Wang, Yuan Luo. 2023. A comparative study of pretrained language models for long clinical text."
     doi: "10.1093/jamia/ocac225"
@@ -837,9 +851,10 @@ papers:
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     origin: "Legacy DR1/2'de mevcut; selector rolü derinleştirildi."
     category: "05-biomedical-text-representation"
+    plan004_targeted_review: {"date": "2026-12-11", "claim_ids": ["P-043-C02"], "scope": "§3.2–3.3, PDF s.3; resmi DMIS sürüm açıklaması", "primary_source": "https://arxiv.org/pdf/1901.08746", "note_section": "Plan 004 öncesi hedefli doğrulama", "status": "targeted_claim_verified; remaining_questions_pending", "planning_links": ["Plan 004", "D-014"]}
   - paper_id: "P-044"
     citation: "Yu Gu et al.. 2021. Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing."
     doi: "10.1145/3458754"
@@ -1202,3 +1217,69 @@ papers:
     origin: "DR7, Plan 003 S3 targeted review"
     category: "08-evaluation-and-factuality"
     review_scope: "Only the source sections documented in note; other claims not checked"
+  - paper_id: "P-061"
+    citation: "Krishna et al. 2023. LongEval: Guidelines for Human Evaluation of Faithfulness in Long-form Summarization. EACL, 1650–1669."
+    doi: "10.18653/v1/2023.eacl-main.121"
+    url: "https://aclanthology.org/2023.eacl-main.121/"
+    role: "İddia düzeyinde destek"
+    priority: "P2"
+    topics: ["evaluation", "factuality"]
+    identifier: "2023.eacl-main.121"
+    version: "ACL Anthology published proceedings PDF"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2023.eacl-main.121/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-061/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-061/Krishna-2023-LongEval.pdf", "sha256": "9a9eb47ba637cafc6415ec18ebf08f148436c1e340ed765b670343e8170a84d3", "bytes": 1185110, "source_url": "https://aclanthology.org/2023.eacl-main.121.pdf", "accessed_utc": "2026-12-12T02:06:11.998135+00:00", "version": "ACL Anthology published proceedings PDF", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed"}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-018"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 004 S4"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only sections in note, C-005"
+  - paper_id: "P-062"
+    citation: "Guo & Vosoughi. 2023. Length Does Matter: Summary Length can Bias Summarization Metrics. EMNLP, 15869–15879."
+    doi: "10.18653/v1/2023.emnlp-main.984"
+    url: "https://aclanthology.org/2023.emnlp-main.984/"
+    role: "Uzunluk duyarlılığı"
+    priority: "P2"
+    topics: ["evaluation", "summary_length"]
+    identifier: "2023.emnlp-main.984"
+    version: "ACL Anthology published proceedings PDF"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2023.emnlp-main.984/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-062/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-062/Guo-2023-Length-Does-Matter.pdf", "sha256": "65cc73d5aeaaa9d4f625d76504bdf4b6ebf106b82a962a2d16a30261c65be8f1", "bytes": 533384, "source_url": "https://aclanthology.org/2023.emnlp-main.984.pdf", "accessed_utc": "2026-12-12T02:06:13.148424+00:00", "version": "ACL Anthology published proceedings PDF", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed"}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-018"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 004 S4"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only sections in note, C-005"
+  - paper_id: "P-063"
+    citation: "Joseph et al. 2024. FactPICO: Factuality Evaluation for Plain Language Summarization of Medical Evidence. ACL, 8437–8464."
+    doi: "10.18653/v1/2024.acl-long.459"
+    url: "https://aclanthology.org/2024.acl-long.459/"
+    role: "Biyomedikal iddia hataları"
+    priority: "P2"
+    topics: ["evaluation", "factuality"]
+    identifier: "2024.acl-long.459"
+    version: "ACL Anthology published proceedings PDF"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2024.acl-long.459/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-063/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-063/Joseph-2024-FactPICO.pdf", "sha256": "67c95c5318ac8030eeb7faf70725437ff690c9d3615a6d2cc3934019021b90c4", "bytes": 1987274, "source_url": "https://aclanthology.org/2024.acl-long.459.pdf", "accessed_utc": "2026-12-12T02:06:14.464306+00:00", "version": "ACL Anthology published proceedings PDF", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed"}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-018"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 004 S4"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only sections in note, C-005"
