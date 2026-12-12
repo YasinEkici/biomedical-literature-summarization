@@ -1,0 +1,11 @@
+pmid,method_block,method_unit,result_block,result_unit,R0,R1,R2,R3,R4,L0,L1,native-short,native-long,R0:1024,R1:1024,R1:300,H:leaf,H:final,BioBART
+37941369,7,First Steps stepped wedge,36,22 of 36 completed both days,-,m,-,-,r,M,m,,,,,,,,
+37312046,3,Nanopore for GBA1,17,common variant carrier OR 4.11 PD vs controls,-,m,mr,Mr,M,M,mr,M,Mr,m,m,m,Mr,M,M
+37547135,7,NHANES 2003-2018,37,positive DII and PD association,-,mr,r,mr,r,Mr,Mr,,,,,,,,
+36677744,4,rotenone rodent model,17,myrcene increases mTOR phosphorylation vs ROT,-,M,M,m,M,m,Mr,,,,,,,,
+41618357,9,fly model,121,myriocin rescues retinal phenotype,-,M,M,Mr,M,M,m,M,m,m,M,,Mr,-,m
+37373475,3,MPTP mouse model,5,LFMS improves motor function in MPTP mice,-,MR,M,M,m,Mr,mr,,,,,,,,
+37229140,3,overt reading task,63,STG to STN influence before speech,-,-,R,m,m,-,M,,,,,,,,
+38732120,3,ventricular MPP+ infusion,25,early GABAergic markers preserved,-,M,m,M,m,M,m,,,,,,,,
+39337061,24,speech and handwriting analysis,49,speech F1 95.74%,m,-,m,m,-,-,mr,,,,,,,,
+41811427,44,64 PD and 64 controls,69,weaker CRT association with scale,-,m,r,r,r,m,m,M,m,-,m,m,mr,-,m

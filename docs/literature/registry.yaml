@@ -380,7 +380,8 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
+    review_scope: "Plan 004 S4, evaluation only. See note for table and limits."
     category: "08-evaluation-and-factuality"
   - paper_id: "P-022"
     citation: "Bishop, Ananiadou & Xie. 2024. LongDocFACTScore: Evaluating the Factuality of Long Document Abstractive Summarisation. LREC-COLING 2024, 10777–10789."
@@ -401,7 +402,8 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
+    review_scope: "Plan 004 S4, evaluation only. See note for table and limits."
     category: "08-evaluation-and-factuality"
   - paper_id: "P-023"
     citation: "Qingyu Chen et al.. 2025. Benchmarking large language models for biomedical natural language processing applications and recommendations. Nature Communications 16, 3280."
@@ -634,7 +636,8 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
+    review_scope: "Plan 004 S4, evaluation only. See note for table and limits."
     category: "08-evaluation-and-factuality"
   - paper_id: "P-034"
     citation: "Lutz Prechelt. 1998. Early Stopping - But When?. Neural Networks: Tricks of the Trade, LNCS 1524, 55–69."
@@ -1214,3 +1217,69 @@ papers:
     origin: "DR7, Plan 003 S3 targeted review"
     category: "08-evaluation-and-factuality"
     review_scope: "Only the source sections documented in note; other claims not checked"
+  - paper_id: "P-061"
+    citation: "Krishna et al. 2023. LongEval: Guidelines for Human Evaluation of Faithfulness in Long-form Summarization. EACL, 1650–1669."
+    doi: "10.18653/v1/2023.eacl-main.121"
+    url: "https://aclanthology.org/2023.eacl-main.121/"
+    role: "İddia düzeyinde destek"
+    priority: "P2"
+    topics: ["evaluation", "factuality"]
+    identifier: "2023.eacl-main.121"
+    version: "ACL Anthology published proceedings PDF"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2023.eacl-main.121/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-061/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-061/Krishna-2023-LongEval.pdf", "sha256": "9a9eb47ba637cafc6415ec18ebf08f148436c1e340ed765b670343e8170a84d3", "bytes": 1185110, "source_url": "https://aclanthology.org/2023.eacl-main.121.pdf", "accessed_utc": "2026-12-12T02:06:11.998135+00:00", "version": "ACL Anthology published proceedings PDF", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed"}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-018"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 004 S4"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only sections in note, C-005"
+  - paper_id: "P-062"
+    citation: "Guo & Vosoughi. 2023. Length Does Matter: Summary Length can Bias Summarization Metrics. EMNLP, 15869–15879."
+    doi: "10.18653/v1/2023.emnlp-main.984"
+    url: "https://aclanthology.org/2023.emnlp-main.984/"
+    role: "Uzunluk duyarlılığı"
+    priority: "P2"
+    topics: ["evaluation", "summary_length"]
+    identifier: "2023.emnlp-main.984"
+    version: "ACL Anthology published proceedings PDF"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2023.emnlp-main.984/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-062/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-062/Guo-2023-Length-Does-Matter.pdf", "sha256": "65cc73d5aeaaa9d4f625d76504bdf4b6ebf106b82a962a2d16a30261c65be8f1", "bytes": 533384, "source_url": "https://aclanthology.org/2023.emnlp-main.984.pdf", "accessed_utc": "2026-12-12T02:06:13.148424+00:00", "version": "ACL Anthology published proceedings PDF", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed"}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-018"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 004 S4"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only sections in note, C-005"
+  - paper_id: "P-063"
+    citation: "Joseph et al. 2024. FactPICO: Factuality Evaluation for Plain Language Summarization of Medical Evidence. ACL, 8437–8464."
+    doi: "10.18653/v1/2024.acl-long.459"
+    url: "https://aclanthology.org/2024.acl-long.459/"
+    role: "Biyomedikal iddia hataları"
+    priority: "P2"
+    topics: ["evaluation", "factuality"]
+    identifier: "2024.acl-long.459"
+    version: "ACL Anthology published proceedings PDF"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-12"
+    metadata_sources: ["https://aclanthology.org/2024.acl-long.459/"]
+    note_path: "docs/literature/papers/08-evaluation-and-factuality/P-063/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/08-evaluation-and-factuality/P-063/Joseph-2024-FactPICO.pdf", "sha256": "67c95c5318ac8030eeb7faf70725437ff690c9d3615a6d2cc3934019021b90c4", "bytes": 1987274, "source_url": "https://aclanthology.org/2024.acl-long.459.pdf", "accessed_utc": "2026-12-12T02:06:14.464306+00:00", "version": "ACL Anthology published proceedings PDF", "permission_basis": "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed"}
+    access_precheck: "ACL 2016+ CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-EVAL"]
+    decision_links: ["D-014", "D-018"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 004 S4"
+    category: "08-evaluation-and-factuality"
+    review_scope: "Only sections in note, C-005"

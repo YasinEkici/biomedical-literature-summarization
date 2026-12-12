@@ -1,7 +1,7 @@
 # P-022 — L16 / P1
 
 - **Kimlik:** Bishop, Ananiadou & Xie; 2024; LREC-COLING 2024, 10777–10789. Tam başlık/kanonik bibliyografya [registry](../../../registry.yaml) içindedir. DOI: resmi metadata sayfasında saptanmadı; uydurulmadı. Kimlik: `2024.lrec-main.941`.
-- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. Bilimsel bulgu/sayısal claim doğrulaması yapılmadı.
+- **Doğrulama:** 9 Aralık 2026; `metadata_verified` — yalnız bibliyografik kimlik. İlk aşamada bilimsel doğrulama yapılmadı. S4 güncellemesi aşağıda.
 - **Okunacak sürüm:** ACL/ELRA-ICCL published version. İlişkili yayın/sürüm içerikleri eşdeğer kabul edilmez.
 - **Metadata kanıtı:** [resmi kayıt 1](https://aclanthology.org/2024.lrec-main.941/).
 - **Erişim/lisans/arşiv — S1 tarihsel ön kontrolü:** O aşamada pending idi; güncel S2 dosyası/hash ve izin sonucu registry ile aşağıdaki kayıttadır. Resmi sayfada PDF bağlantısı olması indirme/yeniden kullanım izni sayılmaz. Paper, kod, model ve veri koşulları S2/S3'te ayrı kontrol edilir.
@@ -18,7 +18,7 @@ Korelasyon, veri seti, insanın kaynak erişimi ve gövde/referans değerlendirm
 
 | Claim ID | Denetlenecek bulgu / yöntem iddiası | Kaynak konumu adayı | Durum |
 |---|---|---|---|
-| P-022-C01 | Korelasyon, veri seti, insanın kaynak erişimi ve gövde/referans değerlendirmesinin ayrımı. | DR6: §5.1 ve Tablo 2–4; bu konum DR/plan işaretidir, birincil tablo henüz kontrol edilmedi. | pending_S3 |
+| P-022-C01 | Korelasyon, veri seti, insanın kaynak erişimi ve gövde/referans değerlendirmesinin ayrımı. | DR6: §5.1 ve Tablo 2–4; Plan 004 S4 kapsamında aşağıdaki dar bulgu kontrol edildi. | partial_claims_verified |
 
 **DR konu/iddia izi:** Aşağıdakiler yerel raporlardaki konu eşleşmesidir; her satırın bu makaleye birebir atıf yaptığı veya iddiayı doğruladığı varsayılmaz. Yöntem/claim bağlamı S3'te birincil kaynağa bağlanacak.
 
@@ -40,7 +40,7 @@ Korelasyon, veri seti, insanın kaynak erişimi ve gövde/referans değerlendirm
 
 ## S0–S1 kaynak–claim–karar bağı
 
-- **Soru/karar:** RQ-EVAL; D-009, D-012. Claim tablosundaki sorular pending_S3; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
+- **Soru/karar:** RQ-EVAL; D-009, D-012. Kalan kapsam açık; bibliyografik kimlik, bilimsel bulgunun onayı değildir.
 - **Erişim ön kontrolü:** Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2. Erişim/izin bilinmeyenleri unavailable veya uygun sayılmadı.
 
 ## S2 yerel arşiv ve kimlik kontrolü
@@ -50,3 +50,7 @@ Korelasyon, veri seti, insanın kaynak erişimi ve gövde/referans değerlendirm
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** CC BY-NC 4.0 notice on first page. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## Plan 004 S4 · 12 Aralık 2026
+
+LongSciVerify, Tablo 3 (PDF 6). PubMed bölümünde insan olgusal tutarlılık puanlarıyla Kendall τ, LongDocFACTScore için 0,61, ROUGE-L için 0,23 ve BERTScore için 0,24. LongEval ile aynı değerlendirme kümesi değil. Bizde uzun metin kanıtı bulma ve doğrulamayı ayrı sınamadan bu ilişkiler aktarılmaz. Diğer bilimsel iddialar açık.

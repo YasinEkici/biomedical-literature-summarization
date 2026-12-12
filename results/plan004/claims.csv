@@ -1,0 +1,56 @@
+task_id,claim,input,clean,reference,clean_block_or_trace,comment
+37312046:R1,13 rare variants in Norwegian PD cases,S,S,S,24,scope retained
+37312046:R1,two predicted pathogenic or likely,S,S,S,24,prediction qualifier retained
+37312046:R1,eleven of uncertain significance,S,S,S,24,uncertainty retained
+37312046:L0,GBA1 variants are PD risk factors,S,S,S,1,background
+37312046:L0,Norwegian PD long-read study,S,S,S,3|34,aim
+37312046:L0,raw mean 5.2 kb,S,S,U,6,technical detail
+37312046:L0,raw Phred 14.2,S,S,U,6,technical detail
+37312046:L0,filtered mean 9.0 kb,S,S,U,6,technical detail
+37312046:L0,filtered read SD,N,N,N,6,truncated before number
+37312046:L1,biallelic GBA1 linked with Gaucher disease,S,S,U,1,background
+37312046:L1,increased PD risk in Gaucher context,S,S,U,1,association not deterministic
+37312046:L1,four common variants listed,S,S,U,1,reference singles out two for odds
+37312046:L1,frequency varies 1.8 to 47 percent,S,S,U,1,background not sample prevalence
+37312046:L1,study action,N,N,N,3,truncated
+37312046:H:final,systematic review component,S,S,U,22|25|50,reduce0 describes only one component
+37312046:H:final,Nanopore efficient for Norwegian GBA1 study,S,S,S,3|31,leaf15 to reduce1
+37312046:H:final,Nanopore scalable,S,S,U,31,reference says effective
+41811427:R1,accelerometric MDS hand tremor algorithm,S,S,S,63,aim only
+41811427:L0,rhythmic movement characterizes PD itself,U,U,U,1|2,antecedent is tremor not the disease
+41811427:L0,accurate tremor assessment can aid management,S,S,S,1,utility
+41811427:L0,prospective study in Groningen,S,S,U,8,design
+41811427:L0,ethics exemption,S,S,U,8,administration
+41811427:L0,Helsinki compliance,S,S,U,8,administration
+41811427:L0,screened by primary researcher,S,S,U,10,procedure
+41811427:L1,tremor potentially disabling in PD,S,S,U,1,background
+41811427:L1,dominant 4 to 7 Hz,S,S,U,1,frequency
+41811427:L1,usually unilateral,S,S,U,1,laterality
+41811427:L1,visual assessment varies across raters,S,S,S,3,measurement limitation
+41811427:H:final,postural kinetic and rest tremor measured,S,S,S,2|31,rest duplicated
+41811427:H:final,unqualified linear relationship,S,C,C,40|69|81,leaf14 retains natural log then reduce1 drops transform
+41811427:H:final,HC threshold data in figure 6 heatmaps,S,C,U,55,leaf20 conflates Table 2 with patient cross-tabs in Fig 6
+41811427:H:final,agreement coefficient result,N,N,N,57,incomplete list
+41811427:H:final,quantitative scoring algorithm,S,S,S,63,aim
+41618357:R1,fly orthologs of GBA1 and ATP13A2,S,S,S,119,correspondence
+41618357:R1,genes themselves promote neurodegeneration synergistically,U,U,U,119,partial loss condition dropped
+41618357:R1,lysosomal and lipid mechanisms implicated,S,S,S,119|121,mechanism only
+41618357:L0,PD dopaminergic neuron loss,S,S,U,1,background
+41618357:L0,Lewy body accumulation,S,S,U,1,background
+41618357:L0,climbing assay in aging double heterozygous flies,S,S,S,78|79,genetic screen
+41618357:L0,34 fly orthologues,S,S,U,78,screen count
+41618357:L0,focus on anne interaction,S,S,S,78|79,selection
+41618357:L1,polygenic risk,S,S,S,1,background
+41618357:L1,lysosomal genes implicated by GWAS,S,S,U,1,background
+41618357:L1,GBA1 strongest genetic risk,S,S,U,1,reference notes strong risk without rank
+41618357:L1,biallelic pathogenic variants cause Gaucher disease,S,S,U,2,background
+41618357:L1,GlcCer accumulation in Gaucher disease,S,S,U,2,background
+41618357:L1,severe neurodegeneration generalized to Gaucher disease,U,U,U,2,source qualifies neuronopathic forms
+41618357:L1,heterozygote comparison,N,N,N,2,truncated
+41618357:H:final,ATP13A2 cDNA cloned into pDC57 by Genewiz,S,C,U,12|14,leaf3 fuses donor synthesis with different cDNA destination pGW-attB-HA
+41618357:H:final,mouse anti-TH,S,C,U,37,leaf10 changes rabbit to mouse
+41618357:H:final,mouse anti-Elav,S,C,U,37,leaf10 changes rat to mouse
+41618357:H:final,mouse anti-Repo 8D12,S,S,U,37,duplicated
+36677744:L0,MPTP identified as ROT,U,C,C,4,additional case incorrect rodent model agent
+37373475:R4,HF-rTMS assigned to previous mouse TBI experiment,C,C,U,3,additional case LFMS in background study
+37547135:R2,T3 versus T1 difference absent without qualification,C,C,U,33,additional case selected significant contrast lost T2 mixed with T3
