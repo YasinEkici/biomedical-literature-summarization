@@ -153,6 +153,13 @@ class TrainingTests(unittest.TestCase):
     def store(self, name):
         return T.Store(self.root / name / 'durable', self.root / name / 'local')
 
+    def test_code_hash_ignores_checkout_line_endings(self):
+        crlf, lf, other = self.root / 'crlf.py', self.root / 'lf.py', self.root / 'other.py'
+        crlf.write_bytes(b'a = 1\r\nb = 2\r\n'); lf.write_bytes(b'a = 1\nb = 2\n'); other.write_bytes(b'a = 1\nb = 3\n')
+        for prepared in (crlf, lf):
+            self.assertTrue(T.same_code(lf, digest(prepared)) and T.same_code(crlf, digest(prepared)))
+            self.assertFalse(T.same_code(other, digest(prepared)))
+
     def test_windows_keep_last_incomplete_group(self):
         w = T.windows(10, 3, 4, 2)
         self.assertEqual([sum(len(m) for m in x) for x in w], [4, 4, 2])

@@ -41,6 +41,12 @@ def sha_bytes(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def same_code(path, h):
+    """Source hash check independent of checkout line endings (Windows CRLF preparation vs Linux LF clone)."""
+    lf = Path(path).read_bytes().replace(b'\r\n', b'\n')
+    return h in (sha_bytes(lf), sha_bytes(lf.replace(b'\n', b'\r\n')))
+
+
 def stable_int(*parts):
     return int(hashlib.sha256(':'.join(map(str, parts)).encode()).hexdigest()[:12], 16)
 
@@ -189,7 +195,7 @@ def load_bundle(data_dir):
     root = Path(__file__).resolve().parents[1]
     for name in ('src/task_a_data.py', 'src/document_representation.py'):  # bundle must match this commit's data code
         h = prep.get('implementation_sha256', {}).get(name)
-        if h and digest(root / name) != h: raise QueueStop(f'Input bundle was prepared with a different {name}')
+        if h and not same_code(root / name, h): raise QueueStop(f'Input bundle was prepared with a different {name}')
     reps = {(r['pmid'], r['name']): r for r in records(data / 'representations.jsonl')}
     targets = {t['pmid']: t for t in records(data / 'targets.jsonl')}
     splits = load_json(data / 'splits.json') if (data / 'splits.json').exists() else None
