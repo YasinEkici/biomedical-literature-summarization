@@ -1,8 +1,8 @@
 # Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
 
-**Durum / tarih:** Taslak / 13 Aralık 2026, İstanbul
+**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul
 
-**Araştırmacı onayı:** İzole hazırlık, literatür ve bu teslimin commit/push işlemleri onaylı. Uygulama bekliyor.
+**Araştırmacı onayı:** S0–S2 onaylı. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. S3 yalnız araştırmacıyla.
 
 **Uygulama dalı:** `plan/006-evidence-grounded-literature-synthesis`, ayrı `biomedical-literature-summarization-task-b` worktree’si
 
@@ -16,9 +16,9 @@ B0’ın ana sorusu hangi karşılaştırılabilir bulguların birlikte ve hangi
 
 ## Girdiler ve kayıt bağlantıları
 
-- [Guide §6](../ULTIMATE_PROJECT_GUIDE_v1.1.md), [protokol](../MODEL_TRAINING_PROTOCOL.md), [kararlar](../DECISIONS.md) D-004/006/009/011/013–017, [C-005](../CLAIMS.md), [teknik borç](tech-debt.md), [Plan 002](completed/002-methodological-literature-verification-reference-archive.md), [003](completed/003-parkinson-corpus-construction-data-quality.md), [004](completed/004-document-representation-model-feasibility-pilot.md), [pilot sonuçları](../../results/plan004/retention.csv).
-- [Manifest](../../results/feasibility/plan003_acquisition.json) içindeki corpus_release ile orijinal dizinde salt okunur data/processed/plan003/{main,pilot}.jsonl SHA-256 eşleşti. 300 ana, 10 bağımsız pilot, 7 rezerv. Kaynak metadata.abstract, metadata.pmid, metadata.dates, qc.family ve reference_target hizalaması. A için ayrılan hedef B0’ın tek bilimsel metin kaynağıdır. Pilot ve rezerv B0’a girmez.
-- [Registry](../literature/registry.yaml) tek indeks. DR9 dosyaları orijinal worktree’de Git dışında. Chatgpt Deep Research 9.md SHA-256 `2efdc8e94b188a4f90b8fc5c2c16d23015e0f499569d2ca0be8e0d07b383c811`, Claude Deep Research 9.md `5d84842fb31992b396dc0ab89ec55443a298098c85b6fd641a3a7686a4fd4984`. DR6’dan kaynak ve referans metriklerinin ayrımı, DR6’dan kaynak ve referans metriklerinin ayrımı, DR7’den doğal örtüşme uyarısı geçerli. Eski görev tanımları taşınmaz.
+- [Guide §6](../../ULTIMATE_PROJECT_GUIDE_v1.1.md), [protokol](../../MODEL_TRAINING_PROTOCOL.md), [kararlar](../../DECISIONS.md) D-004/006/009/011/013–017, [C-005](../../CLAIMS.md), [teknik borç](../tech-debt.md), [Plan 002](../completed/002-methodological-literature-verification-reference-archive.md), [003](../completed/003-parkinson-corpus-construction-data-quality.md), [004](../completed/004-document-representation-model-feasibility-pilot.md), [pilot sonuçları](../../../results/plan004/retention.csv).
+- [Manifest](../../../results/feasibility/plan003_acquisition.json) içindeki corpus_release ile orijinal dizinde salt okunur data/processed/plan003/{main,pilot}.jsonl SHA-256 eşleşti. 300 ana, 10 bağımsız pilot, 7 rezerv. Kaynak metadata.abstract, metadata.pmid, metadata.dates, qc.family ve reference_target hizalaması. A için ayrılan hedef B0’ın tek bilimsel metin kaynağıdır. Pilot ve rezerv B0’a girmez.
+- [Registry](../../literature/registry.yaml) tek indeks. DR9 dosyaları orijinal worktree’de Git dışında. Chatgpt Deep Research 9.md SHA-256 `2efdc8e94b188a4f90b8fc5c2c16d23015e0f499569d2ca0be8e0d07b383c811`, Claude Deep Research 9.md `5d84842fb31992b396dc0ab89ec55443a298098c85b6fd641a3a7686a4fd4984`. DR6’dan kaynak ve referans metriklerinin ayrımı, DR6’dan kaynak ve referans metriklerinin ayrımı, DR7’den doğal örtüşme uyarısı geçerli. Eski görev tanımları taşınmaz.
 
 ### D-014 ve DR9 sentezi
 
@@ -44,9 +44,11 @@ Onaydan sonra yalnız `task_b` veya `plan006` adlı kod, test, config, notebook 
 - Use a dedicated branch from updated main for every execution plan.
 - Merge completed plans only after researcher approval.
 - Follow the branch policy in docs/AGENT_WORKFLOW.md.
-- [Workflow §7](../AGENT_WORKFLOW.md), D-007 ve geçici sahiplik uygulanır. Plan 005 a70be52 yalnız okundu. Main’de P-063, diğer dalda P-071 son kimlikti. P-064–071 aralığı Plan 005’indir. Ortak registry’ye eklemeleri entegrasyonda ID bazında birleştir, son satırı tek taraflı seçme. Şimdi merge/rebase yok.
+- [Workflow §7](../../AGENT_WORKFLOW.md), D-007 ve geçici sahiplik uygulanır. Plan 005 a70be52 yalnız okundu. Main’de P-063, diğer dalda P-071 son kimlikti. P-064–071 aralığı Plan 005’indir. Ortak registry’ye eklemeleri entegrasyonda ID bazında birleştir, son satırı tek taraflı seçme. Şimdi merge/rebase yok.
 
 ## Slice'lar ve kabul kriterleri
+
+S1’de B1 listesini manifestten dondur. B1 uygulaması S7’de. Pilot ön değerlendirmesi yalnız orijinal abstract üzerinden agent tarafından yapılır. Plan 004 birimleri kullanılmaz. Boş ve başarısız yanıtlar kapsama kazandırmaz. İkincil, negatif, anlamsız ve alt grup bulgularını ayrı izle. İnsan alanları boş bırakılır.
 
 Aşağıdaki komut ve dosyalar gelecekteki uygulama önerisidir. CPU test komutu `uv run --locked --group pilot python -m unittest discover -s tests -p "test_task_b*.py"`. Her aşamada aynı config, kaynak hash, prompt/model revision, seed, çalışma ve çıktı kimliklerini koru.
 
@@ -83,7 +85,7 @@ Model 1–3 ana bulgu ve yerel S-ID seçer. P017:S04 örneğinde P017 önekini, 
 
 ### S3 — Araştırmacının L4 pilotu
 
-S2 sonrası yalnız araştırmacı 10 bağımsız makaleyi çalıştırır. Önce her abstract için çıktıyı görmeden 1–3 temel bulgu, yön ve kanıt yolları işaretlenir. Qwen2.5-7B-Instruct NF4, greedy, do_sample=false, num_beams=1, repetition_penalty=1,05 açık config. Çıkarımda ilk max_new_tokens 512, kesilmede yalnız bir 768 denemesi. Batch 1’de on makale, aynı sabit sekizinde 4 ve bellek uygunsa 8. Kısa/uzun padding, output-only decode, EOS, geçerli JSON, doğru bağlantı, sıra etkisi ve içerik kaybını karşılaştır. Bellek payı en az %15 ve kalite kapıları korunuyorsa en hızlı güvenli batch. İki küçük tema paketinde aynı kanıtları ters sırayla ver, ayrıca bir azınlık bulgusunu çıkarıp uygun ifadenin değişimini gözle. Yapay bulgu ekleme.
+S2 sonrası yalnız araştırmacı 10 bağımsız makaleyi çalıştırır. Önce her abstract için çıktıyı görmeden 1–3 temel bulgu, yön ve kanıt yolları işaretlenir. Qwen2.5-7B-Instruct NF4, greedy, do_sample=false, num_beams=1, repetition_penalty=1,05 açık config. Çıkarımda ilk max_new_tokens 512, kesilmede yalnız bir 768 denemesi. Batch 1’de on makale, aynı sabit sekizinde 4 ve bellek uygunsa 8. Kısa/uzun padding, output-only decode, EOS, geçerli JSON, doğru bağlantı, sıra etkisi ve içerik kaybını karşılaştır. Bellek payı en az %15 ve kalite kapıları korunuyorsa en hızlı güvenli batch. S5’te iki küçük tema paketinde aynı kanıtları ters sırayla ver, ayrıca bir azınlık bulgusunu çıkarıp uygun ifadenin değişimini gözle. Yapay bulgu ekleme.
 
 **Yerel pilot eşiği.** İlk tur ≥9/10 geçerli JSON, tek düzeltme sonrası 10/10 izlenebilir sonuç veya gerekçeli boşluk, kabul edilen bağlantılarda %100 geçerli ID, kaynakta önceden işaretli bulguların ≥%80’i doğru aktarılmış, üretilenlerin ≥%90’ı tam destekli ve çözülmemiş kritik sayı/yön/grup hatası sıfır. Pay ve paydayı göster. Pilot hipotez testi veya popülasyon garantisi değildir.
 
@@ -165,11 +167,20 @@ Bunlar hız tahmini değil, duyarlılık senaryoları. Gerçek profil ısınma h
 - 15 Salı, S4–S6, öncelik B0. CPU’da kıyas ve değerlendirme, araştırmacı akşam iddia denetimi. B1 yalnız rapor ve sunum tamponu korunuyorsa.
 - 16 Çarşamba, yeni genişletme yok. 20–25 sayfalık rapor ve sunum için doğrulanmış sentez, kaynak ve sınırlılık tablosu. GPU penceresi kalmazsa aynı kanıt kurallarıyla CPU cümle seçimi ve araştırmacı yazımı olasılığını ayrıca değerlendir, bunu model üretimi diye sunma.
 
-Açık araştırmacı konuları sentez dili (öneri İngilizce), A ile çakışmayacak ilk L4 penceresi ve taslak uygulama onayı. Öğretim üyesi konu onayı ayrıca izlenecek.
+Araştırmacı A ile çakışmayacak ilk L4 penceresini belirler. Öğretim üyesi konu onayı ayrıca izlenecek.
 
 ## Uygulama kanıtı
 
-Hazırlık tabanı origin/main a5dad16. D-014 kontrolü, yedi yeni PDF, iki yayın özeti, iki DR9 ve iki kaynak hash doğrulaması. Yeni çalıştırıcı, inference, eğitim, Colab veya ana veri analizi yapılmadı. Bilimsel run ID yok. S0 uygulama kilidi ve S1–S7 sonuçları bekliyor.
+Hazırlık tabanı origin/main a5dad16. D-014 kontrolü, yedi yeni PDF, iki yayın özeti, iki DR9 ve iki kaynak hash doğrulaması. Yeni çalıştırıcı, inference, eğitim, Colab veya ana veri analizi yapılmadı. Bilimsel run ID yok. S0–S2 CPU teslimi tamamlandı. S3 araştırmacı koşusu yapılmadı.
+
+### S0–S2 teslimi · 13 Aralık
+
+- Config `configs/plan006_task_b.json`. Özgün manifestte 300/10/7 ayrık, ana ve pilot dosyaları SHA-256 ile doğrulandı. 300 ana metin yerelde cümle ve ofsetlere ayrıldı. Sözlük + TF-IDF ağırlıklı ilk tema önerileri 74 genetik/mekanizma, 59 semptom, 55 tedavi, 29 hesaplama, 29 epidemiyoloji, 23 tanı, 18 rehabilitasyon, 9 ilerleme, 4 unknown. Bunlar geçici tarama etiketleri, bilimsel dağılım sonucu değildir. Çoklu adaylar korunuyor.
+- B1 listesi [40 PMID](../../../results/plan006/task_b_b1_sample.json). Yıl içinde gövde kelime sayısı ve PMID sırası, on dilimden birer aile, seed 6006 ile SHA-256 sırası. Dört yılda onar, 40 ayrı güçlü aile. Sıralı PMID JSON dizisi hash’i `374a37fc2e037141e29def1127290f6780a36884e2d2d2456f7fa3ca59ec3ead`. G2/23 sabit, OOF okunmadı. B0:PMID, DEV:PMID ve ileride B1:PMID ayrımı zorunlu.
+- [Ön değerlendirme](../../../configs/plan006_task_b_reference.json) yalnız özgün abstract’lardan 26 agent bulgusu. Birimlerin kanonik JSON hash’i `57be487449c7b53d34b20d1eae2f4c2f4e055530d3aad97c5a14a5b4cef5240b`. 10 secondary, 3 null/benzer, 3 subgroup, 2 negative, 2 uncertain etiketleri örtüşebilir. İnsan kararı boş. 26 üzerinden eksik birimler ve gerçekten oluşturulan bulgular üzerinden tam destek ayrı. Başarısız/boş makale tüm referanslarını kaçırmış sayılır, sıfır üretimde destek N/A. Fallback’i structured başarısına katma.
+- Yeniden hazırlama `python -m src.task_b_data "../biomedical-literature-summarization"`. Git dışında `runs/plan006/task_b_main.jsonl`, `task_b_reference_review.csv` ve 33.670 baytlık `plan006-pilot-input.zip`. ZIP SHA-256 `ae585ff656c63f4cf4503a28290da52ef0622101c9036dbaf054bdb1335edf94`. Yalnız on DEV belgesi, ana metin ve referans birimleri yok. Ortak şema claim_rows ile nihai bağ denetimine hazır.
+- [Tek notebook](../../../notebooks/006_task_b.ipynb). Drive MyDrive/biomedical-literature-summarization/artifacts/plan006/, RUN_ID plan006-b0-pilot-v1. Hücre 1–6. 1×10, ilk sekiz üzerinde 4×2 ve uygun bellekle 8×1. Başlangıç 512, hata veya kesilmede tek 768 tekrar. ID seçimine düşenleri ayrı izle. Bilimsel kontrol gerekirse IDS_ONLY ile aynı onda ayrı koşu. Ters sıra ve bileşim duyarlılığı üretilmiş kanıt paketleri gerektirdiğinden S5’e devredildi. S3’te ana kayıt çalıştırma yolu yok.
+- 20 Görev B testi ve toplam 131 regresyon testi geçti. CPU testleri `python -B -m unittest discover -s tests`. Model veya tokenizer indirilmedi. Boş uv ortamı NumPy içermedi, çevrimdışı uv önbelleğinde Torch bulunmadı. Mevcut Python ortamı kullanıldı. CUDA, Drive FUSE kesintisi ve gerçek model cache’i Colab’da sınanacak. Tek yazıcı ve 60 dk kilit kuralı uygulanır. Bütçe sayacı açılışta 4 saate kadar rezerv ayırır, yarım kalan oturumda ihtiyatlı tutar. Araştırmacı gerçek bakiye ve boşta geçen süreyi kontrol eder. Hata dahil hücre 6 ile `plan006-pilot-share.zip`. İndirdikten sonra GPU bağlantısını kapat.
 
 ## Kapanış
 
@@ -177,7 +188,7 @@ B0 koşulları, hata ve kapsam sayıları, gerçek CU, kullanılan sürümler, m
 
 ## Pending Shared Registry Updates
 
-Aşağıdakiler ortak kayıtlara henüz işlenmedi. P006-D01 dışındaki tasarım kararları öneridir.
+Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı onayı mevcut.
 
 - **P006-D01 → D-004 kapanışı bekliyor.** Araştırmacının aktardığı ders sorumlusu yanıtı “Farklı ama bağdaştırabiliyorsan neden olmasın”. Ayrı üreticiye izin verildiği, bağlantının isteğe bağlı olduğu yorumu kabul edildi. Konu onayını kapatmaz.
 - **P006-D02.** B0 özgün yazar abstract’ları, B1a eşli çıkarım, B1b eşli sentez. Guide §6 ve protokoldeki eski adlandırma ile 20–30 önerisini 10 bağımsız teknik pilot ve ayrı 40 eşli deneyden ayır. D-006/011 sabit.

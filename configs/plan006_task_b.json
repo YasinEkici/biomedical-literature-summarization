@@ -1,0 +1,112 @@
+{
+  "run_id": "plan006-b0-pilot-v1",
+  "schema": "task_b.v1",
+  "model": {
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "license": "apache-2.0"
+  },
+  "budget_cu": 35,
+  "seed": 6006,
+  "b1": {
+    "system": "G2",
+    "training_seed": 23,
+    "source": "OOF",
+    "per_year": 10
+  },
+  "batches": [
+    1,
+    4,
+    8
+  ],
+  "limits": [
+    512,
+    768
+  ],
+  "input_limit": 4096,
+  "criteria": {
+    "first_json": 9,
+    "coverage": 0.8,
+    "support": 0.9,
+    "critical_errors": 0,
+    "valid_ids": 1
+  },
+  "themes": {
+    "genetics": [
+      "genetic",
+      "gene",
+      "variant",
+      "mutation",
+      "lysosom",
+      "protein",
+      "synuclein",
+      "mitochondri",
+      "oxidative",
+      "molecular"
+    ],
+    "diagnosis": [
+      "diagnos",
+      "biomarker",
+      "early detection",
+      "screening",
+      "sensitivity",
+      "specificity"
+    ],
+    "computational": [
+      "algorithm",
+      "imaging",
+      "mri",
+      "learning",
+      "computational",
+      "network",
+      "classifier",
+      "accelerometr"
+    ],
+    "symptoms": [
+      "motor",
+      "symptom",
+      "cognitive",
+      "tremor",
+      "speech",
+      "depression",
+      "sleep",
+      "anxiety"
+    ],
+    "progression": [
+      "progression",
+      "prognos",
+      "longitudinal",
+      "worsening",
+      "follow-up",
+      "neurodegeneration"
+    ],
+    "treatment": [
+      "treat",
+      "therap",
+      "drug",
+      "levodopa",
+      "agonist",
+      "stimulation",
+      "antagonist"
+    ],
+    "rehabilitation": [
+      "rehabilitation",
+      "exercise",
+      "quality of life",
+      "activity",
+      "support",
+      "caregiver",
+      "self-management"
+    ],
+    "epidemiology": [
+      "prevalence",
+      "epidemi",
+      "cohort",
+      "risk",
+      "incidence",
+      "association",
+      "survey"
+    ]
+  },
+  "bundle_sha256": "ae585ff656c63f4cf4503a28290da52ef0622101c9036dbaf054bdb1335edf94"
+}

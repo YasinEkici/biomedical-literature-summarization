@@ -1,0 +1,376 @@
+{
+  "origin": "agent, abstract only, pre-generation; not expert annotation",
+  "units": [
+    {
+      "pmid": "37941369",
+      "sids": [
+        "DEV:37941369:S10"
+      ],
+      "group": "First Steps participants",
+      "direction": "completion",
+      "claim": "22 of 36 completed both days",
+      "numbers": "22/36",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "34214b02df5dcd00a54367123df7f768158bd5cd077ef417f2eb4e5b7b972b7d"
+    },
+    {
+      "pmid": "37941369",
+      "sids": [
+        "DEV:37941369:S12"
+      ],
+      "group": "intervention vs control",
+      "direction": "favours intervention, uncertain",
+      "claim": "Small favourable HADS estimate with interval spanning 1",
+      "numbers": "OR 2.06, 95% CI 0.24:17.84",
+      "tags": [
+        "secondary",
+        "uncertain"
+      ],
+      "source_hash": "34214b02df5dcd00a54367123df7f768158bd5cd077ef417f2eb4e5b7b972b7d"
+    },
+    {
+      "pmid": "37941369",
+      "sids": [
+        "DEV:37941369:S13"
+      ],
+      "group": "intervention vs control",
+      "direction": "similar",
+      "claim": "EQ5D and service utilisation similar",
+      "numbers": "",
+      "tags": [
+        "null"
+      ],
+      "source_hash": "34214b02df5dcd00a54367123df7f768158bd5cd077ef417f2eb4e5b7b972b7d"
+    },
+    {
+      "pmid": "37312046",
+      "sids": [
+        "DEV:37312046:S09"
+      ],
+      "group": "GBA1 variant calls",
+      "direction": "true vs false positives",
+      "claim": "Most calls were true positives",
+      "numbers": "115/120 (95.8%), 5/120 false positives",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "d906ccf665929df91c3dcde5630dbc0877768e9b3611295c83e90502c7d6db8f"
+    },
+    {
+      "pmid": "37312046",
+      "sids": [
+        "DEV:37312046:S10"
+      ],
+      "group": "rare GBA1 variants",
+      "direction": "uncertain",
+      "claim": "Most rare variants had uncertain significance",
+      "numbers": "11 of 13",
+      "tags": [
+        "secondary",
+        "uncertain"
+      ],
+      "source_hash": "d906ccf665929df91c3dcde5630dbc0877768e9b3611295c83e90502c7d6db8f"
+    },
+    {
+      "pmid": "37312046",
+      "sids": [
+        "DEV:37312046:S11"
+      ],
+      "group": "Norwegian PD vs controls",
+      "direction": "higher",
+      "claim": "Higher odds of carrying p.L483P or p.N409S",
+      "numbers": "OR 4.11 [1.39,12.12]",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "d906ccf665929df91c3dcde5630dbc0877768e9b3611295c83e90502c7d6db8f"
+    },
+    {
+      "pmid": "37547135",
+      "sids": [
+        "DEV:37547135:S08"
+      ],
+      "group": "US adults over 40",
+      "direction": "positive association",
+      "claim": "DII positively associated with PD before and after matching",
+      "numbers": "",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "048fe2c512bc0ad4d2771d4984e38b6e80db11439e62c15e0147b67cd7650a99"
+    },
+    {
+      "pmid": "37547135",
+      "sids": [
+        "DEV:37547135:S09"
+      ],
+      "group": "non-Hispanic whites",
+      "direction": "difference reported",
+      "claim": "Subgroup statistical difference reported without specifying its magnitude",
+      "numbers": "",
+      "tags": [
+        "subgroup"
+      ],
+      "source_hash": "048fe2c512bc0ad4d2771d4984e38b6e80db11439e62c15e0147b67cd7650a99"
+    },
+    {
+      "pmid": "37547135",
+      "sids": [
+        "DEV:37547135:S09"
+      ],
+      "group": "spline analysis",
+      "direction": "no nonlinearity detected",
+      "claim": "No evidence of a nonlinear DII-PD relationship",
+      "numbers": "",
+      "tags": [
+        "secondary",
+        "null"
+      ],
+      "source_hash": "048fe2c512bc0ad4d2771d4984e38b6e80db11439e62c15e0147b67cd7650a99"
+    },
+    {
+      "pmid": "36677744",
+      "sids": [
+        "DEV:36677744:S12"
+      ],
+      "group": "rotenone rodent model",
+      "direction": "restored",
+      "claim": "Myrcene restored antioxidant defenses",
+      "numbers": "",
+      "tags": [
+        "secondary"
+      ],
+      "source_hash": "eadd528721a5aa43b30b0156abd9ecdbdc1b047f95798f2527fdc02f795cd448"
+    },
+    {
+      "pmid": "36677744",
+      "sids": [
+        "DEV:36677744:S14"
+      ],
+      "group": "rotenone rodent model",
+      "direction": "attenuated",
+      "claim": "Myrcene mitigated dopaminergic neuronal loss",
+      "numbers": "",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "eadd528721a5aa43b30b0156abd9ecdbdc1b047f95798f2527fdc02f795cd448"
+    },
+    {
+      "pmid": "41618357",
+      "sids": [
+        "DEV:41618357:S10"
+      ],
+      "group": "double heterozygous flies",
+      "direction": "impaired",
+      "claim": "Progressive neurodegeneration with impaired lysosomal acidification",
+      "numbers": "",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "98b89f555e3da23ab8c5faf6f48d47865d9d99d0b561aff41d90c3e8a92e2a96"
+    },
+    {
+      "pmid": "41618357",
+      "sids": [
+        "DEV:41618357:S14"
+      ],
+      "group": "fly model",
+      "direction": "rescue",
+      "claim": "ML-SA1, myriocin and DFMO rescued neurodegenerative phenotypes",
+      "numbers": "",
+      "tags": [
+        "secondary"
+      ],
+      "source_hash": "98b89f555e3da23ab8c5faf6f48d47865d9d99d0b561aff41d90c3e8a92e2a96"
+    },
+    {
+      "pmid": "41618357",
+      "sids": [
+        "DEV:41618357:S15"
+      ],
+      "group": "human PD cases",
+      "direction": "observed",
+      "claim": "Digenic GBA1 and ATP13A2 variants identified, not proof of causation",
+      "numbers": "",
+      "tags": [
+        "secondary"
+      ],
+      "source_hash": "98b89f555e3da23ab8c5faf6f48d47865d9d99d0b561aff41d90c3e8a92e2a96"
+    },
+    {
+      "pmid": "37373475",
+      "sids": [
+        "DEV:37373475:S06"
+      ],
+      "group": "MPTP mice vs sham",
+      "direction": "improved",
+      "claim": "Motor function improved after LFMS",
+      "numbers": "",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "5b538d1d6b14d9f7e60f735afece1d0e3d79f418d6765f2b69a5a65bca1d8846"
+    },
+    {
+      "pmid": "37373475",
+      "sids": [
+        "DEV:37373475:S07"
+      ],
+      "group": "substantia nigra in mice",
+      "direction": "TH up, GFAP down",
+      "claim": "Significant TH and GFAP changes in SNpc",
+      "numbers": "",
+      "tags": [
+        "subgroup"
+      ],
+      "source_hash": "5b538d1d6b14d9f7e60f735afece1d0e3d79f418d6765f2b69a5a65bca1d8846"
+    },
+    {
+      "pmid": "37373475",
+      "sids": [
+        "DEV:37373475:S07"
+      ],
+      "group": "striatum in mice",
+      "direction": "non-significant",
+      "claim": "Corresponding striatal changes were non-significant",
+      "numbers": "",
+      "tags": [
+        "subgroup",
+        "null"
+      ],
+      "source_hash": "5b538d1d6b14d9f7e60f735afece1d0e3d79f418d6765f2b69a5a65bca1d8846"
+    },
+    {
+      "pmid": "37229140",
+      "sids": [
+        "DEV:37229140:S07"
+      ],
+      "group": "reading aloud",
+      "direction": "reciprocal",
+      "claim": "Sustained reciprocal STN and ventral sensorimotor interactions",
+      "numbers": "",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "e19ffe20f3fdd53f2b37521a89360ced0632b6a22693e84a3d6e2f1bc9ded4b5"
+    },
+    {
+      "pmid": "37229140",
+      "sids": [
+        "DEV:37229140:S08",
+        "DEV:37229140:S09"
+      ],
+      "group": "word vs pseudoword",
+      "direction": "higher",
+      "claim": "Pre-speech STG to STN propagation was greater for words",
+      "numbers": "",
+      "tags": [
+        "secondary"
+      ],
+      "source_hash": "e19ffe20f3fdd53f2b37521a89360ced0632b6a22693e84a3d6e2f1bc9ded4b5"
+    },
+    {
+      "pmid": "38732120",
+      "sids": [
+        "DEV:38732120:S06"
+      ],
+      "group": "male rats early SCH58261",
+      "direction": "attenuated",
+      "claim": "Early administration attenuated striatal marker and later nigral neuron loss",
+      "numbers": "0.1 mg/kg, first 10 days",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "9603b096aaf053cf5892ea6b0dc784527a0388b1fa64e2c8a2df898317e981ae"
+    },
+    {
+      "pmid": "38732120",
+      "sids": [
+        "DEV:38732120:S07"
+      ],
+      "group": "male rats delayed SCH58261",
+      "direction": "less effective",
+      "claim": "Delayed treatment less efficacious against nigral neuron loss",
+      "numbers": "start day 20, 0.1 mg/kg for 10 days",
+      "tags": [
+        "secondary",
+        "negative"
+      ],
+      "source_hash": "9603b096aaf053cf5892ea6b0dc784527a0388b1fa64e2c8a2df898317e981ae"
+    },
+    {
+      "pmid": "39337061",
+      "sids": [
+        "DEV:39337061:S10"
+      ],
+      "group": "ParkinsonNet speech",
+      "direction": "reported performance",
+      "claim": "Speech F1",
+      "numbers": "95.74%",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "e4a70b4305b5d23cfbcee1eeb5aa4ab15edb51ee4b656838d024b2bc18f17e6d"
+    },
+    {
+      "pmid": "39337061",
+      "sids": [
+        "DEV:39337061:S10"
+      ],
+      "group": "ParkinsonNet handwriting",
+      "direction": "reported performance",
+      "claim": "Handwriting F1",
+      "numbers": "96.72%",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "e4a70b4305b5d23cfbcee1eeb5aa4ab15edb51ee4b656838d024b2bc18f17e6d"
+    },
+    {
+      "pmid": "41811427",
+      "sids": [
+        "DEV:41811427:S11"
+      ],
+      "group": "accelerometry vs MDS-UPDRS",
+      "direction": "substantial agreement",
+      "claim": "Tremor amplitude agreement",
+      "numbers": ">80.2%, κ≥0.732",
+      "tags": [
+        "primary"
+      ],
+      "source_hash": "bdb01ae674c5afd21670a0bb1bea1d33e5b6e6cb6b7e14b82ceb50e5f71e4a96"
+    },
+    {
+      "pmid": "41811427",
+      "sids": [
+        "DEV:41811427:S12"
+      ],
+      "group": "rest tremor constancy vs other tasks",
+      "direction": "weaker",
+      "claim": "Lower correlation for CRT",
+      "numbers": "R2<0.469, p<0.001",
+      "tags": [
+        "secondary",
+        "negative"
+      ],
+      "source_hash": "bdb01ae674c5afd21670a0bb1bea1d33e5b6e6cb6b7e14b82ceb50e5f71e4a96"
+    },
+    {
+      "pmid": "41811427",
+      "sids": [
+        "DEV:41811427:S13"
+      ],
+      "group": "accelerometry",
+      "direction": "good to excellent",
+      "claim": "Test-retest reliability",
+      "numbers": "ICC≥0.789, p<0.001",
+      "tags": [
+        "secondary"
+      ],
+      "source_hash": "bdb01ae674c5afd21670a0bb1bea1d33e5b6e6cb6b7e14b82ceb50e5f71e4a96"
+    }
+  ]
+}
