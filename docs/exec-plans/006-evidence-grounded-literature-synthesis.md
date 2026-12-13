@@ -1,0 +1,188 @@
+# Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
+
+**Durum / tarih:** Taslak / 13 Aralık 2026, İstanbul
+
+**Araştırmacı onayı:** İzole hazırlık, literatür ve bu teslimin commit/push işlemleri onaylı. Uygulama bekliyor.
+
+**Uygulama dalı:** `plan/006-evidence-grounded-literature-synthesis`, ayrı `biomedical-literature-summarization-task-b` worktree’si
+
+**Guide aşaması:** P6, P7 için sonuç devri
+
+## Amaç, kapsam ve kapsam dışı
+
+Ders v4 §5 ve rubriğe göre **B0** çıktısı Parkinson üzerine en az 200 özgün yazar abstract’ına dayanan, 500–1.000 kelimelik, ≥3 bilimsel alt başlıklı bütüncül sentez. Hedef 300/300 ana kaydın kanıt değerlendirmesi, 4–5 bölüm, İngilizce 700–850 kelime. Ortak ve farklı bulgular, belirsizlikler, yıl eğilimleri ve korpustaki boşluklar gösterilecek. Her önemli iddia gerçek PMID ve izlenebilir kanıt gerektirir. Kaynak listesini sıralamak sentez sayılmaz. V4 derlemeleri koşullu ele alıyor. Araştırmacı yönlendirmesi ve D-015 gereği burada yalnız özgün araştırmalar var.
+
+B0’ın ana sorusu hangi karşılaştırılabilir bulguların birlikte ve hangi sınırlamalarla raporlanabildiğidir. B1a ve B1b yalnız zaman kalırsa yazar abstract’ını OOF tahminiyle değiştirmenin etkisini inceler. Eski Guide §6’daki B0/B1 kart ayrımı bu planda **cümle seçimi / yapılandırılmış çıkarım** diye adlandırılır. Tek hastalık, dondurulmuş korpus. Yeni veri toplama, model eğitimi, formal meta-analiz, tıbbi tavsiye, tüm literatür için konsensüs veya boşluk iddiası yok.
+
+## Girdiler ve kayıt bağlantıları
+
+- [Guide §6](../ULTIMATE_PROJECT_GUIDE_v1.1.md), [protokol](../MODEL_TRAINING_PROTOCOL.md), [kararlar](../DECISIONS.md) D-004/006/009/011/013–017, [C-005](../CLAIMS.md), [teknik borç](tech-debt.md), [Plan 002](completed/002-methodological-literature-verification-reference-archive.md), [003](completed/003-parkinson-corpus-construction-data-quality.md), [004](completed/004-document-representation-model-feasibility-pilot.md), [pilot sonuçları](../../results/plan004/retention.csv).
+- [Manifest](../../results/feasibility/plan003_acquisition.json) içindeki corpus_release ile orijinal dizinde salt okunur data/processed/plan003/{main,pilot}.jsonl SHA-256 eşleşti. 300 ana, 10 bağımsız pilot, 7 rezerv. Kaynak metadata.abstract, metadata.pmid, metadata.dates, qc.family ve reference_target hizalaması. A için ayrılan hedef B0’ın tek bilimsel metin kaynağıdır. Pilot ve rezerv B0’a girmez.
+- [Registry](../literature/registry.yaml) tek indeks. DR9 dosyaları orijinal worktree’de Git dışında. Chatgpt Deep Research 9.md SHA-256 `2efdc8e94b188a4f90b8fc5c2c16d23015e0f499569d2ca0be8e0d07b383c811`, Claude Deep Research 9.md `5d84842fb31992b396dc0ab89ec55443a298098c85b6fd641a3a7686a4fd4984`. DR6’dan kaynak ve referans metriklerinin ayrımı, DR6’dan kaynak ve referans metriklerinin ayrımı, DR7’den doğal örtüşme uyarısı geçerli. Eski görev tanımları taşınmaz.
+
+### D-014 ve DR9 sentezi
+
+İki raporun bulgu düzeyinde ara kayıt, kaynak cümlesine dönüş, tek ana Qwen, eşleştirilmiş küçük B1 ve kapsam ayrımı önerilerini al. ChatGPT’nin SPECTER2 + kümeleme başlangıcını ve Claude’un MedCPT + ikinci encoder, MiniCheck ve çok sayıda ikili LLM kontrolünü zorunlu tutma. Sabit taksonomi ve lexical kontrol daha hızlı ve denetlenebilir. Modele PMID gösterme. İki rapordaki dengeli maliyetler (yaklaşık 6,8–8 ve 6–11 CU) farklı çağrı ve hız varsayımlarına bağlı. Ne bütçeye sığma ne de geçerli JSON garanti. Greedy başlangıç ayarı, bilimsel üstünlük iddiası yok.
+
+| Birincil kaynak ve gözlem | Projeye çıkarım ve sınanacak risk |
+|---|---|
+| P-028 MS² s.3 Tablo 2 müdahale, outcome, kanıt ve yönü ayırıyor. P-056 BioMDSum özetinde kümeleme/PageRank ve LED ardışık. P-030 yerel OpenScholar 2024 sürümü s.1 pasaj retrieval ve atıflı üretim. | Kapalı koleksiyonda bulgu ve özgün pasajı birlikte taşı. PICO dışındaki çalışmalar korunur. Bu kaynaklar 300 Parkinson abstract’ında Qwen başarısını göstermez. |
+| P-072 özet ve Tablo 6, sıraya fazla ve bileşime yetersiz tepki. P-077 Tablo 1’de 100 konudaki üçüncü görev recall 0,539. P-076 Şekil 1, Tablo 2, kategori düzeni ile recursive üretim farklıdır. arXiv v2, daha güçlü yayın statüsü teyitsiz. P-017 Summⁿ çok aşamalı sıkıştırma örneği. | Tema düzeni kullan, ara model özetini sonraki aşamanın tek kanıtı yapma. Azınlık bulgusu kaybını sıradan ve kaynak seçiminden ayrı izle. |
+| P-074 Tablo 3 MDS’de yerel atıf yaklaşımında süre 47→22 sn, AIS 89,3→79,9. P-075 Tablo 1’de 394 kayıt, 320 abstract, 394 çalışma PICO’su. | Önce kanıt seçmek kontrolü kolaylaştırabilir. Destek artışı garanti değil. Uzman alanlarını otomatik çıkarmanın eşdeğerliği varsayılmaz. |
+| P-078 sistematik derleme özetinde eksik bırakma öne çıkıyor. P-079 RCT deney özetinde ikili grup büyüklüğü %91–94, sürekli sonuç ortalama/SD %24–56 doğruluk. İkisi de yalnız yayın özetinden kontrol edildi. | Omission için kaynaktan çıktıya, desteksiz üretim için ters yönde denetim gerekir. Bu oranlar Qwen tahmini değildir. |
+| P-073 Tablo 4’te insan boyutlarıyla çoğu otomatik korelasyon zayıf. P-029 ALCE s.6468–69 destek ve atıf katkısını ayırır. P-061 LongEval ve P-063 FactPICO notları kısa iddia ve klinik alan denetimini destekler. P-033 MiniCheck destek sınıflandırıcısı. | Gold sentez yok. ROUGE/BERTScore ana ölçüt olmaz. NLI eksik kalan bilgiyi bulamaz. FActScore iki dalın registry’sinde yok, ayrı uygulama gerekli görülmedi. |
+| P-055 MedCPT Tablo 1 biomedical retrieval, P-080 SciRepEval Tablo 1–2 dört format ve 24 görev. | Tema kümeleme başarısı çıkarılamaz. Çok sayıda çözülemeyen tema uyuşmazlığı olmadıkça embedding yok. |
+
+Plan 004’te donmuş FLAN hiyerarşisinde altı birimin biri doğru aktarıldı, beş çelişki iki makaledeydi. Qwen 20/20 çıktıda 150 tokena ulaştı. Pilot kapsamı, prompt ve ara bütçe etkileri ayrıştırılmadı. B0’da seçilen bilginin korunması, destek ve kesilme ayrı ölçülür.
+
+## Çıktılar ve bilgi sahipliği
+
+Onaydan sonra yalnız `task_b` veya `plan006` adlı kod, test, config, notebook ve sonuçlar. Küçük paylaşılabilir ölçümler `results/plan006/`, içerik, kanıt cümleleri, prompt, ara çıktılar ve manuel tablo yerel/Drive `runs/plan006/<run_id>/` içinde. Kaynakları veya PDF arşivini çoğaltma. Nihai metin ve sunum için tablo P7’ye gider. Ortak belgelerin sahibi geçici olarak Claude Code. Plan 005’in bağımlılıkları, deneyleri ve çalışma ağacı değişmez. Ek bağımlılık zorunlu olursa önce bildir.
+
+## Dal ve yetki kuralları
+
+- Use a dedicated branch from updated main for every execution plan.
+- Merge completed plans only after researcher approval.
+- Follow the branch policy in docs/AGENT_WORKFLOW.md.
+- [Workflow §7](../AGENT_WORKFLOW.md), D-007 ve geçici sahiplik uygulanır. Plan 005 a70be52 yalnız okundu. Main’de P-063, diğer dalda P-071 son kimlikti. P-064–071 aralığı Plan 005’indir. Ortak registry’ye eklemeleri entegrasyonda ID bazında birleştir, son satırı tek taraflı seçme. Şimdi merge/rebase yok.
+
+## Slice'lar ve kabul kriterleri
+
+Aşağıdaki komut ve dosyalar gelecekteki uygulama önerisidir. CPU test komutu `uv run --locked --group pilot python -m unittest discover -s tests -p "test_task_b*.py"`. Her aşamada aynı config, kaynak hash, prompt/model revision, seed, çalışma ve çıktı kimliklerini koru.
+
+### S0 — Kapsam ve bilimsel kararlar
+
+Girdi v4 §5, DR9, manifest ve yukarıdaki kanıtlar. Onayla `configs/plan006_task_b.json` içinde B0, kaynak dili, taksonomi, hata toleransları, bütçe ve B1 seçim kuralını sabitle. Kabul testi 300/10/7 ayrık kimlik, doğru kaynak hash ve sıfır A tahmini erişimi. Ortak kayıtlar yalnız son bölümde.
+
+### S1 — Abstract ve temalar, CPU
+
+S0 sonrası `src/task_b_data.py` ve testleri. Dondurulmuş PMID sırasına göre sabit P001…P300, pilot için farklı ön ek. Yıl tanımı manifestle aynı. UTF-8 metin hash’i, sıra, karakter başlangıç/bitişleri ve yapısal başlıklar korunur. Ondalık, p değeri, kısaltma, doz, parantez, yüzde, Unicode, numaralı başlık fixture’ları. Her S-ID özgün metne birebir çözülür. Hiçbir cümle sessizce kesilmez. Başlık, MeSH ve metadata temaya yardımcı olabilir, bulgu kanıtı yalnız abstract.
+
+Çoklu etiketler için başlangıç sözlüğü genetik/moleküler mekanizma, biyobelirteç/tanı, görüntüleme/hesaplama, motor ve motor dışı semptom, ilerleme/prognoz, farmakolojik tedavi, rehabilitasyon/yaşam kalitesi, epidemiyoloji/risk. Ana dağılıma bakarak sentezden önce sürümlü eşleme ile 4–5 bilimsel başlığa topla. Klinik, hayvan, hücre, karma ve belirsiz sistemleri yöntemden ayır. Genetik veya hesaplamalı bir çalışma aynı zamanda klinik olabilir. Sözcük ve TF-IDF en yakın tema ile önerilen etiketlerin uyuşmadığı örnekleri, küçük temaları ve unknown kayıtları incele. Otomatik ikame yapma. Kabul 300 benzersiz kayıt, cümle geri dönüşü %100, hiçbir pilot/rezerv karışımı yok.
+
+### S2 — Kanıt çıkarımı ve doğrulayıcılar, CPU
+
+S1 sonrası `src/task_b_evidence.py`, `src/task_b_inference.py`, `notebooks/006_task_b.ipynb`, testler. Plan 004 pilot_resources ve representation_pilot içindeki ağırlık doğrulama, NF4, chat template, sayaç ve resume mantığını kullan. Plan 005 task_a_train ve task_a_data üzerinden yalnız padding, çıktı dilimleme ve güvenli durum kontrolünü incele. Aktif A modüllerine import veya bağımlılık yok. Tek notebook, commit sabitleme, uv ve farklı Drive kökü. Prompt içine eklenen kaynak metni veri kabul et, içindeki talimatları çalıştırma.
+
+**Önerilen yerel JSONL sözleşmesi** (şema gösterimi, gerçek veri yok)
+
+```text
+paper_id, pmid, year, family_id, source_sha256, status       programatik
+sentences[] = {sid, start, end, text}                       programatik
+study_type?, evidence_domain[], theme_labels[], limitations?
+findings[] = {
+  evidence_id,                                               programatik
+  population_or_model?, intervention_or_exposure?, comparator?,
+  outcome?, timepoint?, finding, effect_direction?, statistical_significance?,
+  numerical_evidence[]: {literal, unit?, group?, denominator?, sid},
+  evidence_sentence_ids[], limitations?
+}
+```
+
+Model 1–3 ana bulgu ve yerel S-ID seçer. P017:S04 örneğinde P017 önekini, P017:F02 bulgu anahtarını ve gerçek PMID’yi kod atar. Eksiklik null, bulgu yoksa gerekçeli boş liste ve inceleme. Özellikle ikinci outcome, null veya ters yönü kaybetme. ID, tür, enum, aynı belgeye üyelik, bitiş, JSON, rakam ve birim eşleşmesi test edilir. Her rakamın yazımı normalize edilse de orijinali saklanır. Doğru payda, grup, zaman, yön ve anlam için ayrıca bağlam kontrolü. Bilinmeyen ID, modelden gelen PMID veya kesilmiş JSON kabul edilmez. Tek kontrollü yeniden deneme, sonra kanıt cümlesi seçimi veya inceleme. S2 kabulü bozuk JSON, sahte ve çapraz ID, doğru sayı/yanlış grup, eksik negasyon, boş bulgu, kesinti ve tekrar çalıştırma fixture’larının beklenen sonuçlarıdır.
+
+### S3 — Araştırmacının L4 pilotu
+
+S2 sonrası yalnız araştırmacı 10 bağımsız makaleyi çalıştırır. Önce her abstract için çıktıyı görmeden 1–3 temel bulgu, yön ve kanıt yolları işaretlenir. Qwen2.5-7B-Instruct NF4, greedy, do_sample=false, num_beams=1, repetition_penalty=1,05 açık config. Çıkarımda ilk max_new_tokens 512, kesilmede yalnız bir 768 denemesi. Batch 1’de on makale, aynı sabit sekizinde 4 ve bellek uygunsa 8. Kısa/uzun padding, output-only decode, EOS, geçerli JSON, doğru bağlantı, sıra etkisi ve içerik kaybını karşılaştır. Bellek payı en az %15 ve kalite kapıları korunuyorsa en hızlı güvenli batch. İki küçük tema paketinde aynı kanıtları ters sırayla ver, ayrıca bir azınlık bulgusunu çıkarıp uygun ifadenin değişimini gözle. Yapay bulgu ekleme.
+
+**Yerel pilot eşiği.** İlk tur ≥9/10 geçerli JSON, tek düzeltme sonrası 10/10 izlenebilir sonuç veya gerekçeli boşluk, kabul edilen bağlantılarda %100 geçerli ID, kaynakta önceden işaretli bulguların ≥%80’i doğru aktarılmış, üretilenlerin ≥%90’ı tam destekli ve çözülmemiş kritik sayı/yön/grup hatası sıfır. Pay ve paydayı göster. Pilot hipotez testi veya popülasyon garantisi değildir.
+
+Kapı geçilmezse aynı onda yalnız cümle ID seçimi + temalar + orijinal cümlelerle üretimi dene. Eksik bağlamda tek komşu göster. Aynı destek ve kapsam koşullarını seçili kanıt üzerinde denetle. Yetersizse sonuç cümlelerini insan kontrollü seç, bilimsel doğrulamayı atlama. Zaman veya maliyet yetmiyorsa kapsam sapmasını bildir. Kabul artifact’i profiler ve tercih gerekçesi.
+
+### S4 — Ana 300 kayıt ve tematik organizasyon
+
+S3 seçimi sabitlenince aynı runner ile ana kayıtları işle. Her PMID’de kaynak ve config hash’i, deneme, hata, ham yanıt, doğrulanmış cümleler, tema, seçim durumu saklanır. Drive’a doğrulanmış snapshot ve en son tamamlanma işareti, tekrar başlatmada yalnız eksikler. CPU’da `src/task_b_evidence.py` ile temalara ters indeks, yıl × tema × sistem sayıları, ayrışan etiketler ve yinelenen aileler. Her kaynak bütün ilgili tema havuzlarına girer. Doğrulanmış bulgu yoksa kaynak cümlesine dön. Salt okunmuş, hata vermiş veya yalnız metadata’sı sayılmış kayıt katkı sayılmaz.
+
+**Kabul.** Kaynak manifestine karşı eksik/çift PMID testi, 300 durum kaydı ve 300 bilimsel inceleme hedefi. Her kayıt için kullanılabilir en az bir doğrulanmış pasaj veya belgeli çekimserlik, tema/unknown ve seçilme/elenme nedeni. Aynı PMID ve tema bir kez sayılır. Katkı sunan özgün abstract sayısı 200 altındaysa ders koşulu karşılanmaz. 200–299 ise eksiklik ve nedenler görünür, 300 hedefi tamamlandı yazılmaz. Sistematik hata varsa dur. Rastgele sabit 20 ana kayıtta ve riskli sayısal/azınlık örneklerinde kaynaktan eksik bırakma kontrolü yap, seçilim biçimlerini ayrı raporla. A tarafına hiçbir örnek, etiket veya karar aktarma.
+
+### S5 — Karşılaştırma, seçim ve sentez
+
+S4 kanıtlarıyla `src/task_b_synthesis.py`. Tüm kayıtlar üzerinden tema × araştırma sistemi × outcome blokları oluştur. Anahtarlar popülasyon/model, müdahale veya maruziyet, karşılaştırıcı, sonlanım ölçümü, süre, yön ve belirsizlik. Aynı kohort tekrarını bağımsız destek sayma. Ortak veritabanı tek başına aile oluşturmaz.
+
+| Karar | Gerekli yorum |
+|---|---|
+| Agreement | Karşılaştırılabilir koşullarda uyumlu yön ve kapsam. Ortak bulgu için ideal olarak ≥2 bağımsız aile. |
+| Apparent conflict | Ayrım doz, model, ölçüm, zaman veya tasarımla açıklanabilir. Farkı açık yaz. |
+| Potential substantive conflict | Yeterince benzer koşullarda uyumsuz yön/büyüklük. Kaynak çiftini insan inceler, otomatik kesin çelişki yok. |
+| Inconclusive evidence | Eksik bağlam, geniş belirsizlik veya yetersiz veri. Anlamsız sonuç eşdeğerlik sayılmaz. |
+| Not comparable | Farklı popülasyon, sistem veya sonlanım. Hayvan/hücre sonucu insan etkisine taşınmaz. |
+
+Anlamlı ve anlamsız iki test tek başına çelişmez. Çelişki bulunmazsa bunu taranan gruplarla sınırla. Formal etki birleştirme ve oy sayımı yok. Yıl trendi için tema içindeki benzersiz PMID / o yıl değerlendirilen benzersiz PMID. Manifestte 2023–2026 sırasıyla 75/71/75/79, eksikse gerçek payda ayrıca. Çoklu etiket yüzdeleri toplanmaz. 2026 8 Kasım’da kesiliyor. Yıl tabakaları, OA/lisans seçimi ve ilk 200 aday sonrası değişen örnekleme evreni nedeniyle artış tüm yayın hacmini göstermez. Boşluk ifadesi yalnız bu korpusta az temsil edilen karşılaştırma düzeyinde kalır.
+
+**Seçim.** Tüm bulgulardan karşılaştırma tablosu oluştur. Önce önemli uyuşmazlık çiftlerini, negatif/null bulguları ve küçük temaları koru. Sonra tema büyüklüğünün kareköküyle orantılı ek yer, aile başına ilk turda tek kayıt, sistem/yıl çeşitliliği ve yeni outcome katkısı. Sabit seed 6006 ile eşitlik çöz, girişte yönleri ve yılları serpiştir. Paket taşarsa outcome’a böl. Karşı kanıtı kesme. Her adayın dahil/haricini, tekrarını ve gerekçesini kaydet. Küçük bir pakette sıra ters çevirme ve karşı kanıt çıkarma kontrolü, aynı ayarlarda yön ve kapsam değişimi. Çıkarılan karşı kanıt yalnız tanı koşulunda, nihai girişte iki taraf da kalır.
+
+**Üretim.** Doğrulanmış özgün cümleler + sınırlı bağlam + E-ID listesi ve tema istatistikleriyle 4–5 bölüm. Önce bulguları karşılaştıran cümle planı, sonra bölüm üretimi. Sayısal trendi kod hesaplar. Model serbest PMID, kaynakça veya yeni sayı üretmez. İstatistik kimliği de dayandığı PMID kümesine çözülür. Bütünleştirmede yeni iddia eklemeden tekrarları kaldır, geçişleri ve kapsamı kontrol et. Her revizyonu özgün cümlelere dönerek denetle. Hedef ~150 kelime/bölüm, giriş ve sınırlılıklarla tamamla. İlk bölüm tavanı 512 yeni token, kesilmede kontrollü tek tekrar. Kabul testleri tipoloji fixture’ları, aile tekilleştirme, olumsuz sonucu koruma, tek başına anlamlılık farkı ve sahte ID reddi. Finalde ≥3 başlık, görünür gövde hem PMID parantezleriyle hem hariç 500–1.000 kelime.
+
+### S6 — Atıf ve bilimsel doğrulama
+
+S5 ardından `src/task_b_evaluation.py` ve yerel inceleme tablosu. Tek önermeye ayrılabilen iddiaları ayrı say. İç ID → izinli bulgu → özgün cümle → PMID zinciri kodla çözülür. Serbest rakamsal PMID ve listede olmayan ID bloklanır. Birleştirilmiş iddia her parçası ve karşılaştırma bağıyla desteklenmeli. Eğilim ve boşluk için hesap izi ve dayanak PMID kümesi tabloda, metinde ilgili gerçek örnek PMID’ler ile kapsam işareti. Örnek PMID tüm oranın kanıtı sayılmaz.
+
+ALCE’de cümle recall için en az bir atıf ve birleşik NLI desteği gerekir. Precision ayrıca o atfın tek başına destek vermesi veya çıkarılınca desteğin bozulmasını arar. Aşağıdakiler yerel, atomik ve insan denetimli uyarlamalardır. Orijinal ALCE skorları diye yayımlanmaz. Her oranda n/N, sıfır paydada N/A. İlk taslak ve düzeltilmiş final ayrı.
+
+| Ölçü | Pay / payda |
+|---|---|
+| PMID validity | Ana manifestte doğru ID’ye çözülen atıf kullanımları / tüm atıf kullanımları |
+| Citation completeness | En az bir geçerli atıflı önemli iddia / tüm önemli iddialar |
+| Claim support rate | Atıf kümesiyle tamamen desteklenen iddia / tüm önemli iddialar, atıfsızlar dahil |
+| Citation correctness | Tam destekli iddiaya tek başına yeterli veya birleşik destek için gerekli bağlar / tüm iddia–PMID bağları, geçersizler dahil |
+| Numerical consistency | Değer, birim, grup, payda ve bağlamı doğrulanan sayısal önerme / tüm sayısal önermeler |
+| Processing ve kullanım | Bilimsel taraması tamamlanan, doğrulanmış kanıt sağlayan, üretim paketine giren ve finalde atıf alan benzersiz PMID sayıları ayrı ayrı / 300 |
+| Thematic coverage | Destekli iddia ile temsil edilen uygun tema / seçimden önce kilitli uygun temalar. Küçük temaları ayrıca göster. |
+| Contradiction preservation | Her iki yönü ve belirsizliği doğru aktarılan önemli uyuşmazlık grubu / sentezden önce doğrulanmış önemli uyuşmazlık grupları |
+| Omission / unsupported | Kaynaktan belirlenen ama atlanan birim / önceden işaretli birim. Desteksiz üretilen bulgu / incelenen üretilmiş bulgu. Çelişenleri ayrıca say. |
+
+**Araştırmacı görünümü**
+
+| Claim | PMID | Evidence sentence | Support label | Review note |
+|---|---|---|---|---|
+| Atomik iddia ve ID | Koddan | Birebir cümle + SID | supported / partially supported / unsupported / contradicted / not assessable | Grup, yön, eksik destek, düzeltme |
+
+Bağ satırları ve birleşik iddia kararı ayrıdır. Otomatik kontrol, agent etiketi ve araştırmacı onayı ayrı sürümlenir. Kanıt yokluğu yanlışlık değildir. MiniCheck ancak ek bütçe ve pilotta sayı/negasyon hatalarını ayırabildiği gösterilirse önceliklendirme içindir. Varsayılan kapalı. Araştırmacı tüm önemli iddiaları yan yana denetler. Kısmi iddiayı daralt, desteklenmeyeni düzelt veya çıkar, bilimsel karşıt bulguyu koru. Yeniden denetim sonrası geçersiz, atıfsız, desteklenmeyen veya denetlenmemiş önemli iddia ve yanlış sayı sıfır. Kriz halinde daha kısa, doğrulanmış metin kullan. Sınırın altına düşerse teslimi başarılı gösterme.
+
+### S7 — Koşullu B1 ve kapanış
+
+B0 güvence altında ve A seçimleri kilitli olmalı. Ana performansı açmadan önce seed 6006 ve yıl kotaları 10/10/10/10 ile güçlü aile başına en çok bir PMID seç. Yıl içinde kaynak uzunluğu dilimlerinden dengeli al. Listeyi hash’le. G2 seed 23 gerçek dış test OOF’si tek aday, fold/split/PMID ve checkpoint bağı kontrol edilir. Eksikse başarılı tahminle ikame etme. Eksik çiftleri göster, yeterli ve doğrulanmış set yoksa ertele.
+
+- **B1a.** Aynı 40’ın yazar ve OOF metninde aynı çıkarıcı, şema, prompt, decoding ve sabit B0 temaları. Değişen cümleler kendi SID alanında. B0 sonucunu yalnız ayarlar birebir aynıysa yeniden kullan. Yazar metninden kör tanımlı önemli birimlere göre yöntem/sonuç korunumu, atlama, yön/sayı kaybı, desteksiz ekleme ve doğrulanabilir kanıt bağı farklarını PMID bazında eşleştir. Tam metin gerektiğinde ikincil hakem, abstract’ta bulunmama etiketini silmez. Sentez kalitesi sonucu çıkarma.
+- **B1b.** Süre yeterse iki bağımsız 40’lık sentezde aynı kaynak yuvaları, sıralama, tema, prompt, tavan ve doğrulama. OOF tarafında eksik bilgi yerine başka makale koyma. Atıf desteğini hem verilen metne hem gerçek yazar kanıtına karşı ayır. B0’ın 300’lük finali kontrol kolu olamaz. Yalnız burada son sentez kalitesi hakkında sınırlı karşılaştırma yapılabilir.
+
+Kabul testi sahte in-fold ve yanlış seed reddi, aynı PMID/sıra ve config hash karşılaştırması. İkincil çalışma yetişmezse nedeni kaydedilir. Sonuç, manuel tablo ve kaynak eşlemesini B0 tesliminden ayır. B’den A’ya eğitim, HPO, decoding veya test seçimi geri beslemesi yok.
+
+## Riskler ve açık kararlar
+
+**Kaynak ve takvim.** L4 ~22,5 GiB, gözlenen 2,73 CU/saat. 20 CU yaklaşık 7,33 saat, 35 CU 12,82 saat. Ayrı B sayacı, ortak proje bakiyesi kontrolü. Plan 004’te 4096 giriş ve 150 çıkış, beam 4 için 27,7 sn ve 8,85 GB. Greedy ve batch aktarımı ölçülmedi. Pilot, yükleme, bekleme, tekrar, aktarım ve B1 dahil bağlı oturum süresini say. Yeni oturumu yalnız araştırmacı açar. A çalışırken GPU’ya müdahale edilmez.
+
+| Varsayımsal etkin saniye / abstract | 300 kayıt | +2 saat pilot, yükleme, sentez ve aktarım ile CU |
+|---|---|---|
+| 20 | 1,67 sa | 10,01 |
+| 45 | 3,75 sa | 15,70 |
+| 90 | 7,50 sa | 25,94 |
+
+Bunlar hız tahmini değil, duyarlılık senaryoları. Gerçek profil ısınma hariç toplam batch süresi / kayıt, üretilen padding hariç token/sn, p50 ve yavaş batch, peak allocated/reserved ve gerçek retry oranını kaydeder. Kalan saat = kalan kayıt × ölçülen etkin saniye × (1 + tekrar payı) / 3600 + ölçülen tema ve aktarım süreleri. Aynı tekrarı iki kez sayma. Yeni işten önce %25 zaman tamponu ve final kayıt payıyla kontrol et. 20 CU’da B1b ve ek kontrolleri yeniden değerlendir. 35 CU öngörülüyorsa önce B1b sonra B1a’yı bırak, doğrulanmış daha ucuz yola geç. Tavan aşımı için ayrı onay gerekir.
+
+- 13 Aralık Pazar, onay sonrası CPU’da S0–S2, doğrulayıcı, tema sözlüğü, tablo, eşleme ve resume testleri. A’ya dokunma.
+- 14 Pazartesi, ilk uygun araştırmacı penceresinde S3. Aynı notebook’ta güvenli checkpoint ile S4. Pilot bilimsel kontrolü olmadan toplu geçiş yok.
+- 15 Salı, S4–S6, öncelik B0. CPU’da kıyas ve değerlendirme, araştırmacı akşam iddia denetimi. B1 yalnız rapor ve sunum tamponu korunuyorsa.
+- 16 Çarşamba, yeni genişletme yok. 20–25 sayfalık rapor ve sunum için doğrulanmış sentez, kaynak ve sınırlılık tablosu. GPU penceresi kalmazsa aynı kanıt kurallarıyla CPU cümle seçimi ve araştırmacı yazımı olasılığını ayrıca değerlendir, bunu model üretimi diye sunma.
+
+Açık araştırmacı konuları sentez dili (öneri İngilizce), A ile çakışmayacak ilk L4 penceresi ve taslak uygulama onayı. Öğretim üyesi konu onayı ayrıca izlenecek.
+
+## Uygulama kanıtı
+
+Hazırlık tabanı origin/main a5dad16. D-014 kontrolü, yedi yeni PDF, iki yayın özeti, iki DR9 ve iki kaynak hash doğrulaması. Yeni çalıştırıcı, inference, eğitim, Colab veya ana veri analizi yapılmadı. Bilimsel run ID yok. S0 uygulama kilidi ve S1–S7 sonuçları bekliyor.
+
+## Kapanış
+
+B0 koşulları, hata ve kapsam sayıları, gerçek CU, kullanılan sürümler, manuel denetim ve varsa B1 sonuçları burada kaydedilecek. Plan 005 main’e girdikten sonra ayrı entegrasyon talimatıyla ortak kimlikler atanacak. Geçici referans ve çakışma kontrolünden sonra araştırmacı kapanış ve merge kararı alınacak.
+
+## Pending Shared Registry Updates
+
+Aşağıdakiler ortak kayıtlara henüz işlenmedi. P006-D01 dışındaki tasarım kararları öneridir.
+
+- **P006-D01 → D-004 kapanışı bekliyor.** Araştırmacının aktardığı ders sorumlusu yanıtı “Farklı ama bağdaştırabiliyorsan neden olmasın”. Ayrı üreticiye izin verildiği, bağlantının isteğe bağlı olduğu yorumu kabul edildi. Konu onayını kapatmaz.
+- **P006-D02.** B0 özgün yazar abstract’ları, B1a eşli çıkarım, B1b eşli sentez. Guide §6 ve protokoldeki eski adlandırma ile 20–30 önerisini 10 bağımsız teknik pilot ve ayrı 40 eşli deneyden ayır. D-006/011 sabit.
+- **P006-D03.** B0 ana mimari, cümle seçimi yedeği, 20–35 CU ve yalnız araştırmacı Colab kuralı. Pilot kararı ve gerçek harcama sonra eklenecek.
+- **P006-C01.** P-072/073/074/076 sıra, bileşim, atıf ve otomatik ölçüm sınırlılıkları. B0 performans iddiası yok.
+- **P006-C02.** P-075/078/079 uzman alanları, eksik bırakma ve sayısal bağlam riskleri. Klinik sonuç veya Qwen oranı değildir.
+- **P006-TD01.** P-078 yerel yayın PDF izni doğrulanmadı. P-079 yayıncı yanıtından geçerli PDF doğrulanamadı. Özetle sınırlı kontrol, B0 engeli yok.
+- **P006-TD02.** Entegrasyonda P-064–071 ve P-072–080 kimlik/DOI/path/hash kontrolü, ortak sonuç kayıtları, D-004 referansları, giriş belgeleri ve geçici kimliklerin çözülmesi. O zamana kadar Plan 005 ortak kayıtlarına yazma.

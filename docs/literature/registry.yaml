@@ -1283,3 +1283,199 @@ papers:
     origin: "Plan 004 S4"
     category: "08-evaluation-and-factuality"
     review_scope: "Only sections in note, C-005"
+  - paper_id: "P-072"
+    citation: "DeYoung et al. (2024). Do Multi-Document Summarization Models Synthesize?"
+    doi: "10.1162/tacl_a_00687"
+    url: "https://aclanthology.org/2024.tacl-1.58/"
+    role: "Sıra ve bileşim"
+    priority: "P1"
+    topics: ["literature-synthesis", "Sıra ve bileşim"]
+    identifier: "2024.tacl-1.58"
+    version: "TACL 12, 1043–1062, published"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://aclanthology.org/2024.tacl-1.58/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-072/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-072/DeYoung-2024-2024.tacl-1.58.pdf", "sha256": "821333cc29be29e60f0b6ad6f699f0e18fdcac1250fc401a809b8eaee1b3d988", "bytes": 1560181, "source_url": "https://aclanthology.org/2024.tacl-1.58.pdf", "accessed_utc": "2026-12-13T14:12:12.743408+00:00", "version": "TACL 12, 1043–1062, published", "permission_basis": "CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 20}
+    access_precheck: "CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-073"
+    citation: "Wang et al. (2023). Automated Metrics for Medical Multi-Document Summarization Disagree with Human Evaluations"
+    doi: "10.18653/v1/2023.acl-long.549"
+    url: "https://aclanthology.org/2023.acl-long.549/"
+    role: "İnsan denetimi"
+    priority: "P1"
+    topics: ["literature-synthesis", "İnsan denetimi"]
+    identifier: "2023.acl-long.549"
+    version: "Published ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://aclanthology.org/2023.acl-long.549/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-073/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-073/Wang-2023-2023.acl-long.549.pdf", "sha256": "8ecdb1d8107ffcfa1e081e78b67ca10ea266e83ec6895f973659334f3d869652", "bytes": 1750986, "source_url": "https://aclanthology.org/2023.acl-long.549.pdf", "accessed_utc": "2026-12-13T14:12:14.003076+00:00", "version": "Published ACL Anthology proceedings", "permission_basis": "CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 19}
+    access_precheck: "CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-074"
+    citation: "Slobodkin et al. (2024). Attribute First, then Generate: Locally-attributable Grounded Text Generation"
+    doi: "10.18653/v1/2024.acl-long.182"
+    url: "https://aclanthology.org/2024.acl-long.182/"
+    role: "Yerel kanıt bağlantısı"
+    priority: "P1"
+    topics: ["literature-synthesis", "Yerel kanıt bağlantısı"]
+    identifier: "2024.acl-long.182"
+    version: "Published ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://aclanthology.org/2024.acl-long.182/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-074/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-074/Slobodkin-2024-2024.acl-long.182.pdf", "sha256": "002048ec1e28b95a183d6f5d6aee0427cc05721e588cce5a12b14e380ea8085b", "bytes": 864172, "source_url": "https://aclanthology.org/2024.acl-long.182.pdf", "accessed_utc": "2026-12-13T14:12:15.004404+00:00", "version": "Published ACL Anthology proceedings", "permission_basis": "CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 36}
+    access_precheck: "CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-075"
+    citation: "O'Doherty et al. (2024). Beyond Abstracts: A New Dataset, Prompt Design Strategy and Method for Biomedical Synthesis Generation"
+    doi: "10.18653/v1/2024.acl-srw.42"
+    url: "https://aclanthology.org/2024.acl-srw.42/"
+    role: "PICO ve kapsam"
+    priority: "P1"
+    topics: ["literature-synthesis", "PICO ve kapsam"]
+    identifier: "2024.acl-srw.42"
+    version: "Published ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://aclanthology.org/2024.acl-srw.42/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-075/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-075/ODoherty-2024-2024.acl-srw.42.pdf", "sha256": "e59e755e52e5b1a490a25f6a392c7261bb07b3829f029b4eb797137c44c8a8ba", "bytes": 657202, "source_url": "https://aclanthology.org/2024.acl-srw.42.pdf", "accessed_utc": "2026-12-13T14:12:16.158325+00:00", "version": "Published ACL Anthology proceedings", "permission_basis": "CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 20}
+    access_precheck: "CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-076"
+    citation: "Hsu et al. (2025). Leveraging Hierarchical Organization for Medical Multi-document Summarization"
+    doi: "10.48550/arXiv.2510.23104"
+    url: "https://arxiv.org/abs/2510.23104"
+    role: "Tematik hiyerarşi"
+    priority: "P1"
+    topics: ["literature-synthesis", "Tematik hiyerarşi"]
+    identifier: "2510.23104"
+    version: "arXiv v2, 2025-11-04, preprint"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://arxiv.org/abs/2510.23104"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-076/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-076/Hsu-2025-2510.23104.pdf", "sha256": "ee2459959ec107f77d4ff7f816a3dfaabde7e15c640234e2a86c8cf8a4d8f317", "bytes": 3564391, "source_url": "https://arxiv.org/pdf/2510.23104v2", "accessed_utc": "2026-12-13T14:12:16.836956+00:00", "version": "arXiv v2, 2025-11-04, preprint", "permission_basis": "arXiv academic reading only, reuse not assessed", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 19}
+    access_precheck: "arXiv academic reading only, reuse not assessed"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-077"
+    citation: "Hsu et al. (2024). CHIME: LLM-Assisted Hierarchical Organization of Scientific Studies for Literature Review Support"
+    doi: "10.18653/v1/2024.findings-acl.8"
+    url: "https://aclanthology.org/2024.findings-acl.8/"
+    role: "Tema denetimi"
+    priority: "P2"
+    topics: ["literature-synthesis", "Tema denetimi"]
+    identifier: "2024.findings-acl.8"
+    version: "Published ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://aclanthology.org/2024.findings-acl.8/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-077/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-077/Hsu-2024-2024.findings-acl.8.pdf", "sha256": "b88ac1aaaf5f654bb4f58cb4d85623c6d8764eda107e8c43b82a26b3abf062cc", "bytes": 426410, "source_url": "https://aclanthology.org/2024.findings-acl.8.pdf", "accessed_utc": "2026-12-13T14:12:17.784936+00:00", "version": "Published ACL Anthology proceedings", "permission_basis": "CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 15}
+    access_precheck: "CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-078"
+    citation: "Shankar et al. (2026). Performance of large language models in data extraction for evidence synthesis: A systematic review"
+    doi: "10.1016/j.jbi.2026.105086"
+    url: "https://pubmed.ncbi.nlm.nih.gov/42501879/"
+    role: "Çıkarım hatası"
+    priority: "P2"
+    topics: ["literature-synthesis", "Çıkarım hatası"]
+    identifier: "42501879"
+    version: "J Biomed Inform, published, abstract checked"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/42501879/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-078/note.md"
+    access_status: "unavailable"
+    access_precheck: "Abstract only. Full-text permission not established"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-079"
+    citation: "Yisha et al. (2026). Assessing data extraction in randomized clinical trials with large language models"
+    doi: "10.1186/s12874-025-02729-5"
+    url: "https://pubmed.ncbi.nlm.nih.gov/41535766/"
+    role: "Sayısal sadakat"
+    priority: "P2"
+    topics: ["literature-synthesis", "Sayısal sadakat"]
+    identifier: "41535766"
+    version: "BMC Med Res Methodol 26:33, published, abstract checked"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://pubmed.ncbi.nlm.nih.gov/41535766/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-079/note.md"
+    access_status: "unavailable"
+    access_precheck: "CC BY-NC-ND 4.0, PMC12892481. Publisher response not a verified PDF"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
+  - paper_id: "P-080"
+    citation: "Singh et al. (2023). SciRepEval: A Multi-Format Benchmark for Scientific Document Representations"
+    doi: "10.18653/v1/2023.emnlp-main.338"
+    url: "https://aclanthology.org/2023.emnlp-main.338/"
+    role: "Temsil sınırı"
+    priority: "P2"
+    topics: ["literature-synthesis", "Temsil sınırı"]
+    identifier: "2023.emnlp-main.338"
+    version: "Published ACL Anthology proceedings"
+    verification_status: "metadata_verified"
+    verified_at: "2026-12-13"
+    metadata_sources: ["https://aclanthology.org/2023.emnlp-main.338/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-080/note.md"
+    access_status: "archived"
+    archive: {"path": "docs/literature/papers/09-literature-synthesis/P-080/Singh-2023-2023.emnlp-main.338.pdf", "sha256": "1242900a67b54610e36d8a494fb863fd50f5c71a518cc68d4d0cb0414c38e511", "bytes": 760211, "source_url": "https://aclanthology.org/2023.emnlp-main.338.pdf", "accessed_utc": "2026-12-13T14:12:19.058532+00:00", "version": "Published ACL Anthology proceedings", "permission_basis": "CC BY 4.0 https://aclanthology.org/faq/copyright/", "acquisition": "official_download", "training_reuse_permission": "not assessed", "page_count": 19}
+    access_precheck: "CC BY 4.0 https://aclanthology.org/faq/copyright/"
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 DR9"
+    category: "09-literature-synthesis"
+    review_scope: "Only the findings located in note.md"
