@@ -1,6 +1,6 @@
 # Claims
 
-Henüz model/deney sonucu yoktur; sınırlı veri fizibilitesi gözlemleri aşağıdadır.
+Görev A ana deney gözlemi C-007'dedir; önceki kayıtlar sınırlı fizibilite gözlemleridir.
 
 Kanıt geldikçe C-001 biçiminde kayıt açılır: tarih, tam ve sınırlandırılmış iddia, durum (destekli / nitelikli / desteklenmemiş / geri çekilmiş), kanıt ID'si ve artifact/hash veya paper ID, kapsam/sınırlılıklar, değerlendiren ve ilgili plan/run.
 
@@ -45,3 +45,14 @@ Birim test veya bootstrap başarısı bilimsel kalite kanıtı değildir. Litera
 - **13 Aralık 2026 / sınırlı gözlem.** [Plan 005](exec-plans/active/005-task-a-training-evaluation.md), [birim kodlaması](../results/plan005/pilot_units.csv), [temsil özeti](../results/plan005/representation_summary.csv), D-019.
 - **Gözlem.** Plan 004'ün aynı 10 pilot ve 20 biriminde girdi kapsamı eski R1 11/20, R-main v2 512 14/20, v2 1024 16/20. Sonuç birimleri sırasıyla 2, 4 ve 6. v2-512, eski R1'deki bir sonucu (37547135) kaybetti. 1024, 512'nin üst kümesi olduğu için bu kaybı içermiyor. 300 ana makalede v2-512 sonuç bölümü tokenlarının payı %45,3; 292/300 makalede Results tokenı var.
 - **Sınır.** Tek agent kodlaması, kör değil (eski kodlar ve birimler önceden biliniyordu). Birimler az ve önceden seçilmiş, makaleler bağımlı. Girdi kapsamı çıktı kalitesi veya adapte modelde aktarım değildir. Paragraf-başı seçimi bazen yalnız şekil göndermesi içeren cümleler getiriyor. "Çözülmemiş zamir" sayımı belirteç listesine dayanır, yanlış pozitif içerir. Üstünlük veya genelleme iddiası yok.
+
+## C-007 — Görev A beş fold OOF karşılaştırması (FLAN-T5-base)
+
+- **13 Aralık 2026 / nitelikli.** [Plan 005 S4–S5](exec-plans/active/005-task-a-training-evaluation.md), [sistem özeti](../results/plan005/oof_system_summary.csv), [eşleştirilmiş bootstrap](../results/plan005/oof_paired_bootstrap.csv), [decoding](../results/plan005/decoding_validation.csv), D-019–021. Koşu `plan005-main`, commit `a70be52`, L4.
+- **Gözlem.** 300 makalede seed ortalamalı ROUGE-L F1: G1 Full FT 0,220, G2 LoRA 0,209, G2-alt 0,201, E1 TextRank 0,192, E0 Lead-3 0,130, G0 0,084. Birincil fark G2 − G1 −0,011 [%95 GA −0,014, −0,007]; 300 makalenin 95'inde G2 önde. G2 − G2-alt +0,008 [0,002, 0,014]. G1 − G0 +0,136. G1 − E1 +0,028; R-1'de G2, E1'in altında. Uzunluk eşleştirmesinden (prefix) sonra G2 − G1, G2 − G2-alt ve G1/G2 − E1 aynı yönde kalıyor; G1 − G0 −0,010'a dönüyor. BERTScore F1: G1 0,839, E1 0,841, G0 0,833, G2 0,830; G2 − G0 ve G1 − E1 farkları anlamlı değil.
+- **Sınır.**
+  - Aralıklar sabit split ve eğitilmiş modellere koşullu, aile kümeli; yeniden eğitim belirsizliğini kapsamaz.
+  - Seçilen decoding'de (beam 2, max_length 384) fine-tuned çıktıların %82–89'u tavanda bitiyor, tekrarlı trigram oranı 0,38–0,49. G0'a karşı ROUGE kazancı uzunluk ve recall kaynaklı; G0 19 kelimede kalıyor. Fine-tuning'in aynı uzunlukta içerik seçimini iyileştirdiği gösterilmedi.
+  - ROUGE ve BERTScore kaynak sadakati göstermez. Kaynakta olmayan sayı işareti G1 8, G2 10, G2-alt 4 çıktıda. FLAN-T5 kelime dağarcığında `<` ve Yunan harfleri yok (TD-011).
+  - LR kazananları aralık uçlarında (full 3/5 alt, LoRA 3/5 üst) ve 15 epoch sınırına takılan işler var. Seçim 24 makalelik validation'a dayanıyor.
+  - Full FT − LoRA farkı yalnız bu küçük veri, q/v r8 LoRA ve 3 noktalı LR ızgarası için geçerli. Temsil farkı yalnız bu iki seçim kuralı arasındadır.

@@ -215,7 +215,7 @@
       512,
       1024
     ],
-    "max_new_tokens_selected": null,
+    "max_new_tokens_selected": 1024,
     "pilot": "10 independent pilots x L0/L1 x 512/1024 = 40 outputs",
     "main_scope_order": [
       "all_300",
@@ -310,9 +310,9 @@
     "gradient_checkpointing": false,
     "input_tokens": 1024,
     "scope": "A",
-    "qwen_max_new_tokens": null,
-    "qwen_scope": null,
-    "qwen_note": "Qwen pilot not yet run; cap and scope are locked after it, before qwen_main"
+    "qwen_max_new_tokens": 1024,
+    "qwen_scope": "all_300",
+    "qwen_note": "Locked 2026-12-13 from the 10-PMID pilot only (no main references): at 512 new tokens 1/10 L0 and 4/10 L1 outputs hit the cap without EOS, at 1024 0/20; measured L4 1024 times 56.5 s (L0) and 77.4 s (L1) per PMID give 300 pairs = 11.2 h raw, 14.0 h and 38 CU with the 25% reserve, inside the remaining time to Tue 12:00 and the CU cap, so the widest scope all_300 applies (D-021)"
   },
   "colab_input_bundle": {
     "filename": "plan005-colab-input.zip",

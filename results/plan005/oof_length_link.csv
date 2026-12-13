@@ -1,0 +1,8 @@
+system,baseline,metric,n_pmids,mean_delta,mean_delta_words,spearman_delta_vs_delta_words
+G1,G0,rougeL_f,300,0.135509,184.067778,0.10617
+G2,G0,rougeL_f,300,0.124982,182.811111,0.141331
+G2,G1,rougeL_f,300,-0.010527,-1.256667,0.068956
+G2,G2-alt,rougeL_f,300,0.007704,-5.073333,0.032678
+G1,E1,rougeL_f,300,0.027837,82.281111,-0.001792
+G2,E1,rougeL_f,300,0.01731,81.024444,0.018147
+E1,E0,rougeL_f,300,0.061358,44.61,0.179176

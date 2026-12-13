@@ -424,6 +424,50 @@ class BudgetEvalTests(unittest.TestCase):
         self.assertEqual(over, [True, False]); self.assertEqual(n[1], 2)
 
 
+class AnalysisTests(unittest.TestCase):
+    def test_bertscore_cache_scores_only_new_or_changed_texts(self):
+        calls = []
+        def scorer(c, r):
+            calls.append(list(c)); return [{'bertscore_f': len(x) / 100} for x in c]
+        refs = {'1': 'ref one', '2': 'ref two'}
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d) / 'bs.jsonl'
+            a = E.bertscore_cached([(('G1', 23, '1'), 'abc'), (('G0', None, '2'), 'de')], refs, cache, scorer)
+            b = E.bertscore_cached([(('G1', 23, '1'), 'abc'), (('G0', None, '2'), 'changed')], refs, cache, scorer)
+        self.assertEqual(calls, [['abc', 'de'], ['changed']])
+        self.assertEqual(a[('G1', 23, '1')], b[('G1', 23, '1')]); self.assertAlmostEqual(b[('G0', None, '2')]['bertscore_f'], .07)
+
+    def test_number_chain_separates_representation_and_generation_loss(self):
+        self.assertEqual(E.numbers('n = 1,234 patients, p = 0.03, 12.5% and step 3'), {'1234', '0.03', '12.5'})
+        c = E.number_chain(output='We saw 0.03 and 99.9 in 40 rats', model_text='p = 0.03 in 40 rats', source='p = 0.03, 40 rats, 17 mice',
+                           reference='40 rats, 17 mice, p = 0.03, 88 dogs')
+        self.assertEqual((c['out_numbers'], c['out_not_in_input'], c['out_not_in_source']), (3, 1, 1))
+        self.assertEqual((c['ref_numbers'], c['ref_in_source'], c['ref_in_input'], c['ref_in_output']), (4, 3, 2, 2))
+
+    def test_collapse_and_prefix_matched_are_diagnostics_on_saved_text(self):
+        self.assertEqual(E.collapse_repeats('A rat ran. A rat ran. Then it slept.'), 'A rat ran. Then it slept.')
+        refs = {'1': 'the rat ran fast'}
+        outs = {('G1', 23, '1'): 'the rat ran fast and then the rat ran again and again', ('G1', 42, '1'): 'the rat ran fast',
+                ('E1', None, '1'): 'a rat ran fast'}
+        pm = E.prefix_matched(outs, refs, 'G1', 'E1')
+        self.assertAlmostEqual(pm[('G1', '1')], 1.0)  # both seeds cut to 4 words
+        self.assertAlmostEqual(pm[('E1', '1')], E.rouge(refs['1'], 'a rat ran fast')['rougeL_f'])
+        self.assertAlmostEqual(E.spearman([1, 2, 3], [3, 2, 1]), -1.0)
+
+    def test_failure_sample_is_reproducible_stratified_and_pmid_unique(self):
+        pool = [{'system': s, 'pmid': f'{s}{i % 30}' if s != 'G2' else str(i % 30), 'study_class': ('clinical', 'animal', 'review')[i % 3],
+                 'stratum': ('number', 'repetition', 'low_rouge', 'other')[i % 4], 'rougeL_f': i / 100}
+                for s in ('G0', 'G1', 'G2', 'G2-alt') for i in range(30)]
+        a = E.failure_sample(pool); b = E.failure_sample(list(reversed(pool)))
+        self.assertEqual([(r['system'], r['pmid']) for r in a], [(r['system'], r['pmid']) for r in b])
+        primary = [r for r in a if r['priority'] == 'primary']
+        self.assertEqual(len(primary), 22); self.assertEqual(len({r['pmid'] for r in primary}), 22)
+        self.assertEqual({s: sum(r['system'] == s for r in primary) for s in ('G2', 'G1', 'G2-alt', 'G0')}, {'G2': 6, 'G1': 6, 'G2-alt': 6, 'G0': 4})
+        self.assertEqual({r['stratum'] for r in primary if r['system'] == 'G2'}, {'number', 'repetition', 'low_rouge', 'other'})
+        self.assertEqual(len({r['study_class'] for r in primary if r['system'] == 'G1'}), 3)
+        self.assertTrue(all(E.review_row(r)['unsupported_claim'] == '' for r in a))
+
+
 class ArtifactTests(unittest.TestCase):
     def test_config_and_notebook(self):
         import ast

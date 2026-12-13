@@ -1,6 +1,6 @@
 # Plan 005 — Task A Model Training, Hyperparameter Optimization and Experimental Evaluation
 
-**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul. S0–S3 profiler tamamlandı; reçete kilitlendi (D-020). S4 ana kuyruğu ve Qwen pilotu araştırmacının L4 oturumunu bekliyor.
+**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul. S0–S4 tamamlandı; S5 OOF değerlendirmesi ve Qwen pilotu kayıtlı (C-007, D-021). Qwen ana koşusu (300 çift, 1024) araştırmacıda; manuel hata incelemesi ve S6 açık.
 
 **Araştırmacı onayı:** 12 Aralık 2026 akşamı taslak genel olarak onaylandı. Bilimsel ve teknik uygulama sorumluluğu Claude Code'a devredildi. S0–S2 ayrıca onay beklemeden yetkili. Colab'ı yalnız araştırmacı çalıştırır. Profiler bitmeden ana kuyruk başlamaz. Main merge ve plan kapanışı ayrı onay ister. Görev B bu planda başlamaz.
 
@@ -283,6 +283,88 @@ Hazırlık tabanı main `a5dad16`, Plan 004 kapanışı `9527838`. DR8 hash, pil
 - Yalnız aralıklı snapshot (TD-009).
 - Qwen'siz kapasite satırlarının ayrı tutulması.
 - Testler: 141 geçti (yeni 3: sağlık kapısı, canlı oturum reddi, ölçülmemiş Qwen).
+
+### S4–S5 ana kuyruk ve Qwen pilotu · 13 Aralık 2026 (Claude Code)
+
+**Koşu.** Araştırmacı, L4, commit `a70be52`, `MODE=queue,qwen_pilot`, `RUN_ID=plan005-main`. 01.03–15.40 UTC (14,6 sa), 39,97 CU (2,73 CU/sa, kurulum dahil), çıkış 0. Config hash `0d78cebf…` commit'teki dosyayla aynı. Split ve altı veri hash'i yerel paketle aynı. Ham teslim Git dışında `runs/plan005-main/plan005-share/`.
+
+**Bütünlük (yerel denetim).**
+- 75/75 eğitim tamam: 30 HPO (seed 101) ve 45 final (G1/G2/G2-alt × 23/42/7). Eksik, mükerrer veya başarısız iş yok. Ana kuyrukta resume yok (yalnız iki profil işinde).
+- Her final işinin fold, kol, LR, seed, temsil (`rmain1024`/`ralt1024`), split ve FLAN revision alanları fold seçimiyle eşleşiyor. Eğitilebilir parametre full 247.577.856, LoRA 884.736.
+- 264 tahmin dosyasının hepsinin COMPLETE işareti var; SHA, satır sayısı ve PMID tekilliği tutuyor. Test dosyaları yalnız final ve G0 işlerinde (50). Her test dosyası tam olarak kendi fold'unun 60 test PMID'ini, her validation dosyası 24 validation PMID'ini içeriyor.
+- OOF: 300 PMID'in her biri her sistem-seed'de bir kez, yalnız kendi fold'unun testinden. Train/validation/test kesişimi yok; aile grupları bölünmemiş.
+- Her fold'da son seçim dosyası ve sağlık kapısı ilk test tahmininden önce yazıldı (zaman damgasıyla doğrulandı). LR, early stopping ve decoding yalnız validation verisinden. Girdiler 1024 tokenı aşmıyor; hedefler kırpılmadı.
+- Kuyruk NaN/Inf, OOM veya hash hatası olsaydı dururdu; durmadı. Beş sağlık kapısı geçti.
+
+**Eğitim ve HPO** ([training_jobs.csv](../../../results/plan005/training_jobs.csv)).
+- Seçilen LR: full 3e-5 (f1, f3, f5), 3e-4 (f2), 1e-4 (f4). LoRA 1e-3 (f1, f2, f5), 3e-4 (f3, f4). Full'da 3/5 alt uç, LoRA'da 3/5 üst uç. Kural gereği aralık geriye dönük değişmedi; sınırlılık olarak raporlanır.
+- Aynı fold'da LR adaylarının en iyi validation NLL farkı çoğunlukla 0,01'in altında; greedy-512 ROUGE-L farkı 24 makalede 0,003–0,045. Seçim gürültülü.
+- 15 epoch sınırı: finallerde G1 5/15, G2 1/15, G2-alt 1/15 iş son epoch'ta hâlâ iyileşiyordu. Full 3e-5 işlerinin bir kısmı az uyumlu kalmış olabilir.
+- Validation NLL, eğitilmemiş FLAN'a göre ~0,2 nat/token düştü (örn. f1 2,213 → 2,011). Overfitting işareti: yüksek LR'de (full 3e-4) NLL 2.–3. epoch'tan sonra yükseliyor, patience durduruyor.
+- Seed'ler arası en iyi NLL farkı fold başına 0,001–0,025.
+- Süre ve bellek: final başına ortalama G1 9,7 dk, G2 7,2 dk, G2-alt 7,7 dk. Update G1 1,60 sn, LoRA 1,30 sn. Tepe bellek G1 15,7 GB, LoRA 11,7 GB.
+
+**Decoding (yalnız validation,** [decoding_validation.csv](../../../results/plan005/decoding_validation.csv)).
+- Beş fold'un hepsinde seçilen ayar `D-beam2-len384` (A kazananı 150, B kazananı beam 2).
+- max_length 50/100/150 ve beam 2/4/6 koşullarında çıktıların %100'ü tavanda kesildi.
+- Sampling gerçekten açık: her belgeye ayrı seed (24/24), temperature 0,3/0,7/1,0. Yüksek sıcaklık tekrarı azaltıp ROUGE'u düşürüyor.
+- Geniş tavanlarda tekrar artıyor: tekrarlı trigram oranı 384'te %42–46, 640'ta %55–62. 640'ta da EOS yalnız %22–41.
+
+**Test OOF (300 PMID, seed ortalaması;** [oof_system_summary.csv](../../../results/plan005/oof_system_summary.csv), [oof_paired_bootstrap.csv](../../../results/plan005/oof_paired_bootstrap.csv)).
+
+| Sistem | R-1 F1 | R-2 F1 | R-L F1 | R-Lsum F1 | BERTScore F1 | Kelime | Tavan | Tekrarlı trigram |
+|---|---|---|---|---|---|---|---|---|
+| E0 Lead-3 | 0,217 | 0,061 | 0,130 | 0,195 | 0,812 | 76 | – | 0,01 |
+| E1 TextRank | 0,371 | 0,125 | 0,192 | 0,328 | 0,841 | 120 | – | 0,04 |
+| G0 adaptasyonsuz | 0,116 | 0,053 | 0,084 | 0,107 | 0,833 | 19 | %0,3 | 0,01 |
+| G1 Full FT | 0,384 | 0,129 | 0,220 | 0,349 | 0,839 | 203 | %82 | 0,38 |
+| G2 LoRA | 0,347 | 0,112 | 0,209 | 0,310 | 0,830 | 201 | %89 | 0,49 |
+| G2-alt LoRA, truncation | 0,343 | 0,103 | 0,201 | 0,307 | 0,830 | 207 | %86 | 0,47 |
+
+Referans ortalaması 247 kelime, medyan 418,5 FLAN tokenı; referansların %64'ü 383 yeni token tavanından uzun.
+
+Eşleştirilmiş aile kümeli bootstrap (10.000, %95), ROUGE-L F1 farkı:
+
+| Karşılaştırma | Fark [GA] | Kazanılan PMID | Prefix eşleştirmeli fark |
+|---|---|---|---|
+| G1 − G0 | +0,136 [0,130, 0,141] | 297/300 | −0,010 [−0,013, −0,006] |
+| G2 − G0 | +0,125 [0,119, 0,131] | – | −0,009 [−0,012, −0,005] |
+| G2 − G1 (birincil) | −0,011 [−0,014, −0,007] | 95/300 | −0,009 [−0,013, −0,006] |
+| G2 − G2-alt | +0,008 [0,002, 0,014] | 155/300 | +0,008 [0,003, 0,014] |
+| G1 − E1 | +0,028 [0,022, 0,033] | 224/300 | +0,011 [0,005, 0,016] |
+| G2 − E1 | +0,017 [0,012, 0,023] | 199/300 | +0,007 [0,002, 0,012] |
+
+- G2 − G1 seed×fold hücrelerinin 13/15'inde negatif. G2 − G2-alt 15 hücrenin 13'ünde pozitif, birinde sıfır, birinde negatif. Fold SD'leri 0,007–0,009, seed aralığı ±0,003.
+- R-1 ve R-Lsum'da G2, E1'in altında (−0,024 ve −0,017); G1 üstünde. G2 − G2-alt farkı R-2'de anlamlı, R-1 ve R-Lsum'da aralık sıfırı içeriyor.
+- Etiketsiz ROUGE-L farkları etiketli ile aynı yönde ve büyüklükte (örn. G2 − G1 −0,010).
+- Uzunluk: G0'a karşı kazanç uzunluk ve recall kaynaklı (G0 P 0,59 / R 0,05 / 19 kelime; G1 P 0,25 / R 0,21). Prefix eşleştirmede G1 − G0 ve G2 − G0 negatife dönüyor: ilk 19 kelimede adaptasyonsuz model daha iyi. G2 − G1, G2 − G2-alt ve G1/G2 − E1 farkları uzunluk eşleştirmesinden sonra aynı yönde kalıyor. Makale içi ROUGE-L farkı ile kelime farkı arasındaki Spearman 0,11–0,14.
+- BERTScore F1 (roberta-large, katman 17, IDF ve rescale kapalı): G1 − G0 +0,007 [0,004, 0,009], G2 − G0 −0,002 [−0,005, 0,000], G2 − G1 −0,009 [−0,011, −0,008], G2 − G2-alt +0,001 [−0,002, 0,003], G1 − E1 −0,001 [−0,004, 0,001], G2 − E1 −0,011. 37/300 referans 510 içerik tokenını aşıyor ve kırpılıyor; çıktı tarafında en çok 20 token kayıp. Kırpılmış skorlar standart uygulamadır, etiketlidir (`bs_truncated`).
+
+**Kanıt zinciri (otomatik sayı işareti, seed 23).** 300 referanstaki 1.989 sayısal ifadenin 1.852'si tam metinde var. Bunların 822'si R-main 1024 girdisinde, 346'sı R-alt girdisinde. Doğru aktarılan: G1 341, G2 251, G2-alt 119, G0 37, E1 199. Kaynakta olmayan sayı üreten çıktı: G1 8, G2 10, G2-alt 4. Bu sayaç bir işarettir; bağlam, birim ve yön doğruluğunu ölçmez.
+
+**Qwen pilotu (10 bağımsız pilot,** [qwen_pilot.csv](../../../results/plan005/qwen_pilot.csv)).
+
+| Kol / tavan | EOS | EOS'suz tavan | Ort. token | sn/makale | Tepe GB | R-L F1 |
+|---|---|---|---|---|---|---|
+| L0 / 512 | 9 | 1 | 396 | 54,3 | 6,1 | 0,202 |
+| L0 / 1024 | 10 | 0 | 408 | 56,5 | 6,1 | 0,201 |
+| L1 / 512 | 6 | 4 | 441 | 72,1 | 8,9 | 0,259 |
+| L1 / 1024 | 10 | 0 | 463 | 77,4 | 8,9 | 0,260 |
+| L0 / 150 (Plan 004, tarihsel) | 0 | 10 | 150 | 21,4 | 6,2 | 0,151 |
+| L1 / 150 (Plan 004, tarihsel) | 0 | 10 | 150 | 27,7 | 8,8 | 0,180 |
+
+- Kural (config `qwen.selection_rule`): 512'de EOS'suz tavan var, 1024 bunu sıfırlıyor → iki kola ortak 1024.
+- Kapsam: 300 çift ölçülen sürelerle 11,2 sa, %25 payla 14,0 sa ve ~38 CU. Salı 12.00'ye ve CU tavanına sığdığı için `all_300` (D-021).
+- Plan 004'teki 150 tavanı 20/20 kesiliyordu; 1024'te 0/20. Plan 004 L0 girdisi eski R1 pasajlarıydı, eşleşme birebir değil.
+- Referans sayılarının L0 girdisinde 21/72'si, L1'de 55/72'si var; çıktıya geçen 19 ve 32. Pilot ROUGE seçimde kullanılmadı.
+
+**Maliyet.** Ledger toplamı 40,38 CU (profil 0,41 + bu oturum 39,97), önceki 3 CU tahminiyle ~43,4 / 190.
+- Eğitim duvar saati 10,07 sa (S3'ün 10 epoch tahmini 9,7 sa; ortalama 12 epoch koştu). FLAN üretimi 3,70 sa (S3 en kötü tahmini 7,0 sa). FLAN kuyruğu 13,9 sa; S3 tahmini 17,2 sa (10 epoch) ve 21,4 sa (15 epoch).
+- Qwen pilotu 0,72 sa üretim, indirme ve yüklemeyle ~45 dk.
+- Full FT en iyi ağırlıkları OOF sonrası silindi (config `retain_full_ft_weights_after_oof=false`). Drive'da LoRA ağırlıkları kaldı, Çöp Kutusu'nda ~30 GB+ full FT dosyası bekliyor (TD-009).
+
+**Değerlendirme kodu.** `src/task_a_eval.py`: önbellekli BERTScore, kaynak→girdi→çıktı sayı zinciri, tekrar ve prefix eşleştirme tanıları (post-hoc, sistem değil), validation decoding tablosu, eğitim tablosu, G2 seed 23 OOF manifesti ve tabakalı hata inceleme örneklemi. Metin içeren inceleme paketi Git dışında `runs/plan005-main/eval/failure_review.html`. Testler: 145 geçti.
+- Yeniden üretim (CPU, BERTScore önbelleği `runs/plan005-main/eval/bertscore.jsonl`; yoksa `--bertscore-path` ile ~30 dk): `uv run --group pilot python -m src.task_a_eval --data-dir data/processed/plan005 --durable-dir runs/plan005-main/plan005-share --output runs/plan005-main/eval --results results/plan005 --clean-dir data/processed/plan004 --plan004-predictions runs/plan004/pilot-delivery/predictions.jsonl`
 
 ## Kapanış
 

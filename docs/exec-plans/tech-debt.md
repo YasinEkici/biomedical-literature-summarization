@@ -1,5 +1,18 @@
 # Tech Debt
 
+## TD-011 — FLAN-T5 kelime dağarcığında eksik karakterler
+
+- **13 Aralık 2026 / açık, belgelenecek sınırlılık.** FLAN-T5 SentencePiece sözlüğünde `<` ve Yunan harfleri (α, β, κ…) yok; bunlar `unk` olur ve çıktı çözümünde silinir. 300+10 hedefin 156'sında, R-main 1024 girdilerinin 283/310'unda `unk` var. Sonuç: "p < 0.001" çıktıda "p 0.001", "α-synuclein" "-synuclein" olarak görünür.
+  - ROUGE tokenleştiricisi bu karakterleri zaten attığı için ROUGE etkilenmez; sayısal ve istatistiksel sadakat etkilenir.
+  - Hata incelemesinde "anlamlılık/yön değişti" etiketi verilirken bu karakter kaybı ayrıca not edilmeli. Teslimden önce tokenizer veya model değişikliği yok.
+
+## TD-010 — Fine-tuned FLAN'da durmama ve tekrar döngüsü
+
+- **13 Aralık 2026 / açık, raporlanacak.** Seçilen `D-beam2-len384` ayarında G1/G2/G2-alt test çıktılarının %82/%89/%86'sı EOS'suz tavanda bitiyor; tekrarlı trigram oranı 0,38/0,49/0,47. Validation'da tavan 640'a çıkınca tekrar artıyor, EOS %22–41'de kalıyor. Decoding `repetition_penalty=1,0` ve `no_repeat_ngram_size=0` ile önceden kilitliydi (D-019).
+  - Kilitli ana sonuçlar değişmez. Post-hoc tekrar indirgeme ROUGE-L'i neredeyse değiştirmiyor (G1 0,220 → 0,219, G2 0,209 → 0,206).
+  - Görev B'nin B1 sistemi (G2 seed 23) aynı çıktıları kullanır; tekrar ve kesilme B tarafında girdi kalitesi riski olarak bilinmeli.
+  - Olası düzeltmeler (n-gram engeli, uzunluk cezası, EOS ağırlığı) yeni bir decoding kuralı ve ayrı validation seçimi gerektirir; araştırmacı kararı olmadan uygulanmaz.
+
 ## TD-009 — Drive Çöp Kutusu ve checkpoint dönüşümü
 
 - **13 Aralık 2026 / açık, izleniyor.** Colab'da bağlı Drive'dan silinen dosyalar Çöp Kutusu'na gider ve kotaya sayılır. Kapsam A'da full FT en iyi ağırlıkları (30 × 0,99 GB) yazılıp silindiği için koşu boyunca ~30–35 GB çöp birikebilir; S3 profili de ~8 GB bıraktı.

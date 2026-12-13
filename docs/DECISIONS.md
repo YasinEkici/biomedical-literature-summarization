@@ -234,3 +234,14 @@
   - Ara durum snapshot'ı yalnız 15 dakikalık aralıkla ve güvenli oturum durmasında yazılır. LoRA için her epoch yazma kaldırıldı: Drive'da silinen sürümler Çöp Kutusu'nda kotayı doldurur. Ani VM kaybında en çok tek iş (~12 dk) yeniden eğitilir.
   - Ölçülmemiş Qwen süresi kapasite hesabında sıfır sayılmaz.
 - **Açık.** Qwen pilotu koşmadı (ikinci oturum `MODE=profile`). Qwen tavanı ve kapsamı `queue,qwen_pilot` oturumundaki pilottan sonra, `qwen_main` öncesinde kilitlenir. 300 → 50 → yalnız pilot sırası korunur.
+
+## D-021 — Qwen kilidi ve S5 değerlendirme tanıları
+
+- **Tarih / durum:** 13 Aralık 2026 / Claude Code, D-019 kuralları içinde. Kapsam, bütçe veya yöntem değişikliği yok.
+- **Qwen kilidi.** Yalnız 10 bağımsız pilottan, ana referanslara bakmadan. 512 yeni tokenda L0 1/10, L1 4/10 çıktı EOS'suz tavanda; 1024'te 0/20. Ölçülen L4 süreleri (L0 56,5, L1 77,4 sn) ile 300 çift 11,2 sa, %25 payla 14,0 sa ve ~38 CU. Kalan süre ve CU tavanına sığıyor. Önceden yazılmış kurala göre iki kola ortak `max_new_tokens=1024` ve kapsam `all_300` (`locked_recipe`). Kuyruk ve FLAN sonuçları kilitten bağımsız.
+- **Önceden kayıtlı çıktıların korunması.** Seçilen decoding (`D-beam2-len384`) ve LR'ler test sonuçları görüldükten sonra değişmez. Tekrarlı/tavanda biten FLAN çıktıları ana sonuç olarak raporlanır.
+- **Eklenen tanılar (post-hoc, sistem değil, seçimde kullanılmaz).**
+  - Prefix eşleştirme: daha uzun çıktı, makale bazında kısa olanın kelime sayısına kesilip ROUGE-L yeniden hesaplanır (Plan 004 `prefix_delta` ile aynı mantık).
+  - Tekrar indirgeme: aynı normalize cümlenin ilk geçişi tutulur ve ROUGE-L yeniden hesaplanır.
+  - Sayı zinciri: referans sayıları için kaynak → model girdisi → çıktı; çıktıdaki sayıların girdi ve kaynakta bulunması. Bağlam, birim ve yönü ölçmez; yalnız inceleme işaretçisi.
+- **Hata inceleme örneklemi.** Seed 23 (G0 seed'siz) G2 6, G1 6, G2-alt 6, G0 4 = 22 birincil, tekil PMID. Tabakalar yalnız otomatik işaretlerden: kaynakta olmayan sayı, tekrar/tavan, sistem içi en düşük ROUGE-L çeyreği ve diğer. Tabakalar ve çalışma türleri sırayla dolaşılır, seed 20261213. Sıradaki 26 satır yedek. Etiket sütunları boş; doldurma araştırmacıya aittir, agent etiketi insan değerlendirmesi sayılmaz.
