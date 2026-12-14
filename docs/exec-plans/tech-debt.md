@@ -5,6 +5,7 @@
 - **13 Aralık 2026 / açık, belgelenecek sınırlılık.** FLAN-T5 SentencePiece sözlüğünde `<` ve Yunan harfleri (α, β, κ…) yok; bunlar `unk` olur ve çıktı çözümünde silinir. 300+10 hedefin 156'sında, R-main 1024 girdilerinin 283/310'unda `unk` var. Sonuç: "p < 0.001" çıktıda "p 0.001", "α-synuclein" "-synuclein" olarak görünür.
   - ROUGE tokenleştiricisi bu karakterleri zaten attığı için ROUGE etkilenmez; sayısal ve istatistiksel sadakat etkilenir.
   - Hata incelemesinde "anlamlılık/yön değişti" etiketi verilirken bu karakter kaybı ayrıca not edilmeli. Teslimden önce tokenizer veya model değişikliği yok.
+  - 14 Aralık: Qwen tokenizer'ı bu karakterleri koruyor (çıktılarda "p < 0.001", "α-synuclein" var). Sorun yalnız FLAN kollarına özgü; açık kalır.
 
 ## TD-010 — Fine-tuned FLAN'da durmama ve tekrar döngüsü
 
@@ -12,6 +13,7 @@
   - Kilitli ana sonuçlar değişmez. Post-hoc tekrar indirgeme ROUGE-L'i neredeyse değiştirmiyor (G1 0,220 → 0,219, G2 0,209 → 0,206).
   - Görev B'nin B1 sistemi (G2 seed 23) aynı çıktıları kullanır; tekrar ve kesilme B tarafında girdi kalitesi riski olarak bilinmeli.
   - Olası düzeltmeler (n-gram engeli, uzunluk cezası, EOS ağırlığı) yeni bir decoding kuralı ve ayrı validation seçimi gerektirir; araştırmacı kararı olmadan uygulanmaz.
+  - 14 Aralık: Qwen'de tekrar döngüsü yok (tekrarlı trigram 0,04–0,05; L0 300/300, L1 291/300 EOS). L1'in 9 EOS'suz çıktısı farklı bir hata: girdiyi kopyalama (C-008). FLAN sorunu açık kalır; yeni decoding denemesi yapılmadı.
 
 ## TD-009 — Drive Çöp Kutusu ve checkpoint dönüşümü
 

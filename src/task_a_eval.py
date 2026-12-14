@@ -122,8 +122,11 @@ def cluster_bootstrap(per_pmid, a, b, clusters, fold_of, reps=10000, seed=202612
             for _ in keys: sample.extend(groups[rng.choice(keys)])
         vals.append(stat(sample))
     vals.sort(); lo = vals[int((1 - ci) / 2 * reps)]; hi = vals[int((1 + ci) / 2 * reps) - 1]
+    d = [per_pmid[(a, p)] - (per_pmid[(b, p)] if b is not None else 0) for p in pmids]  # descriptive, no CI
     return {'system': a, 'baseline': b, 'n_pmids': len(pmids), 'n_clusters': sum(len(g) for g in by_fold.values()),
-            'estimate': point, 'ci_low': lo, 'ci_high': hi, 'replicates': reps, 'seed': seed,
+            'estimate': point, 'ci_low': lo, 'ci_high': hi, 'median': st.median(d),
+            'wins': sum(x > 0 for x in d) if b is not None else None, 'ties': sum(x == 0 for x in d) if b is not None else None,
+            'losses': sum(x < 0 for x in d) if b is not None else None, 'replicates': reps, 'seed': seed,
             'scope': 'conditional on the fixed split and trained models; excludes retraining/split uncertainty'}
 
 
@@ -160,9 +163,14 @@ METRICS = ('rouge1_f', 'rouge2_f', 'rougeL_f', 'rougeL_p', 'rougeL_r', 'rougeLsu
            'bertscore_f', 'bertscore_p', 'bertscore_r', 'words', 'ratio_to_reference', 'coverage', 'density',
            'repeated_trigram', 'generated_tokens', 'cap_reached', 'ended_with_eos')
 COMPARISONS = (('G1', 'G0'), ('G2', 'G0'), ('G2', 'G1'), ('G2', 'G2-alt'), ('G1', 'E1'), ('G2', 'E1'), ('E1', 'E0'),
-               ('L1', 'L0'), ('L0', 'G1'), ('L1', 'G1'), ('L0', 'G2'), ('L1', 'G2'))  # Qwen rows only when qwen_main outputs exist
+               ('L1', 'L0'), ('L0', 'G0'), ('L0', 'G1'), ('L1', 'G1'), ('L0', 'G2'), ('L1', 'G2'), ('L1', 'E1'))  # Qwen rows only when qwen_main outputs exist
 BOOT_METRICS = ('rougeL_f', 'rouge1_f', 'rouge2_f', 'rougeLsum_f', 'rougeL_f_nolabel', 'bertscore_f', 'words')
+DIAGNOSTICS = ('rougeL_f_collapsed', 'words_collapsed', 'citation_markers', 'starts_with_label', 'out_numbers', 'out_not_in_input',
+               'out_not_in_source', 'has_unsupported_number', 'ref_numbers', 'ref_in_source', 'ref_in_input', 'ref_in_output',
+               'bs_truncated', 'bs_cand_tokens', 'bs_lost_cand_tokens', 'bs_lost_ref_tokens')
 _NUM = re.compile(r'(?<![\w.])\d+(?:[.,]\d+)*')
+_CITE = re.compile(r'\[\[[^\]]*\]\]')  # source citation markers copied into the output
+_LABEL_START = re.compile(r'\s*(background|introduction|objectives?|aims?|purpose|methods?)\s*:', re.I)
 
 
 @lru_cache(maxsize=8192)
@@ -229,6 +237,20 @@ def system_table(scores, fold_of, metrics=METRICS):
     return out
 
 
+def fold_table(scores, fold_of, metrics=('rouge1_f', 'rouge2_f', 'rougeL_f', 'rougeLsum_f', 'bertscore_f', 'words')):
+    """Per system and test fold: mean of per-PMID seed means (the guideline's per-fold report)."""
+    out = []
+    for system in sorted({s for s, _, _ in scores}):
+        pms = {metric: per_pmid({k: v for k, v in scores.items() if k[0] == system}, metric) for metric in metrics}
+        for fold in sorted(set(fold_of.values())):
+            row = {'system': system, 'fold': fold}
+            for metric, pm in pms.items():
+                v = [x for (s, p), x in pm.items() if fold_of[p] == fold]
+                if v: row['n'] = len(v); row[metric] = sum(v) / len(v)
+            out.append(row)
+    return out
+
+
 def spearman(x, y):
     def ranks(v):
         order = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0] * len(v); i = 0
@@ -254,8 +276,9 @@ def length_link(scores, a, b, metric='rougeL_f'):
 
 def prefix_matched(outputs, refs, a, b):
     """Length-controlled diagnostic (as Plan 004 prefix_delta): for each PMID and paired output, cut the
-    longer text to the shorter word count and rescore ROUGE-L F1. Seeds pair by id when both arms have
-    seeds; a seedless baseline pairs with every seed. Returns {(system, pmid): seed-mean}."""
+    longer text to the shorter word count and rescore ROUGE-L F1. Seeds pair by id when both arms share
+    seed ids; a single-output arm (G0, extractive, Qwen) pairs with every seed of the other arm.
+    Returns {(system, pmid): mean over pairs}."""
     by = defaultdict(dict)
     for (s, sd, p), t in outputs.items():
         if s in (a, b): by[(s, p)][sd] = t
@@ -263,9 +286,10 @@ def prefix_matched(outputs, refs, a, b):
     for (s, p), seeds in by.items():
         if s != a or (b, p) not in by: continue
         other = by[(b, p)]
-        for sd, ta in seeds.items():
-            tb = other.get(sd) if sd in other else (next(iter(other.values())) if len(other) == 1 else None)
-            if tb is None: continue
+        if set(seeds) & set(other): pairs = [(seeds[sd], other[sd]) for sd in seeds if sd in other]
+        elif len(seeds) == 1 or len(other) == 1: pairs = [(ta, tb) for ta in seeds.values() for tb in other.values()]
+        else: pairs = []
+        for ta, tb in pairs:
             n = min(len(ta.split()), len(tb.split()))
             acc[(a, p)].append(rouge(refs[p], ' '.join(ta.split()[:n]))['rougeL_f'])
             acc[(b, p)].append(rouge(refs[p], ' '.join(tb.split()[:n]))['rougeL_f'])
@@ -355,12 +379,13 @@ def qwen_pilot_rows(durable, b, sources, plan004_predictions=None):
     return rows
 
 
-def failure_sample(pool, seed=20261213, per_system=None, strata=('number', 'repetition', 'low_rouge', 'other')):
+def failure_sample(pool, seed=20261213, per_system=None, strata=('number', 'repetition', 'low_rouge', 'other'), exclude=()):
     """Reproducible stratified failure-review order. pool rows: system, pmid, study_class, stratum, rougeL_f.
     Each system takes its quota round-robin over strata; inside a stratum, study classes rotate so one
-    class cannot fill the list; a PMID is used once. The rest of the pool follows as the reserve order."""
+    class cannot fill the list; a PMID is used once (exclude: PMIDs already in another sample).
+    The rest of the pool follows as the reserve order."""
     per_system = per_system or {'G2': 6, 'G1': 6, 'G2-alt': 6, 'G0': 4}
-    rng = random.Random(seed); used, picked = set(), []
+    rng = random.Random(seed); used, picked = set(exclude), []
     groups = defaultdict(lambda: defaultdict(list))
     for r in sorted(pool, key=lambda x: (x['system'], x['pmid'])):
         groups[(r['system'], r['stratum'])][r['study_class']].append(r)
@@ -401,9 +426,15 @@ def collect(b, durable, data_dir):
         if r['role'] == 'main': keys[(r['system'], None)].append(dict(r, fold=fold_of[r['pmid']], representation=None))
     problems = verify_oof(b['splits'], keys)
     if problems: raise RuntimeError(f'OOF verification failed: {problems[:10]}')
+    qwen = defaultdict(list)
     for path in sorted((durable / 'predictions').glob('qwen-qwen_main-*.jsonl')):
+        if not path.with_suffix('.COMPLETE.json').exists(): continue  # unfinished arms are never scored
         arm = path.stem.split('-')[2]
-        keys[(arm, path.stem.split('-')[-1])] += [dict(r, fold=fold_of[r['pmid']], representation='qwen') for r in records(path)]
+        qwen[(arm, path.stem.split('-')[-1])] += [dict(r, fold=fold_of[r['pmid']], representation='qwen') for r in records(path)]
+    if any(len(v) == len(fold_of) for v in qwen.values()):  # locked all_300 scope: same OOF contract as FLAN
+        problems = verify_oof(b['splits'], qwen)
+        if problems: raise RuntimeError(f'Qwen OOF verification failed: {problems[:10]}')
+    keys.update(qwen)
     return keys
 
 
@@ -458,14 +489,19 @@ def main():
     for k, m in scores.items():
         t = b['targets'][k[2]]['text']; text = outputs[k]
         c = collapse_repeats(text)  # post-hoc diagnostic, never a reported system
-        m.update(rougeL_f_collapsed=rouge(t, c)['rougeL_f'], words_collapsed=len(c.split()))
-        if sources: m.update({x: v for x, v in number_chain(text, inputs[k], sources[k[2]], t).items() if x != 'unsupported_examples'})
+        if 'bertscore_f' in m:  # sensitivity: pairs are compared only where neither side was cut at 510 tokens
+            m['bertscore_f_untruncated'] = None if m['bs_truncated'] else m['bertscore_f']
+        m.update(rougeL_f_collapsed=rouge(t, c)['rougeL_f'], words_collapsed=len(c.split()),
+                 citation_markers=len(_CITE.findall(text)), starts_with_label=bool(_LABEL_START.match(text)))
+        if sources:
+            m.update({x: v for x, v in number_chain(text, inputs[k], sources[k[2]], t).items() if x != 'unsupported_examples'})
+            m['has_unsupported_number'] = m['out_not_in_source'] > 0
     with (out / 'scores.jsonl').open('w', encoding='utf8') as f:
         for (system, seed, pm), m in sorted(scores.items(), key=lambda x: (x[0][0], str(x[0][1]), x[0][2])):
             f.write(json.dumps({'system': system, 'seed': seed, 'pmid': pm, **m}) + '\n')
     summary = {'folds': fold_summary(scores, 'rougeL_f', fold_of), 'bootstrap': [], 'length_link': []}
     flan = [s for s in ('G0', 'G1', 'G2', 'G2-alt') if any(k[0] == s for k in scores)]
-    for metric in BOOT_METRICS + ('rougeL_f_collapsed',):
+    for metric in BOOT_METRICS + ('rougeL_f_collapsed', 'bertscore_f_untruncated'):
         pm = per_pmid(scores, metric)
         for a_sys, b_sys in COMPARISONS:
             if any(s == a_sys for s, _ in pm) and any(s == b_sys for s, _ in pm):
@@ -481,7 +517,8 @@ def main():
     write_json(out / 'summary.json', summary)
     if a.results:
         res = Path(a.results); res.mkdir(parents=True, exist_ok=True)
-        write_csv(res / 'oof_system_summary.csv', system_table(scores, fold_of, METRICS + ('rougeL_f_collapsed', 'words_collapsed')))
+        write_csv(res / 'oof_system_summary.csv', system_table(scores, fold_of, METRICS + DIAGNOSTICS))
+        write_csv(res / 'oof_fold_means.csv', fold_table(scores, fold_of))
         write_csv(res / 'oof_paired_bootstrap.csv', [{k: v for k, v in x.items() if k != 'scope'} for x in summary['bootstrap']])
         write_csv(res / 'oof_length_link.csv', summary['length_link'])
         write_csv(res / 'training_jobs.csv', job_rows(durable))
@@ -493,6 +530,14 @@ def main():
             sample = failure_sample(pool)[:48]
             write_csv(res / 'failure_review.csv', [review_row(r) for r in sample])
             write_review_packet(out / 'failure_review.html', sample, b, outputs, inputs, sources)
+            if any(k[0] in ('L0', 'L1') for k in scores):  # supplementary sample; the primary one above is unchanged
+                primary = {r['pmid'] for r in sample if r['priority'] == 'primary'}
+                extra = [r for r in review_pool(b, scores, keys, systems=('L1', 'L0', 'G1'), rule=supplement_stratum)
+                         if r['system'] != 'G1' or r['stratum'] == 'high_rouge']
+                supp = failure_sample(extra, seed=20261214, per_system={'L1': 5, 'L0': 5, 'G1': 2},
+                                      strata=('number', 'repetition', 'high_rouge', 'low_rouge', 'other'), exclude=primary)[:24]
+                write_csv(res / 'failure_review_qwen.csv', [review_row(r) for r in supp])
+                write_review_packet(out / 'failure_review_qwen.html', supp, b, outputs, inputs, sources)
     print(json.dumps({'scored': len(scores), 'rougeL_f': [x for x in summary['bootstrap'] if x['metric'] == 'rougeL_f' and x['baseline']]}, indent=1))
 
 
@@ -524,19 +569,35 @@ def oof_manifest(keys, system, seed):
             for r in sorted(keys[(system, seed)], key=lambda x: x['pmid'])]
 
 
-def review_pool(b, scores, keys, seed=23):
-    """Strata from automatic signals only (reference used just for the low-ROUGE pointer)."""
+def flan_stratum(m, lo, hi):
+    """Primary (S5) rule, unchanged."""
+    if m.get('out_not_in_source', 0) > 0: return 'number'
+    if (m.get('repeated_trigram') or 0) >= .3 or m.get('cap_reached'): return 'repetition'
+    return 'low_rouge' if m['rougeL_f'] <= lo else 'other'
+
+
+def supplement_stratum(m, lo, hi):
+    """Supplementary (Qwen) rule: adds a top-quartile stratum so high-ROUGE outputs are also read for
+    errors, and keeps low-ROUGE outputs that may still carry correct content."""
+    if m.get('out_not_in_source', 0) > 0: return 'number'
+    if (m.get('repeated_trigram') or 0) >= .3 or m.get('cap_reached'): return 'repetition'
+    if m['rougeL_f'] >= hi: return 'high_rouge'
+    return 'low_rouge' if m['rougeL_f'] <= lo else 'other'
+
+
+def review_pool(b, scores, keys, seed=23, systems=('G0', 'G1', 'G2', 'G2-alt'), rule=flan_stratum):
+    """Strata from automatic signals only (reference used just for the ROUGE quartile pointers).
+    One output per system: the given seed, or the single output of a seedless arm (G0, Qwen)."""
     pool = []
-    for system in ('G0', 'G1', 'G2', 'G2-alt'):
-        sd = None if system == 'G0' else seed
+    for system in systems:
+        seeds = {k[1] for k in scores if k[0] == system}
+        sd = seed if seed in seeds else (next(iter(seeds)) if len(seeds) == 1 else None)
         rows = {k[2]: m for k, m in scores.items() if k[0] == system and k[1] == sd}
         if not rows: continue
-        q = sorted(m['rougeL_f'] for m in rows.values())[len(rows) // 4]
+        ranked = sorted(m['rougeL_f'] for m in rows.values())
+        lo, hi = ranked[len(rows) // 4], ranked[len(rows) - 1 - len(rows) // 4]
         for p, m in rows.items():
-            if m.get('out_not_in_source', 0) > 0: stratum = 'number'
-            elif (m.get('repeated_trigram') or 0) >= .3 or m.get('cap_reached'): stratum = 'repetition'
-            elif m['rougeL_f'] <= q: stratum = 'low_rouge'
-            else: stratum = 'other'
+            stratum = rule(m, lo, hi)
             pool.append({'system': system, 'seed': sd, 'pmid': p, 'fold': next(r['fold'] for r in keys[(system, sd)] if r['pmid'] == p),
                          'study_class': b['meta']['records'][p].get('study_class') or 'unknown', 'stratum': stratum,
                          'rougeL_f': m['rougeL_f'], 'words': m['words'], 'ratio_to_reference': m['ratio_to_reference'],

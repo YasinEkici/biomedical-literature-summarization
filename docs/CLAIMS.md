@@ -1,6 +1,6 @@
 # Claims
 
-Görev A ana deney gözlemi C-007'dedir; önceki kayıtlar sınırlı fizibilite gözlemleridir.
+Görev A ana deney gözlemleri C-007 (FLAN) ve C-008'dedir (Qwen ve nihai karşılaştırma); önceki kayıtlar sınırlı fizibilite gözlemleridir.
 
 Kanıt geldikçe C-001 biçiminde kayıt açılır: tarih, tam ve sınırlandırılmış iddia, durum (destekli / nitelikli / desteklenmemiş / geri çekilmiş), kanıt ID'si ve artifact/hash veya paper ID, kapsam/sınırlılıklar, değerlendiren ve ilgili plan/run.
 
@@ -56,3 +56,24 @@ Birim test veya bootstrap başarısı bilimsel kalite kanıtı değildir. Litera
   - ROUGE ve BERTScore kaynak sadakati göstermez. Kaynakta olmayan sayı işareti G1 8, G2 10, G2-alt 4 çıktıda. FLAN-T5 kelime dağarcığında `<` ve Yunan harfleri yok (TD-011).
   - LR kazananları aralık uçlarında (full 3/5 alt, LoRA 3/5 üst) ve 15 epoch sınırına takılan işler var. Seçim 24 makalelik validation'a dayanıyor.
   - Full FT − LoRA farkı yalnız bu küçük veri, q/v r8 LoRA ve 3 noktalı LR ızgarası için geçerli. Temsil farkı yalnız bu iki seçim kuralı arasındadır.
+- **14 Aralık 2026 düzeltmesi.**
+  - "G0'a karşı ROUGE kazancı uzunluk ve recall kaynaklı" ifadesi betimseldir: kazanç uzunluk ve recall artışıyla birlikte geliyor.
+  - Prefix tanısı nedensel ayrım yapmaz. G0'a karşı yalnız G0'ın ~19 kelimelik açılışını karşılaştırır; zero-shot Qwen L0 da orada geride kalıyor (−0,011, C-008).
+  - Fine-tuning modele abstract uzunluğunda üretmeyi öğretti. Bu çıktının içerik kalitesi otomatik metriklerle ayrıştırılamadı.
+  - Sayılar değişmedi. Tek düzeltme: G2-alt BERTScore F1 0,829 (plan tablosunda 0,830 yazılmıştı).
+
+## C-008 — Görev A Qwen2.5-7B L0/L1 ve nihai sekiz sistem karşılaştırması
+
+- **14 Aralık 2026 / nitelikli.** [Plan 005 S5 Qwen](exec-plans/active/005-task-a-training-evaluation.md), [sistem özeti](../results/plan005/oof_system_summary.csv), [eşleştirilmiş bootstrap](../results/plan005/oof_paired_bootstrap.csv), [fold ortalamaları](../results/plan005/oof_fold_means.csv), D-021–022. Koşu `plan005-main` qwen_main oturumu, commit `e1ed5b4`, L4, 300 PMID × 2 kol, tek deterministik üretim (beam 4, 1024).
+- **Gözlem.** ROUGE-L F1: L1 0,263, L0 0,223, G1 0,220, G2 0,209, E1 0,192. BERTScore F1: L1 0,863, L0 0,852, E1 0,841, G1 0,839.
+  - L1 − L0 +0,040 [0,035, 0,045], 242/300 makalede L1 önde; uzunluk eşleştirmesinden sonra +0,032.
+  - L0 − G1 ROUGE-L +0,003 [−0,001, 0,008], fark anlamlı değil. R-1, R-2, R-Lsum ve BERTScore'da L0 önde.
+  - L1, G1, G2 ve E1'in hepsinden tüm metriklerde önde.
+  - Qwen'de tekrar 0,04–0,05. L0'ın hepsi, L1'in 291/300'ü EOS ile bitiyor.
+- **Sınır.**
+  - L1 − L0 en temiz karşılaştırmadır: aynı model ve decoding, L0 pasajları korunuyor, girdi 512'den 4.096 tokena çıkıyor. Kaynak kapsamının etkisini gösterir; çıktı uzunluğu da değişir.
+  - Qwen − FLAN farkları birlikte değişen dört etmeni içerir: kapasite (7B/248M), eğitim (zero-shot/denetimli), çıktı bütçesi (1024/383) ve kaynak (L0'da FLAN girdisinin pasajlarının ~%50'si). Tek bir etmene bağlanamaz.
+  - L1'in 9 EOS'suz çıktısı girdinin neredeyse birebir kopyası.
+  - L1 adaylarının bir kısmı BERTScore'da 510 tokenda kırpılıyor (makalelerin %42'sinde aday veya referans). Kırpılmamış alt kümede farklar aynı yönde ve daha büyük.
+  - Kaynakta olmayan sayı işareti L0'da 11, L1'de 18 çıktıda (FLAN %1–2). Bir kısmı biçim farkı; diğerleri manuel inceleme gerektirir. Daha fazla referans sayısının aktarılması (L1 makale başına 2,5, G1 1,2) sayısal doğruluk kanıtı değildir.
+  - Qwen'de seed tekrarı yok; aralıklar makale ve aile örneklemesine koşullu. ROUGE ve BERTScore kaynak sadakatini ölçmez.

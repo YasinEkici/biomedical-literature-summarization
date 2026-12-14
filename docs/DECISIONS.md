@@ -245,3 +245,19 @@
   - Tekrar indirgeme: aynı normalize cümlenin ilk geçişi tutulur ve ROUGE-L yeniden hesaplanır.
   - Sayı zinciri: referans sayıları için kaynak → model girdisi → çıktı; çıktıdaki sayıların girdi ve kaynakta bulunması. Bağlam, birim ve yönü ölçmez; yalnız inceleme işaretçisi.
 - **Hata inceleme örneklemi.** Seed 23 (G0 seed'siz) G2 6, G1 6, G2-alt 6, G0 4 = 22 birincil, tekil PMID. Tabakalar yalnız otomatik işaretlerden: kaynakta olmayan sayı, tekrar/tavan, sistem içi en düşük ROUGE-L çeyreği ve diğer. Tabakalar ve çalışma türleri sırayla dolaşılır, seed 20261213. Sıradaki 26 satır yedek. Etiket sütunları boş; doldurma araştırmacıya aittir, agent etiketi insan değerlendirmesi sayılmaz.
+
+## D-022 — Qwen ana sonuçlarının değerlendirmeye eklenmesi
+
+- **Tarih / durum:** 14 Aralık 2026 / Claude Code, D-019 ve D-021 içinde. Ana metrikler, bootstrap yöntemi, seçimler ve kilitli sonuçlar değişmez; yeni koşu yok.
+- **Eşleştirme.** Qwen her PMID'de tek deterministik üretimdir ve FLAN'ın seed ortalamasıyla eşleşir. Prefix tanısında tek üretimli kol diğer kolun her seed'iyle ayrı eşleşir. Önceki kod bu durumda satırları atlıyordu; FLAN karşılaştırmaları bundan etkilenmez. Qwen kolları, tam kapsamda FLAN ile aynı OOF denetiminden geçer; COMPLETE işareti olmayan kol puanlanmaz.
+- **Eklenen karşılaştırmalar ve özetler.**
+  - Araştırmacının istediği L0 − G0 ve L1 − E1 karşılaştırmaları.
+  - Her farkta medyan ve makale bazlı kazanma/beraberlik/kaybetme sayısı. Bunlar betimseldir; güven aralığı yalnız ortalama için verilir.
+  - Yönergenin istediği fold bazında R-1/R-2/R-L/R-Lsum/BERTScore tablosu.
+- **BERTScore duyarlılığı.** Ana BERTScore kırpılmış haliyle kalır. Ayrıca yalnız iki tarafı da 510 tokenın altında olan makalelerde fark hesaplanır. Bu alt küme seçilmiş ve daha kısadır; yalnız tanıdır.
+- **Tanı sütunları (sistem değil).** Kopyalanan `[[n]]` atıf işareti sayısı, bölüm etiketiyle başlama ve sayı zinciri alanları sistem özetine eklendi.
+- **Tamamlayıcı hata örneklemi.**
+  - Birincil 22'lik örneklem korunur. Qwen için ayrı örneklem: seed 20261214; L1 5, L0 5 ve G1'den yalnız yüksek ROUGE tabakasından 2. Birincil PMID'ler dışlanır.
+  - Tabakalar otomatik işaretlerden: kaynakta olmayan sayı, tekrar/tavan, sistem içi en yüksek ROUGE-L çeyreği, en düşük çeyrek ve diğer.
+  - Yüksek ROUGE tabakası, yüksek skorlu ama hatalı olabilecek çıktıları da okutmak için eklendi. Kural Qwen sonuçlarının toplu tablosu görüldükten sonra yazıldı; bir metrik veya seçim değil, inceleme sırasıdır.
+  - Etiket sütunları boş.

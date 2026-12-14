@@ -2,7 +2,7 @@
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
 2. Aktif plan: [005 — Task A Training and Evaluation](docs/exec-plans/active/005-task-a-training-evaluation.md) (D-019).
-   S0–S4 tamamlandı (75/75 eğitim, 300 PMID OOF), S5 değerlendirmesi yapıldı (C-007). Qwen kilitli (D-021: 1024, 300 çift); `qwen_main` araştırmacının L4 oturumunda. Görev B Plan 006'da, ayrı worktree'de.
+   S0–S4 tamamlandı (75/75 eğitim, 300 PMID OOF), S5 değerlendirmesi yapıldı (C-007). Qwen ana koşusu (D-021: 1024, 300 çift) tamamlandı ve değerlendirildi (C-008, D-022); manuel hata incelemesi araştırmacıda. Görev B Plan 006'da, ayrı worktree'de.
    Son tamamlanan: [004](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md).
    Plan 003 kaynakları salt okunur: 300 ana + 10 bağımsız pilot + 7 rezerv; D-006 kapalı.
    D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. D-013–D-019 geçerli.

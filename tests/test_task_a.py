@@ -466,6 +466,19 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual({r['stratum'] for r in primary if r['system'] == 'G2'}, {'number', 'repetition', 'low_rouge', 'other'})
         self.assertEqual(len({r['study_class'] for r in primary if r['system'] == 'G1'}), 3)
         self.assertTrue(all(E.review_row(r)['unsupported_claim'] == '' for r in a))
+        c = E.failure_sample(pool, exclude={r['pmid'] for r in primary}, per_system={'G1': 3})
+        self.assertFalse({r['pmid'] for r in c} & {r['pmid'] for r in primary})
+
+    def test_single_output_arm_pairs_with_every_seed_and_paired_counts(self):
+        refs = {'1': 'the rat ran fast'}
+        outs = {('L0', 'new1024', '1'): 'the rat ran fast today', ('G1', 23, '1'): 'the rat', ('G1', 42, '1'): 'a rat ran'}
+        pm = E.prefix_matched(outs, refs, 'L0', 'G1')  # Qwen has one output, FLAN three seeds: pair with each seed
+        self.assertAlmostEqual(pm[('L0', '1')], (E.rouge(refs['1'], 'the rat')['rougeL_f'] + E.rouge(refs['1'], 'the rat ran')['rougeL_f']) / 2)
+        per = {('A', '1'): .5, ('B', '1'): .4, ('A', '2'): .3, ('B', '2'): .3, ('A', '3'): .1, ('B', '3'): .2}
+        r = E.cluster_bootstrap(per, 'A', 'B', {'1': 0, '2': 1, '3': 2}, {'1': 1, '2': 1, '3': 1}, reps=50)
+        self.assertEqual((r['wins'], r['ties'], r['losses']), (1, 1, 1)); self.assertAlmostEqual(r['median'], 0.0)
+        self.assertEqual(E.supplement_stratum({'rougeL_f': .4}, .1, .3), 'high_rouge')
+        self.assertEqual(E.flan_stratum({'rougeL_f': .4}, .1, .3), 'other')
 
 
 class ArtifactTests(unittest.TestCase):
