@@ -1,0 +1,15 @@
+{
+  "run_id": "plan006-b0-synthesis-v1",
+  "budget_cu": 35,
+  "model": {
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "license": "apache-2.0"
+  },
+  "seed": 6006,
+  "input": 9600,
+  "output": 512,
+  "offline": true,
+  "bundle_sha256": "dd77ec6ded3686d90a4867493b8c6c01b9bb0e9a01c10998c8af8df50cc63e77",
+  "assets_hash": "01e62ff7f92e85593ec155bf6fbc52d2dde3426b7d6d700427ed7dbd6691b0ee"
+}

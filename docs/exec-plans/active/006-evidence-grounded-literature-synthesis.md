@@ -1,8 +1,8 @@
 # Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
 
-**Durum / tarih:** Aktif / S3 değerlendirildi, mimari kararı bekleniyor / 16 Aralık 2026, İstanbul
+**Durum / tarih:** Aktif / S4 tamamlandı, S5 araştırmacı koşusuna hazır / 16 Aralık 2026, İstanbul
 
-**Araştırmacı onayı:** S0–S2 onaylı. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. S3 yalnız araştırmacıyla.
+**Araştırmacı onayı:** S4 ve S5–S6 hazırlığı onaylı. 16 Aralık B0 kararı aşağıdaki eski çıkarım akışının yerini alır. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. GPU yalnız araştırmacıyla.
 
 **Uygulama dalı:** `plan/006-evidence-grounded-literature-synthesis`, ayrı `biomedical-literature-summarization-task-b` worktree’si
 
@@ -313,6 +313,33 @@ PASS ilk JSON 10/10, izlenebilir 10/10, F 29/29 ve S 39/39, gözlenen kritik say
 
 A’da 14 ve 26 yok. B ek GPU gerektiriyor ve C üstünde erişim kazancı göstermedi. Öneri C, gerektiğinde D ve tam kaynaktan doğrulama. Qwen’i yalnız dengeli tema paketlerinden sentez için kullanmayı değerlendir. Bunlar kaynak erişimi ölçümleri. Bilimsel grup desteği, gerçek sentez ve atıf doğruluğu henüz gösterilmedi. Eşikler ve V3 başarısızlığı korunuyor. Mimari onayı öncesi uygulama, ana koşu ve yeni notebook yok.
 
+### 16 Aralık · Onaylanan B0 mimarisi ve S4 teslimi
+
+**Full-Abstract Evidence-Grounded Thematic Synthesis** önceki S4–S6 çıkarım tasarımının yerini aldı. S3 değerlendirmesi tamamlandı, V3 bilimsel kapıdan geçmedi. Araştırmacı tam abstract kullanımını onayladı. Aynı 10 geliştirme makalesinde üç tur, uzman anotasyonu yok. Bağlam gereksinimi birimler arasında eşit değildi. Örneğin Norveç ve erkek sıçan bağlamları aranırken ParkinsonNet F1 için kohort büyüklüğü şart değildi. ID ile kopyada kritik metin değişikliğinin sıfır olması sınırlı bilgi taşır. 16 yetersiz V3 grubunda bağlam ve arka plan/yorum ayrımı yoruma açıktır. Yaklaşık 7/9 ayrımı ve 20/29 karşıolgusal tahmini ölçülmüş başarı sayılmadı. Prompt ve decoding birlikte değişti. Pilotların hiçbiri nihai sentez performansı kanıtı değildir. `python -m src.task_b_posthoc` yalnız pilotta A–D erişim sayılarını yeniden üretir.
+
+**S4 tamamlandı.** `python -m src.task_b_cards ../biomedical-literature-summarization` dondurulmuş kaynak dosyasını salt okunur kullanır. 300 ana kayıt, 293 aile, 73.439 boşluk ayrımlı kelime, 3.269 cümle. 118 etiketli yöntem ve sonuç, 21 satır içi başlıklı, 158 yapılandırılmamış ve 3 diğer. 161 sayısı varsayımsal fallback, gerçekte 300 tam abstract korundu. 300/10/7, SHA, özgün bölüm, ofset ve cümle doğrulaması geçti. İki üretimde aynı 327.553 baytlık özel `runs/plan006/plan006-b0-input.zip`, SHA-256 `dd77ec6ded3686d90a4867493b8c6c01b9bb0e9a01c10998c8af8df50cc63e77`. Her kartta özgün bölümler, cümleler ve bölüm içi karakter aralıkları, dosya/satır/abstract özetleri, aile, yıl ve geçici sınıflar var.
+
+Başlık ağırlıklı terim puanları, ikincil eşik max(4, birincil puanın %55’i), en çok iki ikincil. 221 tek, 65 çift, 14 üçlü (önce 197 üçlü). En sık ortaklıklar semptom/tedavi 11, semptom/rehabilitasyon 10, hesaplama/tanı 9, mekanizma/tedavi 9, semptom/ilerleme 9. TF-IDF + küresel KMeans, k=ceil(n/16), seed 6006 ve uzak merkez başlangıcı. Terimler ve merkez başlıkları gözle kontrol edildi. Bazı kümeler heterojen, karşılaştırılabilirlik garantisi yok. 6006/QC hash sırasıyla 20 başlık ve sonuç ifadesi tarandı. 38748304 tedavi ve görüntüleme kesişimi, 36986543 bilinmeyen sistem. İlk eşleşmeyen greft ve kök hücre çalışmalarından sonra genel sözlüğe ilgili terimler eklendi. Doğrulanmış etiket veya doğruluk skoru yok.
+
+| Birincil tema | N | Alt küme boyları | 2023/24/25/26 | İnsan/hayvan/hücre/hesaplama/karma/belirsiz |
+|---|---:|---|---|---|
+| Genetik ve moleküler mekanizmalar |102|24,15,23,14,7,16,3|23/28/23/28|24/21/4/3/38/12|
+| Biyobelirteç ve tanı |27|11,16|3/8/7/9|18/0/0/1/8/0|
+| Görüntüleme ve hesaplama |17|13,4|3/3/6/5|9/1/0/1/5/1|
+| Semptomlar |70|24,15,11,16,4|23/14/15/18|53/7/0/0/10/0|
+| İlerleme ve prognoz |9|9|2/4/2/1|9/0/0/0/0/0|
+| Tedavi |42|12,19,11|15/10/8/9|34/0/0/0/5/3|
+| Rehabilitasyon ve yaşam kalitesi |17|11,6|5/2/7/3|16/0/0/0/1/0|
+| Epidemiyoloji ve risk |16|16|1/2/7/6|13/0/0/0/0/3|
+
+`runs/plan006/task_b_distribution.json` oranlar ve merkez terimlerini içerir. Yıl paydaları 75/71/75/79. Epidemiyoloji payları %1,33 / 2,82 / 9,33 / 7,59. 2026 8 Kasım’a kadar, yıl tabakalı, OA ve lisans seçilimli. Küresel artış veya konsensüs çıkarılamaz. 56 null ve 189 belirsizlik sinyali. `task_b_classification_review.csv` 121 tekil kayıt (45 tema, 86 sistem, 10 kesişim). `task_b_pairs.csv` aynı tema ve sistem, farklı aile, kosinüs ≥0,13 ile 183 ön aday. Örneğin 38233432 ve 39283636 hava kirliliği için karşılaştırma adayı. 39759396 ve 36944760 yürüyüş donmasıyla ilişkili olsa da fizyolojik korelasyon ve müdahale ayrı. Tersi yön ve anlamsızlık ayrımı, popülasyon, müdahale, kıyas, ölçüm zamanı ve outcome incelemesi olmadan çelişki etiketi yok.
+
+**S5 hazır, henüz çalışmadı.** `notebooks/006_task_b_synthesis.ipynb`, `configs/plan006_task_b_synthesis.json`, `src/task_b_synthesis.py`. Tek L4, mevcut NF4 cache zorunlu, önceki 2,665 CU veya gerçek yüksek değer, 35 CU tavan. 300 işlendi/sınıflandı/istatistiğe katıldı, B0 ana GPU sunumu 0, destek ve nihai atıf henüz N/A. Tüm makaleler bir ana pakete atanır. Aile kodları, yıllar ve yerel ID’ler sabit. Alt kümelerde merkeziyet ve aile/sistem/yıl/null çeşitliliği. Pilot uzunluk oranıyla yaklaşık 120.495 kaynak tokenı. 90/200/300 senaryosu tahmini 8/12/19 paket. Colab gerçek chat ve tekrar prompt’larını ölçer, en fazla 9600 girdi + 512 çıktı. 300 koşusu en uzun gerçek paketle başlar, OOM’da böl, başarısız tekili sakla. Kesme yok. İlk yanıt ve tek onarım ayrı. Uygun ilk küçük paketin ters sırası ayrıca saklanır. Azınlık çıkarma ve B1 ertelendi.
+
+**S6 ön kayıt.** Ham satırlar taslak, iddiaları atomik ayır. `task_b_review.html` yerel bağlantı, tam kanıt, uyarı ve ayrı araştırmacı JSON dışa aktarımı. `src/task_b_review.py` içindeki adjudicate düzenlenmiş yerel ID’li satırları ayrı değerlendirir. Agent ve araştırmacı kararlarını ayrı geçir. Değişen iddia yeniden değerlendirilir. Geçerli PMID ve önemli iddialarda bağlantı %100, çözümlenmemiş kritik sayı/grup/yön/klinik kapsam hatası 0, her bağlantı ve iddia destekli olmalı. Eksikse düzelt veya kaldır. Metriklerde boş payda N/A, bekleyenleri ayrıca raporla. Destek, bağlam, sayı ve karşılaştırma oranları değerlendirilebilir iddialarda, atıf doğruluğu tekil bağlarda. Null/çelişki korunumu önceden doğrulanan karşılaştırılabilir vakalara göre. Otomatik uyarıların temiz olması bilimsel kabul sağlamaz.
+
+Beş bölüm için yaklaşık 165/145/145/135/120 kelime ve kısa giriş/sınırlılıklar. İngilizce 700–850 hedef, 500–1000 zorunlu, ≥3 başlık. Ham çıktılar korunur. Her önemli ifade, sayı ve çoklu kaynağın ortak yeterliliği özgün cümlelerden incelenir. En az 200 gerçek kaynak katkısı izlenmeden uyum varsayma. Yıl/tema istatistikleri için Python sayımları ve dayanak PMID kümeleri kullanılacak. Korpus boşluğu ile dünya literatüründeki boşluğu ayır. Yeni model özeti turu yok.
+
 ## Kapanış
 
 B0 koşulları, hata ve kapsam sayıları, gerçek CU, kullanılan sürümler, manuel denetim ve varsa B1 sonuçları burada kaydedilecek. Plan 005 main’e girdikten sonra ayrı entegrasyon talimatıyla ortak kimlikler atanacak. Geçici referans ve çakışma kontrolünden sonra araştırmacı kapanış ve merge kararı alınacak.
@@ -334,3 +361,6 @@ Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı
 - **P006-C04.** S3 v2 teknik ve bilimsel sonuçları yukarıda. Ön kayıt SID erişimi 14/26, grup dahil tam koruma 9/26. S4 onayı yok.
 - **P006-TD03.** V2 kapanış hataları için kısıtlı cümle seçimi hazırlandı. V3 teknik düzeltmesi doğrulandı. Bilimsel kabul açık.
 - **P006-C05.** V3 S3 17/26 tam bilimsel korunum ve 13/29 yeterli grup. CPU alternatifleri yalnız post-hoc geliştirme gözlemi. Mimari kararı bekleniyor.
+- **P006-D05.** 16 Aralık araştırmacı onayı ile tam abstract paketleri, Qwen yalnız tematik sentez, B1 ertelendi. S3 kanıtı korundu.
+- **P006-C06.** S4 dağılımları geçici CPU sınıflarıdır. S5/S6 gerçek sonuçları bekleniyor.
+- **P006-TD04.** Gerçek tokenizer maliyeti, L4 uzun paket belleği, riskli kart ve iddiaların bilimsel denetimi açık.

@@ -350,7 +350,7 @@ def load(session, root, cfg):
     limits = dict(new_asset_bytes=24*1024**3, workspace_bytes=40*1024**3,
                   generation_calls=0, gpu_seconds=0)
     budget = Budget(root.parent/"task_b_cache",limits)
-    path = acquire_model(cfg["model"],budget,weights=True)
+    path = acquire_model(cfg["model"],budget,weights=True,offline=cfg.get("offline",False))
     inventory = read(path/"inventory.json")
     require(any(x["name"].endswith(".safetensors") for x in inventory), "Expected safetensors")
     hashes = read(path/"archive.json")["files"]
