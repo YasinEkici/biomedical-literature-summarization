@@ -25,7 +25,8 @@ SCHEMA = {"study_type": None, "evidence_domain": [], "theme_labels": [],
 
 def prompt(doc, cfg, fallback=False, retry=False):
     rules = ('Select original result sentences ONLY, in source order. Use one group per distinct result. '
-             'Include all sentences needed for the comparison and actual outcomes, including '
+             'Include a short methods sentence when needed to identify the population or model. '
+             'Keep outcome sentences even when a group is stated earlier. Include '
              'quantitative results, qualifications, subgroup contrasts and important null results. '
              'Prefer direct observations over conclusions. Do not combine different populations. '
              'Example shape: {"findings":[{"evidence_sentence_ids":["S03","S04"]},'

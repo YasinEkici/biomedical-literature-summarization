@@ -13,7 +13,7 @@ from src.pilot_resources import Budget, acquire_model
 from src.task_b_data import CONFIG, BUNDLE, encode, read, require, sha, unpack
 from src.task_b_evidence import REF, csv_bytes, prompt, reference_rows, review_row, validate
 
-SHARE = "plan006-ids-share.zip"
+SHARE = "plan006-ids-v3-share.zip"
 
 
 def atomic(path, data):
@@ -119,6 +119,50 @@ def decode(tok, outputs, width, cap, eos, pmids):
     return rows
 
 
+def sentence_grammar(tok, docs, width, eos):
+    """Greedy HF prefix constraint. Only syntax and local IDs, no reference access."""
+    from functools import lru_cache
+
+    @lru_cache(None)
+    def tokens(fragment):
+        ids = tok.encode(fragment, add_special_tokens=False)
+        require(ids and tok.decode(ids, clean_up_tokenization_spaces=False) == fragment,
+                "Non-reversible JSON tokenization")
+        return tuple(ids)
+
+    @lru_cache(None)
+    def choices(index, group, last):
+        # Each transition ends just after an ID, or closes the JSON document.
+        prefix = '{"findings":' if not group else ''
+        options = [(tokens(prefix + ('[]}' if not group else '"]}]}')), None)]
+        for i, sentence in enumerate(docs[index]["sentences"]):
+            sid = sentence["sid"].split(":")[-1]
+            if group and i > last:
+                options.append((tokens('","' + sid), (group, i)))
+            if group < 3:
+                start = prefix + ('[{' if not group else '"]},{')
+                options.append((tokens(start + '"evidence_sentence_ids":["' + sid), (group+1, i)))
+        return options
+
+    def allowed(index, sequence):
+        tail = tuple(sequence[width:].tolist())
+        group, last = 0, -1
+        while True:
+            options = choices(index, group, last)
+            for ids, target in options:
+                if tail[:len(ids)] == ids:
+                    if target is None:
+                        return eos  # Includes rows already padded while other rows finish.
+                    group, last = target
+                    tail = tail[len(ids):]
+                    break
+            else:
+                valid = {ids[len(tail)] for ids, _ in options if ids[:len(tail)] == tail}
+                require(valid, "Unexpected JSON prefix")
+                return sorted(valid)
+    return allowed
+
+
 def infer(model, tok, docs, cfg, cap, fallback, retry):
     import torch
     messages = [tok.apply_chat_template([{"role":"user", "content":prompt(d,cfg,fallback,retry)}],
@@ -131,11 +175,13 @@ def infer(model, tok, docs, cfg, cap, fallback, retry):
     eos = model.generation_config.eos_token_id
     eos = [eos] if isinstance(eos, int) else eos
     require(eos and tok.pad_token_id is not None, "EOS or pad missing")
+    constraint = sentence_grammar(tok, docs, width, eos) if fallback else None
     torch.cuda.reset_peak_memory_stats()
     torch.cuda.synchronize()
     start = time.monotonic()
     with torch.inference_mode():
         outputs = model.generate(**inputs, max_new_tokens=cap, num_beams=1, do_sample=False,
+                                 prefix_allowed_tokens_fn=constraint,
                                  repetition_penalty=1.05, pad_token_id=tok.pad_token_id,
                                  forced_eos_token_id=None, num_return_sequences=1)
     torch.cuda.synchronize()
@@ -146,6 +192,11 @@ def infer(model, tok, docs, cfg, cap, fallback, retry):
         result = validate(row["raw"], d, cfg, fallback)
         if not row["eos"]:
             result.update(valid=False, findings=[], error="missing EOS")
+        if fallback:
+            selected = {sid for f in result["findings"] for sid in f["evidence_sentence_ids"]}
+            for field, keep in (("abstract_tokens", None), ("selected_tokens", selected)):
+                text = " ".join(s["text"] for s in d["sentences"] if keep is None or s["sid"] in keep)
+                row[field] = len(tok.encode(text, add_special_tokens=False))
         row.update(input_tokens=length, prompt_sha256=sha(msg.encode()), **result)
     return dict(rows=rows, seconds=seconds, cap=cap, fallback=fallback, retry=retry,
                 tokens_per_s=sum(x["generated_tokens"] for x in rows)/seconds,
@@ -335,7 +386,7 @@ def gpu_type(name, capacity):
 def run(args):
     import torch
     cfg = read(CONFIG)
-    require(args.ids_only and 1.24 <= args.prior < cfg["budget_cu"], "S3 v2 IDs only, include previous CU")
+    require(args.ids_only and 1.70 <= args.prior < cfg["budget_cu"], "S3 v3 IDs only, include previous CU")
     require(args.root.name == cfg["run_id"] and args.root.parent.name == "plan006", "Run path")
     require(torch.cuda.is_available() and torch.cuda.device_count() == 1, "One CUDA device required")
     gpu = torch.cuda.get_device_properties(0)

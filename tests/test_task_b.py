@@ -211,6 +211,37 @@ class Operations(unittest.TestCase):
                     raw.replace('"S01","S02"','"S02","S01"')):
             self.assertFalse(validate(bad,d,CFG,True)["valid"])
 
+    def test_sentence_grammar(self):
+        from src.task_b_inference import sentence_grammar
+        class Tokens:
+            def encode(self, s, **kwargs):
+                return list(map(ord,s))
+            def decode(self, ids, **kwargs):
+                return "".join(map(chr,ids))
+        class Row(list):
+            def __getitem__(self,key):
+                return Row(super().__getitem__(key))
+            def tolist(self):
+                return list(self)
+        docs = [fixture(0),fixture(1)]
+        docs[1]["sentences"].pop()
+        allowed = sentence_grammar(Tokens(),docs,3,[0])
+        def accepts(index, text):
+            for i,t in enumerate(list(map(ord,text))+[0]):
+                if t not in allowed(index,Row([0,7,8]+list(map(ord,text[:i])))):
+                    return False
+            return True
+        for groups in ([],[["S01","S02"]],[["S01"],["S02"]],[["S01"],["S02"],["S01","S02"]]):
+            raw = json.dumps({"findings":[{"evidence_sentence_ids":g} for g in groups]},separators=(",",":"))
+            self.assertTrue(accepts(0,raw))
+            self.assertFalse(accepts(0,raw+";"))
+            self.assertFalse(accepts(0,raw[:-1]+"-lnd"))
+            if groups:
+                self.assertFalse(accepts(1,raw))
+                self.assertFalse(accepts(0,raw.replace("S02","S99")))
+        self.assertFalse(accepts(0,'{"findings":[{"evidence_sentence_ids":["S02","S01"]}]}'))
+        self.assertFalse(accepts(0,raw[:-2]+',{"evidence_sentence_ids":["S02"]}]}'))
+
     def test_ids_only_probes_retry_resume(self):
         calls = []
         def fake(group,cap,fb,retry):

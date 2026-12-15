@@ -1,6 +1,6 @@
 {
-  "run_id": "plan006-b0-ids-v2",
-  "schema": "task_b.ids.v2",
+  "run_id": "plan006-b0-ids-v3",
+  "schema": "task_b.ids.v3",
   "model": {
     "repo": "Qwen/Qwen2.5-7B-Instruct",
     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
