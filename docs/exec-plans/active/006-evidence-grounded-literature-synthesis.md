@@ -1,6 +1,6 @@
 # Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
 
-**Durum / tarih:** Aktif / S3 kısıtlı çıktı doğrulaması bekleniyor / 15 Aralık 2026, İstanbul
+**Durum / tarih:** Aktif / S3 değerlendirildi, mimari kararı bekleniyor / 16 Aralık 2026, İstanbul
 
 **Araştırmacı onayı:** S0–S2 onaylı. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. S3 yalnız araştırmacıyla.
 
@@ -259,6 +259,60 @@ L4 için planlama varsayımı 5 s/makale ve %25 tekrar, 350 s yükleme, 600 s I/
 
 V2 hızlarıyla 300 kayıt ilk geçiş 6,5–12 dk, tekli tekrar yükü dahil 41,7 dk. Bir yükleme ve gözlenen üretim dışı süre bir kez eklenince yaklaşık 50 dk, %25 payla 62,4 dk / 2,84 CU. Veri kalitesi ve kısıtlı üretim hızı v3’te yeniden ölçülmeli. Sentez bu ölçümün dışında.
 
+### 16 Aralık · S3 V3 değerlendirmesi
+
+**Bilimsel kabul başarısız. S4 kapalı, mimari karar araştırmacıda.** Aynı 10 DEV özeti geliştirmede üç kez kullanıldı. Ölçümler bağımsız genelleme kanıtı veya insan uzman anotasyonu değildir. Yalnız tekli koşular bilimsel paydada.
+
+- V3 `53a358246f3a62b67900857bbdc4dc1276bd4f3e`, ZIP SHA-256 `6e8c2ffdbf90cb653eec4eb8e6653b7afa15a718f022da55dc3aaf2313963093`, birleşik kimlik `8c02c440fbb0d53a50a20288a603cc2e69fe937b7560ade34e233635fe4f0aab`. Commit blob’ları, config, task_b.ids.v3, prompt ve kaynaklardan tekrar hesaplandı. 26/26 chat prompt hash’i, 13 snapshot, state, rapor, PMID sırası, özgün pilot kaynakları/ofsetler, 26 ön kayıt, 300/10/7 ayrımı, V1/V2 ZIP özetleri doğrulandı.
+- Qwen2.5-7B-Instruct NF4 `a09a35458c702b33eeacc393d103063234e8bc28`. Model ve tokenizer dosya hash’leri üç koşuda aynı. Sabit kodun ID yolunda prefix_allowed_tokens_fn zorunlu. 26/26 JSON, şema ve EOS, 103/103 geçerli SID bağı. Retry, kesilme, boş yanıt ve aynı yanıt içinde yinelenmiş ID yok. Ham token başına maske izi kaydedilmedi.
+- L4 tekli 10×1 27,06 s (14,04 token/s, 5,45/6,71 GiB allocated/reserved), 2×4 15,74 s (19,44, 5,90/6,65), 1×8 11,27 s (27,14, 6,62/6,92). Ortak sekiz tekli 21,99 s. Batch 4 ve 8 her biri 8/8 aynı ham yanıt. Toplam inference 54,07 s, yükleme 293,75 s, oturum 1272,13 s, 2,73 CU/saat ile 0,965 CU. Sayaç 2,665/35. V3 varsayımsal 300 kayıt batch 8 ile salt inference 423 s, bir yükleme ve gözlenen diğer oturum süresi bir kez eklendiğinde %25 payla 34,2 dk / 1,56 CU. Sentez ve manuel inceleme hariç.
+
+| Ana tekli ölçüm | V1 | V2 | V3 |
+|---|---:|---:|---:|
+| İlk katı JSON /10 |7|1|10|
+| İlk katı JSON + şema /10 |1|1|10|
+| İlk mekanik /10 (izinli onarım dahil) |1|5|10|
+| Bir tekrar sonu /10 |1 (ID yedeğiyle 3)|6|10|
+| Geçerli F ve S / kabul edilen |4/4, 7/7|7/7, 18/18|29/29, 39/39|
+| Sonuç SID erişimi /26 |3|14|23|
+| Tam /26 |3|9|17|
+| Tam destek / grup |3/4|4/7|13/29|
+| Kritik değişiklik |1|0|0|
+| Cümle /131 |7|18|39|
+| Sözcük ve noktalama /3498 |239|517|1199|
+| İlk s/kayıt |24,54|2,40|2,71|
+| Toplam üretim s / oturum CU |726,28 / 1,235|110,09 / 0,459|54,07 / 0,965|
+
+V1 kabul sonrası değerleri yedek dahil. Salt structured tam aktarım 1/26 ve destek 1/2. Üretilen iddia ve orijinal kanıt grubu farklı ölçüm nesneleri. V2 ham 23/26 tanısaldı. V3 prompt ve decoding birlikte değişti. Nedensel ayrıştırma yapılamaz. Saf Qwen token V3 1520/4347 (%35,0), önceki koşularda yok. Tam abstract seçimi 0/10, en yüksek 37229140 8/10 cümle ve 255/311 token.
+
+**Agent denetimi.** Birim numarası sabit REF sırası. Tam birim aynı PMID’nin seçilen pasajları birlikte okunduğunda ön kayıttaki sonuç, grup, yön, varsa değer, zaman ve belirsizliği koruyor. Kısmi birimler sonuç cümlesine ulaşıyor fakat belirtilen bağlam eksik. Ayrı grup ölçümünde her F kendi başına orijinal çalışmanın kullanılabilir sonucu olmalı. Salt arka plan, yorum ve öneriye kredi yok. Eksik bağlam yanlış değer üretimi sayılmaz.
+
+| PMID | Tam | Kısmi | Eksik | Tek başına yeterli F | Kanıt ve sınırlılık |
+|---|---|---|---|---|---|
+|37941369|2,3|–|1|01,02|S12 HADS OR 2,06 ve geniş aralık, S13 gruplar benzer. S10 22/36 yok. S14 yorum.|
+|37312046|4,5|6|–|01,02|S09 115/120 çağrı, S10 11/13 belirsiz. S11 iki varyant OR 4,11, Norveç S05 eksik.|
+|37547135|8,9|7|–|02|S08 eşleme öncesi/sonrası pozitif ilişki, ABD ve yaş S01 eksik. S09 alt grup farkı ve doğrusal olmayan ilişki için kanıt yokluğu ayrı.|
+|36677744|–|10,11|–|–|S12–14 myrcene savunma ve nöron kaybı sonuçları. S07 rotenon kemirgen modeli yok. S15 tedavi olasılığı.|
+|41618357|12,13|–|14|01|S10 sinek bağlamı S14 kurtarmasını açıklıyor. F02 tek başına modeli belirtmiyor. S17 hipotez, S15 insan olguları yok.|
+|37373475|15–17|–|–|01|S06–08 fare/sham, SNpc anlamlı ve striatum anlamsız. S09 yorum, S10 klinik araştırma ihtiyacı.|
+|37229140|18,19|–|–|01|S05 görev, S07 karşılıklılık, S08–09 yön ve sözcük üstünlüğü. S01–03 arka plan.|
+|38732120|–|20,21|–|03|S06–07 0,1 mg/kg erken ve geç ayrımı doğru, S04 erkek sıçan yok. S08 ayrı sinaptozom sonucu.|
+|39337061|22,23|–|–|01|S10 konuşma %95,74 ve yazı %96,72 F1. S11 ve S14 yorum ve doğrulama ihtiyacı.|
+|41811427|24,25|–|26|01,02,03|S11 uyum, S12 daha zayıf korelasyon, negatif işaret çıkarılamaz. S15 ayrışma destekli ama tekrarlı. S13 ICC yok.|
+
+PASS ilk JSON 10/10, izlenebilir 10/10, F 29/29 ve S 39/39, gözlenen kritik sayı/grup/yön değişikliği 0/29. FAIL 17/26 tam (<21), 13/29 grup (<%90). Tam kayıp 9/26 (6 kısmi, 3 eksik), SID kaybı 3/26. Teknik redden kayıp 0. Tam / SID / toplam ikincil 6/8/10, null 3/3/3, negatif 1/2/2, alt grup 3/3/3. Dokuz makale üç grup üretti. Kısıtlar boş listeye izin veriyor. Gereksiz seçim gözlendi, zorlandığı gösterilemedi. Serbest üretilen iddia doğruluğu N/A.
+
+**Sonradan yapılan CPU karşılaştırması.** Yalnız pilot belleğinde, referanslar seçim bittikten sonra değerlendirildi. A seçime yöntem/tasarım/katılımcı bölümlerini ve popülasyon, kohort, kontrol, insan, hayvan veya hücre belirten cümleleri ekledi. C aynı bağlamla Results/Findings/Outcomes alanlarını aldı. JATS etiketleri ve satır başı bölüm başlıkları kullanıldı. Açık sonuç sınırı yoksa bütün abstract korundu. B, C ile V3 birleşimi. D tüm cümleler. Tekil kaynak sırası, V2 ile aynı Unicode sözcük/noktalama sayımı.
+
+| Seçenek | Cümle | Birim /3498 | Tam erişim | Tam abstract |
+|---|---:|---:|---:|---:|
+|A|79|2285|24/26|0|
+|B|113|3105|26/26|5|
+|C|110|3028|26/26|5|
+|D|131|3498|26/26|10|
+
+A’da 14 ve 26 yok. B ek GPU gerektiriyor ve C üstünde erişim kazancı göstermedi. Öneri C, gerektiğinde D ve tam kaynaktan doğrulama. Qwen’i yalnız dengeli tema paketlerinden sentez için kullanmayı değerlendir. Bunlar kaynak erişimi ölçümleri. Bilimsel grup desteği, gerçek sentez ve atıf doğruluğu henüz gösterilmedi. Eşikler ve V3 başarısızlığı korunuyor. Mimari onayı öncesi uygulama, ana koşu ve yeni notebook yok.
+
 ## Kapanış
 
 B0 koşulları, hata ve kapsam sayıları, gerçek CU, kullanılan sürümler, manuel denetim ve varsa B1 sonuçları burada kaydedilecek. Plan 005 main’e girdikten sonra ayrı entegrasyon talimatıyla ortak kimlikler atanacak. Geçici referans ve çakışma kontrolünden sonra araştırmacı kapanış ve merge kararı alınacak.
@@ -278,4 +332,5 @@ Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı
 - **P006-D04.** İlk S3 eşikleri geçmedi. On DEV kaydında cümle seçimi yedeği doğrulanacak. B0, B1 örneklemi ve eşikler sabit.
 - **P006-C03.** S3 v1 sonuç kaydı yukarıda. Structured 1/26, iki alıntı paketi dahil 3/26. Küçük pilot ve agent değerlendirmesiyle sınırlı.
 - **P006-C04.** S3 v2 teknik ve bilimsel sonuçları yukarıda. Ön kayıt SID erişimi 14/26, grup dahil tam koruma 9/26. S4 onayı yok.
-- **P006-TD03.** V2 kapanış hataları için kısıtlı cümle seçimi hazırlandı. Gerçek Qwen GPU denemesi ve bilimsel yeterlilik bekliyor.
+- **P006-TD03.** V2 kapanış hataları için kısıtlı cümle seçimi hazırlandı. V3 teknik düzeltmesi doğrulandı. Bilimsel kabul açık.
+- **P006-C05.** V3 S3 17/26 tam bilimsel korunum ve 13/29 yeterli grup. CPU alternatifleri yalnız post-hoc geliştirme gözlemi. Mimari kararı bekleniyor.
