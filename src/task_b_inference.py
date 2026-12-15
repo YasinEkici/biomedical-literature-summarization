@@ -13,7 +13,7 @@ from src.pilot_resources import Budget, acquire_model
 from src.task_b_data import CONFIG, BUNDLE, encode, read, require, sha, unpack
 from src.task_b_evidence import REF, csv_bytes, prompt, reference_rows, review_row, validate
 
-SHARE = "plan006-pilot-share.zip"
+SHARE = "plan006-ids-share.zip"
 
 
 def atomic(path, data):
@@ -182,7 +182,8 @@ def execute(session, docs, cfg, generator, ids_only=False):
                 if not optional:
                     raise
                 record = {"skip":"GPU OOM"}
-            record.update(identity=session.key, name=name, pmids=[d["pmid"] for d in group])
+            record.update(device=session.state.get("device", "unknown"), vram=session.state["vram"],
+                          identity=session.key, name=name, pmids=[d["pmid"] for d in group])
             snapshot(session.path.parent/("batch-"+name+".json"), record)
         if name not in session.state["completed"]:
             session.state["completed"].append(name)
@@ -202,16 +203,20 @@ def execute(session, docs, cfg, generator, ids_only=False):
             row = batch("ids-"+doc["pmid"],[doc],True)["rows"][0]
             mode = "ids"
         selected.append(dict(row, mode=mode))
-    if not ids_only and max(x["peak_reserved"] for x in trials if not x["retry"] and
-                            not x["fallback"]) <= .85*session.state["vram"]:
+    # A larger probe needs measured headroom on the same device.
+    def safe(t):
+        return ("skip" not in t and t["device"] == session.state.get("device", "unknown")
+                and t["peak_reserved"] <= .85 * min(t["vram"], session.state["vram"]))
+
+    if all(map(safe, trials)):
         for size in cfg["batches"][1:]:
             probes = []
             for i in range(0,8,size):
-                trial = batch(f"probe-{size}-{i}",docs[i:i+size],optional=True)
+                trial = batch(f"probe-{size}-{i}",docs[i:i+size],fallback=ids_only,optional=True)
                 probes.append(trial)
-                if "skip" in trial:
+                if not safe(trial):
                     break
-            if any("skip" in x for x in probes) or max(x["peak_reserved"] for x in probes) > .85*session.state["vram"]:
+            if not all(map(safe, probes)):
                 break
     return first, selected, trials
 
@@ -232,17 +237,19 @@ def export(root, docs, first, selected, trials, ids_only):
         atomic(root/(prefix+"-findings.csv"), csv_bytes(rows))
     atomic(root/(prefix+"-references.csv"), csv_bytes(list(reference_rows(docs))))
     profile = {}
+    devices = sorted({t["device"] for t in trials})
     audit = []
     for t in trials:
         for row in t.get("rows", []):
-            audit.append(dict(task=t["name"], pmid=row["pmid"], first_json=row["json_valid"],
-                              mechanical_pass=row["valid"], error=row["error"], eos=row["eos"],
+            audit.append(dict(device=t["device"], task=t["name"], pmid=row["pmid"], first_json=row["json_valid"],
+                              transport_repair=row.get("transport_repair", ""), mechanical_pass=row["valid"], error=row["error"], eos=row["eos"],
                               cap=t["cap"], at_cap=row["at_cap"], tokens=row["generated_tokens"],
                               comparison_only=t["name"].startswith("probe-")))
         if "skip" in t or t["retry"] or t["fallback"] != ids_only:
             continue
         size = len(t["rows"])
-        v = profile.setdefault(size, dict(n=0, seconds=0, tokens=0, valid=0, eos=0, same_as_single=0, peak=0))
+        key = size if len(devices) == 1 else f"{t['device']}-{size}"
+        v = profile.setdefault(key, dict(device=t["device"], n=0, seconds=0, tokens=0, valid=0, eos=0, same_as_single=0, peak=0))
         for row in t["rows"]:
             v["n"] += 1
             v["valid"] += row["valid"]
@@ -258,7 +265,7 @@ def export(root, docs, first, selected, trials, ids_only):
                   valid_after_repair_without_fallback=sum(x["valid"] and x["mode"] == prefix for x in selected),
                   failed_pmids=[x["pmid"] for x in selected if not x["valid"]],
                   profile=profile, selected=selected, first_eight_pmids=[r["pmid"] for r in first[:8]],
-                  first_eight_seconds=sum(t["seconds"] for t in trials if not t["retry"]
+                  devices=devices, first_eight_seconds=None if len(devices)>1 else sum(t["seconds"] for t in trials if not t["retry"]
                                           and t["fallback"] == ids_only and len(t["rows"]) == 1
                                           and t["pmids"][0] in {r["pmid"] for r in first[:8]}),
                   scientific_status="pending review", s4=False)
@@ -317,13 +324,22 @@ def load(session, root, cfg):
     return model,tok
 
 
+def gpu_type(name, capacity):
+    devices = set(name.split()) & {"T4", "L4"}
+    require(len(devices) == 1, "Use a dedicated T4 or L4 runtime")
+    device = devices.pop()
+    require(capacity >= {"T4": 14, "L4": 20}[device] * 1024**3, "Insufficient GPU memory")
+    return device
+
+
 def run(args):
     import torch
     cfg = read(CONFIG)
+    require(args.ids_only and 1.24 <= args.prior < cfg["budget_cu"], "S3 v2 IDs only, include previous CU")
     require(args.root.name == cfg["run_id"] and args.root.parent.name == "plan006", "Run path")
     require(torch.cuda.is_available() and torch.cuda.device_count() == 1, "One CUDA device required")
     gpu = torch.cuda.get_device_properties(0)
-    require("L4" in gpu.name.split() and gpu.total_memory > 20*1024**3, "Use separate L4 runtime")
+    device = gpu_type(gpu.name, gpu.total_memory)
     root = args.root
     root.mkdir(parents=True, exist_ok=True)
     docs = unpack((root.parent/BUNDLE).read_bytes(),cfg)
@@ -331,7 +347,8 @@ def run(args):
     with lease(root,args.recover) as beat:
         session = Session(root,cfg,key,args.rate,args.prior,args.started,beat)
         try:
-            session.state.update(vram=gpu.total_memory,gpu=gpu.name,commit=args.commit,
+            session.state["sessions"][-1].update(gpu=gpu.name, vram=gpu.total_memory)
+            session.state.update(vram=gpu.total_memory,gpu=gpu.name,device=device,commit=args.commit,
                                  schema=cfg["schema"],bundle=cfg["bundle_sha256"])
             cached = []
             def generator(group,cap,fb,retry):

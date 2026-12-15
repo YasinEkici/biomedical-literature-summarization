@@ -24,7 +24,12 @@ SCHEMA = {"study_type": None, "evidence_domain": [], "theme_labels": [],
 
 
 def prompt(doc, cfg, fallback=False, retry=False):
-    rules = ('Select evidence sentences ONLY. Format {"findings":[{"evidence_sentence_ids":["S01"]}]}.'
+    rules = ('Select original result sentences ONLY, in source order. Use one group per distinct result. '
+             'Include all sentences needed for the comparison and actual outcomes, including '
+             'quantitative results, qualifications, subgroup contrasts and important null results. '
+             'Prefer direct observations over conclusions. Do not combine different populations. '
+             'Example shape: {"findings":[{"evidence_sentence_ids":["S03","S04"]},'
+             '{"evidence_sentence_ids":["S05"]}]}. No Markdown or backticks. Start with { and end with }.'
              if fallback else
              "Use English. Missing fields may be omitted or null. Preserve uncertainty. "
              "Use empty lists for missing lists. Keep values short. No numbers outside evidence. "
@@ -32,9 +37,10 @@ def prompt(doc, cfg, fallback=False, retry=False):
              + ", ".join(cfg["themes"]) + ". Schema example: " + encode(SCHEMA).decode())
     if retry:
         rules += " Previous attempt failed validation. Recheck IDs, JSON and numbers. Be concise."
+    suffix = "\nOutput only the JSON object, without code fences." if fallback else ""
     return BASE + rules + "\n" + "\n".join(
         "[" + x["sid"].split(":")[-1] + "] " + (x.get("label") or "") + " " + x["text"]
-        for x in doc["sentences"])
+        for x in doc["sentences"]) + suffix
 
 
 def resolve(doc, ids):
@@ -62,8 +68,13 @@ def validate(raw, doc, cfg, fallback=False):
     """Return flags, never an automatic scientific acceptance."""
     result = dict(json_valid=False, valid=False, findings=[], error=None)
     try:
-        obj = json.loads(raw, object_pairs_hook=unique, parse_constant=lambda _: require(False, "nonfinite"))
-        result["json_valid"] = True
+        # Keep exact raw JSON validity separate from a single transport repair.
+        payload = raw.strip()
+        if fallback and payload.endswith("```"):
+            payload = re.sub(r"^```(?:json)?\s*", "", payload[:-3].strip())
+            result["transport_repair"] = "markdown_fence"
+        obj = json.loads(payload, object_pairs_hook=unique, parse_constant=lambda _: require(False, "nonfinite"))
+        result["json_valid"] = "transport_repair" not in result
         require(isinstance(obj, dict) and set(obj) <= ({"findings"} if fallback else set(SCHEMA)), "schema")
         fs = obj.get("findings")
         require(isinstance(fs, list) and 1 <= len(fs) <= 3, "empty or excessive extraction")
@@ -80,6 +91,9 @@ def validate(raw, doc, cfg, fallback=False):
                     for k in ids), "local IDs only")
             full = [doc["paper_id"]+":"+k for k in ids]
             spans = resolve(doc, full)
+            if fallback:
+                require(full == [s["sid"] for s in doc["sentences"] if s["sid"] in full],
+                        "out-of-order evidence")
             text = " ".join(s["text"] for s in spans)
             require(all(f.get(k) is None or isinstance(f[k], str) for k in FIELDS), "field type")
             claim = text if fallback else f.get("finding")

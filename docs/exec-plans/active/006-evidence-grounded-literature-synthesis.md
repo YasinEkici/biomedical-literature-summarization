@@ -1,6 +1,6 @@
 # Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
 
-**Durum / tarih:** Aktif / 13 Aralık 2026, İstanbul
+**Durum / tarih:** Aktif / S3 ikinci pilot bekleniyor / 15 Aralık 2026, İstanbul
 
 **Araştırmacı onayı:** S0–S2 onaylı. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. S3 yalnız araştırmacıyla.
 
@@ -83,7 +83,7 @@ findings[] = {
 
 Model 1–3 ana bulgu ve yerel S-ID seçer. P017:S04 örneğinde P017 önekini, P017:F02 bulgu anahtarını ve gerçek PMID’yi kod atar. Eksiklik null, bulgu yoksa gerekçeli boş liste ve inceleme. Özellikle ikinci outcome, null veya ters yönü kaybetme. ID, tür, enum, aynı belgeye üyelik, bitiş, JSON, rakam ve birim eşleşmesi test edilir. Her rakamın yazımı normalize edilse de orijinali saklanır. Doğru payda, grup, zaman, yön ve anlam için ayrıca bağlam kontrolü. Bilinmeyen ID, modelden gelen PMID veya kesilmiş JSON kabul edilmez. Tek kontrollü yeniden deneme, sonra kanıt cümlesi seçimi veya inceleme. S2 kabulü bozuk JSON, sahte ve çapraz ID, doğru sayı/yanlış grup, eksik negasyon, boş bulgu, kesinti ve tekrar çalıştırma fixture’larının beklenen sonuçlarıdır.
 
-### S3 — Araştırmacının L4 pilotu
+### S3 — Araştırmacının T4 veya L4 pilotu
 
 S2 sonrası yalnız araştırmacı 10 bağımsız makaleyi çalıştırır. Önce her abstract için çıktıyı görmeden 1–3 temel bulgu, yön ve kanıt yolları işaretlenir. Qwen2.5-7B-Instruct NF4, greedy, do_sample=false, num_beams=1, repetition_penalty=1,05 açık config. Çıkarımda ilk max_new_tokens 512, kesilmede yalnız bir 768 denemesi. Batch 1’de on makale, aynı sabit sekizinde 4 ve bellek uygunsa 8. Kısa/uzun padding, output-only decode, EOS, geçerli JSON, doğru bağlantı, sıra etkisi ve içerik kaybını karşılaştır. Bellek payı en az %15 ve kalite kapıları korunuyorsa en hızlı güvenli batch. S5’te iki küçük tema paketinde aynı kanıtları ters sırayla ver, ayrıca bir azınlık bulgusunu çıkarıp uygun ifadenin değişimini gözle. Yapay bulgu ekleme.
 
@@ -167,11 +167,11 @@ Bunlar hız tahmini değil, duyarlılık senaryoları. Gerçek profil ısınma h
 - 15 Salı, S4–S6, öncelik B0. CPU’da kıyas ve değerlendirme, araştırmacı akşam iddia denetimi. B1 yalnız rapor ve sunum tamponu korunuyorsa.
 - 16 Çarşamba, yeni genişletme yok. 20–25 sayfalık rapor ve sunum için doğrulanmış sentez, kaynak ve sınırlılık tablosu. GPU penceresi kalmazsa aynı kanıt kurallarıyla CPU cümle seçimi ve araştırmacı yazımı olasılığını ayrıca değerlendir, bunu model üretimi diye sunma.
 
-Araştırmacı A ile çakışmayacak ilk L4 penceresini belirler. Öğretim üyesi konu onayı ayrıca izlenecek.
+Araştırmacı A ile çakışmayacak ilk T4 veya L4 penceresini belirler. Öğretim üyesi konu onayı ayrıca izlenecek.
 
 ## Uygulama kanıtı
 
-Hazırlık tabanı origin/main a5dad16. D-014 kontrolü, yedi yeni PDF, iki yayın özeti, iki DR9 ve iki kaynak hash doğrulaması. Yeni çalıştırıcı, inference, eğitim, Colab veya ana veri analizi yapılmadı. Bilimsel run ID yok. S0–S2 CPU teslimi tamamlandı. S3 araştırmacı koşusu yapılmadı.
+Hazırlık tabanı origin/main a5dad16. D-014 kontrolü, yedi yeni PDF, iki yayın özeti, iki DR9 ve iki kaynak hash doğrulaması. Yeni çalıştırıcı, inference, eğitim, Colab veya ana veri analizi yapılmadı. Bilimsel run ID yok. S0–S2 CPU teslimi tamamlandı. İlk teslim anında S3 bekleniyordu.
 
 ### S0–S2 teslimi · 13 Aralık
 
@@ -181,6 +181,45 @@ Hazırlık tabanı origin/main a5dad16. D-014 kontrolü, yedi yeni PDF, iki yay�
 - Yeniden hazırlama `python -m src.task_b_data "../biomedical-literature-summarization"`. Git dışında `runs/plan006/task_b_main.jsonl`, `task_b_reference_review.csv` ve 33.670 baytlık `plan006-pilot-input.zip`. ZIP SHA-256 `ae585ff656c63f4cf4503a28290da52ef0622101c9036dbaf054bdb1335edf94`. Yalnız on DEV belgesi, ana metin ve referans birimleri yok. Ortak şema claim_rows ile nihai bağ denetimine hazır.
 - [Tek notebook](../../../notebooks/006_task_b.ipynb). Drive MyDrive/biomedical-literature-summarization/artifacts/plan006/, RUN_ID plan006-b0-pilot-v1. Hücre 1–6. 1×10, ilk sekiz üzerinde 4×2 ve uygun bellekle 8×1. Başlangıç 512, hata veya kesilmede tek 768 tekrar. ID seçimine düşenleri ayrı izle. Bilimsel kontrol gerekirse IDS_ONLY ile aynı onda ayrı koşu. Ters sıra ve bileşim duyarlılığı üretilmiş kanıt paketleri gerektirdiğinden S5’e devredildi. S3’te ana kayıt çalıştırma yolu yok.
 - 20 Görev B testi ve toplam 131 regresyon testi geçti. CPU testleri `python -B -m unittest discover -s tests`. Model veya tokenizer indirilmedi. Boş uv ortamı NumPy içermedi, çevrimdışı uv önbelleğinde Torch bulunmadı. Mevcut Python ortamı kullanıldı. CUDA, Drive FUSE kesintisi ve gerçek model cache’i Colab’da sınanacak. Tek yazıcı ve 60 dk kilit kuralı uygulanır. Bütçe sayacı açılışta 4 saate kadar rezerv ayırır, yarım kalan oturumda ihtiyatlı tutar. Araştırmacı gerçek bakiye ve boşta geçen süreyi kontrol eder. Hata dahil hücre 6 ile `plan006-pilot-share.zip`. İndirdikten sonra GPU bağlantısını kapat.
+
+**14 Aralık, S3 erişim güncellemesi.** Araştırmacı L4 bulunamadığında T4 kullanımını onayladı. Tek boş T4 (≥14 GiB) veya L4 (≥20 GiB), FP16 hesaplama ve aynı NF4 model. CU_PER_HOUR gerçek oturumdan girilir. 2,73 yalnız önceki L4 ölçümüdür. Önce 10 tekli, aynı cihazda en az %15 bellek payı kalırsa 4 ve ardından 8. Opsiyonel OOM daha büyük denemeyi durdurur. Cihaz değişirse süreler ayrı raporlanır, farklı GPU ölçümlerine dayanarak batch büyütülmez. Bu güncelleme sırasında GPU koşusu bekleniyordu.
+
+### 15 Aralık · S3 ilk koşu ve karar
+
+**S4 kapalı.** Araştırmacı L4 koşusu `plan006-b0-pilot-v1`, commit `587378bb4d9bed2dd1c055229282b7a7a995d211`, özel ZIP SHA-256 `91cae3f4f0dd0974a82dcb98c070450b9a36ade0639a0c5946c5095215501be1`. Commit dosyaları, config, sabit Qwen revizyonu, prompt, şema ve on DEV kaydıyla yeniden hesaplanan kimlik `a87498655648653605c883c6d7b71c9d502a40af10c8f7086eb959ea0daf6231`. ZIP ve snapshot özetleri, 31/31 görev, 44 satır, PMID sırası ve doğrulayıcı sonuçları tutarlı. Prefix ve sol padding denetimi koşuda etkin. Token dizileri saklanmadı, gerçek kesintiden devam sınanmadı.
+
+| Tur | Çağrı / satır | JSON / mekanik / EOS | saniye | çıktı token/s | tepe GiB ayrılan / rezerve |
+|---|---:|---:|---:|---:|---:|
+| Tekli 512 |10/10|7/1/7|245,44|15,95|5,46/6,72|
+| Tekrar 768 |9/9|4/0/9|216,25|16,17|5,47/6,72|
+| ID yedeği |9/9|2/2/9|13,98|14,10|5,44/6,71|
+| Batch 4 |2/8|5/0/5|157,51|20,95|5,94/6,65|
+| Batch 8 |1/8|5/0/5|93,10|35,45|6,69/7,22|
+
+İlk sekiz tekli 207,31 s. İki profil de aynı sekiz metni birebir üretti, bilimsel paydaya eklenmedi. İlk tur 3/10 tavanda kesildi. Tekrarların beşinde Markdown, diğerlerinde alan hataları. 726,28 s inference, 349,55 s yükleme, toplam 1628,92 s × 2,73 CU/saat ≈ 1,235 CU. Gerçek fatura araştırmacıda.
+
+**Agent denetimi.** Ön kayıttaki 26 birim sırası 1 tabanlı. Aşağıda yalnız mekanik kabulden geçen son paketlerde tam korunan birimler. Reddedilen ilk üretim gözlemleri tanı amaçlı. Tam destek için sonuçla birlikte belirtilen grup, yön, zaman ve sayısal bağın da kaynakta dayanağı olmalı. Eksik ayrıntı uydurma sayılmaz.
+
+| PMID | Korunan / toplam | Kabul edilen yol ve birim | Kaynak kontrolü ve kayıp |
+|---|---:|---|---|
+|37941369|1/3|ID F01 S12 → 2|HADS aralığı 1’i kapsıyor. 22/36 ve benzer kullanım kayıp. İlk üretimde bakım yükü OR değeri kontrole bağlanmış, 24 hafta sonuçlara özgü değil.|
+|37312046|0/3|—|S09’daki 120 varyant çağrısı S11’deki iki varyantın OR paydası değil. S10 belirsizliği eksik.|
+|37547135|0/3|—|Kesildi. S08 eşleme öncesi/sonrası ilişki, S09 alt grup ve doğrusal olmayan ilişki için kanıt yokluğu ayrı.|
+|36677744|0/2|—|S08 ROT öncesi tedavi, bağımsız iki kol gibi anlatılamaz. S12–14 kemirgen bulguları, sayısal alanda metin ve birleşik SID.|
+|41618357|1/3|ID F01 S09/10/17 → 12|Sinek fenotipi korunuyor. S17 hipotez, S14 kurtarma ve S15 insan olgularının yerini tutmuyor. İlk üretimde hayvan alanı eksik ve çıktı kesik.|
+|37373475|0/3|—|S06 farelerde sham karşılaştırması. S07 SNpc anlamlı, striatum anlamsız. Sayı alanında nitel metin.|
+|37229140|0/2|—|S07 karşılıklılık, S08–09 konuşma öncesi yön. İlk yanıt sözcük üstünlüğünü belirtmedi, tema geçersiz.|
+|38732120|0/2|—|Kesildi. S06 erken sıçan tedavisi kaybı azalttı. S08 sinaptozom önleme bulgusu ayrı. S07 geç tedavi daha zayıf.|
+|39337061|0/2|—|S10 F1 değerleri doğru fakat bulgu S09/11’e bağlandı. Tanı bir araştırma alanı etiketi yerine kullanıldı.|
+|41811427|1/3|structured F01 S11/14 → 24|S05 popülasyon, S11 uyum. F02 S15 ayrışma destekli, S12 daha düşük korelasyon negatif işaret kanıtı değil. S13 ICC kayıp.|
+
+İlk JSON 7/10 FAIL. Tek düzeltme sonrası structured 1/10 FAIL. Yedekle 3/10, gerekçeli boş 0, başarısız 7. ID geçerliliği PASS (4/4 F, 7/7 S). Structured koruma 1/26 FAIL, tam destek 1/2 FAIL, kısmi 1/2, destek yok 0/2, çelişen 0/2. Tek sayısal alanın iki değeri de S11 ile uyumlu, bağlam S05 ile doğrulandı. Kritik yön 1/2 FAIL. Alıntı yedekleriyle birlikte 3/26 koruma, 23/26 kayıp, 3/4 tam ve 1/4 kısmi destek. Sözlü bulgu düzeyinde 4/4 kaynak bağlantısı ilgili, yön dahil 3/4 yeterli. Sadece ilgili olmak atıf yeterliliği sağlamaz. İkincil 1/10, null 0/3, alt grup 0/3, negatif 0/2 (örtüşen etiketler). İnsan anotasyonu yok.
+
+İlk ham geçerli JSON’lardaki 11 bulguyu da ayrı inceledik. Tüm alanları ve gösterilen sonuç cümlelerini birlikte değerlendirince 37229140 iki bulgu ve 41811427 F01 tam, kalan sekiz kısmi. 37941369 zaman ve grup, 37312046 payda ve tüm çağrıların en iyi pipeline’a bağlanması riski, 36677744 karşılaştırıcı, 37373475 bölge ve anlamlılık ayrımı, 39337061 sayısal bağlantı, 41811427 yön. Bu tanısal okuma kabul hesabına eklenmez. Temalar henüz aday (ör. 39337061’de hesaplama eksik). Çelişki, sıra, sentez ve nihai atıf deneyi yapılmadı.
+
+**C seçeneği.** Sadece yedi sondaki Markdown kapanışını çıkarınca dokuz yedekte ön kayıt SID kümelerinin 17/23’ü tam bulunuyor. Bu sonradan yapılan erişim kontrolü, kabul veya bilimsel destek skoru değildir. 1–3 grup sınırı korunuyor. Seçilen cümleler ve komşu bağlam ayrı, özgün bulgu ve hipotez ayrı incelenecek. Aynı on DEV ve aynı 26 birimle `plan006-b0-ids-v2`, IDS_ONLY açık, gerçek önceki CU en az 1,24 olarak girilir. Katı JSON payına biçim onarımı girmez. Tekli 512, geçersizse bir 768 tekrar, güvenli bellekte 4/8 karşılaştırma. Aynı eşikler, en az 21/26 ve bilimsel inceleme zorunlu. `plan006-ids-share.zip` değerlendirilmeden S4 yok.
+
+L4 için planlama varsayımı 5 s/makale ve %25 tekrar, 350 s yükleme, 600 s I/O, 6 × 60 s sentez, 900 s pilot. 4085 s, ek %25 ile 5106 s ≈ 3,87 CU, öncekiyle ≈ 5,11 CU. Yeni oturum yüklemeleri ayrıca. B1a varsa eş orijinal koşul yeniden kullanılabilirse 40 ek metin, B1b 12 varsayımsal sentez çağrısı. Tekrar oranı, benzersiz cümle oranı, EOS/tavan, sembol kaybı ve eksik bulgular çift bazında raporlanacak. B1 başlamadı.
 
 ## Kapanış
 
@@ -197,3 +236,6 @@ Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı
 - **P006-C02.** P-075/078/079 uzman alanları, eksik bırakma ve sayısal bağlam riskleri. Klinik sonuç veya Qwen oranı değildir.
 - **P006-TD01.** P-078 yerel yayın PDF izni doğrulanmadı. P-079 yayıncı yanıtından geçerli PDF doğrulanamadı. Özetle sınırlı kontrol, B0 engeli yok.
 - **P006-TD02.** Entegrasyonda P-064–071 ve P-072–080 kimlik/DOI/path/hash kontrolü, ortak sonuç kayıtları, D-004 referansları, giriş belgeleri ve geçici kimliklerin çözülmesi. O zamana kadar Plan 005 ortak kayıtlarına yazma.
+
+- **P006-D04.** İlk S3 eşikleri geçmedi. On DEV kaydında cümle seçimi yedeği doğrulanacak. B0, B1 örneklemi ve eşikler sabit.
+- **P006-C03.** S3 v1 sonuç kaydı yukarıda. Structured 1/26, iki alıntı paketi dahil 3/26. Küçük pilot ve agent değerlendirmesiyle sınırlı.

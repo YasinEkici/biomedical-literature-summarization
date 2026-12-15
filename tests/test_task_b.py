@@ -197,6 +197,35 @@ class Operations(unittest.TestCase):
         with self.assertRaises(ValueError):
             execute(s,list(reversed(self.docs)),CFG,fake)
 
+    def test_ids_transport_preserves_strict_denominator(self):
+        d = self.docs[0]
+        raw = '{"findings":[{"evidence_sentence_ids":["S01","S02"]}]}'
+        self.assertTrue(validate(raw,d,CFG,True)["json_valid"])
+        for msg in (raw+"```", "```json\n"+raw+"\n```"):
+            row = validate(msg,d,CFG,True)
+            self.assertTrue(row["valid"])
+            self.assertFalse(row["json_valid"])
+            self.assertEqual(row["transport_repair"],"markdown_fence")
+            self.assertEqual(row["findings"][0]["finding"]," ".join(s["text"] for s in d["sentences"]))
+        for bad in (raw+" prose```",raw+raw,raw.replace("S01","S99"),raw.replace("S01","S02"),
+                    raw.replace('"S01","S02"','"S02","S01"')):
+            self.assertFalse(validate(bad,d,CFG,True)["valid"])
+
+    def test_ids_only_probes_retry_resume(self):
+        calls = []
+        def fake(group,cap,fb,retry):
+            self.assertTrue(fb)
+            calls.append((len(group),cap))
+            return dict(peak_reserved=30, retry=retry, fallback=fb,
+                        rows=[dict(pmid=d["pmid"],valid=retry or d!=self.docs[0]) for d in group])
+        s=self.session()
+        first,selected,trials=execute(s,self.docs,CFG,fake,True)
+        self.assertEqual(calls,[(1,512),(1,768)]+[(1,512)]*9+[(4,512)]*2+[(8,512)])
+        self.assertEqual(sum(r["valid"] for r in first),9)
+        self.assertTrue(all(r["valid"] and r["mode"]=="ids" for r in selected))
+        s.finish()
+        execute(self.session(),self.docs,CFG,lambda *a:self.fail("repeated"),True)
+
     def test_interrupt(self):
         s=self.session()
         def fake(group,*args):
@@ -284,3 +313,29 @@ class Operations(unittest.TestCase):
             torch.equal.return_value=False
             with self.assertRaises(ValueError):
                 infer(model,tok,self.docs[:2],CFG,512,False,False)
+
+    def test_supported_gpu_and_preflight(self):
+        from src.task_b_inference import gpu_type
+        source = "".join(read(Path("notebooks/006_task_b.ipynb"))["cells"][2]["source"])
+        guard = source[source.index("    gpu_lines ="):source.index("    print(gpu_lines")]
+        from types import SimpleNamespace
+        from textwrap import dedent
+        for name, size in [("Tesla T4",15), ("NVIDIA L4",22)]:
+            self.assertEqual(gpu_type(name, size*1024**3),name.split()[-1])
+            exec(dedent(guard),
+                 dict(re=re,gpu_probe=SimpleNamespace(stdout="GPU 0: "+name+" (UUID: abc)")))
+        for name,size in [("NVIDIA L40",45),("T4",13),("L4",15),("Tesla P100",16)]:
+            with self.assertRaises(ValueError):
+                gpu_type(name,size*1024**3)
+
+    def test_t4_memory_guard(self):
+        session = self.session()
+        session.state["device"] = "T4"
+        def fake(group,cap,fb,retry):
+            return dict(peak_reserved=90 if len(group)==4 else 50, retry=retry, fallback=fb,
+                        rows=[dict(pmid=d["pmid"],valid=True) for d in group])
+        first, _, trials = execute(session,self.docs,CFG,fake)
+        self.assertEqual(len(first),10)
+        self.assertEqual(len(trials),11)
+        self.assertEqual(trials[-1]["device"],"T4")
+        self.assertEqual(len(trials[-1]["rows"]),4)
