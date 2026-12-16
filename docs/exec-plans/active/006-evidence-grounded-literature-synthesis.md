@@ -365,6 +365,32 @@ V2 agent düzenlemesidir. 18 kanıt bloğu, 8 karşılaştırma, 24 PMID, 24 ail
 
 B0 koşulları, hata ve kapsam sayıları, gerçek CU, kullanılan sürümler, manuel denetim ve varsa B1 sonuçları burada kaydedilecek. Plan 005 main’e girdikten sonra ayrı entegrasyon talimatıyla ortak kimlikler atanacak. Geçici referans ve çakışma kontrolünden sonra araştırmacı kapanış ve merge kararı alınacak.
 
+## B0-v2 ve B0-v3 · üretim öncesi kilit, 16 Aralık 2026
+
+B0-v1 ana deney. Dosya sürümleri ham çağrılar, son denemelerin mekanik birleşimi ve 792 kelimelik agent düzenlemesi. Extraction pilotları ayrı. B0-v1 çıktıları görüldükten sonra onaylanan iki keşifsel deney, bilimsel kör doğrulama veya yeni ana deney sayılmaz. B1 ertelendi.
+
+### B0-v1 düzeltme kaydı
+
+300 özgün abstract, 20 paket, 37 çağrı. İlk 109 önermede 74 makale desteği, 45 tam makale desteği ve katkılı bağlantı. 65 onarımda 50 ve 32, 6 ters sıra önermesinde 3 ve 1. Son 91 önermede 68/91 (%74,73) ve 45/91 (%49,45). İkinci ölçü, atıf cümlesinin tek başına tam destek verdiği anlamına gelmez. Katı biçim, gerçek kaynak, anlamsal yeterlilik ve paket kabulü ayrı. 9/20 son mekanik geçiş. 105 cümlede (65 ilk, 38 tekrar, 2 ters) iki farklı makale kimliği birlikte 0. Sekiz “In contrast” kullanımı (00 ilk, 11 iki deneme, 12 iki deneme, 13 onarım, 15 ilk, 16 onarım) ortak bir karşıt bulgu göstermedi. Örneğin dans ve anestezi ilişkisiz, iki ses sistemi ise farklı ölçütler kullanıyor. Bağlaç tek başına karşılaştırma değildir.
+
+- P054 37700815 main07-0 S09/11/14 iki taraf ters. P045 37509570 main14-0 S06/07 antihipertansif ilişki Alzheimer için, PD için kaynak yok. Geçerli ID bilimsel hata ile birlikte bulunabilir.
+- P101 38656628 main17-0/1 S08/09 tüm gruplardaki görev farkı PD'ye özgü alan bozukluğunu göstermez. Benzerlik ifadesi etkilenme derecesini gizler. Son yanıttaki görev sırası korunuyor, PD'ye özgü yorum kabul edilmez. P298 43005157 main00-0 S13 fare kapsamını taşır. Onarım S08/11 tek başına MT1, ROS ve nöron korunmasını kanıtlamaz. S13 ile sonradan makale düzeyinde destek bulunması P2 başarısı sayılmaz.
+- 38002546 main11-0 p değerlerini yüzdeye çevirdi, onarım yüzdeleri çıkardı. 38610019 main05-0 striatal roller ters, onarım yönü düzeltti ama orta beyin için S08 eksik. 41055897 hatası yalnız ters sıra reverse-main10-0-0, S05 yöntem, S06/08 yön hatası ve kontrol grubu yok.
+- Taslak değişmedi. E11 için 41490946 S07/08 öznel altıncı ay null bulgusu yanında nesnel ölçümlerde iyileşmeyi ekle, 41375716 S07/08 dil dışındaki korunan işlevleri belirt. Farklı kohort ve sonlanımlardan genel iletişim etkisi çıkarma. E12 için 38002546 S03/07/08 deney kolu içi değişim, diğer ölçümlerde anlamlı fark bildirilmedi. Etkin kontrol üstünlüğü iddia etme. Girişte seçim kapsamı, eğilimlerde yıllık pay ve 2026 kesiti, boşluklarda yöntemsel sınır ve doğrudan kaynak sınırlılığını ayır. Qwen 22 kaynağı anmıştı. İki ek kaynak, giriş, geçişler, karşılaştırmalı yorumlar ve sonuç agent düzenlemesidir.
+
+### Sabit tasarım
+
+H2 aynı kaynağa daha açık talimatla P1 ve P2 artabilir. H3 aynı prompt ile ortak sorulu C çiftlerinde destekli kıyas üretilebilir, R'de sahte kıyaslardan kaçınılabilir. Sonuca göre paket, ölçüt veya hipotez değişmez. `configs/plan006_task_b_compare.json` talimat ve hash kilidi. B0-v1 gerçek yürütme sırası, içerik ve bölüm sabit. Sistem ve kullanıcı talimatı birlikte değişir. NF4, greedy, tek beam, ceza 1,05, 512 çıktı, 10240 girdi. İlk yanıt birincil. Aynı doğrulayıcı ve tek onarım eki, ABSTAIN onarılmaz. OOM kaydedilir, yeniden paketleme yok.
+
+183 adaydan 104'ü 0,15 eşiğinde. Bilimsel uygunluk ve çakışmasızlıkla amaçlı 16 çift, her biri için aynı tema ve otomatik sistemde <0,08 kontrol. Yalnız büyükten küçüğe greedy seçim, farklı soruları eşleştireceğinden reddedildi. R seçimi sırayla, aile dışlama, karakter farkı ve seed 6006 ile küçük rastgele bağ kırma. Karma etiket biyolojik eşdeğerlik değildir. V3 toplam 64 farklı aile. Tarama agent kararı, sonuç ipuçları ve null adayları `results/plan006/task_b_screen.txt` içinde. Her satır sıfır tabanlı aday sıra no, C kart.cümleler, soru, sistem, karşılaştırıcı, aday bulgu, R kart.cümleler ve ayrışma içerir. Modele yalnız bölüm ve özgün render ile aynı talimatlar gider. Ortak çiftler C02/18, C04/11, C07/00, C08/19, C10/15 ve C14/16 (sağda main numarası). Yalnız eşlenmiş fırsat incelemesi, kompozisyon ve boyut etkileri ayrışmaz.
+
+### Ölçüm ve denetim
+
+- P1 sınıfları destekli uyum, ayrışma, yöntem farkı, desteksiz kıyas, ilgisiz eşleme, tekil sonuç, arka plan/diğer. İlk üç için ortak soru, iki çalışmanın doğru ve kaynaklı ilişkisi, bağlam ve belirsizlik gerekli. Cümle paydası üretilen içerik cümleleri. Paket paydası atanmış 20 veya 16, başarısız ve çekimser dahil. Fırsat paydası ön seçili C için 16 ve ortak çiftlerde 6. Sahte kıyas oranı ilgisiz eşleme / tüm kıyas girişimleri. R paketlerinde en az bir sahte kıyas oranını ayrıca ver.
+- P2 doğru biçimli özgün adreslerin birlikte tam desteklediği atomik önerme / atıfsız dahil tüm incelenen önermeler. Cümleleri değerlendirmede böl, benzersiz alt kimlik ver. Eksik, kısmi, değerlendirilemez başarı değildir. Makale desteği, desteksiz ve çelişen oranları aynı paydada ayrı. Atıf kapsamı geçerli adresli önerme / tümü, doğruluk katkılı bağ / tüm bağ, biçim katı / tüm adres girişimleri. Gevşek yalnız tanısal. Sayı, grup/sistem, yön ve anlamlılıkta doğru / ilgili önermeler. Null korunumu önceden işaretlenmiş açık null fırsatları üzerinden. Sıfır payda N/A.
+- Tüm cümleler karışık ve maskeli sınıflanır. Derin denetim main00,01,04,07,10,12,13,16,18,19 eşli ilkler ve tüm C/R. Diğer kıyaslar ve sayı/yön riskleri ayrıca taranır, ana örnekleme karıştırılmaz. Örtüşme tek kimlik. Makale başına değil paket başına 100 sözcükte benzersiz katı kaynak, uzunluk, tekrar uyarısı, ABSTAIN/eksik, token/s, VRAM ve süre. Eşlenmiş n/N ve farklar betimsel. Agent daha önce B0-v1 gördü. İnsan değerlendirmesi ayrı, seed 6006 ile 20 atom ve tüm Contradicted.
+- `python -B -m src.task_b_lock` yerel hazırlık. `runs/plan006/compare/` girdileri özel. Araştırmacı ZIP'i buraya koyduktan sonra `python -B -m src.task_b_compare_review` ile ilk cümle kuyrukları, maskeli HTML/CSV, maliyetler ve eşleştirme tabloları. Anahtar ayrı tutulur. Atomik bölme ve kararlar üretim sonrasında yapılır. GPU sonuçları henüz yok.
+
 ## Pending Shared Registry Updates
 
 Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı onayı mevcut.
@@ -388,3 +414,7 @@ Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı
 
 - **P006-C07.** B0 tam kaynak erişimi 300/300, ilk yanıt desteği 74/109, son yanıtlar 68/91. S6 düzenlemesi ayrı.
 - **P006-TD05.** On bir pakette biçim kapısı geçilmedi. S6 taslağı inceleme ve araştırmacı JSON kararları bekliyor.
+
+- **P006-D06.** B0-v2 ve B0-v3 post-hoc tasarım ve ölçüm kilidi yukarıda. GPU yalnız araştırmacıda.
+- **P006-C08.** 45/91 katkılı bağ, tam cümle desteği ölçümü değildir. İki farklı çalışmaya ortak açık atıf 0/105. Bilimsel sınırlılıklar yukarıda.
+- **P006-TD06.** E11/E12, eğilim ve boşluk revizyonları araştırmacı incelemesinde. B0-v1 ham ve editoryal sürümleri donduruldu.
