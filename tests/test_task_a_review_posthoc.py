@@ -155,7 +155,7 @@ class PackageScan(unittest.TestCase):
             root = Path(d)
             (root / 'ok.txt').write_text('contact unused@example.invalid', encoding='utf8')
             (root / 'mail.txt').write_text('write to someone' + AT + 'lab.example.ac.tr', encoding='utf8')
-            (root / 'key.py').write_text('api_key = "ABCDEFGHIJKLMNOPQRST"', encoding='utf8')
+            (root / 'key.py').write_text('api' + '_key = "' + 'AB' * 10 + '"', encoding='utf8')
             self.assertEqual(sorted(K.sensitive_hits(root)), ['key.py', 'mail.txt'])
 
     def test_redact(self):
