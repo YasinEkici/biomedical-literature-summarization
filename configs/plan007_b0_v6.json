@@ -1,0 +1,64 @@
+{
+  "budget_cu": 9.842206413100163,
+  "model": {
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "license": "apache-2.0"
+  },
+  "seed": 6006,
+  "output": 256,
+  "offline": true,
+  "assets_hash": "01e62ff7f92e85593ec155bf6fbc52d2dde3426b7d6d700427ed7dbd6691b0ee",
+  "run_id": "plan006-b0-v6-comparative",
+  "input": 10240,
+  "prior": 7.842206413100163,
+  "automatic_retries": 1,
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.05,
+    "quantization": "NF4"
+  },
+  "targets": {
+    "initial_supported_cited": 0.9,
+    "comparison_sections": 3,
+    "null_if_five": 4,
+    "valid_links": 1,
+    "provenance": 1,
+    "critical": 0,
+    "unsupported": 0,
+    "false_comparison": 0,
+    "words": [
+      500,
+      1000
+    ],
+    "preferred": [
+      650,
+      850
+    ],
+    "comparisons": 4
+  },
+  "metrics": [
+    "genuine_comparison",
+    "false_comparison",
+    "claim_support",
+    "citation_completeness",
+    "citation_correctness",
+    "numerical_consistency",
+    "context_preservation",
+    "population_preservation",
+    "null_preservation",
+    "contradiction_preservation",
+    "trend_validity",
+    "gap_validity",
+    "thematic_coverage",
+    "source_coverage",
+    "repetition",
+    "provenance",
+    "intervention"
+  ],
+  "seconds": 1800,
+  "input_sha256": "d55b1a4e4ae0e7b8bb287145fe629bbea634e8866833178798cec438ea43a64e",
+  "parent_share": "b62776b903750f46bd49df07e90467586ab1becb7415f58b24ade1cd6a00e2ad",
+  "parent_input": "6fabefc962b135cb1a2cc0243eed2b87997b469338167dae3701500291c2ba09"
+}
