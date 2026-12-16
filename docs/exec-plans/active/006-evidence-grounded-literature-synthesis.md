@@ -1,6 +1,6 @@
 # Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
 
-**Durum / tarih:** Aktif / S4 tamamlandı, S5 araştırmacı koşusuna hazır / 16 Aralık 2026, İstanbul
+**Durum / tarih:** Aktif / S5 çalıştı, S6 araştırmacı incelemesi bekliyor / 16 Aralık 2026, İstanbul
 
 **Araştırmacı onayı:** S4 ve S5–S6 hazırlığı onaylı. 16 Aralık B0 kararı aşağıdaki eski çıkarım akışının yerini alır. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. GPU yalnız araştırmacıyla.
 
@@ -334,11 +334,32 @@ Başlık ağırlıklı terim puanları, ikincil eşik max(4, birincil puanın %5
 
 `runs/plan006/task_b_distribution.json` oranlar ve merkez terimlerini içerir. Yıl paydaları 75/71/75/79. Epidemiyoloji payları %1,33 / 2,82 / 9,33 / 7,59. 2026 8 Kasım’a kadar, yıl tabakalı, OA ve lisans seçilimli. Küresel artış veya konsensüs çıkarılamaz. 56 null ve 189 belirsizlik sinyali. `task_b_classification_review.csv` 121 tekil kayıt (45 tema, 86 sistem, 10 kesişim). `task_b_pairs.csv` aynı tema ve sistem, farklı aile, kosinüs ≥0,13 ile 183 ön aday. Örneğin 38233432 ve 39283636 hava kirliliği için karşılaştırma adayı. 39759396 ve 36944760 yürüyüş donmasıyla ilişkili olsa da fizyolojik korelasyon ve müdahale ayrı. Tersi yön ve anlamsızlık ayrımı, popülasyon, müdahale, kıyas, ölçüm zamanı ve outcome incelemesi olmadan çelişki etiketi yok.
 
-**S5 hazır, henüz çalışmadı.** `notebooks/006_task_b_synthesis.ipynb`, `configs/plan006_task_b_synthesis.json`, `src/task_b_synthesis.py`. Tek L4, mevcut NF4 cache zorunlu, önceki 2,665 CU veya gerçek yüksek değer, 35 CU tavan. 300 işlendi/sınıflandı/istatistiğe katıldı, B0 ana GPU sunumu 0, destek ve nihai atıf henüz N/A. Tüm makaleler bir ana pakete atanır. Aile kodları, yıllar ve yerel ID’ler sabit. Alt kümelerde merkeziyet ve aile/sistem/yıl/null çeşitliliği. Pilot uzunluk oranıyla yaklaşık 120.495 kaynak tokenı. 90/200/300 senaryosu tahmini 8/12/19 paket. Colab gerçek chat ve tekrar prompt’larını ölçer, en fazla 9600 girdi + 512 çıktı. 300 koşusu en uzun gerçek paketle başlar, OOM’da böl, başarısız tekili sakla. Kesme yok. İlk yanıt ve tek onarım ayrı. Uygun ilk küçük paketin ters sırası ayrıca saklanır. Azınlık çıkarma ve B1 ertelendi.
+**S5 koşu öncesi tahmini.** `notebooks/006_task_b_synthesis.ipynb`, `configs/plan006_task_b_synthesis.json`, `src/task_b_synthesis.py`. Tek L4, mevcut NF4 cache zorunlu, önceki 2,665 CU veya gerçek yüksek değer, 35 CU tavan. 300 işlendi/sınıflandı/istatistiğe katıldı, B0 ana GPU sunumu 0, destek ve nihai atıf henüz N/A. Tüm makaleler bir ana pakete atanır. Aile kodları, yıllar ve yerel ID’ler sabit. Alt kümelerde merkeziyet ve aile/sistem/yıl/null çeşitliliği. Pilot uzunluk oranıyla yaklaşık 120.495 kaynak tokenı. 90/200/300 senaryosu tahmini 8/12/19 paket. Colab gerçek chat ve tekrar prompt’larını ölçer, en fazla 9600 girdi + 512 çıktı. 300 koşusu en uzun gerçek paketle başlar, OOM’da böl, başarısız tekili sakla. Kesme yok. İlk yanıt ve tek onarım ayrı. Uygun ilk küçük paketin ters sırası ayrıca saklanır. Azınlık çıkarma ve B1 ertelendi.
 
 **S6 ön kayıt.** Ham satırlar taslak, iddiaları atomik ayır. `task_b_review.html` yerel bağlantı, tam kanıt, uyarı ve ayrı araştırmacı JSON dışa aktarımı. `src/task_b_review.py` içindeki adjudicate düzenlenmiş yerel ID’li satırları ayrı değerlendirir. Agent ve araştırmacı kararlarını ayrı geçir. Değişen iddia yeniden değerlendirilir. Geçerli PMID ve önemli iddialarda bağlantı %100, çözümlenmemiş kritik sayı/grup/yön/klinik kapsam hatası 0, her bağlantı ve iddia destekli olmalı. Eksikse düzelt veya kaldır. Metriklerde boş payda N/A, bekleyenleri ayrıca raporla. Destek, bağlam, sayı ve karşılaştırma oranları değerlendirilebilir iddialarda, atıf doğruluğu tekil bağlarda. Null/çelişki korunumu önceden doğrulanan karşılaştırılabilir vakalara göre. Otomatik uyarıların temiz olması bilimsel kabul sağlamaz.
 
 Beş bölüm için yaklaşık 165/145/145/135/120 kelime ve kısa giriş/sınırlılıklar. İngilizce 700–850 hedef, 500–1000 zorunlu, ≥3 başlık. Ham çıktılar korunur. Her önemli ifade, sayı ve çoklu kaynağın ortak yeterliliği özgün cümlelerden incelenir. En az 200 gerçek kaynak katkısı izlenmeden uyum varsayma. Yıl/tema istatistikleri için Python sayımları ve dayanak PMID kümeleri kullanılacak. Korpus boşluğu ile dünya literatüründeki boşluğu ayır. Yeni model özeti turu yok.
+
+## 16 Aralık · S5 gerçek koşu ve S6 araştırmacı taslağı
+
+`plan006-b0-synthesis-v1` · 5ae2b5fd407ef081facff62fd849d60ac11e8b93 · B0 ZIP SHA-256 c05d6c698805b85c7c0dccd722f41864b89e5872888b4d75fa434fb88ba75829. Üç önceki paylaşımın hash değerleri korundu. Yerel paketlerle `python -B -m src.task_b_delivery` çalıştırılır. Girdiler değişirse manuel etiketler taşınmaz. Çıktılar yalnız `runs/plan006/b0-delivery/` içinde. 16 dosyanın iki üretimi özdeş. Önce ham denetim kaydedildi. Bilimsel puanlar agent okumasıdır. İnsan alanları boş.
+
+Araştırmacının L4 koşusu Qwen2.5-7B-Instruct NF4, greedy, beam 1, ceza 1,05, 512 yeni token. Kaydedilen varsayılan sampling ayarını generate çağrısı geçersiz kılıyor. Gerçek 116.998 abstract tokenı, 90/200/300 için 8/13/20 paket. İlk tur 155.918 girdi ve 3.323 çıktı, 263,81 s. Onarım 131.208 ve 1.796, 157,78 s. Ters sıra 2.850 ve 105, 7,56 s. En büyük girdi 9.579. 37 EOS, kesme ve OOM yok. Yükleme 403,22 s, kayıtlı oturum 1.054,35 s, 2,73 CU/saat ile 0,800 CU. Sayaç 2,665 ile başladı, toplam 3,465. Pilotların yuvarlak toplamı 2,659. ZIP dışa aktarma gecikmesi aktif süre sayılmadı. Token sayıları GPU kayıtlarından, metin ve chat hash’leri CPU’da doğrulandı.
+
+300/300 tek ana paket, 251 kayıt tekrar sunuldu. Mekanik geçiş önce 4/20, sonra 9/20 (119 makale). 11 geçemeyen paketin metni de korundu. 36 ana yanıtta 62 makale (61 aile) anıldı, 51’i cümle adresli, 30’u katı biçimde. 55 makalede en az bir önerme kendi abstract’ında tam destekli. Bu sayılar 200 ayrı bilimsel katkı kanıtlamaz. 300 gerçek girdi ve 300 kayıtlık tema analizi kanıtlandı. 25 işaretli anılan kaydın kapsamı ayrı sütunda. Tema ve sistem etiketleri otomatik, doğruluk tahmini yok.
+
+| Aşama | Tam | Kısmi | Çelişen | Desteksiz | Belirsiz |
+|---|---:|---:|---:|---:|---:|
+| İlk |74|24|7|1|3|
+| Onarım |50|13|1|1|0|
+| V1 son yanıtlar |68|18|3|2|0|
+| Ters |3|0|2|1|0|
+
+V0 tüm çağrıları saklar. V1 son ana yanıtları mekanik birleştirir, yalnız katı adresleri dönüştürür. Tekrarlar bağımsız örnek değildir. `task_b_grades.txt` satırları ada göre sıralı denemelerdir. Her birim kaynak kartı, abstract düzeyinde F/P/C/U/N, katkı veren özgün cümle son eki ve kısa odak içerir. +/− nicel bağlam kararı, ~ null. İlişkili sonuçlar bazen birlikte kodlandı. Kaynak belirtilmemişse başarı yok. Katı kapsam aynı önerme kaynağının pakette tam köşeli etiketi, tanısal çözümleme parantez ve birleşik adresleri de tanır. Katkı bir cümle adresinin kendi yanıtındaki en az bir önermeye katkısıdır. Bağlam göstergesi tam abstract desteği ve en az bir katkılı cümle gerektirir, tek başına yeterlilik kanıtlamaz. Bunlar ALCE uyarlamalarıdır. Geçerli adres yön hatasını engellemedi (37700815). 38002546 için iki p değeri yüzde iyileşmeye dönüştü. 42939585 için striatal bulgu yanlış bölgeye taşındı. 37509570 için Alzheimer ilişkisi Parkinson’a aktarıldı. Kopya uyarısı iki çağrıda, tüm girdilerde en uzun birebir dizi 21 sözcük.
+
+Sonradan seçilen dört null örneği PRKN, semptomatik tedavi, donma ve engel geçişidir. İlk turda 4/4 anıldı, son yanıtlarda 3/4, V2’de 2/4. Örnek seçimi yanlı olabilir. 183 adaydan altı çift hedefli incelendi. NO2 ve sistemik inflamasyon indeksinde yön uyumu, ayrı karşılaştırıcılar veya ölçümler nedeniyle diğerlerinde sınırlılık. Doğrulanmış doğrudan çelişki paydası yok. Ham metinde ortak soruyu iki çalışmanın bulguları ve tasarımları üzerinden açıkça yanıtlayan paket saptanmadı. Konuşma modelleri yan yana, yürüyüş sonuçları farklı sonlanımlarla karşılaştırıldı. Tek ters sıra deneyinde aynı beş kaynaktan 4 ve 2 kullanıldı, kesişim 2/4. İlk sıra 7/9, ters 3/6 tam destek. Ters sırada 41055897 yönü değişti. Nedensellik ve genelleme yok.
+
+V2 agent düzenlemesidir. 18 kanıt bloğu, 8 karşılaştırma, 24 PMID, 24 aile. 41346381 ve 38233432 aynı girdiden agent tarafından eklendi. Diğer bloklarda da ek bağlam, null sonuçlar ve yorumlar var. Açılış ve sonuç agent yazımıdır. Korpus sayımları ayrı veri kaydıdır. Düzenleme haritası kaynak denemeleri ve dayanak cümlelerini bağlar. V2 puanları yalnız sabit taslak için manuel agent kararlarıdır, otomatik doğruluk veya model kazanımı değildir. Araştırmacı HTML kararlarını JSON olarak ayrıca saklayacak. Görev A’da olduğu gibi girişte erişim doğru aktarıma yetmiyor. B1 uygulanmadığından üretilmiş abstract etkisi bilinmiyor.
 
 ## Kapanış
 
@@ -364,3 +385,6 @@ Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı
 - **P006-D05.** 16 Aralık araştırmacı onayı ile tam abstract paketleri, Qwen yalnız tematik sentez, B1 ertelendi. S3 kanıtı korundu.
 - **P006-C06.** S4 dağılımları geçici CPU sınıflarıdır. S5/S6 gerçek sonuçları bekleniyor.
 - **P006-TD04.** Gerçek tokenizer maliyeti, L4 uzun paket belleği, riskli kart ve iddiaların bilimsel denetimi açık.
+
+- **P006-C07.** B0 tam kaynak erişimi 300/300, ilk yanıt desteği 74/109, son yanıtlar 68/91. S6 düzenlemesi ayrı.
+- **P006-TD05.** On bir pakette biçim kapısı geçilmedi. S6 taslağı inceleme ve araştırmacı JSON kararları bekliyor.
