@@ -117,7 +117,7 @@ def export(path):
             for x in csv.DictReader(f):
                 k=x["id"]
                 b=json.loads(z.read("batch-"+k+".json"))["data"]
-                j=dict(group=k.replace("-",""),kind="RELATION" if d["sections"][int(k[1])]["slots"][k[-1]]["kind"]=="COMPARE" else ("FRAME" if k=="s0-B" else "TREND" if k=="s5-D" else "OTHER"),
+                j=dict(group=k[1:].replace("-",""),kind="RELATION" if d["sections"][int(k[1])]["slots"][k[-1]]["kind"]=="COMPARE" else ("FRAME" if k=="s0-B" else "TREND" if k=="s5-D" else "OTHER"),
                        reserve=False,ids=list(d["sections"][int(k[1])]["slots"][k[-1]]["hints"]),
                        anchors=list(b["anchors"]))
                 r=record(b,j,cfg,x["commit"])
