@@ -1,0 +1,2 @@
+run,device,inputs,outputs,calls,eos,retry,generation_seconds,retry_seconds,session_seconds,allocated_GiB,reserved_GiB,estimated_CU,cumulative_CU
+B0-v5,L4,47589,2066,61,61,7,147.94,17.82,577.85,5.56,6.71,0.4382,7.8422

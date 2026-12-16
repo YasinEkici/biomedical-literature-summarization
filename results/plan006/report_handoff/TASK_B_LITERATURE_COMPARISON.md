@@ -1,0 +1,15 @@
+# Literatürle karşılaştırma | Hangi iddia savunulabilir?
+
+Yerel registry ve paper note kimlikleri aşağıdadır. P-072, P-073, P-076 ve P-077 tabloları arşiv PDF’lerinden yeniden kontrol edildi. Diğer çalışmalar için mevcut doğrulanmış notlar kullanıldı. Sonuçlar farklı veri ve hakem düzenlerine aittir.
+
+| Birincil çalışma ve konum | Yayımlanan gözlem | Plan 006 ile ilişki ve sınır |
+|---|---|---|
+| [P-072 DeYoung vd., TACL 2024](https://aclanthology.org/2024.tacl-1.58/), özet ve Tablo 6 | Sıra ve kaynak bileşimi değişimlerine duyarlılık farklılaşır. Sistematik derlemelerde alt örnekleme de incelenir. | 300 sunum, 105 geçerli adres ve 22 son kaynak ayrı ölçüldü. Bizde tek başına bu sayılardan sıra etkisi veya güvenilir kapsam çıkarılamaz. |
+| [P-077 Hsu vd., CHIME](https://aclanthology.org/2024.findings-acl.8/), Tablo 1 | 100 konuda uzman hiyerarşisine göre Task 3 precision 0,716 ve recall 0,539. | Sınıflandırma ve düzenleme kendi hatalarını taşıyabilir. Sekiz yerel tema uzman taksonomisiyle ölçülmedi. |
+| [P-076 Hsu vd., arXiv v2](https://arxiv.org/abs/2510.23104), Şekil 1, Tablo 2, PDF s.7 | Mistral-7B uzman hiyerarşisi ve recursive sürümünde insan factuality ortalamaları sırasıyla 3,27 ve 2,70, coherence 3,50 ve 4,05. | Organizasyon ve yeniden özetleme ayrılmalı. Kaynağa geri dönerek ara özeti tek kanıt yapma yolunu kapattık. Hata azalmasının büyüklüğü eşlenmiş ablation ile ölçülmedi. Çalışma arşivde preprint. |
+| [P-074 Slobodkin vd.](https://aclanthology.org/2024.acl-long.182/), yöntem ve Tablo 3 | Atıf temelli içerik planlama ile üretim ayrılır. İnceleme süresi ve destek farklı ölçütlerdir. | Özgün cümleye dönüş ve izlenebilirlik benzer motivasyon taşır. Plan tarafından atanmış PMID, öğrenilmiş atıf doğruluğu değildir. |
+| [P-073 Wang vd.](https://aclanthology.org/2023.acl-long.549/), Tablo 4, PDF s.6 | Tıbbi çoklu belge sentezinde çoğu otomatik ölçüt ve insan boyutu zayıf ilişkili. PIO-overlap için bir boyutta 0,358 gözlenir. | Geçerli JSON, EOS ve PMID yeterli değildir. Bilimsel önerme ve atıf ilişkisi ayrıldı. Agent ile uzman uyumu ölçülmedi. |
+| [P-061 Krishna vd., LongEval](https://aclanthology.org/2023.eacl-main.121/), Tablo 3 | PubMed’de ince birimlerle değerlendirici dağılımı daralıyor. | Cümle kabulü ve önerme desteği ayrıldı. Tek agent ile değerlendiriciler arası değişkenlik tahmini yok. |
+| [P-063 Joseph vd., FactPICO](https://aclanthology.org/2024.acl-long.459/), §2.2 ve Tablo 3 | 115 randomize araştırmanın 345 sade dil özetinde uzmanlar klinik unsurları ayrı inceledi. | Grup, karşılaştırıcı, yön ve zaman denetlendi. Simülasyon ve görüntüleme bulgularına zorunlu klinik PICO uygulanmadı. |
+
+**Tartışma için temel çıkarım.** V3 şeması 10/10 geçerken korunum 17/26 kaldı. Doğru kaynak erişimi son aktarımı garanti etmedi. V5’te ayrı üretim, bir ilişki reddedildiğinde doğru tekil bulguların korunmasını sağladı. Bunun maliyeti, metnin kimi yerlerde liste gibi okunmasıdır. D/E farkı bağlam denetiminin etkisini gösteren tek örnektir. Sistemler arası başarı sıralaması, yeni bir doğrulanmış metrik veya genelleme iddiası kurulamaz.

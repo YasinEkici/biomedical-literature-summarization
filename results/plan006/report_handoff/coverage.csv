@@ -1,0 +1,17 @@
+﻿stage,n,percent
+processed,300,100.0
+stage_A,300,100.0
+selection,105,35.0
+abstention,0,0.0
+missing,195,65.0
+invalid,0,0.0
+v4_T0,50,16.67
+v4_T2,44,14.67
+v5_main,32,10.67
+v5_plan,40,13.33
+v5_actual,40,13.33
+T2_v5_union,44,14.67
+all_generation,50,16.67
+selected_and_v5,19,6.33
+cited,22,7.33
+agent_supported,22,7.33
