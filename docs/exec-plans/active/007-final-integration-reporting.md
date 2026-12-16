@@ -1,6 +1,6 @@
 # Plan 007 — Final Integration, Scientific Reporting and Submission
 
-**Etkin · 16 Aralık 2026, İstanbul · D-034.** Araştırmacı bu aşamanın entegrasyon ve hazırlık kapsamını doğrudan onayladı. Ders koşulları [SUBMISSION_REQUIREMENTS](../../reporting/SUBMISSION_REQUIREMENTS.md), okuma düzeni [README_FIRST](../../reporting/README_FIRST.md). Henüz rapor veya sunum üretilmedi.
+**Etkin · 16 Aralık 2026, İstanbul · D-034.** Araştırmacı bu aşamanın entegrasyon ve hazırlık kapsamını doğrudan onayladı. Ders koşulları [SUBMISSION_REQUIREMENTS](../../reporting/SUBMISSION_REQUIREMENTS.md), okuma düzeni [README_FIRST](../../reporting/README_FIRST.md). Araştırmacı hazırlığı kabul etti ve D-035 ile rapor yazımını ayrıca yetkilendirdi.
 
 ## Amaç, kapsam ve yetki
 
@@ -26,6 +26,8 @@ Girdi belgeleri düzeltilmiş v4 (metin ve iki tablo), güncel duyuru, sözlü a
 |S2 · Kayıtlar|[İndeks](../../literature/registry.yaml) 81 kayıt ve ayrı not. Normalize DOI 70, not/URL’lerde tanımlı PMID 10, başlık 81. Büyük/küçük harf, noktalama ve Unicode farkları giderilerek yinelenen anahtar bulunmadı. Eksik kimlikler eşleşme sayılmadı. Yakın iki başlık P-035/036 farklı sürüm aileleri (2507.05201 ve 2604.05081). 68 arşiv yolu/hash doğrulandı. P-081 yayıncı kaydı ve s.514–515 çevrimiçi kontrol edildi. 22 ilgili matris satırı ve kısmi pasaj notları. [Sonuç indeksi](../../../results/registry.csv) 74 tarihsel satır korunarak 40 kayıt eklendi.|
 |S3 · Yazım ve devir|11 ana belge. `delivery/preparation/presentation_handoff/` v1.0 Git dışında, MANIFEST.csv + 78 dosya, 78 hash eşleşti. 12 SVG ve 12 PNG, iki görev devri, seçili CSV, E değişmeden. Sunum planı 16 slayt/990 sn. Rapor bütçesi 24 sayfa. Yerel kimlik kaydı paket dışında.|
 |S4 · Teknik kontrol|`uv lock --check --offline` 71 paket. A’nın tek lock’u B ile uyumlu, bert-score ek bağımlılığı, matplotlib ve Pillow çözümde. 005/006 config ve kaynak kodu değişmedi. `uv run --offline --no-sync --group pilot python -B -m unittest discover -v -s tests` mevcut pilot ortamında 223 test, 210 geçti, 13 özel girdi yokluğundan atlandı. A’da LockedArtifacts 1/1, B’de ilgili özel testler 12/12 ayrıca geçti. İlk koşuda B sahte model testi Windows saat çözünürlüğünde sıfır süre verdi. Yalnız o testin saatini sabitleyerek giderildi. Gerçek zaman ve deney ölçümü değiştirilmedi.|
+|S5 · Bilimsel rapor|Kabul edilen hazırlığın ardından 16 Aralık’ta ayrıca yetkilendirildi. Yerel ve Git dışı delivery/report altında kaynak metin, düzenlenebilir Word belgesi, PDF, kanıt defteri ve öz denetim kaydı. 25 A4 sayfa, 7 tablo, 4 özgün proje şekli, 6 Word denklemi ve 25 çift yönlü atıf. 22 yayınlık matris sabit. Dikkat ve nicemleme tanımları için P-082 ve P-083, metin örtüşmesi için P-059 kullanıldı.|
+|S6 · Rapor denetimi|Word PDF dışa aktarımı ve 25 sayfanın görsel denetimi. T11/T12 için 200 kat ortalaması, 40 F1 hücresi, 24 uzunluk/oran, T13 için 98 satır, raporda 15 fark ve 30 GA sınırı kontrol edildi. 20 örnek yalnız ajan ön incelemesi. E için 27 ham cümle, 624 sözcük ve 22 farklı PMID doğrulandı. H1, H2 ve nihai insan kabulü açık. Kanıt ve sürüm özetleri yerel kayıtlarda. Yeni koşu, birleşik arşiv, yükleme veya main birleştirmesi yapılmadı.|
 
 ### Kayıt kuralları ve kalıcı kimlikler
 
@@ -87,4 +89,4 @@ Orijinal yerel `references/report-examples/` girdileri tamamen okundu ve değiş
 
 ## Açık işler ve kapanış
 
-H1 ve H2 araştırmacıda. D-004’te sözlü dayanak ile resmî kapanış, D-011’de seçim ile öğretim üyesi onayı ayrıdır. Kayıt bulunmayan onay oluşturulmadı. Rapor yazım hazırlığı tamamlandı. Son rapor, sunum, birleşik teslim arşivi, yükleme ve insan onayları bekleniyor. Hazırlık statüsü teslim veya plan kapanışı anlamına gelmez.
+H1 ve H2 araştırmacıda. D-004’te sözlü dayanak ile resmî kapanış, D-011’de seçim ile öğretim üyesi onayı ayrıdır. Kayıt bulunmayan onay oluşturulmadı. Raporun belge üretimi ve öz denetimi tamamlandı. Sonraki insan kararlarıyla hedefli güncelleme, teslim bütünü ve yükleme ayrı adımlardır. Sunumun durumuna ilişkin doğrulama yapılmadı. Bu kayıt insan kabulü veya plan kapanışı anlamına gelmez.

@@ -50,3 +50,6 @@ scratch/
 
 # Local handoff includes private model output and cover identity
 /delivery/preparation/
+
+# Local academic report with private cover and research output
+/delivery/report/

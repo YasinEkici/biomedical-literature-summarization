@@ -315,3 +315,7 @@
 ## D-034 — Entegrasyon ve hazırlık
 
 **007** · 16 Aralık araştırmacı talimatıyla 007 etkin. Yerel 005 ve 006 birleşti. Ölçüm, model ve deneyler kapalı kapsam. Kanıt ve anlatı sahibi docs/reporting, yerel sunum kopyası salt okunur. Yeni rapor, sunum, teslim ve main birleştirmesi bu hazırlıkta yapılmaz.
+
+## D-035 — Bilimsel raporun yazımı
+
+16 Aralık 2026’da araştırmacı 007 hazırlığını kabul etti ve akademik raporun, kaynak metnin ve kanıt defterinin hazırlanmasını, belgenin denetlenmesini istedi. Araştırmacı H1 ve H2 üzerinde ayrıca çalışıyor. Ön inceleme etiketi korunur. Kişisel kapak ve model metni içeren rapor yerel kalır. Sunum ve ilgili devir kopyası bu görevin dışındadır. Yeni deney, birleşik arşiv, yükleme veya main birleştirmesi için yetki verilmedi.
