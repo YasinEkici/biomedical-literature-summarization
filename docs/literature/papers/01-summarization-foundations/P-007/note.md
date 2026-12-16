@@ -59,3 +59,9 @@ Bölüm yapısının PubMed baseline karşılaştırmasındaki etkisi; kaynak/he
 - **Durum:** Bu dar veri-kurulum claim'i kaynakta doğrulandı; P-007-C01'in model karşılaştırması kısmı ve diğer iddialar pending kalır, bütün makale doğrulanmadı.
 
 **DR7 karşılaştırması:** [BIGPATENT](https://aclanthology.org/P19-1212.pdf) Tablo 1, basılı s.2205 / PDF s.2, Cohan PubMed benchmark'ı için ortalama extractive fragment density 5,8 raporlar. Bu değer Parkinson örneklemi veya leakage oranı değildir. Cohan §5'te `summary` sonuç bölümü adı olarak geçer; bu nedenle tek başına başlık otomatik hedef etiketi sayılmaz.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+PubMed yaklaşık 133 bin, ortalama 3.016→203 kelime. Hiyerarşik LSTM, bölüm dikkati ve kopyalama, 4×500→210 token, Adagrad yaklaşık 10 epoch. Basılı s.618–619 Tablo 1 ve 3. PubMed R-1/2/L 38,93/15,37/35,21. LexRank R-L 34,59.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-007 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

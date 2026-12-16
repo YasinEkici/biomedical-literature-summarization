@@ -51,3 +51,9 @@ ROUGE-1/2/L tanımı, payda ve precision/recall/F1 farkı.
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+DUC 2001/02, yaklaşık 100 kelime, sistem başına 149/295 değerlendirme. Eğitim yok, 17 ölçü, insan yargısıyla Pearson. Tablo 1, PDF s.5–6. Bu veride ROUGE-2, N-gram çeşitleri içinde güçlü, L de insan yargılarıyla ilişkili.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-019 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

@@ -1,6 +1,8 @@
 # Plan 005 — Task A Model Training, Hyperparameter Optimization and Experimental Evaluation
 
-**Durum / tarih:** Aktif / 16 Aralık 2026, İstanbul. S0–S4 tamamlandı; S5 OOF değerlendirmesi, Qwen pilotu ve Qwen ana koşusu (300 çift, 1024) kayıtlı (C-007, C-008, D-021, D-022). S6 teslim hazırlığı (sıkıştırma, rapor tabloları/şekilleri, devir belgesi, teslim paketi, agent ön incelemesi) kayıtlı; araştırmacının manuel hata doğrulaması açık. Plan kapanmadı.
+**Durum / tarih:** Deneyler tamamlandı, S6 insan kontrolü açık / 16 Aralık 2026, İstanbul. S0–S4 tamamlandı; S5 OOF değerlendirmesi, Qwen pilotu ve Qwen ana koşusu (300 çift, 1024) kayıtlı (C-007, C-008, D-021, D-022). S6 teslim hazırlığı (sıkıştırma, rapor tabloları/şekilleri, devir belgesi, teslim paketi, agent ön incelemesi) kayıtlı; araştırmacının manuel hata doğrulaması açık. Plan kapanmadı.
+
+**Devir.** [Plan 007](007-final-integration-reporting.md) aktif. Deney kayıtları korunur. Plan 005 kapanışı ve main birleştirmesi yapılmadı.
 
 **Araştırmacı onayı:** 12 Aralık 2026 akşamı taslak genel olarak onaylandı. Bilimsel ve teknik uygulama sorumluluğu Claude Code'a devredildi. S0–S2 ayrıca onay beklemeden yetkili. Colab'ı yalnız araştırmacı çalıştırır. Profiler bitmeden ana kuyruk başlamaz. Main merge ve plan kapanışı ayrı onay ister. Görev B bu planda başlamaz.
 
@@ -465,7 +467,7 @@ Bağımsız denetimdeki eksikler giderildi. Yeni GPU koşusu, eğitim, HPO, infe
 
 ### Pending Shared Registry Updates
 
-Ortak kayıtlara Plan 005 ve 006 entegrasyonunda birlikte işlenecek. Geçici kimlikler:
+16 Aralık 2026 · [Plan 007 eşleştirmesi](007-final-integration-reporting.md) ile ortak kayıtlara aktarıldı. Alttaki kimlikler tarihsel olarak korunur. Araştırmacı doğrulaması açık.
 
 | Geçici ID | Hedef | İçerik |
 |---|---|---|

@@ -9,3 +9,9 @@
 ## Plan 004 S4 · C-005
 
 Popülasyon, uygulama, yön ve kapsam kaymasını ayırdık. Tam metinden teknik abstract farklı bir görev. Klinik olmayan çalışmalara PICO dayatılmadı, uzman ölçeği kullanılmadı. Diğer bulgular doğrulanmadı.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+115 randomize araştırma abstract’ı, 345 sade özet. ALPACA, GPT-4, Llama-2, ortalama çıktı 171/163/116 token. Uzman değerlendirmesi. §2.2 ve Tablo 3 PDF s.5. Klinik bileşen ve kanıt çıkarımı, 1–4 ortalamaları 3,53/3,33/3,00.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-063 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

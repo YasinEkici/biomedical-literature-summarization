@@ -11,3 +11,9 @@
 **Hipotez.** Az parametre güncellemek fold içi aşırı uyumu azaltabilir.
 
 D-014 kapsamında yalnız bu kısım incelendi. Erişim ve izin kapsamı registry kaydındadır.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+XLSum 44 dil 1,12M/114K/114K, 2048→128 token. XWikis 5 dil 1,43M/40K/35K, 2048→256. PaLM 2-XXS, yüksek veri rejimi, farklı ranklar. PDF s.3–4 Tablo 1–2. SentencePiece R-L, tam/r16 sırasıyla 31,11/29,77 ve 34,08/33,80. XLSum NLI 42,93/48,48.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-065 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

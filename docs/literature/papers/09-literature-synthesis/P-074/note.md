@@ -11,3 +11,9 @@ Yerel PDF `Slobodkin-2024-2024.acl-long.182.pdf` · CC BY 4.0 https://aclantholo
 **Proje çıkarımı.** Kanıtı önce seç, kaynak cümlesini göster, desteği ayrıca denetle.
 
 **Sınanacak hipotez.** Kısa kanıt yolları incelemeyi hızlandırabilir.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+Multi-News kökenli 100 özetlik kaynak kümesi, ortalama 3 haber. Gemini few-shot, pasaj ve plan, sonra üretim. Serbest uzunluk. §4, Ek veri açıklaması s.13 ve Tablo 3 s.7. ALCE/ICL-CoT doğrulama süresi 47/22 sn, AIS 89,3/79,9. Bu tabloya 100 yargı paydası atama.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-074 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

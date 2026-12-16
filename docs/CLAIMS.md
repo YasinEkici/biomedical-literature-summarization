@@ -77,3 +77,67 @@ Birim test veya bootstrap başarısı bilimsel kalite kanıtı değildir. Litera
   - L1 adaylarının bir kısmı BERTScore'da 510 tokenda kırpılıyor (makalelerin %42'sinde aday veya referans). Kırpılmamış alt kümede farklar aynı yönde ve daha büyük.
   - Kaynakta olmayan sayı işareti L0'da 11, L1'de 18 çıktıda (FLAN %1–2). Bir kısmı biçim farkı; diğerleri manuel inceleme gerektirir. Daha fazla referans sayısının aktarılması (L1 makale başına 2,5, G1 1,2) sayısal doğruluk kanıtı değildir.
   - Qwen'de seed tekrarı yok; aralıklar makale ve aile örneklemesine koşullu. ROUGE ve BERTScore kaynak sadakatini ölçmez.
+
+## 007 düzeltme anahtarı · 16 Aralık 2026
+
+C-007’nin sayı işaretleri seed 23 kesitidir. T17 tüm çıktıları ve PMID başına seed ortalamasını ayırır. C-007’nin sonraki uzunluk ve G2-alt düzeltmesi geçerlidir. C-008’deki L0, R-main 512 pasaj kümesidir. Qwen tokenizer ile her belgenin tam 512 token olduğu anlamına gelmez. [Kanıt haritası](reporting/PROJECT_EVIDENCE_MAP.md) düzeltme ve dosya sahiplerini, [bilimsel sınırlar](reporting/SCIENTIFIC_TRUTH.md) kullanım koşullarını verir.
+
+## C-009 — Doğru sıkıştırma paydası
+
+**P005-C01** · Nitelikli post-hoc ölçüm. T17 ve compression_by_system, A10–12. Tam temiz metin ve bilimsel girdi paydaları ayrıldı. Eski E0/E1 oranları kullanılmaz.
+
+## C-010 — İnsan hata değerlendirmesi
+
+**P005-C02** · Bekliyor. 005 S6, D-023 ve H1. Ön etiketler sonuç sayılmaz. Doğrulama sonrasında örneklem ve tek değerlendirici sınırıyla aktarılır.
+
+## C-011 — Sıra, bileşim ve atıf
+
+**P006-C01** · Yöntem dayanağı. P-072/073/074/076 kısmi pasaj kanıtları, matris. Yerel sıraya duyarlılık veya performans ölçümü yok.
+
+## C-012 — Alan ve eksik bırakma riski
+
+**P006-C02** · P-075/078/079 notları. Alan, sayı ve bağlam denetimi gerekçesi. Son ikisi özet sınırında. Qwen oranı veya klinik sonuç çıkarılmaz.
+
+## C-013 — V1 çıkarım pilotu
+
+**P006-C03** · 006 S3, pilots.csv. 26 birimde yapılandırılmış 1, ID yedeğiyle 3. Küçük geliştirme ve agent denetimi.
+
+## C-014 — V2 çıkarım pilotu
+
+**P006-C04** · 006 S3, pilots.csv. Kabul sonrası SID erişimi 14/26 ve tam koruma 9/26. Ham erişim ayrı.
+
+## C-015 — V3 çıkarım pilotu
+
+**P006-C05** · 006 S3, BP. Tam koruma 17/26 ve yeterli grup 13/29. Teknik şema geçişi bilimsel kabul sağlamadı. CPU alternatifleri post-hoc.
+
+## C-016 — S4 geçici temalar
+
+**P006-C06** · 006 S4 ve themes.csv. Otomatik sınıflama yıl içi örneklem payıdır. Uzman taksonomisi, prevalans veya boşluk kanıtı yok.
+
+## C-017 — B0-v1 ham destek
+
+**P006-C07** · 006 S5 ve TASK_B_EXPERIMENT_HISTORY. Kaynak erişimi 300/300. İlk yanıt 74/109 ve son yanıt 68/91 makale desteği. Editoryal metin ayrı.
+
+## C-018 — B0-v1 atıf katkısı
+
+**P006-C08** · 006 S6. Katkılı bağ 45/91. İki farklı çalışmaya açık ortak atıf 0/105. Bağ desteği tüm cümle desteğini garanti etmez.
+
+## C-019 — B0-v2 ve v3
+
+**P006-C09** · 006 Compare, 8ecb355. V2’de birleşik 82 benzersiz katı kaynak, v3 C/R ilk mekanik 5/16 ve 2/16. Keşifsel, bilimsel üstünlük ölçülmedi.
+
+## C-020 — B0-v4 T0/T1
+
+**P006-C10** · 006 son P006-C10, cb003d2. İlk bekleyen kaydın yerini gözlem aldı. Mekanik 0/38 ve 3/38. Eksik etiketlerin nihai ayrımı C-023.
+
+## C-021 — B0-v4 T2
+
+**P006-C11** · 006 whole_sentences. Ham 77/115 tam önerme desteği, 34 tam cümleden 11’i kabul. Seçim sonrası 20/20 desteği ham modele genelleme.
+
+## C-022 — B0-v5 atomik denetim
+
+**P006-C12** · bad799f koşusu, counts.json, agent_audit.csv ve truth B3–5. İlk bilimsel önermelerde 56/77, kilitli ilişki 0/8. İnsan denetimi bekliyor.
+
+## C-023 — D ve E devir adayları
+
+**P006-C13** · B2/B5–6, E_sources.csv ve E_provenance.csv. 300 sunum, 105 seçim, 195 eksik. E’de bir ek tam cümle ve aynı 22 PMID. Bilimsel destek agent değerlendirmesi, insan kararı açık.

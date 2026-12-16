@@ -54,3 +54,9 @@ ROUGE paket/ayar/sürüm farklarının karşılaştırılabilirliğe etkisi.
 ## Plan 004 S4 · 12 Aralık 2026
 
 Rogue Scores, Tablo 1–2 (PDF 5–6). Aynı çıktıların puanları ROUGE ayarlarına duyarlı. Bazı paketler tekil ve toplu skorlarda ROUGE-1.5.5 ile uyuşmuyor. Bu nedenle paket, stemmer, L türü, alt skorlar ve makro ortalamayı kaydettik. Python uygulamasının Perl ile özdeşliğini varsaymıyoruz. Diğer bilimsel iddialar açık.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+2.834 makale, 831 kod tabanı. Aynı çıktılarda 10 alternatif puanlama yapılandırması, ortak eğitim veya uzunluk yok. §2–3, PDF s.2–6 Tablo 1–2. 755 makalede yanlış yazılım atfı, ayar değişimiyle puan farkları.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-021 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

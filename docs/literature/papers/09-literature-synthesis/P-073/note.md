@@ -11,3 +11,9 @@ Yerel PDF `Wang-2023-2023.acl-long.549.pdf` · CC BY 4.0 https://aclanthology.or
 **Proje çıkarımı.** Gold sentezsiz B0’da doğrudan kaynak kontrolü yap. Bu katsayıları Parkinson’a taşıma.
 
 **Sınanacak hipotez.** Yüksek sözcük örtüşmesi desteklenmeyen genellemeyi gizleyebilir.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+MSLR-Cochrane 470 test derlemesi, altı sistemde 100’er değerlendirme, 600 özet. Farklı BART/PRIMERA vb. yapılandırmaları, değişken girdi. §3 ve PDF s.6 Tablo 4. PIO insan boyutuyla ROUGE −0,010, BERTScore 0,022, PIO-overlap 0,358 korelasyon.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-073 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

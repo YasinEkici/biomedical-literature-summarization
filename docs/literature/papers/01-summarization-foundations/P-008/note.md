@@ -58,3 +58,9 @@ Cümle grafı ve sıralama kuralının extractive baseline olarak tanımı.
 - **Kaynağın bulgusu:** TextRank cümleleri düğüm, sözcük ortaklığını benzerlik kenarı yapar; graf sıralamasından seçilen cümleleri kaynak sırasına geri koyar. Buradaki summarization deneyi haber verisindedir; biyomedikal tam metin–abstract sonucu değildir.
 - **Proje çıkarımı / sınanmamış hipotez:** R2 için hedefsiz, belge-içi lexical TextRank uygun düşük maliyetli kontrol adayıdır. TF-IDF cosine kullanılırsa özgün kenar formülünden farklı bir varyant olduğu açıklanır. Parkinson başarısı veya optimal kota doğrulanmış değildir.
 - **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+DUC 2002, 567 haber, iki insan referansı. Belge içi cümle grafı, eğitim yok, 100 kelime. Tablo 2, PDF s.7. ROUGE Ngram(1,1) basic TextRank 0,4708, başlangıç 0,4599. Stemming ile 0,4904/0,4779.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-008 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

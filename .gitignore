@@ -47,3 +47,6 @@ scratch/
 *.pth
 
 # Keep docs, verified literature notes, configs, manifests and uv.lock eligible
+
+# Local handoff includes private model output and cover identity
+/delivery/preparation/

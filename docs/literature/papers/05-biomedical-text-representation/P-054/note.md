@@ -51,3 +51,9 @@ Aşağıdakiler ad/kimlik eşleşmesidir; rapordaki sonuçlar doğrulanmış kab
 - **Durum:** Yalnız bu veri kurulum açıklaması doğrulandı; kaynakların tüm deney sonuçları ve P-054-C01'in tam benchmark karşılaştırması pending kalır.
 
 **DR7 ilişkisi:** §2'deki noun-phrase ortak hedef/kaynak işleme, hedefe bağlı temsil oluşturmanın değerlendirme sızıntısı riski bakımından incelenir. Bu, makalenin tüm sürümlerinin veya sonuçlarının geçersiz olduğu iddiası değildir; Plan 003 ham içeriği ve hedefi ayrı korur.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+Başlangıç 33.772 BMC belgesi. Ham 4.227→277, isim öbeği sürümü 1.578→223 kelime. Seq2seq ve coverage, farklı decoding adımları. PDF s.2–3 ve basılı s.297 Tablo 1, 6. İsim öbeği sürümünde coverage ile R-L F1 200 adımda 35,84, 250’de 36,73.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-054 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

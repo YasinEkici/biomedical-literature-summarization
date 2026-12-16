@@ -1,15 +1,21 @@
 # Agent giriş noktası
 
 1. [DECISIONS](docs/DECISIONS.md) içindeki güncel kararları oku.
-2. Aktif plan: [005 — Task A Training and Evaluation](docs/exec-plans/active/005-task-a-training-evaluation.md) (D-019).
-   S0–S4 tamamlandı (75/75 eğitim, 300 PMID OOF), S5 değerlendirmesi yapıldı (C-007). Qwen ana koşusu (D-021: 1024, 300 çift) tamamlandı ve değerlendirildi (C-008, D-022); manuel hata incelemesi araştırmacıda. Görev B Plan 006'da, ayrı worktree'de.
-   Son tamamlanan: [004](docs/exec-plans/completed/004-document-representation-model-feasibility-pilot.md).
-   Plan 003 kaynakları salt okunur: 300 ana + 10 bağımsız pilot + 7 rezerv; D-006 kapalı.
-   D-011 Parkinson seçimi kapalı; D-004 ve öğretim üyesi konu onayı açık. D-013–D-019 geçerli.
+2. Aktif [Plan 007](docs/exec-plans/active/007-final-integration-reporting.md) (D-034). 005 ve 006 deneyleri tamamlandı.
+   İki S6 araştırmacı incelemesi, plan kapanışları ve ders sorumlusu konu onayı açık.
+   D-004 için D-024’te sözlü dayanak var. D-011 Parkinson seçimi ile konu onayını ayır.
+   003 kaynakları salt okunur, D-006 kapalı. Son kapatılan plan 004.
+   Yeni deney, indirme veya testle yeniden seçim yok. E metni değişmez.
 3. [AGENT_WORKFLOW](docs/AGENT_WORKFLOW.md) çalışma sözleşmesidir.
 4. [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) kaynak haritasıdır.
 5. Bilimsel çalışma için [Ultimate Guide](docs/ULTIMATE_PROJECT_GUIDE_v1.1.md);
    eğitim/runtime için [MODEL_TRAINING_PROTOCOL](docs/MODEL_TRAINING_PROTOCOL.md).
+
+6. Rapor, sunum, tablo, caption, denetim ve revizyon için prompt tek başına yeterli değildir.
+   [README_FIRST](docs/reporting/README_FIRST.md) bağlayıcıdır. Zorunlu sıra bu girişte tanımlıdır.
+   Teslim koşulları → bilimsel sınırlar → anlatı → kurallar → workflow → kanıt ve literatür →
+   görsel envanteri → hedef kılavuzu. Rapor Codex’e, sunum Claude’a, nihai karar araştırmacıya aittir.
+   Yerel devir kopyası ve öğrenci kimliği Git dışında kalır.
 
 ## Uygulama sınırları
 
@@ -47,7 +53,7 @@
 - Bilimsel kapsam, açık araştırma kararları ve kaynaklara ilişkin güncel talimatlar
   DECISIONS içindedir. Kaynak belgelerdeki eski öneriler bunları geçersiz kılamaz.
 - Testle seçim, hedef sızıntısı ve çalışma ailesi sızıntısını önle.
-- Görev B'nin bilimsel kanıtı özgün abstract'lardır; model kullanım koşulu D-004'te açıktır.
+- Görev B'nin bilimsel kanıtı özgün abstract'lardır; model kararı D-004 ve D-024 ile izlenir.
 - Gelişen belgeler ve doğrulanmış literatür notları Git'e uygundur; ham ders/DR
   dosyaları ve makale PDF'leri, veri/ağırlık/secret'lar Git'e eklenmez.
 - Yeni belgeyi yalnız bilgiye tek sahip gerekiyorsa aç; mevcut plan ve kayıtları kullan.

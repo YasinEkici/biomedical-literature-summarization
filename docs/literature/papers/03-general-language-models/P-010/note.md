@@ -59,3 +59,9 @@ Instruction tuning'in kapsamı; FLAN-T5 başlangıç modeliyle bizim adaptasyonu
 - **Kaynağın bulgusu:** FLAN çalışması instruction fine-tuning uygulanan encoder-decoder T5 ailesini de inceler. §5/Tablo 5 görevleri MMLU, BBH, TyDiQA ve MGSM gibi benchmarklardır; Parkinson full-text-to-abstract deneyi değildir. Bu dar kontrol arşivlenmiş JMLR sürümünü bütünüyle denetlemek anlamına gelmez.
 - **Proje çıkarımı / sınanmamış hipotez:** google/flan-t5-base kısa bağlamlı instruction başlangıcı olarak önerilir; resmi kart Apache-2.0 bildirir. Zero-shot pilot, bizim verimizde fine-tuning sonrası kaliteyi veya temsil sıralamasını ispatlamaz.
 - **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+1.836 görev, 146 kategori, talimat uyarlaması. T5-base encoder–decoder yaklaşık 250M. Tek özet uzunluğu yok. JMLR s.4, Tablo 2 s.6 ve Tablo 5 s.14. Ayrı test görevlerinde normalize ortalama T5-base −5,1, FLAN 6,5.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-010 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

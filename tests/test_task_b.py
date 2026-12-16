@@ -334,7 +334,10 @@ class Operations(unittest.TestCase):
         torch=Mock()
         torch.inference_mode.return_value=nullcontext()
         torch.equal.return_value=True
-        with patch.dict("sys.modules",{"torch":torch}):
+        # The mocked generation can finish in one Windows clock tick.
+        with (patch.dict("sys.modules", {"torch": torch}),
+              patch("src.task_b_inference.time") as clock):
+            clock.monotonic.side_effect = [0.0, 1.0, 2.0, 3.0]
             result=infer(model,tok,self.docs[:2],CFG,512,False,False)
             self.assertEqual([r["input_tokens"] for r in result["rows"]],[2,3])
             self.assertFalse(tok.call_args.kwargs["truncation"])

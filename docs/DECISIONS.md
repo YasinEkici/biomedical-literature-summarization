@@ -35,6 +35,8 @@
 
 ## D-004 — Görev B'de Görev A modelinin kullanım koşulu
 
+**16 Aralık güncellemesi.** Sözlü açıklama ve uygulanmış model ayrımı D-024’te. Aşağıdaki netleştirme bekleyen kayıt başlangıç durumudur. Açık kapanış takibi korunur.
+
 - **Tarih / durum:** 8 Aralık 2026 / Açık araştırma kararı; altyapı için bloker değil.
 - **Bağlam:** Görev B'de A'da eğitilen modelin kullanılması gerekip gerekmediği öğretim üyesiyle netleşmedi.
 - **Seçenekler:** A'da eğitilen modelin B üreticisi olması; ayrı bir üreticinin kullanılabilmesi. Henüz seçim yapılmadı.
@@ -261,3 +263,55 @@
   - Tabakalar otomatik işaretlerden: kaynakta olmayan sayı, tekrar/tavan, sistem içi en yüksek ROUGE-L çeyreği, en düşük çeyrek ve diğer.
   - Yüksek ROUGE tabakası, yüksek skorlu ama hatalı olabilecek çıktıları da okutmak için eklendi. Kural Qwen sonuçlarının toplu tablosu görüldükten sonra yazıldı; bir metrik veya seçim değil, inceleme sırasıdır.
   - Etiket sütunları boş.
+
+---
+
+**007 entegrasyon kaydı · 16 Aralık 2026.** D-023–033 geçmiş yerel kararların aktarımıdır. Tarih, yetki, seçenekler, gerekçe ve ilk durum ilgili 005/006 planının aynı geçici kimliğinde korunur. Bu aktarım yeni deney veya kabul yetkisi vermez.
+
+## D-023 — Başarısız özet kabul ölçütü
+
+**P005-D01** · 005 S6, p005-failure-criteria-v1. Araştırmacı kaynağa dönerek en az bir major veya critical hata doğrular. Salt tavan veya minor yeterli olmaz. Birincil kayıtlar önce, gerekirse sabit sırada yedekler. Agent önerisi, karar ve 1–3 insan puanı ayrıdır. H1 açık.
+
+## D-024 — Ayrı üreticiye ilişkin sözlü dayanak
+
+**P006-D01** · 006’da araştırmacının aktardığı öğretim üyesi yanıtı “Farklı ama bağdaştırabiliyorsan neden olmasın”. 007’de araştırmacı iki görevde farklı modeller kullanılabileceğini yeniden belirtti. Bu sözlü dayanakla B’de ayrı üretici yorumunu kayda al. D-004’ün resmî kapanışı ve D-011 konu onayı üretilmedi. Özgün abstract kaynak kuralı sürer.
+
+## D-025 — Sentez ve eşli deney adları
+
+**P006-D02** · B0 özgün yazar abstract’larından sentez. B1a eşli çıkarım ve B1b eşli sentez tasarımı tarihsel rehber adlandırmasının yerini alır. 10 bağımsız pilot ve 40 eşli örnek tasarımı farklı. B1, D-028 ile ertelendi.
+
+## D-026 — İlk B0 tasarımı ve bütçe
+
+**P006-D03** · 006 başlangıç kararı. B0 ve cümle seçimi yedeği, 20–35 CU planı, GPU yalnız araştırmacıda. Bütçe gerçekleşen harcama değildir. Mimari D-027 ve D-028 ile aşamalı değişti.
+
+## D-027 — Çıkarım pilotu yedeği
+
+**P006-D04** · İlk eşikler geçilmediği için aynı on geliştirme kaydında sınırlı cümle seçimi denendi. Eşikler geçmişe dönük değişmedi. D-028 sonrasında yalnız pilot kanıtı.
+
+## D-028 — Tam abstract ve tematik sentez
+
+**P006-D05** · 16 Aralık araştırmacı tercihiyle bilimsel koruma kaybı nedeniyle tam özgün abstract paketlerine dönüldü. B1 ertelendi. V1–V3 pilotları yerinde kaldı. Sonraki B0 uygulama değişiklikleri D-029–033.
+
+## D-029 — B0-v2 ve v3
+
+**P006-D06** · B0-v1 sonrasında prompt ve karşılaştırılabilirlik tasarımları ayrı kilitlendi. Post-hoc keşif, yeni bir bağımsız test veya önceden planlanmış başarı ölçümü sayılmaz.
+
+## D-030 — Özgün kaynağa dönüş
+
+**P006-D07** · Araştırmacının seçtiği hiyerarşik kaynak seçimi ve asıl abstract ile üretim. Ara özeti tek kanıt yapma riskine karşı CPU gruplama ve Qwen adres seçimini üretimden ayır. Sıra ve bağlam kaybı açık kalır.
+
+## D-031 — Tam cümle bütünlüğü
+
+**P006-D08** · T0/T1/T2 korunur. Cümle içi kısaltılmış taslaklar geri çekildi. T2 için whole_sentences altındaki ham ve seçilmiş metinler ayrı. D-032 ve D-033 bu köken kuralını sürdürür.
+
+## D-032 — B0-v5 atomik üretim
+
+**P006-D09** · T2’de destekli önermeler de tam cümle süzgecinde kayboldu. Araştırmacının onayıyla tekil bulgu ve karşılaştırma üretimi ayrıldı. İlk yanıt, yeniden deneme, yedek ve editoryal bütünleştirme ayrı tutuldu. Eşikler ve ölçümler 006 P006-D09/C12 içinde.
+
+## D-033 — D ve post-hoc E
+
+**P006-D10** · Araştırmacı son CPU incelemesini yetkilendirdi. D ve ham RELATION kuralı sabit. İki sıralı öncül ve iki asıl kaynak denetimiyle tek tam Qwen cümlesi E’ye alındı. Aday metin onayı ve uzman değerlendirmesi bekliyor.
+
+## D-034 — Entegrasyon ve hazırlık
+
+**007** · 16 Aralık araştırmacı talimatıyla 007 etkin. Yerel 005 ve 006 birleşti. Ölçüm, model ve deneyler kapalı kapsam. Kanıt ve anlatı sahibi docs/reporting, yerel sunum kopyası salt okunur. Yeni rapor, sunum, teslim ve main birleştirmesi bu hazırlıkta yapılmaz.

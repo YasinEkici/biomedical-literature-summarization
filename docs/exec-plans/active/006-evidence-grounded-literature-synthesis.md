@@ -1,6 +1,8 @@
 # Plan 006 — Evidence-Grounded Biomedical Literature Synthesis
 
-**Durum / tarih:** Aktif / S5 çalıştı, S6 araştırmacı incelemesi bekliyor / 16 Aralık 2026, İstanbul
+**Durum / tarih:** B0-v5 dahil deneyler tamamlandı, D korundu, post-hoc E adayı S6 araştırmacı incelemesi bekliyor. B1 ertelendi / 16 Aralık 2026, İstanbul
+
+**Devir.** [Plan 007](007-final-integration-reporting.md) aktif. Deney kayıtları korunur. Plan 006 kapanışı ve main birleştirmesi yapılmadı.
 
 **Araştırmacı onayı:** S4 ve S5–S6 hazırlığı onaylı. 16 Aralık B0 kararı aşağıdaki eski çıkarım akışının yerini alır. İngilizce 700–850 kelime, B0, Qwen NF4, 35 CU üst sınır. GPU yalnız araştırmacıyla.
 
@@ -417,7 +419,7 @@ T0, T1, T2 ve final ayrı. T0 tam ve doğru kaynaklı atom / atıfsızlar dahil 
 
 ## Pending Shared Registry Updates
 
-Aşağıdakiler ortak kayıtlara henüz işlenmedi. S0–S2 için araştırmacı onayı mevcut.
+16 Aralık 2026 · [Plan 007 eşleştirmesi](007-final-integration-reporting.md) ile kayıtlar aktarıldı. Eski bekleme ifadeleri ilgili aşamaya aittir. Son D10/C13 E adayı için geçerli. S0–S2 için araştırmacı onayı mevcut.
 
 - **P006-D01 → D-004 kapanışı bekliyor.** Araştırmacının aktardığı ders sorumlusu yanıtı “Farklı ama bağdaştırabiliyorsan neden olmasın”. Ayrı üreticiye izin verildiği, bağlantının isteğe bağlı olduğu yorumu kabul edildi. Konu onayını kapatmaz.
 - **P006-D02.** B0 özgün yazar abstract’ları, B1a eşli çıkarım, B1b eşli sentez. Guide §6 ve protokoldeki eski adlandırma ile 20–30 önerisini 10 bağımsız teknik pilot ve ayrı 40 eşli deneyden ayır. D-006/011 sabit.

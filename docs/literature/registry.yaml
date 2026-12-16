@@ -80,7 +80,7 @@ papers:
     decision_links: ["D-005", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "01-summarization-foundations"
   - paper_id: "P-008"
     citation: "Mihalcea & Tarau. 2004. TextRank: Bringing Order into Text. EMNLP 2004, 404–411."
@@ -123,7 +123,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "03-general-language-models"
   - paper_id: "P-010"
     citation: "Chung et al.. 2024. Scaling Instruction-Finetuned Language Models. JMLR 25(70), 1–53."
@@ -210,7 +210,7 @@ papers:
     decision_links: ["D-005", "D-006", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "06-model-adaptation"
   - paper_id: "P-014"
     citation: "Shernazarov, Svitsov & Shi. 2026. Parameter-Efficient Fine-Tuning for Medical Text Summarization: A Comparative Study of Lora, Prompt Tuning, and Full Fine-Tuning. arXiv preprint; related CS & IT 16(06), 1–9."
@@ -338,7 +338,7 @@ papers:
     decision_links: ["D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "08-evaluation-and-factuality"
   - paper_id: "P-020"
     citation: "Zhang, Kishore, Wu, Weinberger & Artzi. 2020. BERTScore: Evaluating Text Generation with BERT. arXiv preprint; comments: ICLR 2020."
@@ -529,7 +529,7 @@ papers:
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "09-literature-synthesis"
   - paper_id: "P-029"
     citation: "Gao, Yen, Yu & Chen. 2023. Enabling Large Language Models to Generate Text with Citations. EMNLP 2023, 6465–6488."
@@ -550,7 +550,7 @@ papers:
     decision_links: ["D-001", "D-004", "D-009", "D-012"]
     access_precheck: "Existing f07a3cc official metadata sources retained; no local full-text; exact permissions pending S2"
     metadata_provenance: "Existing f07a3cc S1 identity record; scope and decision mapping reviewed 2026-12-09"
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     category: "09-literature-synthesis"
   - paper_id: "P-030"
     citation: "Akari Asai et al.. 2026. Synthesizing scientific literature with retrieval-augmented language models. Nature 650(8103), 857–863."
@@ -1085,7 +1085,7 @@ papers:
     access_precheck: "Official metadata/PDF link observed; no download; exact paper/code/model/data permissions pending S2"
     research_questions: ["RQ-REP"]
     decision_links: ["D-005", "D-009", "D-012"]
-    scientific_audit_status: "pending_S3"
+    scientific_audit_status: "partial_claims_verified"
     origin: "DR4'te mevcut; Xia veri tanımını ayırmak için bibliyografik envantere alındı."
     category: "05-biomedical-text-representation"
   - paper_id: "P-055"
@@ -1652,3 +1652,25 @@ papers:
     origin: "Plan 006 DR9"
     category: "09-literature-synthesis"
     review_scope: "Only the findings located in note.md"
+
+  - paper_id: "P-081"
+    citation: "Adithya Pratapa & Teruko Mitamura. 2025. Scaling Multi-Document Event Summarization: Evaluating Compression vs. Full-Text Approaches. NAACL 2025, Short Papers, 514–528."
+    doi: "10.18653/v1/2025.naacl-short.44"
+    url: "https://aclanthology.org/2025.naacl-short.44/"
+    role: "Multi-document compression and return to original sources"
+    priority: "P2"
+    topics: ["literature-synthesis", "compression"]
+    identifier: "2025.naacl-short.44"
+    version: "Published NAACL Short Papers"
+    verification_status: "claim_verified"
+    verified_at: "2026-12-16"
+    metadata_sources: ["https://aclanthology.org/2025.naacl-short.44/"]
+    note_path: "docs/literature/papers/09-literature-synthesis/P-081/note.md"
+    access_status: "online_only"
+    archive: null
+    research_questions: ["RQ-B"]
+    decision_links: ["D-014"]
+    scientific_audit_status: "partial_claims_verified"
+    origin: "Plan 006 P006-L01, reconciled in Plan 007"
+    category: "09-literature-synthesis"
+    review_scope: "Published abstract and Table 1, pages 514–515 only"

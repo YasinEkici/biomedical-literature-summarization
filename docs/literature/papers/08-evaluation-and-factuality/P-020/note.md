@@ -55,3 +55,9 @@ Embedding benzerliği, IDF/rescaling ve model katmanı/uzunluk ayarlarının kap
 ## Plan 005 hazırlığı · D-014 · 2026-12-12
 
 Özet ve yöntem. Aday ve referans tokenları bağlamsal benzerlikle eşlenir. Kaynak desteği ölçülmez. [Uygulama sınırı](https://github.com/Tiiiger/bert_score#limitations) nedeniyle iki tarafta kesilme denetimi gerekir. Uzun çiftlerde puan etkisi ölçülmeden bilinmez. Diğer deneyler kapsam dışında.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+WMT18’de 149 çeviri sistemi, 14 dil yönü. Bağlamsal token eşleştirme. Değişken cümle uzunluğu, hazır encoder. PDF s.5–6 Tablo 1. Çekçe→İngilizce sistem düzeyinde mutlak Pearson, IDF’siz F-BERT 0,990. Dil ve yöne göre değişir.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-020 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

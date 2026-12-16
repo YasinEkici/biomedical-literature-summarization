@@ -58,3 +58,9 @@ Base/instruct ayrımı ve raporun açık model ailesiyle eşleşmesi.
 - **Kaynağın bulgusu:** Kart Apache-2.0 lisansını ve uzun bağlam kabiliyetini bildirir; Processing Long Texts bölümü güncel configin 32,768 token olduğunu, bunun ötesinde YaRN gerektiğini açıklar. Kartın azami bağlam beyanı Parkinson abstract üretimi veya tek Colab GPU belleği deneyi değildir.
 - **Proje çıkarımı / sınanmamış hipotez:** 7B-Instruct 4-bit tek büyük sistem adayıdır; pilot 4k, uygunsa 8k ile sınırlandırılır ve L0/L1 aynı quantization/revision kullanır. 1.5B-Instruct resmi kartı da Apache-2.0 bildirir; küçük fallback farklı sistem olarak etiketlenir, 7B koşusu tamamlanmış sayılmaz.
 - **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+Model ailesi, 18 trilyon ön eğitim tokenı, talimat ve tercih uyarlaması. Açık 7B model için 28 katman ve raporlanan 128K/8K bağlam/üretim kapasitesi. PDF s.1–3 Tablo 1. Mimari özellik, özetleme ölçümü yok. Nominal kapasite.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-031 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

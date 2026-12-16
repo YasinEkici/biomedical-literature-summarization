@@ -49,3 +49,9 @@ Citation precision/recall ile atıf mevcudiyetinin ayrımı.
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+ALCE, ASQA/QAMPARI/ELI5 geliştirmeden 1.000’er örnek. Retrieval ve prompt, ASQA ChatGPT 5 pasaj, serbest yanıt. §2 ve Tablo 4 PDF s.6. VANILLA atıf recall/precision 73,6/72,5, rerank ile 84,8/81,6.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-029 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

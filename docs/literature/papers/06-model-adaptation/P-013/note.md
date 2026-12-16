@@ -51,3 +51,9 @@ Low-rank adaptasyonun full FT karşısındaki parametre, bellek ve kalite koşul
 - **Kimlik/sürüm:** arXiv 2106.09685v2; journal-equivalence unverified. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+Sabit ağırlıklara düşük ranklı güncelleme. E2E veri→metin yaklaşık 42.000/4.600/4.600, GPT-2 M/L, yapılandırılmış girdi. Ortak uzunluk sabitlenmedi. PDF s.7 Tablo 3 ve s.18 E2E. GPT-2 L tam 774,03M, LoRA 0,77M eğitilebilir parametre. BLEU 68,5/70,4.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-013 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

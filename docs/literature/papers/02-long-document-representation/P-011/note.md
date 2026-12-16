@@ -59,3 +59,9 @@ PubMed bağlam uzunluğu/model ölçeği karşılaştırmaları; tokenizer dağ�
 - **Kaynağın bulgusu:** PubMed LongT5-large 4k/8k/16k satırlarının ROUGE-1 değerleri 48.38/49.81/49.98, ROUGE-L değerleri 44.93/46.26/46.46. Base-4k R1=47.77, RL=44.38. Bunlar göreve eğitilmiş konfigürasyonlardır; sabit donmuş checkpoint üzerinde yalnız inference uzunluğu değiştirilmiş bir deney değildir.
 - **Proje çıkarımı / sınanmamış hipotez:** Bağlam ve kapasite etkisini tek açıklamaya indirgemeden, aynı LongT5 checkpoint içinde kısa/uzun giriş mühendislik pilotu önerilir. Resmi google/long-t5-tglobal-base kartı supervised fine-tuning amaçlı denoising başlangıcıdır; ham zero-shot çıktı kalitesi mimarinin yetersizliği diye yorumlanamaz. 16k desteği Colab kapasite garantisi değildir.
 - **Bağlantı:** Plan 004 taslağı; D-005/D-012/D-014/D-016/D-017, C-003. Projede model/selector indirmesi veya deney yapılmadı.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+PubMed 119.924/6.633/6.658. TGlobal attention, ön eğitim ve göreve uyarlama. 4k/8k/16k→512 token. PDF s.4–5 Tablo 1–2, s.13 Tablo 8. Large R-L 44,93/46,26/46,46. XL 16k 46,67.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-011 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

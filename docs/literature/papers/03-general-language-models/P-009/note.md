@@ -51,3 +51,9 @@ Genel text-to-text ön eğitim ile görev fine-tuning karşılaştırmasının a
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+Metinden metne encoder–decoder. C4 ön eğitim ve görev ince ayarı, temel deneyde 512 uzunluk, 128 dizi/batch. CNN/Daily Mail dahil 7 raporlama sütunu. JMLR s.11–14 Tablo 1. CNN/DM ROUGE-2 F 19,24, ön eğitimsiz 17,60.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-009 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

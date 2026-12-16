@@ -49,3 +49,9 @@ Birden çok tıbbi çalışmanın hedefi ve bulgu yönü temsili.
 - **Kimlik/sürüm:** PDF layout/version examined; exact revision unconfirmed. Başlık ve yazarlar ön sayfalardan eşleştirildi; DOI varsa kontrol edildi.
 - **İzin sınırı:** No paper-specific reuse license concluded from public availability; keep local only. Okuma/yerel referans saklama ile eğitimde yeniden kullanım ayrı; eğitim izni çıkarılmadı.
 - **Kapsam:** Dosya okunabilirliği ve kimlik/bütünlük doğrulaması; deneysel sonuç/claim kontrolü S3'te pending kalır.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+Yaklaşık 20 bin derleme, 470 bin girdi, derleme başına medyan 17 çalışma ve 2 hedef cümle. BART/LED denetimli sentez. PDF s.5–6 Tablo 3–5. Metinden metne BART/LED R-L 20,80/20,32 ve ΔEI 0,459/0,449.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-028 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

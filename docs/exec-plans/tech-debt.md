@@ -91,3 +91,51 @@ Somut eksik için TD-001 biçiminde kayıt: tarih, sorun, bilim/yeniden üretile
 - **Sonraki eylem / sorumlu:** Bir sonraki Colab runner düzenlemesinde temiz runtime'da form girdisi → Ayarlar hücresi → Ön kontrol sırasını yeniden üret; gerekirse arayüz/ayar gösterimini düzelt. Coding agent + araştırmacı.
 - **Çözülmesi gereken aşama:** Bilimsel Colab runner'ının kabulü öncesi; Plan 000 kapanışını bekletmez.
 - **İlgili:** Plan 000 S4; `results/bootstrap/plan000-colab-bootstrap.json`. Kök nedenin yeniden üretimi ve kalıcı düzeltme doğrulaması olmadan kapatılmaz.
+
+## 007 entegrasyon devri · 16 Aralık 2026
+
+Kaynak her satırdaki geçici kimliğin 005 veya 006 plan kaydıdır. Önceki borçların durumu değişmedi.
+
+## TD-012 — Kilitli girdi paydası
+
+**P005-TD01** · Açık, yüksek. task_a_eval.model_input E0/E1 öz referansını ve G2-alt/Qwen talimatlarını içerir. Raporda task_a_posthoc ve T17 kullan. Gelecek değerlendirme sürümünde düzelt.
+
+## TD-013 — Sayı eşleştirme
+
+**P005-TD02** · Açık, orta. Harfe bitişik sayı yanlış alarm verebilir. H1 sırasında kaynağa git, sonraki evaluator için ayırıcı testi ekle.
+
+## TD-014 — Kaynakta olası sayı hatası
+
+**P005-TD03** · Açık, orta. “28 (66%)” örneğini insan incelemesinde asıl yayınla doğrula. Aynen aktarılan kaynak hatasını modele yükleme.
+
+## TD-015 — Tam metin erişimi
+
+**P006-TD01** · Açık, düşük. P-078 yayıncı PDF izni ve P-079 geçerli PDF yok. Tablo iddiasından önce doğrula. Özetle sınırlı kal.
+
+## TD-016 — Ortak kayıt entegrasyonu
+
+**P006-TD02** · 007 ile çözüldü. Geçici kimlikler plan tablosunda, çakışma denetimi ve 68 arşiv hash’i S2’de. D-004 takibinin açık kalması ayrı konudur.
+
+## TD-017 — Çıkarım geçerliliği
+
+**P006-TD03** · Kısmi, orta. V3 şema kapanışını giderdi. Bilimsel eşikler geçilmedi. Çıkarımı yeniden kullanmadan önce kapsam ve bağlamı doğrula.
+
+## TD-018 — Paket ve kaynak riski
+
+**P006-TD04** · Kısmi, yüksek. Gerçek L4, token ve bellek v5 runtime.csv içinde. Tüm riskli kart ve iddiaların insan incelemesi eksik. Teslim öncesi H2.
+
+## TD-019 — B0 biçim geçişi
+
+**P006-TD05** · Tarihsel açık, orta. V1’de 11 paket geçmedi, araştırmacı JSON’u yok. Eski taslağı dışarıda bırak. Yeniden kullanımda yeni inceleme gerekir.
+
+## TD-020 — Eski editoryal revizyon
+
+**P006-TD06** · Tarihsel açık, orta. E11/E12, eğilim ve boşluk düzeltmeleri araştırmacı onayı almamıştır. 792 kelimelik sürümü kullanma.
+
+## TD-021 — Compare ve v4 denetimi
+
+**P006-TD07** · Kısmi, yüksek. Compare ZIP ve v4 gerçekleşti. İlk CU ara toplamını son toplam gibi sunma. Tüm atomların bağımsız insan denetimi eksik.
+
+## TD-022 — T2’den nihai seçime
+
+**P006-TD08** · Kısmi, yüksek. 34 çağrı ve 44 kaynak gözlendi, teknik onarım gerçekleşti. Otomatik atanmış kaynakların yeterliliği ve global kapsam için araştırmacı incelemesi H2 bekleniyor.

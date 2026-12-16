@@ -55,3 +55,9 @@ Aynı FLAN-T5-base üzerinde LoRA/full FT ROUGE kıyası ve ayar adaleti.
 ## Plan 005 hazırlığı · D-014 · 2026-12-12
 
 §3.1 ve Tablolar 1–2, s.3–5. PubMed 119.924 eğitim örneği, giriş 512, çıkış 150, üç seed. FLAN-T5-base q/v LoRA r16 α32 ROUGE-L F1 24,52±0,15, Full FT 22,24±0,19. LoRA LR 3e-4 grid ile, Full FT 5e-5 standart seçim. Eşit arama bütçesi kullanacağız. Az veride üstünlük açık bir hipotez. Diğer deneyler kapsam dışında.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+PubMed 119.924/6.633/6.658. Sağdan kırpma 512→150 token, FLAN-T5-base tam ince ayar ve q,v LoRA r16 α32, 3 seed, en çok 10 epoch, LR 5e−5/3e−4. PDF §3 ve Tablo 1–2 s.3–5. R-L F1 yüzde ölçeğinde LoRA 24,52±0,15, tam 22,24±0,19. DeBERTa ile BERTScore. Arşivdeki arXiv kopyası, içinde 10.5121/csit.2026.160601 kaydı.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-014 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.

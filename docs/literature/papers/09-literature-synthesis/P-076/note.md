@@ -11,3 +11,9 @@ Yerel PDF `Hsu-2025-2510.23104.pdf` · arXiv academic reading only, reuse not as
 **Proje çıkarımı.** Kategori altında özgün cümleleri kullan. Daha güçlü yayın statüsü teyit edilmedi.
 
 **Sınanacak hipotez.** Serbest ara özet olmadan hata aktarımı azalabilir.
+
+## 007 · 16 Aralık 2026 · Sınırlı pasaj doğrulaması
+
+CHIME, insan değerlendirmesi Task 3’te 27 konu. Mistral-7B, uzman hiyerarşisi ve recursive sürüm. Çalışma iddiaları→ortalama 301/252 kelime. PDF s.3–4 ve Tablo 2 s.7. Uzman factuality 3,27/2,70, coherence 3,50/4,05. Düz MDS factuality 3,18.
+
+Uygulama sınırı ve karşılaştırma sınıfı [matrisin P-076 satırında](../../../../reporting/LITERATURE_COMPARISON_MATRIX.md). Bu not yalnız yukarıdaki pasajı doğrular. Diğer açık incelemeler korunur.
