@@ -1,0 +1,4 @@
+call,agent_sensitivity,original_evidence,reason,researcher
+s2-Z,conditional_review,36944760 S11 S13 S14,Group tests and individual response supported but avoid reading null as equivalence. Check missing population and context before independent inclusion.,
+s4-F,citation_only_candidate,43109017 S13-S15,ABNORMAL supported here. Remove unrelated 42698292 S11 mechanically only if reverified.,
+s4-C,exclude,41578528 S10-S12 and 41657423 S06-S08,Shared SIRI odds analysis. Additional severity measures do not justify the unqualified outcome distinction.,

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="486pt" viewBox="0 0 864 486" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 486
+L 864 486
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 285.12 179.82
+L 725.76 179.82
+L 725.76 160.38
+L 285.12 160.38
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 285.12 179.82
+L 329.184 179.82
+L 329.184 160.38
+L 285.12 160.38
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #365581"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 285.12 208.98
+L 725.76 208.98
+L 725.76 189.54
+L 285.12 189.54
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 285.12 208.98
+L 335.963077 208.98
+L 335.963077 189.54
+L 285.12 189.54
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #00796f"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 285.12 272.16
+L 725.76 272.16
+L 725.76 252.72
+L 285.12 252.72
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 285.12 272.16
+L 329.184 272.16
+L 329.184 252.72
+L 285.12 252.72
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #365581"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 285.12 301.32
+L 725.76 301.32
+L 725.76 281.88
+L 285.12 281.88
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 285.12 301.32
+L 437.649231 301.32
+L 437.649231 281.88
+L 285.12 281.88
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #00796f"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 285.12 364.5
+L 725.76 364.5
+L 725.76 345.06
+L 285.12 345.06
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 285.12 364.5
+L 725.76 364.5
+L 725.76 345.06
+L 285.12 345.06
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #365581"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 285.12 393.66
+L 725.76 393.66
+L 725.76 374.22
+L 285.12 374.22
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 285.12 393.66
+L 573.230769 393.66
+L 573.230769 374.22
+L 285.12 374.22
+z
+" clip-path="url(#pdf303f0b9f)" style="fill: #00796f"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 43.2 437.4
+L 820.8 437.4
+" clip-path="url(#pdf303f0b9f)" style="fill: none; stroke: #d9e4e9; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="43.2" y="32.170156" transform="rotate(-0 43.2 32.170156)">PARKINSON    /    GÖREV B                                      02    ·    06</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152f49" x="43.2" y="78.868594" transform="rotate(-0 43.2 78.868594)">Geçerli şema, bilimsel bağlamı garanti etmedi</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #53687c" x="43.2" y="109.955312" transform="rotate(-0 43.2 109.955312)">Aynı 10 geliştirme abstract’ı ve önceden kaydedilmiş 26 bilgi birimi</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #53687c" x="43.2" y="462.155937" transform="rotate(-0 43.2 462.155937)">V1 tam korunumuna ID yedeği dahildir. Prompt ve decoding birlikte değişti. Değerlendirme agent tabanlıdır.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152f49" x="43.2" y="188.267188" transform="rotate(-0 43.2 188.267188)">V1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #365581" x="146.88" y="173.888125" transform="rotate(-0 146.88 173.888125)">İlk şema</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #365581" x="743.04" y="173.41125" transform="rotate(-0 743.04 173.41125)">1/10</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="146.88" y="202.295312" transform="rotate(-0 146.88 202.295312)">Tam korunum</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="743.04" y="202.57125" transform="rotate(-0 743.04 202.57125)">3/26</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152f49" x="43.2" y="280.607188" transform="rotate(-0 43.2 280.607188)">V2</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #365581" x="146.88" y="266.228125" transform="rotate(-0 146.88 266.228125)">İlk şema</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #365581" x="743.04" y="265.75125" transform="rotate(-0 743.04 265.75125)">1/10</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="146.88" y="294.635312" transform="rotate(-0 146.88 294.635312)">Tam korunum</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="743.04" y="294.91125" transform="rotate(-0 743.04 294.91125)">9/26</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152f49" x="43.2" y="372.947187" transform="rotate(-0 43.2 372.947187)">V3</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #365581" x="146.88" y="358.568125" transform="rotate(-0 146.88 358.568125)">İlk şema</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #365581" x="743.04" y="358.09125" transform="rotate(-0 743.04 358.09125)">10/10</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="146.88" y="386.975312" transform="rotate(-0 146.88 386.975312)">Tam korunum</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="743.04" y="387.25125" transform="rotate(-0 743.04 387.25125)">17/26</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdf303f0b9f">
+   <rect x="0" y="0" width="864" height="486"/>
+  </clipPath>
+ </defs>
+</svg>

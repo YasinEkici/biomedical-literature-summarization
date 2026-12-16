@@ -1,0 +1,3 @@
+pair,first_pmid,second_pmid,valid_antecedents,locked_accept,posthoc_keep,reason
+3B,39810317,40309840,1,0,0,Second antecedent misassigns attention and motivation difference to motor outcomes
+4A,40218191,42377623,2,0,1,Same anatomical focus and distinct modalities in source order

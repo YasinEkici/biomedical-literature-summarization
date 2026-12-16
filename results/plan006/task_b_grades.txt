@@ -1,0 +1,37 @@
+298 F13 MT1 senescence pathway;298 F13 neuron protection in mice;148 F9 degeneration;148 F9 behavioral protection
+298 F8 senescence;298 F11 cAMP;298 F ROS and neuronal protection need S13;98 F8 mitochondrial preservation;98 F fission hypothesis S09
+210 F redox enrichment;138 P rat TH preservation not neuron counts;23 F remote versus transcranial;23 P translation untested;198 P rat scope omitted;260 F yield;260 F similarity
+210 F redox enrichment;138 F hydrogel model;23 F remote versus transcranial;23 P human translation untested;198 P rat scope omitted;260 U graft rescue not neuroprotection
+53 F mitophagy;53 F8 PRKN null~;35 F Lewy pathology;35 F differential aggregation
+53 F mitophagy;53 F PRKN null~;53 F other variants conjecture;35 F LLPS differences;35 F E46K acceleration
+286 F1 aggregation;116 F4 three trajectories+;116 P candidate markers not definitive
+286 P toxicity presumed;286 F5 size dependent pathway;116 F4 three trajectories+;116 F potential markers S05
+140 F7 norepinephrine;140 F8 dopamine;11 F risk background;11 P6,8 lipid mechanism generalized from cellular model
+97 C striatal profiles reversed;97 C midbrain reversed S08;147 F4 binding;147 P chemistry extrapolated to disease;27 F8 fly motor protection
+97 F7 striatal profile;97 F midbrain requires S08;147 F4 binding;147 P DNA disease mechanism proposed S10
+44 F half within five years+;44 F frequent domains;44 P total score not motor alone;44 F treatment null~;254 F cognitive decline;254 P nonsignificance not absence;132 F encoding pattern;132 F retrieval pattern;178 F lymphocytes;122 P plasma and activation proxies not local release;122 P proposed mechanism
+44 F6 early milestones+;44 F9 predictors;44 F treatment null S10~;254 F9 cognition;254 P independence not established
+54 C beta reversed;54 C tremor reversed;54 P correlation miscontextualized
+187 P5 regional signal not direct cognition test;294 C striatum not SNc S07
+187 P5 regional signal not direct cognition test;294 C wrong site S07
+141 F9 variability;141 P8,9 trend overstated;6 F9 mortality association;32 F9 dementia;32 P8 cognitive direction unclear;146 F9 SAI;146 P10 comparator dependent LAI;160 F9 gait variability;21 F11 freezing null~;21 F personalization S13;278 P8,9 diagnosis not onset
+141 P9 morning level versus variability;6 F9 mortality;6 P benefit confounding
+179 F6 motor;179 P7 prevalence not severity;227 F7 dysphagia;227 P7 tube odds not necessity;227 F8 GI;154 F7 onset;154 F cognition S10;200 F6 executive;200 F balance S08
+69 F7 balance;69 C p value as Mini percentage-;69 C p value as DGI percentage-;156 P8 velocity not overall asymmetry-;156 F obstacle null S09~
+69 F7 within group change;156 F8 unobstructed;156 F obstacle null S09~
+0 N placeholder dance;230 F3 navigation;230 F recordings S05
+149 F13 balance and gait;149 P13 not all tests significant;181 F6 dementia;181 F six month null S07+~
+219 F7 early voice;219 F limbic correlation six months S09+;50 F11 on time;50 F11 frequency
+219 F7 early voice;219 F limbic correlation six months S09+;50 F11 on time;50 F11 frequency
+267 F1 recording;48 F6 adaptive proof;100 F8 inflammation;100 F monoamines S09;217 F7 language;33 F8 remapping;33 F excitability S09;291 F6 ARBs;45 U antihypertensives AD S06;45 P7 thyroid and immune genetic proxies omitted
+0 N thalamic background;270 F volumes;270 F sensitivity;29 F segmentation;158 F thalamic FA;143 F classifier accuracy
+270 F8 lower estimates;270 P8 controls versus MCI sensitivity;29 F9 segmentation;29 F differential diagnosis needs other sentences
+0 N high accuracy generalization;92 F9 test accuracy+;299 F modalities S02;299 F5 out of fold AUC+
+92 P9 broad generalization;92 F9 accuracy+;299 F modalities S02;299 F5 vowel predictor
+101 F8 domain precision;101 P9 degree differs;123 F5 elevated;123 F6 cognitive ten years+;123 P6 motor needs change rather than baseline
+101 F8 numerosity;123 F5 elevated;123 F5 five year rise+;123 P cognitive vs motor predictors conflated
+297 F6 prevalence and incidence+;297 F6 mortality and YLL;126 F9 PM exposure;126 P NO2 metro unproven
+297 F6 prevalence and incidence+;297 F6 mortality and YLL;126 F9 PM exposure;126 P NO2 metro unproven
+246 F4 cases+;246 F5 standardized prevalence+;246 P population growth concerns burden;168 F4 tenfold+;168 F5 oldest group
+246 F4 cases+;246 F5 prevalence;168 F4 tenfold+;168 F5 age gradient
+200 C executive direction;200 C balance direction;200 U no control group;154 F7 onset;154 F cognition S10;154 F management S13

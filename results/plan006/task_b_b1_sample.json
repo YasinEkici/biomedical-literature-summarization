@@ -1,0 +1,250 @@
+{
+  "seed": 6006,
+  "system": "G2",
+  "training_seed": 23,
+  "source": "OOF",
+  "per_year": 10,
+  "sample": [
+    {
+      "year": 2023,
+      "decile": 1,
+      "pmid": "37626726",
+      "family": "study-37626726"
+    },
+    {
+      "year": 2023,
+      "decile": 2,
+      "pmid": "36875659",
+      "family": "study-36875659"
+    },
+    {
+      "year": 2023,
+      "decile": 3,
+      "pmid": "36639620",
+      "family": "study-36639620"
+    },
+    {
+      "year": 2023,
+      "decile": 4,
+      "pmid": "36166069",
+      "family": "study-36166069"
+    },
+    {
+      "year": 2023,
+      "decile": 5,
+      "pmid": "36660417",
+      "family": "study-36660417"
+    },
+    {
+      "year": 2023,
+      "decile": 6,
+      "pmid": "36875708",
+      "family": "study-36875708"
+    },
+    {
+      "year": 2023,
+      "decile": 7,
+      "pmid": "38162943",
+      "family": "study-38162943"
+    },
+    {
+      "year": 2023,
+      "decile": 8,
+      "pmid": "36752535",
+      "family": "study-36752535"
+    },
+    {
+      "year": 2023,
+      "decile": 9,
+      "pmid": "37458046",
+      "family": "study-37458046"
+    },
+    {
+      "year": 2023,
+      "decile": 10,
+      "pmid": "37346638",
+      "family": "study-37346638"
+    },
+    {
+      "year": 2024,
+      "decile": 1,
+      "pmid": "39296437",
+      "family": "study-39296437"
+    },
+    {
+      "year": 2024,
+      "decile": 2,
+      "pmid": "39183989",
+      "family": "study-39183989"
+    },
+    {
+      "year": 2024,
+      "decile": 3,
+      "pmid": "39358584",
+      "family": "study-39358584"
+    },
+    {
+      "year": 2024,
+      "decile": 4,
+      "pmid": "39154038",
+      "family": "study-39154038"
+    },
+    {
+      "year": 2024,
+      "decile": 5,
+      "pmid": "38432692",
+      "family": "study-38432692"
+    },
+    {
+      "year": 2024,
+      "decile": 6,
+      "pmid": "38491176",
+      "family": "study-38491176"
+    },
+    {
+      "year": 2024,
+      "decile": 7,
+      "pmid": "39739129",
+      "family": "study-39739129"
+    },
+    {
+      "year": 2024,
+      "decile": 8,
+      "pmid": "38296953",
+      "family": "study-38296953"
+    },
+    {
+      "year": 2024,
+      "decile": 9,
+      "pmid": "38997273",
+      "family": "study-38997273"
+    },
+    {
+      "year": 2024,
+      "decile": 10,
+      "pmid": "38279354",
+      "family": "study-38279354"
+    },
+    {
+      "year": 2025,
+      "decile": 1,
+      "pmid": "40538653",
+      "family": "study-40538653"
+    },
+    {
+      "year": 2025,
+      "decile": 2,
+      "pmid": "41375716",
+      "family": "study-41375716"
+    },
+    {
+      "year": 2025,
+      "decile": 3,
+      "pmid": "41055897",
+      "family": "study-41055897"
+    },
+    {
+      "year": 2025,
+      "decile": 4,
+      "pmid": "41159194",
+      "family": "study-41159194"
+    },
+    {
+      "year": 2025,
+      "decile": 5,
+      "pmid": "40564788",
+      "family": "study-40564788"
+    },
+    {
+      "year": 2025,
+      "decile": 6,
+      "pmid": "41323340",
+      "family": "study-41323340"
+    },
+    {
+      "year": 2025,
+      "decile": 7,
+      "pmid": "40766033",
+      "family": "study-40766033"
+    },
+    {
+      "year": 2025,
+      "decile": 8,
+      "pmid": "40208367",
+      "family": "study-40208367"
+    },
+    {
+      "year": 2025,
+      "decile": 9,
+      "pmid": "40474850",
+      "family": "study-40474850"
+    },
+    {
+      "year": 2025,
+      "decile": 10,
+      "pmid": "39810216",
+      "family": "study-39810216"
+    },
+    {
+      "year": 2026,
+      "decile": 1,
+      "pmid": "41631667",
+      "family": "study-41631667"
+    },
+    {
+      "year": 2026,
+      "decile": 2,
+      "pmid": "42893848",
+      "family": "study-42893848"
+    },
+    {
+      "year": 2026,
+      "decile": 3,
+      "pmid": "41828349",
+      "family": "study-41828349"
+    },
+    {
+      "year": 2026,
+      "decile": 4,
+      "pmid": "42799140",
+      "family": "study-42799140"
+    },
+    {
+      "year": 2026,
+      "decile": 5,
+      "pmid": "41815271",
+      "family": "study-41815271"
+    },
+    {
+      "year": 2026,
+      "decile": 6,
+      "pmid": "42691730",
+      "family": "study-42691730"
+    },
+    {
+      "year": 2026,
+      "decile": 7,
+      "pmid": "42706737",
+      "family": "study-42706737"
+    },
+    {
+      "year": 2026,
+      "decile": 8,
+      "pmid": "41783831",
+      "family": "study-41783831"
+    },
+    {
+      "year": 2026,
+      "decile": 9,
+      "pmid": "42626456",
+      "family": "study-42626456"
+    },
+    {
+      "year": 2026,
+      "decile": 10,
+      "pmid": "42381446",
+      "family": "study-42381446"
+    }
+  ],
+  "pmids_sha256": "374a37fc2e037141e29def1127290f6780a36884e2d2d2456f7fa3ca59ec3ead"
+}
