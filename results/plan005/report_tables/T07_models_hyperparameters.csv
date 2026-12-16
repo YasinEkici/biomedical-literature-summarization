@@ -1,0 +1,23 @@
+item,value
+FLAN-T5-base,google/flan-t5-base@7bcac572ce56 (apache-2.0)
+Qwen,"Qwen/Qwen2.5-7B-Instruct@a09a35458c70 (apache-2.0), 4-bit NF4"
+BERTScore model,"FacebookAI/roberta-large@722cf37b1afa, layer 17, no IDF, no rescale"
+ROUGE,"rouge-score 0.1.2, stemmer=True"
+training seeds,"[23, 42, 7]"
+HPO seed,101
+optimizer,AdamW
+weight decay,0.01
+warmup,0.1
+effective batch,8
+micro-batch,2
+precision,bf16
+input budget (FLAN),1024 tokens
+target cap (FLAN),383 generated tokens (decoding D-beam2-len384)
+max epochs / patience,15 / 3 (token-weighted validation NLL)
+LR grid full FT,"[3e-05, 0.0001, 0.0003]"
+LR grid LoRA,"[0.0001, 0.0003, 0.001]"
+LoRA,"r=8, alpha=16, dropout per config, target q,v; 884,736 trainable parameters"
+Qwen decoding,"beams 4, do_sample False, repetition_penalty 1.05, max_new_tokens 1024"
+Qwen context,4096
+bootstrap,"{""replicates"": 10000, ""seed"": 20261212, ""cluster"": ""study family / near-duplicate group"", ""ci"": 0.95}"
+hardware,Google Colab NVIDIA L4 (24 GB); CPU for extractive and scoring

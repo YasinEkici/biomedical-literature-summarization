@@ -1,0 +1,8 @@
+stage,count,note
+metadata candidates screened (both frames),775,"The two frames are different sampling universes (D-017); candidates were drawn from both, so the stages below are not a filter chain of either total."
+full texts retrieved and parsed,378,
+accepted (all gates passed),317,
+not accepted,458,gate failures overlap; see license/exclusion table
+"released: main (model development, 5-fold OOF)",300,"main by frame: {""original_PubMed_frame"": 64, ""core_OA_index"": 236}"
+released: independent pilot,10,"pilot by frame: {""core_OA_index"": 8, ""original_PubMed_frame"": 2}"
+released: accepted reserve (unused),7,

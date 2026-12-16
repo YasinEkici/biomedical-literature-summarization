@@ -1,0 +1,13 @@
+item,method,jobs,wall_hours_total,minutes_per_job_mean,seconds_per_update_mean,peak_allocated_gb_max,trainable_parameters,source,note
+G1 final training,full,15,2.426599,9.706398,1.6037,15.724445,247577856,results/plan005/training_jobs.csv (measured),
+G1 hpo training,full,15,1.93924,7.756958,1.60555,15.708853,247577856,results/plan005/training_jobs.csv (measured),
+G2 final training,lora,15,1.793496,7.173985,1.298556,11.73416,884736,results/plan005/training_jobs.csv (measured),
+G2 hpo training,lora,15,1.996931,7.987725,1.297389,11.72051,884736,results/plan005/training_jobs.csv (measured),
+G2-alt final training,lora,15,1.918389,7.673557,1.292824,11.730586,884736,results/plan005/training_jobs.csv (measured),
+Qwen L0 generation (300 articles),,,4.38,,,,,Plan 005 record from run logs (not re-measured here),52.5 s/article; peak 6.1 GB
+Qwen L1 generation (300 articles),,,6.85,,,,,Plan 005 record from run logs (not re-measured here),82.2 s/article; peak 8.9 GB
+FLAN G1 test generation,,,0.38,,,,,Plan 005 record from run logs (not re-measured here),1.5 s/output
+FLAN G2 test generation,,,0.47,,,,,Plan 005 record from run logs (not re-measured here),1.9 s/output
+FLAN G2-alt test generation,,,0.47,,,,,Plan 005 record from run logs (not re-measured here),
+validation generation (HPO + decoding),,,2.06,,,,,Plan 005 record from run logs (not re-measured here),
+checkpoint sizes,,,,,,,,Plan 005 record,"full FT state 2.97 GB, best full weights 0.99 GB, LoRA state 10.8 MB (Plan 005 S3 profile); full FT best weights deleted after OOF (retain_full_ft_weights_after_oof=false)"

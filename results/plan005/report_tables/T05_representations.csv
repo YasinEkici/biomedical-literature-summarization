@@ -1,0 +1,7 @@
+representation,description,n,tokens_mean,share_results,share_methods,share_discussion,share_introduction,docs_with_results_tokens,explicitly_truncated
+rmain512,"R-main v2 512: section quotas (results .40, methods .25, discussion .20, intro .15), paragraph leads round robin, glossary; target-blind",300,509.2,0.453,0.29,0.191,0.06,292,
+rmain1024,R-main v2 1024 (superset of 512); used by G0/G1/G2,300,1021.6,0.439,0.293,0.203,0.059,292,
+ralt512,R-alt 512: equal-budget head truncation of the same clean stream,300,512,,,,,,300
+ralt1024,R-alt 1024; used by G2-alt,300,1024,,,,,,300
+qwen_L0,Qwen L0: exactly the R-main 512 lines in chat format,300,498.593333,,,,,,
+qwen_L1,"Qwen L1: L0 lines kept, extended in source order to <=4096 tokens",300,4086.933333,,,,,,

@@ -1,0 +1,11 @@
+gate_or_status,candidates_failed_or_pending,note
+core_article_license,431,overlapping: one candidate can fail several gates
+current_publication_status,452,overlapping: one candidate can fail several gates
+scientific_eligibility,374,overlapping: one candidate can fail several gates
+identities,397,overlapping: one candidate can fail several gates
+fulltext,397,overlapping: one candidate can fail several gates
+author_target,406,overlapping: one candidate can fail several gates
+metadata,315,overlapping: one candidate can fail several gates
+scientific_status=eligible,401,all 775 metadata candidates
+scientific_status=unresolved,70,all 775 metadata candidates
+scientific_status=excluded,304,all 775 metadata candidates

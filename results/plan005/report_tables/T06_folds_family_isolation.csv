@@ -1,0 +1,7 @@
+fold,train,validation,test,qwen_subset,train_target_p50,train_target_p95,train_target_max,eval_targets_longer_than_train_max,test_years,test_length_bins,test_study_class,note
+1,216,24,60,10,415.5,686.0,995,0,"{""2023"": 15, ""2024"": 14, ""2025"": 16, ""2026"": 15}","{""0"": 19, ""1"": 20, ""2"": 21}","{""clinical"": 24, ""computational"": 2, ""preclinical_basic"": 13, ""unknown"": 21}",
+2,216,24,60,10,414.0,661.5,927,2,"{""2023"": 15, ""2024"": 14, ""2025"": 14, ""2026"": 17}","{""0"": 21, ""1"": 19, ""2"": 20}","{""clinical"": 24, ""computational"": 4, ""mixed"": 1, ""preclinical_basic"": 15, ""unknown"": 16}",
+3,216,24,60,10,422.0,666.5,995,0,"{""2023"": 15, ""2024"": 15, ""2025"": 14, ""2026"": 16}","{""0"": 20, ""1"": 20, ""2"": 20}","{""clinical"": 24, ""computational"": 2, ""preclinical_basic"": 14, ""unknown"": 20}",
+4,216,24,60,10,419.5,670.2,995,0,"{""2023"": 14, ""2024"": 14, ""2025"": 16, ""2026"": 16}","{""0"": 20, ""1"": 21, ""2"": 19}","{""clinical"": 24, ""computational"": 2, ""preclinical_basic"": 15, ""unknown"": 19}",
+5,216,24,60,10,416.0,693.5,995,0,"{""2023"": 16, ""2024"": 14, ""2025"": 15, ""2026"": 15}","{""0"": 20, ""1"": 20, ""2"": 20}","{""clinical"": 24, ""computational"": 2, ""preclinical_basic"": 14, ""unknown"": 20}",
+all,,,300,,,,,,,,,"293 study-family groups; group sizes {1: 291, 2: 1, 7: 1}; groups never split across folds; split seed 2026, inner seed split seed + fold; balance keys ['year', 'length_bin', 'study_class']; near-duplicate edges 0; max cross-group title Jaccard 0.565; split sha256 41f9d7eab8f1d173"

@@ -1,0 +1,5 @@
+session_mode,gpu,cu_per_hour,charged_hours,cu
+profile,NVIDIA L4,2.73,0.151395,0.41331
+"queue,qwen_pilot",NVIDIA L4,2.73,14.639938,39.967031
+qwen_main,NVIDIA L4,2.73,11.253278,30.72145
+total Plan 005,,,26.044612,71.10179

@@ -1,0 +1,9 @@
+system,outputs,words_mean,words_median,cap_reached_rate,ended_with_eos_rate,repeated_trigram_mean,rougeL_f,rougeL_f_repeats_collapsed,words_repeats_collapsed,outputs_with_citation_markers,outputs_starting_with_label,note
+E0,300,75.82,76.0,,,0.006629,0.130443,0.130443,75.82,106,0,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+E1,300,120.43,119.0,,,0.042009,0.191801,0.191801,120.43,41,0,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+G0,300,18.643333,17.0,0.003333,0.996667,0.014518,0.08413,0.08413,18.643333,0,0,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+G1,900,202.711111,206.0,0.821111,0.181111,0.38359,0.219638,0.218771,167.437778,2,779,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+G2,900,201.454444,203.0,0.886667,0.114444,0.493532,0.209112,0.205918,146.862222,2,729,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+G2-alt,900,206.527778,206.0,0.855556,0.145556,0.467499,0.201407,0.198874,156.37,0,759,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+L0,300,239.883333,244.0,0.0,1.0,0.043611,0.223021,0.223026,239.833333,34,153,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms
+L1,300,302.08,289.0,0.03,0.97,0.054021,0.263184,0.263184,302.08,0,21,rates over all outputs (trained arms: 900 = 300 PMIDs x 3 seeds); cap/EOS not defined for extractive arms

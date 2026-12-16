@@ -1,0 +1,6 @@
+arm,role,jobs,stop_patience,stop_max_epochs,best_epoch_median,best_epoch_min,best_epoch_max,epochs_run_median,best_at_last_epoch,improved_in_last_epoch
+G1,final,15,8,7,12,3,15,15,5,5
+G1,hpo,15,11,4,6,2,15,9,2,2
+G2,final,15,11,4,8,5,15,11,1,1
+G2,hpo,15,7,8,13,5,15,15,6,6
+G2-alt,final,15,12,3,10,6,15,13,1,1

@@ -1,0 +1,21 @@
+field,record_path,present_in_main,main_records,completeness
+pmid,metadata.pmid,300,300,1.0
+pmcid,metadata.pmcid,300,300,1.0
+doi,metadata.doi,300,300,1.0
+title,metadata.title,300,300,1.0
+abstract (reference target),metadata.abstract,300,300,1.0
+authors,metadata.authors,300,300,1.0
+journal,metadata.journal,300,300,1.0
+publication dates,metadata.dates,300,300,1.0
+publication types,metadata.publication_types,300,300,1.0
+MeSH terms,metadata.mesh,172,300,0.573333
+languages,metadata.languages,300,300,1.0
+source URL,metadata.source_url,300,300,1.0
+raw XML sha256,source.raw_sha256,300,300,1.0
+retrieval time (UTC),source.retrieved_at_utc,300,300,1.0
+query frame,source.query_frame,300,300,1.0
+article license (JATS permissions),structured_jats.article_permissions,300,300,1.0
+body sections,structured_jats.body,300,300,1.0
+tables,structured_jats.tables,226,300,0.753333
+figures,structured_jats.figures,289,300,0.963333
+isolated targets,structured_jats.isolated_targets,300,300,1.0

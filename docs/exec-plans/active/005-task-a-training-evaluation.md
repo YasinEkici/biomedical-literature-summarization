@@ -1,6 +1,6 @@
 # Plan 005 — Task A Model Training, Hyperparameter Optimization and Experimental Evaluation
 
-**Durum / tarih:** Aktif / 14 Aralık 2026, İstanbul. S0–S4 tamamlandı; S5 OOF değerlendirmesi, Qwen pilotu ve Qwen ana koşusu (300 çift, 1024) kayıtlı (C-007, C-008, D-021, D-022). Manuel hata incelemesi ve S6 açık.
+**Durum / tarih:** Aktif / 16 Aralık 2026, İstanbul. S0–S4 tamamlandı; S5 OOF değerlendirmesi, Qwen pilotu ve Qwen ana koşusu (300 çift, 1024) kayıtlı (C-007, C-008, D-021, D-022). S6 teslim hazırlığı (sıkıştırma, rapor tabloları/şekilleri, devir belgesi, teslim paketi, agent ön incelemesi) kayıtlı; araştırmacının manuel hata doğrulaması açık. Plan kapanmadı.
 
 **Araştırmacı onayı:** 12 Aralık 2026 akşamı taslak genel olarak onaylandı. Bilimsel ve teknik uygulama sorumluluğu Claude Code'a devredildi. S0–S2 ayrıca onay beklemeden yetkili. Colab'ı yalnız araştırmacı çalıştırır. Profiler bitmeden ana kuyruk başlamaz. Main merge ve plan kapanışı ayrı onay ister. Görev B bu planda başlamaz.
 
@@ -433,6 +433,50 @@ ROUGE-L P/R: L0 0,230/0,227, L1 0,249/0,298, G1 0,247/0,207. Fold SD (R-L) 0,006
 Kalite/maliyet: Qwen L1 eğitim gerektirmiyor ama çıktı başına ~54 kat yavaş (82 / 1,5 sn). G1'in tüm eğitim ve üretimi ~4,8 sa; L1'in tek kolu 6,9 sa. Karşılaştırma bu donanım ve bu ayarlara özgüdür.
 
 - Yeniden üretim (BERTScore önbellekli): yukarıdaki komutta `--durable-dir runs/plan005-main/plan005-share-qwen`. Testler: 146 geçti.
+
+### S6 teslim hazırlığı · 16 Aralık 2026 (Claude Code)
+
+Bağımsız denetimdeki eksikler giderildi. Yeni GPU koşusu, eğitim, HPO, inference veya decoding yapılmadı. Kilitli `scores.jsonl` (sha `bf355bcf…`) ve `results/plan005/*.csv` dosyaları her komutta hash ile korundu. Orijinal ROUGE, BERTScore, bootstrap ve seçimler değişmedi.
+
+- **Sıkıştırma (R18).** `src/task_a_posthoc.py` → `results/plan005/oof_compression.csv` (4.200 satır) ve `report_tables/compression_by_{system,fold,seed}.csv`.
+  - Paydalar: hedeflerden ayrılmış temiz tam metin, prompt/system talimatı hariç bilimsel model girdisi, referans.
+  - Fragment coverage/density tam metne göre (Grusky greedy tanımı; suffix automaton ile, `overlap()` ile birebir).
+  - Kilitli `ratio_to_source`, `coverage` ve `density` sütunları modelin kendi girdisine göre: E0/E1'de payda sistemin kendi çıktısı, G2-alt'ta prompt dahil, Qwen'de system talimatı dahil. Bu sütunlar korunuyor, E0/E1 için bilimsel sonuç değil.
+  - Çıktı/tam metin oranı: E0 .013, E1 .020, G0 .003, G1 .034, G2 .034, G2-alt .035, L0 .041, L1 .051.
+- **Rapor tabloları ve şekiller.** `src/task_a_report.py` → `results/plan005/report_tables/` T01–T19 ve `figures/fig1–fig6` (SVG + 300 dpi PNG). Devir belgesi: `report_tables/task_a_report_handoff.md` (bulgular, sınırlılıklar, araç beyanı taslağı, tıbbi uyarı). Sayı zincirinde E0/E1'in girdisi tam metin olarak düzeltildi.
+- **Hata incelemesi.** `src/task_a_review.py`; araştırmacı ekranı Git dışında `runs/plan005-main/eval/review/task_a_failure_review.html`.
+  - Örneklemler değişmedi (22 + 12 birincil, yedekler; fingerprint `ffa32d04…`).
+  - 34 birincil örnek için agent ön incelemesi yapıldı (`runs/plan005-main/eval/review/agent_draft.json`; alıntısız etiketler `results/plan005/review/agent_draft_labels.csv`). Agent önerisi 29 başarısız, 3 kararsız, 2 değil; **araştırmacı doğrulaması yok, sonuç değildir.**
+  - Ekranın export/import akışı Edge headless'ta uçtan uca doğrulandı: 72 kayıt, agent alanı sızıntısı yok, yabancı fingerprint reddediliyor.
+- **Başarısızlık kriterleri** (`p005-failure-criteria-v1`, sha `795bddaf…`, insan değerlendirmesinden önce sabitlendi; tam metin `src/task_a_review.py` `CRITERIA`):
+  - Araştırmacının tam metne dönerek doğruladığı en az bir critical veya major hata varsa özet başarısızdır. Minor hata tek başına yetmez.
+  - Yazar abstract'ında olmayan ama tam metinde desteklenen bilgi hata sayılmaz.
+  - Tavana ulaşmak tek başına başarısızlık değildir; gerçek kesilme, ağır tekrar veya bilimsel içerik kaybı gerekir.
+  - Kopyalama, yanlış veya abstract dışı ifade taşımadıkça hata değildir.
+  - Bir özet, kaç hatası olursa olsun bir kez sayılır.
+  - Önce birincil örnekler incelenir; yedekler sabit sırayla, 20 farklı başarısız özet doğrulanana kadar açılır.
+  - 1–3 puanlar (faithfulness, key findings coverage, readability) yalnız insan tarafından doldurulur.
+  - Tablolar `python -m src.task_a_review summarize` ile üretilir.
+- **Teslim paketi.** `src/task_a_package.py` → Git dışında `runs/plan005-main/delivery/task_a_package(.zip)`.
+  - İçerik: sorgular, sayımlar ve tarihler; kimlik/lisans/atıf manifesti; yalnız CC BY/CC0 temiz veri (e-postalar temizlendi); config ve fold manifesti; 14 OOF tahmin dosyası; örnek çıktılar; sonuç tabloları; commit'teki kod; çalıştırma talimatı; MANIFEST ve SHA256SUMS.
+  - Ham XML, ağırlıklar, cache, credential, iletişim adresi ve Plan 006 dahil değil. Hassas içerik taraması zorunlu.
+- **Testler.** `uv run --group pilot python -m unittest discover -s tests`: 164 geçti (146 + 18 yeni).
+- **Açık.** Araştırmacının ≥20 başarısız özeti doğrulaması ve 1–3 puanları. Ders sorumlusunun konu onayı (D-011) ve D-004 bu dalda değiştirilmedi; onay kanıtı oluşturulmadı. Nihai ortak rapor ve sunum. Plan 005 kapanışı ve merge.
+
+### Pending Shared Registry Updates
+
+Ortak kayıtlara Plan 005 ve 006 entegrasyonunda birlikte işlenecek. Geçici kimlikler:
+
+| Geçici ID | Hedef | İçerik |
+|---|---|---|
+| P005-C01 | CLAIMS (C-007/C-008 ek) | Tam metne göre sıkıştırma oranları ve tam metne göre extractiveness. Kilitli `ratio_to_source/coverage/density` E0/E1 için kendine referanslı; bilimsel sonuç olarak kullanılmaz. Sayı zincirinde E0/E1 girdisi tam metin. Değerler: `report_tables/compression_by_system.csv`, T17. |
+| P005-C02 | CLAIMS | Hata analizi bulguları yalnız araştırmacı doğrulamasından sonra ("agent-assisted, researcher-verified"). Agent ön inceleme sayıları iddia değildir. |
+| P005-D01 | DECISIONS | Başarısızlık kriterleri `p005-failure-criteria-v1`; agent taslağı ile araştırmacı alanlarının ayrılığı; yedeklerin sabit sırayla kullanımı; 1–3 puanların yalnız insan tarafından verilmesi. |
+| P005-TD01 | TECH_DEBT | `task_a_eval.model_input()`: extractive kollarda sistemin kendi çıktısını, G2-alt'ta prompt'u, Qwen'de system talimatını girdi sayıyor. Post-hoc düzeltme `task_a_posthoc` içinde; kilitli sütunlar korunuyor. |
+| P005-TD02 | TECH_DEBT | Sayı desteği regex'i, temiz metinde harfe bitişik sayıları (ör. "a17.7%") kaçırıyor ve yanlış "kaynakta yok" işareti üretiyor. Kaynakta bir boşluk eksikliği de var. |
+| P005-TD03 | TECH_DEBT | Agent ön incelemesinde görülen kaynak metin hatası (ör. "28 (66%)"): model kaynağı doğru kopyalıyor; hata analizinde model hatası sayılmamalı. |
+| P005-R01 | results/registry.csv | Yeni artifact'ler: `oof_compression.csv`, `report_tables/` (T01–T19, compression_*, figures, handoff), `review/agent_draft_labels.csv`; Git dışında teslim paketi ve inceleme ekranı. |
+| — | D-011, D-004 | Değiştirilmedi. Konu onayı kanıtı yok; Plan 006'daki D-004 yanıtı entegrasyonda uzlaştırılacak. |
 
 ## Kapanış
 
